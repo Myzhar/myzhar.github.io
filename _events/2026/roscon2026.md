@@ -58,11 +58,11 @@ ROSCon Global is the annual international conference of the ROS community, and t
 
 ## My lightning talk: "Where Did My Point Cloud Go?"
 
-I gave a lightning talk about a problem I see every week in support tickets: **making ROS 2 middleware survive stereo camera data**. A single HD1200 XYZRGBA point cloud from a ZED camera is about **36 MB**, and the [ZED ROS 2 Wrapper](https://github.com/stereolabs/zed-ros2-wrapper){: target="_blank"} can publish it up to 60 times per second. With the default configuration, the middleware quietly drops it.
+On the main stage I gave a lightning talk about a problem I see every week in support tickets: **making ROS 2 middleware survive stereo camera data**. A single HD1200 XYZRGBA point cloud from a ZED camera is about **36 MB**, and the [ZED ROS 2 Wrapper](https://github.com/stereolabs/zed-ros2-wrapper){: target="_blank"} can publish it up to 60 times per second. With the default configuration, the middleware quietly drops it.
 
 {% include figure popup=true image_path="/assets/images/events/ROSCon2026/roscon2026-lightning-talk-title.jpg" alt="Where Did My Point Cloud Go? Lightning talk title slide" caption="Where Did My Point Cloud Go? Making ROS 2 middleware survive stereo camera data" %}
 
-In the talk I presented two fixes and one principle:
+In five minutes I presented two fixes and one principle:
 
 1. **Cyclone DDS, configured.** Switch the RMW to `rmw_cyclonedds_cpp`, the one most extensively tested with the ZED ROS 2 Wrapper and reliable with Nav2. Large messages become UDP/IP fragments, so give the kernel room: shorter fragment timeout (`net.ipv4.ipfrag_time`), more reassembly memory (`net.ipv4.ipfrag_high_thresh`) and a larger receive buffer (`net.core.rmem_max`). Then tell Cyclone about it with a `cyclonedds.xml` that sets `SocketReceiveBufferSize` and `MaxMessageSize`, pointed to by `CYCLONEDDS_URI`. Apply it on every machine of the ROS 2 graph, and use MTU 9000 when the network cards support jumbo frames.
 
