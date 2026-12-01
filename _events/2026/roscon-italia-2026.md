@@ -1,6 +1,6 @@
 ---
 title: "ROSCon Italia 2026"
-excerpt: "The first official Italian ROSCon, sold out in Bologna: numbers, talks and robots from a day with the Italian ROS 2 community."
+excerpt: "The first Italian ROSCon, in Bologna, was an unexpected success: sold out, with 150+ participants. Numbers, talks and robots from a day with the Italian ROS 2 community."
 author: "Walter Lucetti"
 date: 2026-09-12 00:00:00 +01:00
 last_modified_at: 2026-12-01
@@ -50,9 +50,9 @@ gallery:
 
 On November 3, 2026, I was in Bologna for [ROSCon Italia 2026](https://roscon.ros.org/it/2026/){: target="_blank"}, the first official Italian event in the ROSCon series of local conferences, at the Hotel Regency Savoia. After two ROSCon Global editions abroad, in [Singapore](/events/2025/roscon2025/) and [Toronto](/events/2026/roscon2026/), it was a pleasure to meet the ROS community in my own country.
 
-## A sold-out first edition
+## The first Italian ROSCon, and an unexpected success
 
-The opening session started with the numbers of the day:
+This was the first Italian ROSCon ever, and it turned out to be an unexpected success: the event was sold out, and the opening session started with the numbers of the day:
 
 | ROSCon Italia 2026 | |
 | --- | ---: |
