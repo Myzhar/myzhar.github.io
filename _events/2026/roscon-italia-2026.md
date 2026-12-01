@@ -1,8 +1,9 @@
 ---
 title: "ROSCon Italia 2026"
-excerpt: "I will attend the first official Italian ROSCon in Bologna."
+excerpt: "The first official Italian ROSCon, sold out in Bologna: numbers, talks and robots from a day with the Italian ROS 2 community."
 author: "Walter Lucetti"
 date: 2026-09-12 00:00:00 +01:00
+last_modified_at: 2026-12-01
 header:
   overlay_color: "#000"
   overlay_filter: "0.5"
@@ -15,26 +16,77 @@ header:
 layout: single
 classes: single
 breadcrumbs: false
+
+gallery:
+    - url: /assets/images/events/ROSConItalia2026/roscon-italia-2026-banner.jpg
+      image_path: /assets/images/events/ROSConItalia2026/roscon-italia-2026-banner.jpg
+      alt: "The ROSCon Italia 2026 roll-up banner at the entrance"
+      title: "The ROSCon Italia 2026 roll-up banner at the entrance"
+    - url: /assets/images/events/ROSConItalia2026/roscon-italia-2026-numbers.jpg
+      image_path: /assets/images/events/ROSConItalia2026/roscon-italia-2026-numbers.jpg
+      alt: "ROSCon Italia 2026 in numbers: 150+ participants, 60+ companies, 16 universities and institutions, 6 countries"
+      title: "ROSCon Italia 2026 in numbers: 150+ participants, 60+ companies, 16 universities and institutions, 6 countries"
+    - url: /assets/images/events/ROSConItalia2026/roscon-italia-2026-pacman-rule.jpg
+      image_path: /assets/images/events/ROSConItalia2026/roscon-italia-2026-pacman-rule.jpg
+      alt: "The Pac-Man Rule: always leave a gap in the circle so newcomers can join the conversation"
+      title: "The Pac-Man Rule: always leave a gap in the circle so newcomers can join the conversation"
+    - url: /assets/images/events/ROSConItalia2026/roscon-italia-2026-agricultural-robotics.jpg
+      image_path: /assets/images/events/ROSConItalia2026/roscon-italia-2026-agricultural-robotics.jpg
+      alt: "Talk on agricultural robotics in the field and the Field Robot Event 2026"
+      title: "Talk on agricultural robotics in the field and the Field Robot Event 2026"
+    - url: /assets/images/events/ROSConItalia2026/roscon-italia-2026-mobile-manipulator-architecture.jpg
+      image_path: /assets/images/events/ROSConItalia2026/roscon-italia-2026-mobile-manipulator-architecture.jpg
+      alt: "Hardware and software architecture of an outdoor mobile manipulator"
+      title: "Hardware and software architecture of an outdoor mobile manipulator"
+    - url: /assets/images/events/ROSConItalia2026/roscon-italia-2026-mobile-manipulator.jpg
+      image_path: /assets/images/events/ROSConItalia2026/roscon-italia-2026-mobile-manipulator.jpg
+      alt: "A mobile manipulator in the exhibition area"
+      title: "A mobile manipulator in the exhibition area"
+    - url: /assets/images/events/ROSConItalia2026/roscon-italia-2026-rover.jpg
+      image_path: /assets/images/events/ROSConItalia2026/roscon-italia-2026-rover.jpg
+      alt: "A compact wheeled rover in the exhibition area"
+      title: "A compact wheeled rover in the exhibition area"
 ---
 
-## See you in Bologna
+On November 3, 2026, I was in Bologna for [ROSCon Italia 2026](https://roscon.ros.org/it/2026/){: target="_blank"}, the first official Italian event in the ROSCon series of local conferences, at the Hotel Regency Savoia. After two ROSCon Global editions abroad, in [Singapore](/events/2025/roscon2025/) and [Toronto](/events/2026/roscon2026/), it was a pleasure to meet the ROS community in my own country.
 
-I will attend [ROSCon Italia 2026](https://roscon.ros.org/it/2026/){: target="_blank"}, the first official Italian event in the ROSCon series of local conferences. It will take place on November 3, 2026, at the Hotel Regency Savoia in Bologna.
+## A sold-out first edition
 
-## A first for the Italian ROS community
+The opening session started with the numbers of the day:
 
-ROSCon Italia follows the established regional ROSCon model, bringing the international ROS community closer to local developers and organisations. The inaugural edition is intended to connect research centres, innovative small and medium-sized enterprises, startups, and the wider open-source robotics ecosystem.
+| ROSCon Italia 2026 | |
+| --- | ---: |
+| Participants | 150+ (sold out) |
+| Companies | 60+ |
+| Universities and research institutions | 16 |
+| Countries | 6 |
 
-The conference is a chance to exchange practical experience with ROS 2, explore how Italian teams are moving robotics work from research into production, and meet the people building the local community. I am looking forward to discussions about perception, robotics software, and real-world deployments.
+{% include figure popup=true image_path="/assets/images/events/ROSConItalia2026/roscon-italia-2026-numbers.jpg" alt="ROSCon Italia 2026 in numbers" caption="The numbers of the first ROSCon Italia" %}
 
-## Event details
+Sponsors included companies like NTT DATA, Reply, Bosch Rexroth, Arduino, Siemens, SECO and Fraunhofer: a good picture of how ROS 2 is now used in industry as well as in research.
 
-- **Date:** Tuesday, November 3, 2026
-- **Venue:** Hotel Regency Savoia, Bologna, Italy
-- **Format:** The first official Italian ROSCon, part of the series of local ROSCon events.
+## The Pac-Man Rule
 
-The organisers have announced that call-for-proposals and sponsorship information will follow. Check the [official event page](https://roscon.ros.org/it/2026/){: target="_blank"} for the latest details.
+One slide of the opening wasn't technical at all. The organisers reminded everyone of the **Pac-Man Rule**: when you talk in a group during the breaks, always leave a gap in the circle, so that newcomers can step in and join the conversation. A simple habit that says a lot about the ROS community: open and inclusive by design.
 
-## Updates after the event
+{% include figure popup=true image_path="/assets/images/events/ROSConItalia2026/roscon-italia-2026-pacman-rule.jpg" alt="The Pac-Man Rule slide" caption="The Pac-Man Rule: leave a gap in the circle for newcomers" %}
 
-Pictures, news, and highlights from ROSCon Italia 2026 will be added here after the event.
+## Talks
+
+The program covered the whole path from research to deployment, for example:
+
+- **Agricultural robotics in the field.** A team presented the robot they built for the Field Robot Event 2026, and what it takes to make a robot work among real crops instead of on a lab floor.
+- **An outdoor mobile manipulator.** Fraunhofer presented the hardware and software architecture of their platform: a custom chassis with omnidirectional wheel modules, a robotic arm, and a sensor suite with IMU, GNSS with RTK, 3D lidar and stereo cameras, followed by results from outdoor tests.
+
+{% include figure popup=true image_path="/assets/images/events/ROSConItalia2026/roscon-italia-2026-mobile-manipulator-architecture.jpg" alt="Hardware and software architecture of an outdoor mobile manipulator" caption="Hardware and software architecture of an outdoor mobile manipulator" %}
+
+
+## Robots in the hall
+
+Between talks, the exhibition area had real robots to look at, from a mobile manipulator to a compact wheeled rover.
+
+{% include figure popup=true image_path="/assets/images/events/ROSConItalia2026/roscon-italia-2026-rover.jpg" alt="A compact wheeled rover" caption="A compact rover in the exhibition area" %}
+
+## Photos
+
+{% include gallery caption="ROSCon Italia 2026 in Bologna" %}
