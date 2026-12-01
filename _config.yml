@@ -55,6 +55,10 @@ social:
 #     tracking_id: "G-PYMBS7K65Z"
 #     anonymize_ip: false # default
 
+# GoatCounter: cookieless page view counter, loaded without consent
+# Site code from https://<code>.goatcounter.com, leave empty to disable
+goatcounter_code: "myzhar"
+
 # Site Footer
 footer:
   since: "2025"
