@@ -1,6 +1,6 @@
 ---
 title: "ROSCon Global 2026"
-excerpt: "Three days in Toronto at ROSCon Global 2026, representing Ouster and StereoLabs: numbers, highlights and the announcement of ROSCon Global 2027 in Kraków."
+excerpt: "Three days in Toronto at ROSCon Global 2026 with Ouster and StereoLabs: my lightning talk on ROS 2 middleware and stereo point clouds, the numbers of the conference and the announcement of ROSCon Global 2027 in Kraków."
 author: "Walter Lucetti"
 date: 2026-09-12 00:00:00 +01:00
 last_modified_at: 2026-12-01
@@ -55,6 +55,34 @@ The city made it clear from the start that ROSCon was in town: the ROSCon Global
 ## The conference
 
 ROSCon Global is the annual international conference of the ROS community, and this was its fifteenth edition. The first day was dedicated to workshops; the next two to talks, tutorials, Birds of a Feather sessions and the exhibition hall, where Ouster and StereoLabs were present together for the first time.
+
+## My lightning talk: "Where Did My Point Cloud Go?"
+
+I gave a lightning talk about a problem I see every week in support tickets: **making ROS 2 middleware survive stereo camera data**. A single HD1200 XYZRGBA point cloud from a ZED camera is about **36 MB**, and the [ZED ROS 2 Wrapper](https://github.com/stereolabs/zed-ros2-wrapper){: target="_blank"} can publish it up to 60 times per second. With the default configuration, the middleware quietly drops it.
+
+{% include figure popup=true image_path="/assets/images/events/ROSCon2026/roscon2026-lightning-talk-title.jpg" alt="Where Did My Point Cloud Go? Lightning talk title slide" caption="Where Did My Point Cloud Go? Making ROS 2 middleware survive stereo camera data" %}
+
+In the talk I presented two fixes and one principle:
+
+1. **Cyclone DDS, configured.** Switch the RMW to `rmw_cyclonedds_cpp`, the one most extensively tested with the ZED ROS 2 Wrapper and reliable with Nav2. Large messages become UDP/IP fragments, so give the kernel room: shorter fragment timeout (`net.ipv4.ipfrag_time`), more reassembly memory (`net.ipv4.ipfrag_high_thresh`) and a larger receive buffer (`net.core.rmem_max`). Then tell Cyclone about it with a `cyclonedds.xml` that sets `SocketReceiveBufferSize` and `MaxMessageSize`, pointed to by `CYCLONEDDS_URI`. Apply it on every machine of the ROS 2 graph, and use MTU 9000 when the network cards support jumbo frames.
+
+    {% include figure popup=true image_path="/assets/images/events/ROSCon2026/roscon2026-lightning-talk-cyclonedds.jpg" alt="Cyclone DDS validated configuration slide" caption="Option 1: Cyclone DDS with kernel and middleware tuning" %}
+
+2. **Zenoh, if you don't love DDS.** `rmw_zenoh_cpp` runs over TCP, so the IP fragmentation problems of DDS don't exist and no sysctl tuning is needed; the default maximum message size is 1 GiB. Nodes talk to a router (`rmw_zenohd`, port 7447) instead of flooding the network with multicast. One trap to know: with the default `KEEP_LAST` QoS, Zenoh drops a message it can't push within 1 ms, so raise `wait_before_drop` or switch the publisher to `KEEP_ALL`. On a single machine, enable shared memory. Humble, Jazzy and Lyrical are supported, but every machine must run the same ROS 2 distribution.
+
+    {% include figure popup=true image_path="/assets/images/events/ROSCon2026/roscon2026-lightning-talk-zenoh.jpg" alt="Zenoh configuration slide" caption="Option 2: Zenoh, with a router instead of multicast discovery" %}
+
+3. **Before anything else, send less data.** Tune the node frequencies (`grab_frame_rate`, `grab_compute_capping_fps`, and the dynamic `pub_frame_rate`, `point_cloud_freq` and `sensors_pub_rate`), and shrink what you publish: compressed image topics, draco, zlib or zstd for point clouds, and a downscaled `pub_resolution` for preview streams. To check the result, trust the `/diagnostics` feedback rather than `ros2 topic hz`.
+
+    {% include figure popup=true image_path="/assets/images/events/ROSCon2026/roscon2026-lightning-talk-send-less-data.jpg" alt="Send less data slide" caption="Send less data, then tune the wire" %}
+
+Everything in the talk is documented, with copy-and-paste commands, in the [ZED ROS 2 documentation](https://docs.stereolabs.com/docs/integrations/ros-2){: target="_blank"}. If you want the background on DDS, RMW implementations and QoS, my tutorials on [the ROS 2 communication middleware](/tutorials/ros2/understanding-ros2-middleware/) and [ROS 2 QoS](/tutorials/ros2/understanding-ros2-qos/) cover it step by step.
+
+[Download the slides (PDF)](/assets/docs/events/ROSCon2026_Lightning_StereoLabs_Walter_Lucetti.pdf){: .btn .btn--info target="_blank"}
+
+For the rest of the conference you could find me at the StereoLabs booth, #15, answering questions in person instead of in support tickets.
+
+## ROSCon Global 2026 in numbers
 
 The closing session gave a sense of how big the community has become:
 
