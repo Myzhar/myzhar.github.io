@@ -2,7 +2,7 @@
 makerworld_key: model_167734
 makerworld_id: 167734
 title: "Robust and Strong Shelf Wall Bracket"
-excerpt: "This is a robust shelf bracket designed with OnShape. I recommend printing this part in PETG or ABS to enhance durability."
+excerpt: "A parametric, load-bearing shelf bracket designed in OnShape, to print in PETG or ABS."
 author: "Walter Lucetti"
 index: 3410
 header:
@@ -36,37 +36,44 @@ gallery_photos:
 ---
 ## Overview
 
-This is a robust shelf bracket designed with [OnShape](https://www.onshape.com/){: target="_blank"}.
+A load-bearing shelf bracket designed in [OnShape](https://www.onshape.com/){: target="_blank"}, strong enough for books, tools or monitor arms.
 
-A lot of the shelf brackets you can buy off the shelf, no pun intended, are either flimsy stamped metal that bends under a real load, or bulky decorative pieces that were never meant to carry serious weight. I wanted something in between: a bracket sized and shaped specifically for the load path I actually needed, strong enough to trust with books, tools, or monitor arms, without looking like an industrial part bolted to a living room wall.
+Most brackets you can buy are either thin stamped metal that bends under a real load, or bulky decorative pieces that were never meant to carry much weight. I wanted something in between: a bracket shaped for the actual load path, solid enough to trust, without looking like an industrial part bolted to a living room wall.
 
-I recommend printing this part in **PETG** or **ABS** to enhance durability.
-While the design remains structurally solid if **PLA** is used, PETG and ABS offer greater robustness over time.
+## Design
 
-For **PETG** and **ABS**, I suggest keeping the outer wall speed at 100 mm/s or lower to enhance the quality of the outer surface.
+The model is parametric: variables in the OnShape project set the main dimensions, so you can size the bracket for your own shelf depth and wall before printing it. This matters for a load-bearing part, because a bracket with the wrong depth or angle will not hold up whatever material you use.
 
-The public [OnShape project](https://cad.onshape.com/documents/bb0ec6026aa3283789579720/w/3b839cfabf4cc2a9bb6891a5/e/0c4c269deac7ad7ca3b61af6){: target="_blank"} allows you to remix it easily; the design is parametric with variables to configure the bracket according to your requirements. That matters more for a load-bearing part than for most of what I print: every wall, every shelf, every mounting situation is a little different, and a bracket that is the wrong depth or the wrong angle is not going to hold up no matter how strong the material is. Being able to change the dimensions in OnShape rather than being stuck with my exact proportions means you can size it to your own shelf before you ever print it.
+## Print settings
 
-**Note:** For increased robustness, use **Gyroid**, **Cubic**, or **Adaptive Cubic** infill (30% minimum) and at least 3 walls. These infill patterns spread load more evenly through the part than a simple grid, which matters here since the bracket takes force pulling and twisting at an angle, not just straight down.
+- **Material:** **PETG** or **ABS**. The design is also structurally sound in **PLA**, but PETG and ABS stay robust over time.
+- **Walls:** at least 3.
+- **Infill:** **Gyroid**, **Cubic** or **Adaptive Cubic**, 30% minimum. These patterns spread the load through the part better than a simple grid, which matters because the bracket is pulled and twisted at an angle, not only loaded straight down.
+- **Outer wall speed:** 100 mm/s or lower for PETG and ABS, for a better outer surface.
+- **Orientation:** as in the picture below.
 
-Recommended position on the printer bed:
+{% include figure popup=true image_path="/assets/images/projects/makerworld/robust-and-strong-shelf-wall-bracket/inline-0.jpg" alt="Recommended orientation on the printer bed" caption="Recommended orientation on the printer bed" %}
 
-{% include figure popup=true image_path="/assets/images/projects/makerworld/robust-and-strong-shelf-wall-bracket/inline-0.jpg" alt="Robust and Strong Shelf Wall Bracket" %}
+## Safety note
 
-*⚠️ **Disclaimer:** This is a 3D-printed part and its strength depends on print settings, material choice, and intended use. The author is not responsible for any damage, injury, or loss resulting from the use or misuse of this model. Please test fit and load capacity before critical use ⚠️*
+This is a 3D-printed part: its strength depends on print settings, material and use. Test fit and load capacity before relying on it, especially above people or fragile objects. I'm not responsible for damage, injury or loss resulting from the use or misuse of this model.
 
-{% include gallery id="gallery_photos" caption="Robust and Strong Shelf Wall Bracket on MakerWorld" %}
+## Remix it
 
-A bracket sized for the job it actually has to do, rather than whatever happened to be on the shelf at the hardware store.
+The model is parametric and public on [OnShape](https://cad.onshape.com/documents/bb0ec6026aa3283789579720/w/3b839cfabf4cc2a9bb6891a5/e/0c4c269deac7ad7ca3b61af6){: target="_blank"}: open it there to change the dimensions for your own use case instead of working from the mesh.
 
-A bracket designed to be trusted, not just to look strong in a render.
+## Photos
+
+{% include gallery id="gallery_photos" caption="Robust and Strong Shelf Wall Bracket" %}
 
 ## Print profiles
 
 {% include makerworld-profiles.html %}
 
 ## Download
+
 The model is free to download and print, licensed under the Standard Digital File License.
 
 [Download on MakerWorld](https://makerworld.com/en/models/167734-robust-and-strong-shelf-wall-bracket){: .btn .btn--info target="_blank"}
 
+More of my designs are listed in the [3D Printing Projects](/projects/makerworld/) collection.

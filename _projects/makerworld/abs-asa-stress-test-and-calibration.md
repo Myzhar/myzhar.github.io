@@ -2,7 +2,7 @@
 makerworld_key: model_187139
 makerworld_id: 187139
 title: "ABS ASA stress test and calibration"
-excerpt: "This is a stress test that I designed to calibrate the settings of my 3D printer for ASA and ABS materials, but it can also be used for other types of filaments."
+excerpt: "One test print to check bed adhesion, flow, walls, overhangs, dimensions and layer adhesion when tuning ASA, ABS and other filaments."
 author: "Walter Lucetti"
 index: 3370
 header:
@@ -36,25 +36,34 @@ gallery_photos:
 ---
 ## Overview
 
-*Update 2024/11/27: Added a new profile for **Bambu Lab ABS-GF**. **Amazing filament!***
+A single test print that checks bed adhesion, flow, wall quality, overhangs, small perimeters, dimensional accuracy and layer adhesion in one go. I designed it to tune my 3D printer for **ASA** and **ABS**, and it works just as well for other filaments. It is still the first thing I print whenever a new spool or a new printer needs dialing in.
 
-*Update 2024/02/25: New version v2 with axes labels and new overhangs test on the top faces*
+**Version history**
 
-This is a stress test that I designed to calibrate the settings of my 3D printer for ASA and ABS materials, but it can also be used for other types of filaments.
+- *v2 (2024/02/25):* axes labels and a new overhang test on the top faces.
+- *2024/11/27:* new print profile for **Bambu Lab ABS-GF**.
 
-**Bed adhesion**: the size of the base is 80 mm, its height is 3 mm, and the vertices are square. *If the bottom plane tends to rise from the bed, then raise the bed temperatures and/or use glue.*
+## What it tests
+
+### Bed adhesion
+
+The base is 80 mm wide and 3 mm high, with square corners. If the bottom plane tends to lift from the bed, raise the bed temperature and/or use glue.
 
 {% include figure popup=true image_path="/assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/inline-0.jpg" alt="[ASA] Bed adhesion and quality of top surfaces" caption="[ASA] Bed adhesion and quality of top surfaces" %}
 
 {% include figure popup=true image_path="/assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/inline-1.jpg" alt="[ABS] Bed adhesion and quality of top surfaces" caption="[ABS] Bed adhesion and quality of top surfaces" %}
 
-**Flow:** the large planar surfaces of the base and the second level allow you to check the quality of the print and validate the flow and pressure advance settings. *If there is too little or too much material near the edges of the plane, then perform a* [***Flow Dynamic Calibration***](https://wiki.bambulab.com/en/software/bambu-studio/calibration_pa){: target="_blank"} *to find the correct K value for the filament, and a* [***Flow Rate Calibration***](https://wiki.bambulab.com/en/software/bambu-studio/calibration_flow_rate){: target="_blank"} *to fix the flow rate parameters for the material.*
+### Flow and pressure advance
 
-{% include figure popup=true image_path="/assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/inline-2.jpg" alt="Flow control along the axis" caption="Flow control along the axis" %}
+The large flat surfaces of the base and of the second level show the quality of the print and validate flow and pressure advance. If there is too little or too much material near the edges of a plane, run a [Flow Dynamics Calibration](https://wiki.bambulab.com/en/software/bambu-studio/calibration_pa){: target="_blank"} to find the right K value for the filament, then a [Flow Rate Calibration](https://wiki.bambulab.com/en/software/bambu-studio/calibration_flow_rate){: target="_blank"} to fix the flow ratio.
+
+{% include figure popup=true image_path="/assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/inline-2.jpg" alt="Flow control along the X axis" caption="Flow control along the X axis" %}
 
 {% include figure popup=true image_path="/assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/inline-3.jpg" alt="Flow control along the Y axis" caption="Flow control along the Y axis" %}
 
-**Wall quality:** the five different wall types/sizes allow you to tune the external wall speed. The bottom of the sphere and the 45% surface slopes (v2) on the top allow you to tune the overhang settings (cooling and speed).
+### Walls and overhangs
+
+Five different wall types and sizes let you tune the outer wall speed. The bottom of the sphere and the 45° slopes on the top (v2) let you tune the overhang settings: cooling and speed.
 
 {% include figure popup=true image_path="/assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/inline-4.jpg" alt="[ASA] Overhangs check result" caption="[ASA] Overhangs check result" %}
 
@@ -62,36 +71,53 @@ This is a stress test that I designed to calibrate the settings of my 3D printer
 
 {% include figure popup=true image_path="/assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/inline-6.jpg" alt="[ABS] Overhangs check result" caption="[ABS] Overhangs check result" %}
 
-**Small perimeters:** the two top cylinders allow you to check the quality of small perimeter settings.
+### Small perimeters
+
+The two cylinders on top check the small perimeter settings.
 
 {% include figure popup=true image_path="/assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/inline-7.jpg" alt="Small perimeters and hole" caption="Small perimeters and hole" %}
 
-**Precision checks:**
+### Dimensional accuracy
 
-- *Base width:* 80 mm
-- *Second base width:* 50 mm
-- *Square column width:* 15 mm
-- *Sphere diameter:* 30 mm
-- *First cylinder diameter:* 10 mm
-- *Second cylinder diameter:* 5 mm
-- *Hole diameter:* 3 mm
-- *Hole wall:* 1 mm
+Measure the printed part with a caliper and compare it with the nominal values:
+
+| Feature | Nominal size |
+| --- | ---: |
+| Base width | 80 mm |
+| Second base width | 50 mm |
+| Square column width | 15 mm |
+| Sphere diameter | 30 mm |
+| First cylinder diameter | 10 mm |
+| Second cylinder diameter | 5 mm |
+| Hole diameter | 3 mm |
+| Hole wall | 1 mm |
 
 {% include figure popup=true image_path="/assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/inline-8.jpg" alt="Validating the precision" caption="Validating the precision" %}
 
-**Belt tensioning:** if the external walls present wobbles, then you must [fix the belt tension of your printer](https://wiki.bambulab.com/en/x1/maintenance/belt-tension){: target="_blank"}.
+### Belt tension
 
-{% include figure popup=true image_path="/assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/inline-9.jpg" alt="Wobbles (old v1 image)" caption="Wobbles (old v1 image)" %}
+If the outer walls show wobbles, [check and fix the belt tension of your printer](https://wiki.bambulab.com/en/x1/maintenance/belt-tension){: target="_blank"}.
 
-**Robustness and layer adhesion:** try to break the column by hand. If you can't, then the temperature, the infill, and the flow settings are very good.
+{% include figure popup=true image_path="/assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/inline-9.jpg" alt="Wobbles on the outer walls (v1)" caption="Wobbles on the outer walls (v1)" %}
 
-If you want to remix the model, you can find it on [OnShape](https://cad.onshape.com/documents/983ac572c575ad90eec56080/w/ad6133a1d5e53377ef56fd71/e/a11e37f7c28f171bd058486f?renderMode=0&uiState=65cdf8580bc2b577b9022890){: target="_blank"}.
+### Layer adhesion
 
-Happy tuning… and do not hesitate to add comments to improve the model.
+Try to break the square column by hand. If you can't, temperature, infill and flow are well tuned.
 
-{% include gallery id="gallery_photos" caption="ABS ASA stress test and calibration on MakerWorld" %}
+## How to use it
 
-One print, updated a couple of times as I learned more, and still the first thing I reach for whenever a new spool or a new printer needs dialing in.
+1. Print the test with the profile for your material (see [Print profiles](#print-profiles)).
+2. Go through the checks above from the bottom up: bed adhesion, flow, walls and overhangs, small perimeters, dimensions.
+3. Change one setting at a time and print again until every check passes.
+4. Finish with the layer adhesion test, since breaking the column destroys the part.
+
+## Remix it
+
+The model is parametric and public on [OnShape](https://cad.onshape.com/documents/983ac572c575ad90eec56080/w/ad6133a1d5e53377ef56fd71/e/a11e37f7c28f171bd058486f){: target="_blank"}: open it there to change the dimensions for your own use case instead of working from the mesh.
+
+## Photos
+
+{% include gallery id="gallery_photos" caption="ABS ASA stress test and calibration" %}
 
 ## Print profiles
 
@@ -102,3 +128,5 @@ One print, updated a couple of times as I learned more, and still the first thin
 The model is free to download and print, licensed under the Standard Digital File License.
 
 [Download on MakerWorld](https://makerworld.com/en/models/187139-abs-asa-stress-test-and-calibration){: .btn .btn--info target="_blank"}
+
+More of my designs are listed in the [3D Printing Projects](/projects/makerworld/) collection.
