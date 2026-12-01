@@ -2,7 +2,7 @@
 makerworld_key: model_198751
 makerworld_id: 198751
 title: "Test and calibration for brass threaded inserts"
-excerpt: "This handy tool takes the guesswork out of choosing the right hole size for brass threaded inserts."
+excerpt: "Find the right hole diameter for M2, M2.5 and M3 heat-set brass inserts on your printer and filament."
 author: "Walter Lucetti"
 index: 3340
 header:
@@ -33,54 +33,52 @@ gallery_photos:
 ---
 ## Overview
 
-This handy tool takes the guesswork out of choosing the right hole size for brass threaded inserts.
+A small test piece that tells you the right hole diameter for heat-set brass threaded inserts on your printer, with your filament.
 
-Simply push your insert into one of the labeled holes, and you'll instantly know if it's a snug fit. No more wasted time or materials!
+Heat-set inserts are only as strong as the hole you melt them into. Too tight, and the insert cracks the surrounding plastic as it goes in; too loose, and it spins under load instead of biting into the walls once it cools. The right diameter depends on the insert, the filament and the printer, because real holes rarely come out exactly as designed once shrinkage and extrusion width are factored in. Printing this test once gives you a number you can use in all your designs, instead of discovering a wrong hole in a finished part.
 
-Heat-set brass inserts are only as strong as the hole you melt them into: too tight and the insert cracks the surrounding plastic as it goes in, too loose and it spins freely under load instead of biting into the walls once it cools. The right diameter depends on the exact insert you are using, the filament, and even the specific printer, since real hole diameters rarely come out exactly as designed once shrinkage and extrusion width are factored in. Rather than guessing and ruining a finished print when you discover the hole was wrong, printing this test piece once tells you the right number to use from then on.
+## Design
 
-**Available tests:**
+Each test has eight labeled holes of increasing diameter. Versions are available for:
 
-- **M2** Brass threaded inserts
-- **M2.5** Brass threaded inserts
-- **M3** Brass threaded inserts
-- *more coming soon…*
+- **M2** brass threaded inserts
+- **M2.5** brass threaded inserts
+- **M3** brass threaded inserts
 
-**But wait, there's more!** For ultimate insert strength, adjust your printer settings to ensure at least **three walls** around the insert. This simple tip will lock your inserts in place, ready for even the toughest jobs.
+{% include figure popup=true image_path="/assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/inline-0.jpg" alt="Test pieces for M2, M2.5 and M3 brass inserts" %}
 
-{% include figure popup=true image_path="/assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/inline-0.jpg" alt="Test and calibration for brass threaded inserts" %}
+## How to use it
 
-### Test procedure
+1. Place one insert on each of the eight holes and note which ones it drops into and which ones it doesn't. My M3 inserts, for example, did not go into the 3.9, 4.0 and 4.1 mm holes without heat.
 
-Place the 8 threaded brass inserts into each of the eight test holes and find the ones that fit best
+    {% include figure popup=true image_path="/assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/inline-1.jpg" alt="Inserts placed on the test holes" %}
 
-{% include figure popup=true image_path="/assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/inline-1.jpg" alt="Test and calibration for brass threaded inserts" %}
+    {% include figure popup=true image_path="/assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/inline-2.jpg" alt="Inserts that do not enter the smaller holes without heat" %}
 
-*My M3 brass insert, for example, did not fit 3.9, 4.0, and 4.1 holes.*
+2. Heat your soldering iron to 300–350 °C.
 
-{% include figure popup=true image_path="/assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/inline-2.jpg" alt="Test and calibration for brass threaded inserts" %}
+    {% include figure popup=true image_path="/assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/inline-3.jpg" alt="Soldering iron used to set the inserts" %}
 
-Turn on the iron welder, and set the temperature to 300°-350°.
+3. Press each insert into its hole with the tip of the iron, until its top surface is flush with the top of the test piece.
 
-{% include figure popup=true image_path="/assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/inline-3.jpg" alt="Test and calibration for brass threaded inserts" %}
+    {% include figure popup=true image_path="/assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/inline-4.jpg" alt="Pressing an insert into its hole" %}
 
-Push down each brass insert into its hole by using the edge of the welder until the top surface is parallel to the test piece's top surface.
+4. Compare the results from the top and from the bottom. The bottom view shows how well the plastic flowed around the insert inside the hole, and helps you choose the ideal hole depth.
 
-{% include figure popup=true image_path="/assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/inline-4.jpg" alt="Test and calibration for brass threaded inserts" %}
+    {% include figure popup=true image_path="/assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/inline-5.jpg" alt="Top and bottom view of the set inserts" %}
 
-Now you can compare the result for all hole sizes from the top and bottom perspective. The bottom view allows you to get an idea of how well the insert fits into the inside of the hole and it is also useful to estimate the ideal depth for the holes.
+5. Use the diameter that gave the best result in your designs. In my test with PLA and M3 inserts, the best hole was **4.1 mm**.
 
-{% include figure popup=true image_path="/assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/inline-5.jpg" alt="Test and calibration for brass threaded inserts" %}
+    {% include figure popup=true image_path="/assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/inline-6.jpg" alt="Best result with M3 inserts in PLA: 4.1 mm" %}
 
-In this test with PLA filament for M3 inserts the hole with a diameter of 4.1 mm gave the best result.
+## Print settings
 
-{% include figure popup=true image_path="/assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/inline-6.jpg" alt="Test and calibration for brass threaded inserts" %}
+- **Walls:** at least **three** around each insert, so it stays locked in place under load.
+- **Material:** print the test in the same filament you will use for the final parts, since the best diameter changes with the material.
 
-{% include gallery id="gallery_photos" caption="Test and calibration for brass threaded inserts on MakerWorld" %}
+## Photos
 
-A five-minute test that saves a lot of ruined prints down the line.
-
-A small test piece that turns a guess into a known-good number.
+{% include gallery id="gallery_photos" caption="Test and calibration for brass threaded inserts" %}
 
 ## Print profiles
 
@@ -91,3 +89,5 @@ A small test piece that turns a guess into a known-good number.
 The model is free to download and print, licensed under the Standard Digital File License.
 
 [Download on MakerWorld](https://makerworld.com/en/models/198751-test-and-calibration-for-brass-threaded-inserts){: .btn .btn--info target="_blank"}
+
+More of my designs are listed in the [3D Printing Projects](/projects/makerworld/) collection.

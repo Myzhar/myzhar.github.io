@@ -2,7 +2,7 @@
 makerworld_key: model_464717
 makerworld_id: 464717
 title: "Multi‑Material Interface Calibration & Test Tool"
-excerpt: "This 3D model helps you dial in your support interface settings."
+excerpt: "Dial in multi-material support interfaces, including PETG as a cheap support interface for PLA prints."
 author: "Walter Lucetti"
 index: 3240
 header:
@@ -33,66 +33,72 @@ gallery_photos:
 ---
 ## Overview
 
-This 3D model helps you dial in your support interface settings. It allows you to test and refine how easily supports break away, leaving a smooth, clean finish on your final print.
+A test model to dial in multi-material support interfaces, so supports break away cleanly and leave a smooth surface on the final print. It works with the Bambu Lab [Support for PLA](https://store.bambulab.com/collections/support/products/support-for-pla){: target="_blank"} and [Support for PA/PET](https://store.bambulab.com/collections/support/products/support-for-pa-pet){: target="_blank"} materials, and with a cheaper trick: **PETG as the support interface for PLA prints**.
 
-The model can be used to tune the settings while using the Bambu Lab [Support for PLA](https://store.bambulab.com/collections/support/products/support-for-pla){: target="_blank"} or [Support for PA/PET](https://store.bambulab.com/collections/support/products/support-for-pa-pet){: target="_blank"} materials.
+PLA and PETG print at similar temperatures, but they bond poorly to each other. That weakness is exactly what you want in a support interface: the supports come off easily without damaging the PLA part.
 
-**Here's a neat trick: you can actually use PETG as support interface material for PLA prints!**
+{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-0.jpg" alt="Multi-material interface test print" %}
 
-While **PLA** and **PETG** share similar printing temperatures, their bond between layers is weak. This weakness becomes an advantage for supports; it allows easy removal without damaging the final PLA print, leaving a clean and smooth surface.
+I'm also testing the opposite combination, PLA as the interface for PETG parts, but I still need to solve some adhesion issues.
 
-{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-0.jpg" alt="Multi‑Material Interface Calibration & Test Tool" %}
+{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-1.jpg" alt="Support interface after removal" %}
 
-***Note:** I'm conducting multiple tests to use PLA as an interface material for PETG objects. I need to address some adhesion issues.*
+{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-2.jpg" alt="Surface quality under the interface" %}
 
-{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-1.jpg" alt="Multi‑Material Interface Calibration & Test Tool" %}
+## Recommended settings
 
-{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-2.jpg" alt="Multi‑Material Interface Calibration & Test Tool" %}
+These are the best settings I found with **PLA** as the main material and **PETG** as the support interface (Bambu Studio names).
 
-### Recommended settings
+### Support
 
-According to my test here are the best settings when using the **PLA** as the main material and **PETG** as the support interface:
+- **Type:** normal (auto)
+- **Style:** Snug, for a clean contact surface
 
-#### Support
+{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-3.jpg" alt="Support type and style" %}
 
-- **Type**: normal (auto)
-- **Style**: Snug, this allows for a clean final contact surface
+### Filament
 
-{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-3.jpg" alt="Multi‑Material Interface Calibration & Test Tool" %}
+- **Support/raft base:** PLA. Use the same filament as the object, to reduce filament changes.
+- **Support/raft interface:** PETG. This is the key setting: it selects the material of the layers between the object and the supports.
 
-#### Filament
+{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-4.jpg" alt="Filament settings for supports" %}
 
-- **Support/raft base**: PLA, for fewer filament changes, simply **use the same filament for both the object and the supports**
-- **Support/raft interface**: PETG, this is the most important parameter; it allows you to choose the material of the layers of the interface between the object and the supports {% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-4.jpg" alt="Multi‑Material Interface Calibration & Test Tool" %}
+### Advanced
 
-#### Advanced
+| Setting | Value | Why |
+| --- | --- | --- |
+| Support wall loops | 0 | No walls around the supports |
+| Top Z distance | 0.1 mm | With 0, the nozzle smears the contact layer onto the interface: rough surface and hard removal |
+| Bottom Z distance | 0 mm | Unlike the top, this can be 0 |
+| Base pattern | Rectilinear | Easy removal |
+| Base pattern spacing | 2 mm | Easy removal |
+| Pattern angle | 0° | Not critical |
+| Top interface layers | 2 | 1 is too thin to remove; 3 or more removes more easily but needs more filament swaps |
+| Bottom interface layers | 2 | Same as the top |
+| Interface pattern | Grid | Breaks away cleanly and leaves a smooth surface |
+| Top interface spacing | 0 mm | Dense grid, smooth surface on the object |
+| Normal support expansion | 0.8 mm | The interface stands further off the object, easier to remove |
+| Support/object XY distance | 0.3 mm | Clear gap between object and support |
+| Support/object first layer gap | 0.3 mm | Lower it to 0.1 mm to use the first support layer as a brim if you have first-layer adhesion issues |
 
-- **Support wall loops**: 0, no walls around the supports
-- **Top Z distance**: 0.1 mm, don't overlook this setting! Setting it to 0 will make the nozzle smear the contact layer onto the interface, leading to a rough surface and difficult interface material removal. Instead, use a value like 0.1mm for a smooth contact surface and easy material removal. {% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-5.jpg" alt="Multi‑Material Interface Calibration & Test Tool" %}
-- **Bottom Z distance**: 0 mm, unlike the top, you can set this to 0. {% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-6.jpg" alt="Multi‑Material Interface Calibration & Test Tool" %}
-- **Base pattern**: Rectilinear, this allows for easy removal of the support
-- **Base pattern spacing**: 2 mm, this allows for easy removal of the support
-- **Pattern angle**: 0°, this is not important, you can use the value you prefer
-- **Top interface layers**: 2, this setting offers a sweet spot between easy removal and minimizing filament changes. A value of 1 creates an interface layer that's too thin and difficult to remove. Conversely, values of 3 or higher make removal easier but require more filament swaps
-- **Bottom interface layers**: 2, the same as the Top interface layers
-- **Interface pattern**: Grid, the grid pattern shines for easy removal! It breaks away cleanly, leaving a smooth surface on your printed object {% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-7.jpg" alt="Multi‑Material Interface Calibration & Test Tool" %}
-- **Top interface spacing**: 0 mm, this creates a dense grid leaving a smooth surface on your printed object
-- **Normal Support expansion**: 0.8 mm, a higher value here increases the distance the interface material stands off from the object, making it easier to remove
-- **Support/object xy distance**: 0.3 mm, this value allows for a clear gap between the object and the support material
-- **Support/object first layer gap**: 0.3 mm, you can lower this value to 0.1 mm and use the first layer of the supports as a brim if you have first-layer adhesion issues
+{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-5.jpg" alt="Top Z distance" %}
 
-### Flushing volume calibration
+{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-6.jpg" alt="Bottom Z distance" %}
 
-It is important to adjust the **Flushing Volumes** to enable a smooth filament switch while minimizing waste and printing time.
+{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-7.jpg" alt="Grid interface pattern" %}
 
-I used the project [**AMS Purge Calibration V2**](https://makerworld.com/en/models/112380){: target="_blank"}by [Ciuf_Ciuf](https://makerworld.com/en/@Ciuf_Ciuf){: target="_blank"} to estimate the following values:
+## Flushing volumes
 
-- **PLA** → **PETG**: 150
-- **PETG** → **PLA**: 325
+Tune the **flushing volumes** for a clean filament switch with as little waste and printing time as possible. I estimated mine with [AMS Purge Calibration V2](https://makerworld.com/en/models/112380){: target="_blank"} by [Ciuf_Ciuf](https://makerworld.com/en/@Ciuf_Ciuf){: target="_blank"}:
 
-{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-8.jpg" alt="Multi‑Material Interface Calibration & Test Tool" %}
+- **PLA → PETG:** 150
+- **PETG → PLA:** 325
 
-{% include gallery id="gallery_photos" caption="Multi‑Material Interface Calibration & Test Tool on MakerWorld" %}
+{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-8.jpg" alt="Flushing volumes for PLA and PETG" %}
+
+## Photos
+
+{% include gallery id="gallery_photos" caption="Multi‑Material Interface Calibration & Test Tool" %}
 
 ## Print profiles
 
@@ -103,3 +109,5 @@ I used the project [**AMS Purge Calibration V2**](https://makerworld.com/en/mode
 The model is free to download and print, licensed under the MakerWorld Exclusive License.
 
 [Download on MakerWorld](https://makerworld.com/en/models/464717-multi-material-interface-calibration-test-tool){: .btn .btn--info target="_blank"}
+
+More of my designs are listed in the [3D Printing Projects](/projects/makerworld/) collection.

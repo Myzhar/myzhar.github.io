@@ -2,7 +2,7 @@
 makerworld_key: model_1817784
 makerworld_id: 1817784
 title: "Dual-Suction Phone Holder for Padel Recording"
-excerpt: "Capture every rally, smash, and epic point with this specially designed 3D printed phone holder for padel courts!"
+excerpt: "A dual suction cup phone holder to film padel matches from the glass walls of the court."
 author: "Walter Lucetti"
 index: 3150
 header:
@@ -33,34 +33,41 @@ gallery_photos:
 ---
 ## Overview
 
-Capture every rally, smash, and epic point with this specially designed **3D printed phone holder** for padel courts!
-Built with **two powerful suction cups**, it locks firmly onto the glass walls, giving you a rock-steady angle for recording your matches.
+A 3D-printed phone holder with **two suction cups**, designed to film padel matches from the glass walls of the court.
 
-Padel courts are enclosed by glass and mesh walls specifically so the ball can bounce off them during play, and those same glass panels turn out to be an ideal spot to mount a phone for filming a match from a wide, elevated angle. The problem is that most phone mounts are designed for a car dashboard or a tripod, not a vertical sheet of glass that a ball is going to slam into repeatedly during the match. A single suction cup can hold a phone's weight just fine sitting still, but it is not enough to resist the vibration and shock of the ball hitting the glass a few centimeters away, which is exactly what tends to knock single-cup mounts loose mid-match.
+Padel courts are enclosed by glass so the ball can bounce off the walls, and those same panels are an ideal spot for a wide, elevated view of the match. Most phone mounts, though, are made for a car dashboard or a tripod. A single suction cup holds a phone's weight when nothing moves, but not the shock of the ball hitting the glass a few centimeters away, and that's what knocks single-cup mounts loose in the middle of a rally.
 
-✨ **Why you’ll love it:**
+## Features
 
-- **Super stable shots** – dual suction keeps your phone safe and steady.
-- **Universal design** – fits most smartphones, no extra tools needed.
-- **Quick & easy setup** – mount it in seconds, remove it just as fast.
-- **Lightweight & portable** – toss it in your sports bag and you’re ready to go.
+- **Two suction cups:** the phone stays steady even when the ball hits the glass.
+- **Fits most smartphones**, no tools needed.
+- **Quick setup:** mount it in seconds and remove it just as fast.
+- **Light and compact:** it fits in a sports bag.
 
-Whether you’re looking to **improve your game, share highlights**, or just keep memories of your best rallies, this holder makes recording effortless.
+## Design
 
-The picture shows several test versions I created before settling on the final design, which is printed on the right in **PLA** (red) and **ABS** (black). My first attempt used a spring mechanism to keep the jaws closed, but it proved to be quite challenging. I eventually opted for a simpler and more reliable solution: interlocking saw teeth.
+The picture shows the test versions I printed before the final design, which is on the right in **PLA** (red) and **ABS** (black).
 
-A spring-loaded clamp sounds like the obvious solution on paper, but designing one that is both strong enough to hold two suction cups under load and easy to print without extra hardware turned out to be a lot more finicky than expected, between finding the right spring geometry, tuning the wall thickness so it would not snap, and getting the initial tension right so it clamped hard enough without over-stressing the print. The interlocking saw-tooth ratchet I ended up with instead skips all of that: you press the two halves together, the teeth catch and hold, and there is no spring geometry to get wrong or wear out over time. As a design lesson, it was a good reminder that the mechanically simplest solution is often the one that survives repeated use best, even if it is less elegant on paper than a spring mechanism.
+{% include figure popup=true image_path="/assets/images/projects/makerworld/dual-suction-phone-holder-for-padel-recording/inline-0.jpg" alt="Prototypes and final version of the phone holder" caption="Prototypes and final version: PLA (red) and ABS (black)" %}
 
-{% include figure popup=true image_path="/assets/images/projects/makerworld/dual-suction-phone-holder-for-padel-recording/inline-0.jpg" alt="Dual-Suction Phone Holder for Padel Recording" %}
+My first attempt used a spring to keep the jaws closed. On paper it's the obvious solution, but a spring clamp strong enough to hold two suction cups under load, and printable without extra hardware, meant fighting with spring geometry, wall thickness and initial tension. I switched to **interlocking saw teeth**: you press the two halves together, the teeth catch and hold, and there is no spring to get wrong or wear out. The mechanically simpler solution is the one that survives repeated use best.
 
-{% include gallery id="gallery_photos" caption="Dual-Suction Phone Holder for Padel Recording on MakerWorld" %}
+## Print settings
+
+The final version is printed in **PLA** and in **ABS**; both work. Start from the profiles below.
+
+## Photos
+
+{% include gallery id="gallery_photos" caption="Dual-Suction Phone Holder for Padel Recording" %}
 
 ## Print profiles
 
 {% include makerworld-profiles.html %}
 
 ## Download
+
 The model is free to download and print, licensed under the Standard Digital File License.
 
 [Download on MakerWorld](https://makerworld.com/en/models/1817784-dual-suction-phone-holder-for-padel-recording){: .btn .btn--info target="_blank"}
 
+More of my designs are listed in the [3D Printing Projects](/projects/makerworld/) collection.
