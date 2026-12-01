@@ -6,7 +6,7 @@ redirect_from:
   - /privacy-policy/
 author: "Walter Lucetti"
 author_profile: true
-date: 2026-08-25 00:00:00 +01:00
+date: 2026-12-01 00:00:00 +01:00
 classes: single
 layout: single
 toc: true
@@ -19,7 +19,7 @@ share: false
 noindex: false
 ---
 
-_Last updated: 25 August 2026_
+_Last updated: 1 December 2026_
 
 This Privacy Policy describes how **myzhar.tech** (“we”, “us”, “our”) collects, uses and protects information when you visit **https://myzhar.tech** (the “Website”).
 
@@ -78,6 +78,7 @@ The table below lists all third‑party services that the Website may load, what
 | **Klaro consent manager** (KiProtect GmbH) | Shows the consent banner and stores your privacy choices. | `klaro` cookie (approx. 60 days) | No – strictly necessary |
 | **jsDelivr CDN** (Volentio JSD Ltd) | Delivers the Font Awesome icon font used across the Website. | None | No – strictly necessary |
 | **GitHub asset CDN** (GitHub / Microsoft) | Delivers the emoji images used in articles. | None | No – strictly necessary |
+| **GoatCounter** (Arp242 / goatcounter.com) | Privacy‑friendly page view counter: total visits, pages, referrers, browser, screen size and country. No personal data is stored. | None | No – no cookies or device storage, no personal data |
 | **Google Analytics 4** (Google) | Aggregated traffic and usage statistics. | `_ga`, `_ga_*` (up to 2 years) | Yes – analytics |
 | **Microsoft Clarity** (Microsoft) | Usage analytics, heatmaps and session replay of interactions with pages. | `_clck`, `_clsk` | Yes – analytics |
 | **Google AdSense** (Google) | Displays advertising and measures ad performance. May also contact `doubleclick.net` and related Google ad domains. | `__gads`, `__gpi` and similar Google advertising cookies | Yes – advertising |
@@ -85,6 +86,14 @@ The table below lists all third‑party services that the Website may load, what
 | **Google Programmable Search** and **Internet Archive** | Used only on the “page not found” (404) page, to suggest alternative pages and archived versions. | Set by those providers on that page only | No – 404 page only |
 
 We do not use comment systems, newsletter services, social media widgets or A/B testing tools. Links to social networks are plain links: no request is sent to those platforms until you click one.
+
+## GoatCounter
+
+We use **GoatCounter** to count page views for all visitors, including those who do not accept analytics cookies.
+
+GoatCounter does not set cookies, does not use local storage or any other device identifier, and does not track you across websites. For each page view it receives the page address, referrer, page title, screen width, browser and approximate country. To recognise repeated views, your IP address and user agent are kept only in the server's memory for up to 8 hours, mapped to a random identifier; they are never written to the database or disk. Data is hosted in the EU (Finland and Germany).
+
+For more details, see the GoatCounter privacy policy: https://www.goatcounter.com/help/privacy
 
 ## Google Analytics
 

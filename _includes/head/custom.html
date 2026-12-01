@@ -28,6 +28,12 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYMBS7K65Z"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WPN5V2NZ"></script>
 
+<!-- GoatCounter: cookieless page view counter (no cookies, no personal data), so it does not wait for consent. -->
+<!-- The script is self-hosted (copy of https://gc.zgo.at/count.js) so fewer filter lists block it. -->
+{% if site.goatcounter_code and site.goatcounter_code != "" %}
+<script data-goatcounter="https://{{ site.goatcounter_code }}.goatcounter.com/count" async src="{{ '/assets/js/stats.js' | relative_url }}"></script>
+{% endif %}
+
 <!-- Cookie KiProtect / Klaro -->
 <script defer src="https://api.kiprotect.com/v1/privacy-managers/b5fd1fcfcf3323c6537a72e06707373d/klaro.js"></script>
 
