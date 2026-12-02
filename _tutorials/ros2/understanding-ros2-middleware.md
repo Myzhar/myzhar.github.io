@@ -1,5 +1,6 @@
 ---
 title: "Understanding the ROS 2 Communication Middleware"
+last_modified_at: 2026-12-02 17:44:18 +01:00
 date: 2026-02-12 23:42:55 +01:00
 excerpt: "Explore how the ROS 2 communication middleware works: DDS, QoS policies, the RMW abstraction layer, and practical tips for choosing the right DDS vendor."
 author: "Walter Lucetti"

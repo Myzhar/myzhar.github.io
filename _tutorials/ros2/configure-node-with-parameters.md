@@ -1,5 +1,6 @@
 ---
 title: "Configure a ROS 2 node using parameters"
+last_modified_at: 2026-12-02 17:44:18 +01:00
 date: 2026-02-14 17:45:07 +01:00
 excerpt: "Learn how to declare, read, and dynamically update ROS 2 node parameters with the rclcpp API, YAML configuration files, and the ros2 param command-line tool."
 author: "Walter Lucetti"
