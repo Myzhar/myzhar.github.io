@@ -1,0 +1,65 @@
+name: Update front matter dates
+
+# Runs on every push to the published branch, including merges of pull requests.
+# Sets `last_modified_at` on the content pages changed by the push, and `date`
+# (publication date and time) on new pages that don't have one yet.
+on:
+  push:
+    branches:
+      - gh-pages
+    paths:
+      - "_posts/**"
+      - "_tutorials/**"
+      - "_projects/**"
+      - "_events/**"
+      - "_pages/**"
+      - "index.md"
+
+permissions:
+  contents: write   # commit the updated front matter
+  pages: write      # request a new Pages build for that commit
+
+concurrency:
+  group: front-matter-dates
+  cancel-in-progress: false
+
+jobs:
+  update-dates:
+    runs-on: ubuntu-latest
+    # Commits pushed with GITHUB_TOKEN never start new workflow runs, so the
+    # bot commit below can't loop. The check is a second safety net.
+    if: ${{ !contains(github.event.head_commit.message, '[skip dates]') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Update dates of the pages touched by this push
+        env:
+          SITE_TIMEZONE: Europe/Rome
+        run: python3 .github/scripts/update_front_matter_dates.py "${{ github.event.before }}" "${{ github.sha }}"
+
+      - name: Commit and push the changes
+        id: commit
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update front matter dates [skip dates]"
+          git pull --rebase origin gh-pages
+          git push origin HEAD:gh-pages
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN don't trigger the Pages build on their own
+      - name: Rebuild GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -sS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds"
