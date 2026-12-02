@@ -1,5 +1,6 @@
 ---
 title: "ROS 2 QoS: Why Your Nodes Aren't Talking (and How to Fix It)"
+last_modified_at: 2026-12-02 18:59:48 +01:00
 short_title: "ROS 2 QoS"
 date: 2026-07-01 21:47:52 +02:00
 description: "ROS 2 Quality of Service explained: every QoS policy, publisher and subscriber compatibility, and how to tune QoS with parameters and QoS overrides."
