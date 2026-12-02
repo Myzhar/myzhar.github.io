@@ -1,5 +1,6 @@
 ---
 title: "ROSCon Global 2026"
+description: "ROSCon Global 2026 in Toronto: my main-stage lightning talk on ROS 2 middleware and stereo point clouds, the conference numbers and ROSCon 2027 in Kraków."
 excerpt: "Three days in Toronto at ROSCon Global 2026 with Ouster and StereoLabs: my lightning talk on ROS 2 middleware and stereo point clouds, the numbers of the conference and the announcement of ROSCon Global 2027 in Kraków."
 author: "Walter Lucetti"
 date: 2026-09-12 00:00:00 +01:00

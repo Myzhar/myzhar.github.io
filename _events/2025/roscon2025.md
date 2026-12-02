@@ -1,5 +1,6 @@
 ---
 title: "ROSCon 2025"
+description: "ROSCon 2025 in Singapore, where I represented StereoLabs as sponsor and exhibitor: the ROS 2 community, the booth, the talks and what I brought home."
 excerpt: "My presence at ROSCon 2025 with Stereolabs as a sponsor and exhibitor"
 author: "Walter Lucetti"
 date: 2025-10-27 00:00:00 +01:00

@@ -1,5 +1,6 @@
 ---
 title: "ROS 2 QoS: Why Your Nodes Aren't Talking (and How to Fix It)"
+description: "ROS 2 Quality of Service explained: every QoS policy, publisher and subscriber compatibility, and how to tune QoS with parameters and QoS overrides."
 excerpt: "A deep dive into ROS 2 Quality of Service: why QoS matters, every QoS policy explained, publisher/subscriber compatibility tables, and how to tune QoS using node parameters and qos_overrides."
 author: "Walter Lucetti"
 index: 1120

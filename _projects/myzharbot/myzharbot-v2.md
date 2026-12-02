@@ -1,5 +1,6 @@
 ---
 title: "MyzharBot-v2"
+description: "MyzharBot v2: the first steps of my tracked robot toward autonomous navigation, with new hardware, sensors and software compared with the first version."
 excerpt: "First steps toward autonomous navigation"
 author: "Walter Lucetti"
 index: 200

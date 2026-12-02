@@ -2,6 +2,7 @@
 makerworld_key: model_464717
 makerworld_id: 464717
 title: "Multi‑Material Interface Calibration & Test Tool"
+description: "Dial in multi-material support interfaces in Bambu Studio, including PETG as a cheap support interface for PLA prints, with tested settings and flush volumes."
 excerpt: "Dial in multi-material support interfaces, including PETG as a cheap support interface for PLA prints."
 author: "Walter Lucetti"
 index: 3240

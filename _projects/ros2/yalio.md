@@ -1,5 +1,6 @@
 ---
 title: "YALIO: Yet Another Lidar ICP Odometry"
+description: "YALIO: open source ROS 2 lidar odometry for low-cost 2D lidar sensors, based on Point-to-Line ICP scan matching. How it works and how to use it."
 excerpt: "ROS 2 lidar odometry for low-cost 2D sensors, based on Point-to-Line ICP scan matching."
 author: "Walter Lucetti"
 index: 1050

@@ -1,5 +1,6 @@
 ---
 title: "Installing ROS 2"
+description: "Learn how to install ROS 2 on Ubuntu and set up a working ROS 2 environment, from sources and keys to colcon and your first workspace for robotics projects."
 excerpt: "Learn how to install ROS 2 and set up a functional ROS 2 environment ready for your robotics projects."
 author: "Walter Lucetti"
 index: 1040

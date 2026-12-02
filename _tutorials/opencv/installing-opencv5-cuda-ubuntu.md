@@ -1,5 +1,6 @@
 ---
 title: "Installing OpenCV 5 with CUDA and DNN Support on Ubuntu 24.04"
+description: "Build OpenCV 5 from source on Ubuntu 24.04 with CUDA and the DNN backend: NVIDIA stack, key CMake flags, the NumPy 2 trap and how to verify the build."
 excerpt: "A complete, honest walkthrough of building OpenCV 5.0.0 from source on Ubuntu 24.04 with the CUDA DNN backend: the NVIDIA stack, every CMake flag that matters, the NumPy 2 trap, and a verification ladder that catches the failures OpenCV never tells you about."
 author: "Walter Lucetti"
 index: 4005
@@ -919,10 +920,10 @@ Happy building!
 ## References
 
 - [OpenCV 5.0.0 release](https://github.com/opencv/opencv/releases/tag/5.0.0){:target="_blank"} and the [OpenCV 5 wiki page](https://github.com/opencv/opencv/wiki/OpenCV-5){:target="_blank"}, which is the authoritative list of what changed
-- [OpenCV 5.0 documentation](https://docs.opencv.org/5.0/){:target="_blank"} and the [CUDA module introduction](https://docs.opencv.org/5.x/d2/dbc/cuda_intro.html){:target="_blank"}
+- [OpenCV 5.0 documentation](https://docs.opencv.org/5.0/){:target="_blank"} and the [CUDA module introduction](https://docs.opencv.org/4.x/d2/dbc/cuda_intro.html){:target="_blank"}
 - [OpenCV 5 announcement](https://opencv.org/opencv-5/){:target="_blank"} and my write-up, [OpenCV 5 is Finally Here!](/posts/opencv5-released/)
 - [CUDA Installation Guide for Linux](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html){:target="_blank"}, for the current package names and host-compiler support matrix
-- [Installing cuDNN on Linux](https://docs.nvidia.com/deeplearning/cudnn/latest/installation/linux.html){:target="_blank"}
+- [Installing cuDNN on Linux](https://docs.nvidia.com/deeplearning/cudnn/installation/latest/linux.html){:target="_blank"}
 - [NumPy 2 migration guide](https://numpy.org/doc/stable/numpy_2_0_migration_guide.html){:target="_blank"}, for the ABI rules behind [Part 2.3](#23-the-numpy-2-trap-specific-to-ubuntu-2404)
 - [ONNX Runtime CUDA execution provider](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html){:target="_blank"}, for the `ENGINE_ORT` version requirements
 - [NVIDIA® CUDA™ Compute Capability](/tutorials/cuda/cuda-compute-capability/), for the `CUDA_ARCH_BIN` value

@@ -1,5 +1,6 @@
 ---
 title: "ROSCon Italia 2026"
+description: "The first Italian ROSCon, in Bologna, was an unexpected success: sold out, 150+ participants, 60+ companies. Numbers, talks and robots from the day."
 excerpt: "The first Italian ROSCon, in Bologna, was an unexpected success: sold out, with 150+ participants. Numbers, talks and robots from a day with the Italian ROS 2 community."
 author: "Walter Lucetti"
 date: 2026-09-12 00:00:00 +01:00

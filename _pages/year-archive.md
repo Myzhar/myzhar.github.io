@@ -1,5 +1,6 @@
 ---
 title: "News by Year"
+description: "All news from myzhar.tech by year: new ROS 2, OpenCV and CUDA tutorials, robotics projects, events and updates from Walter Lucetti's robotics lab."
 excerpt: "All posts by Year"
 permalink: /posts/
 layout: posts
@@ -16,9 +17,9 @@ header:
   teaser: /assets/images/post_default.jpg
   actions:
     - label: "🗃️ by Category"
-      url: "/categories"
+      url: "/categories/"
     - label: "📑 by Tags"
-      url: "/tags"
+      url: "/tags/"
 sitemap: false
 noindex: true
 ---

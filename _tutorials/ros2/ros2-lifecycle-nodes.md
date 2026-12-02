@@ -1,5 +1,6 @@
 ---
 title: "Lifecycle (managed) nodes: why, what, and how. With practical examples"
+description: "The ROS 2 lifecycle state machine from first principles: states, transitions, the callbacks to implement, and how Nav2's Lifecycle Manager uses them."
 excerpt: "Understand the ROS 2 lifecycle state machine from first principles: all states, all transitions, the callbacks you must implement, and how Nav2's Lifecycle Manager and real hardware drivers use it."
 author: "Walter Lucetti"
 index: 1110
@@ -50,7 +51,7 @@ By the end of this tutorial you will be able to:
 - Read and explain the lifecycle state machine diagram: primary states, transition states, all transitions.
 - Implement the required callbacks in a C++ lifecycle node.
 - Use the `ros2 lifecycle` CLI to manage a running lifecycle node.
-- Understand how [Nav2's Lifecycle Manager](https://docs.nav2.org/configuration/packages/configuring-lifecycle.html){:target="_blank"} orchestrates multiple lifecycle nodes and why the `bond` mechanism was added.
+- Understand how [Nav2's Lifecycle Manager](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/configuring_lifecycle_manager/){:target="_blank"} orchestrates multiple lifecycle nodes and why the `bond` mechanism was added.
 - Recognize lifecycle nodes in a real project ([ldrobot-lidar-ros2](https://myzhar.tech/projects/ros2/ldrobot-lidar-ros2/){:target="_blank"}).
 
 ## Prerequisites
@@ -374,7 +375,7 @@ See the [project page](https://myzhar.tech/projects/ros2/ldrobot-lidar-ros2/){:t
 
 In a complex system like a mobile robot navigation stack, you typically have *many* lifecycle nodes that must be brought up and down in a specific order. Doing this by hand with `ros2 lifecycle set` is impractical and error-prone.
 
-[Nav2](https://docs.nav2.org/){:target="_blank"} solves this with its [**Lifecycle Manager**](https://docs.nav2.org/configuration/packages/configuring-lifecycle.html){:target="_blank"} (`nav2_lifecycle_manager`). It takes a list of node names and brings them up through `configure` → `activate` **in order**, and brings them down in the **reverse order** on shutdown.
+[Nav2](https://docs.nav2.org/){:target="_blank"} solves this with its [**Lifecycle Manager**](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/configuring_lifecycle_manager/){:target="_blank"} (`nav2_lifecycle_manager`). It takes a list of node names and brings them up through `configure` → `activate` **in order**, and brings them down in the **reverse order** on shutdown.
 
 ```yaml
 lifecycle_manager:
@@ -392,7 +393,7 @@ With `autostart: true`, the Lifecycle Manager automatically calls `configure` an
 
 ### Why a custom `Lifecycle` base class was added to Nav2
 
-The standard `rclcpp_lifecycle::LifecycleNode` is correct but minimal. [Nav2 added an additional feature that the base ROS 2 lifecycle implementation](https://docs.nav2.org/concepts/index.html#lifecycle-nodes-and-bond){:target="_blank"} does not provide: **bonds**. 
+The standard `rclcpp_lifecycle::LifecycleNode` is correct but minimal. [Nav2 added an additional feature that the base ROS 2 lifecycle implementation](https://docs.nav2.org/rolling/getting_started/navigation_concepts/ros2/#lifecycle-nodes-and-bond){:target="_blank"} does not provide: **bonds**. 
 
 A *bond* is a bidirectional heartbeat connection between the Lifecycle Manager and each Nav2 managed node. The Lifecycle Manager monitors the bond; if a managed node crashes or becomes unresponsive, the bond breaks. When a bond breaks, the Lifecycle Manager automatically transitions **all** managed nodes down to a safe state.
 
@@ -407,7 +408,7 @@ The key configuration parameters for the bond mechanism are:
 | `attempt_respawn_reconnection` | `true` | Try to reconnect if a node was respawned (e.g., by a process manager) |
 | `bond_respawn_max_duration` | `10.0` s | How long to wait for a respawned node before giving up |
 
-> :bulb: **Tip**: When writing your own lifecycle nodes for use with Nav2, you can extend [`nav2_util::LifecycleNode`](https://docs.nav2.org/concepts/index.html#lifecycle-nodes-and-bond){:target="_blank"}  instead of `rclcpp_lifecycle::LifecycleNode`. The Nav2 variant adds the bond mechanism automatically and integrates with the Lifecycle Manager out of the box.
+> :bulb: **Tip**: When writing your own lifecycle nodes for use with Nav2, you can extend [`nav2_util::LifecycleNode`](https://docs.nav2.org/rolling/getting_started/navigation_concepts/ros2/#lifecycle-nodes-and-bond){:target="_blank"}  instead of `rclcpp_lifecycle::LifecycleNode`. The Nav2 variant adds the bond mechanism automatically and integrates with the Lifecycle Manager out of the box.
 >
 > ```cpp
 > #include "nav2_util/lifecycle_node.hpp"
