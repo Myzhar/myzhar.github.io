@@ -2,9 +2,9 @@
 """Compute "Related" pages for every tutorial, project and event.
 
 Writes _data/related.yml, a map from a page URL to the URLs of the pages most
-similar to it, ranked by TF-IDF cosine similarity of their text. Pages in the
-same folder are left out (the sidebar section menu already links them),
-unless a page has fewer than MIN_RELATED good matches elsewhere.
+similar to it, ranked by TF-IDF cosine similarity of their text. Pages in other
+folders come first; pages in the same folder (already linked by the sidebar
+section menu) follow as fallback candidates.
 
 The file is read by _includes/related_pages at build time. Pure standard
 library, so the workflow needs no dependencies.
@@ -20,9 +20,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 COLLECTIONS = ("tutorials", "projects", "events")
 OUTPUT = ROOT / "_data" / "related.yml"
-MAX_RELATED = 8        # candidates stored per page; the include shows up to 6
+MAX_RELATED = 20       # candidates stored per page; the include shows up to 6 not already in Latest Articles
 MIN_SCORE = 0.05       # ignore matches that only share generic words
-MIN_RELATED = 3        # top up from the same folder when fewer good matches exist
+MIN_SAME_FOLDER_SCORE = 0.01  # same-folder fallback candidates
 
 STOPWORDS = set("""
 a about above after again against all also am an and any are as at be because been
@@ -124,10 +124,12 @@ def main():
              if q["url"] != p["url"]),
             key=lambda s: (-s[0], s[1]),
         )
-        picks = [u for s, u, same in scored if not same and s >= MIN_SCORE][: args.max]
-        if len(picks) < MIN_RELATED:
-            # Few real matches (e.g. 3D printing designs): add the closest pages of the same folder
-            picks += [u for s, u, same in scored if same][: MIN_RELATED - len(picks)]
+        # Other folders first (the sidebar already links the same folder), then the
+        # closest pages of the same folder as fallback: the include skips pages shown
+        # in "Latest Articles", so it needs spare candidates.
+        picks = [u for s, u, same in scored if not same and s >= MIN_SCORE]
+        picks += [u for s, u, same in scored if same and s >= MIN_SAME_FOLDER_SCORE]
+        picks = picks[: args.max]
         if picks:
             lines.append(f'"{p["url"]}":')
             lines.extend(f'  - "{u}"' for u in picks)
