@@ -20,6 +20,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -78,8 +79,12 @@ def fetch_hits(code, token, days):
         url = f"https://{code}.goatcounter.com/api/v0/stats/hits?" + urllib.parse.urlencode(params)
         req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}",
                                                    "Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            data = json.load(resp)
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = json.load(resp)
+        except urllib.error.HTTPError as err:
+            body = err.read().decode("utf-8", "replace")[:500]
+            sys.exit(f"GoatCounter API error {err.code} for {url.split('?')[0]}: {body}")
         for hit in data.get("hits", []):
             seen.append(hit["path_id"])
             if not hit.get("event"):
