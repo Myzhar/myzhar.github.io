@@ -3,7 +3,7 @@ name: Update front matter dates
 # Runs on every push to the published branch, including merges of pull requests.
 # 1. Sets `last_modified_at` on the content pages changed by the push, and `date`
 #    (publication date and time) on new pages that don't have one yet.
-#    Skipped when the commit message contains "[skip dates]".
+#    Skipped when the commit message contains "[skip dates]" (or "[skip_dates]", "[skip-dates]").
 # 2. Regenerates _data/related.yml (the "Related" block), always.
 on:
   workflow_dispatch:
@@ -32,7 +32,12 @@ jobs:
     runs-on: ubuntu-latest
     # Commits pushed with GITHUB_TOKEN never start new workflow runs, so the
     # bot commit below can't loop. The check is a second safety net.
-    if: ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, '[skip dates]') }}
+    # Accepts "[skip dates]", "[skip_dates]" and "[skip-dates]" (contains() ignores case).
+    if: >-
+      ${{ github.event_name == 'push' &&
+          !contains(github.event.head_commit.message, '[skip dates]') &&
+          !contains(github.event.head_commit.message, '[skip_dates]') &&
+          !contains(github.event.head_commit.message, '[skip-dates]') }}
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
     steps:
