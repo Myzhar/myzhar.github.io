@@ -1,0 +1,41 @@
+{% comment %}
+  Section menu in the sidebar of tutorial and project pages.
+  Lists every page of the same section (e.g. all ROS 2 tutorials, all MakerWorld projects),
+  sorted by `index`, so each page links to all the others in its series.
+  Shown on section pages (_tutorials/ros2.md) and on the pages inside them (_tutorials/ros2/*.md).
+{% endcomment %}
+{% if page.collection == "tutorials" or page.collection == "projects" %}
+  {% assign sn_parts = page.relative_path | split: "/" %}
+  {% assign sn_depth = sn_parts | size %}
+  {% if sn_depth == 3 %}
+    {% assign sn_folder = sn_parts[0] | append: "/" | append: sn_parts[1] %}
+  {% elsif sn_depth == 2 %}
+    {% assign sn_folder = page.relative_path | remove: ".md" %}
+  {% endif %}
+  {% if sn_folder %}
+    {% assign sn_prefix = sn_folder | append: "/" %}
+    {% assign sn_index_path = sn_folder | append: ".md" %}
+    {% assign sn_section = site[page.collection] | where: "relative_path", sn_index_path | first %}
+    {% assign sn_docs = site[page.collection] | where_exp: "d", "d.relative_path contains sn_prefix" | sort: "index" %}
+    {% if sn_docs.size > 0 %}
+      <nav class="nav__list section-nav" aria-label="{{ sn_section.title | default: 'Section' | escape }}">
+        <input id="ac-section-nav" name="accordion-section-nav" type="checkbox" />
+        <label for="ac-section-nav">{{ sn_section.title | default: "In this section" }}</label>
+        <ul class="nav__items">
+          <li>
+            {% if sn_section %}
+              <a href="{{ sn_section.url | relative_url }}"><span class="nav__sub-title">{{ sn_section.title }}</span></a>
+            {% else %}
+              <span class="nav__sub-title">In this section</span>
+            {% endif %}
+            <ul>
+              {% for d in sn_docs %}
+                <li><a href="{{ d.url | relative_url }}"{% if d.url == page.url %} class="active" aria-current="page"{% endif %}>{{ d.title }}</a></li>
+              {% endfor %}
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    {% endif %}
+  {% endif %}
+{% endif %}

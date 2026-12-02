@@ -1,0 +1,22 @@
+{% comment %}
+  Latest articles: the newest tutorials, projects and events, shown in the footer of every page.
+  Only pages with a real publication date (front matter `date:`) and without `noindex` are listed;
+  section index pages (e.g. _tutorials/ros2.md) are skipped.
+{% endcomment %}
+{% assign la_limit = include.limit | default: 6 %}
+{% assign la_build = site.time | date: "%s" %}
+{% assign la_docs = site.tutorials | concat: site.projects | concat: site.events | sort: "date" | reverse %}
+{% assign la_count = 0 %}
+<section class="feature__wrapper latest-news" aria-labelledby="latest-articles-heading">
+  <h2 id="latest-articles-heading" class="feature__title">Latest Articles</h2>
+  <div class="grid__wrapper">
+    {% for post in la_docs %}
+      {% if la_count >= la_limit %}{% break %}{% endif %}
+      {% assign la_depth = post.relative_path | split: "/" | size %}
+      {% assign la_date = post.date | date: "%s" %}
+      {% if post.noindex or la_depth < 3 or la_date == la_build or post.url == page.url %}{% continue %}{% endif %}
+      {% include archive-single.html type="grid" %}
+      {% assign la_count = la_count | plus: 1 %}
+    {% endfor %}
+  </div>
+</section>
