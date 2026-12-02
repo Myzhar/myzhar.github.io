@@ -2,7 +2,9 @@
 layout: archive
 ---
 
-{{ content }}
+{% comment %}Content after an <!-- after-entries --> marker is shown below the grid of entries.{% endcomment %}
+{% assign content_parts = content | split: "<!-- after-entries -->" %}
+{{ content_parts[0] }}
 
 {% assign entries_layout = page.entries_layout | default: 'list' %}
 {% assign entries = site[page.collection] %}
@@ -29,3 +31,9 @@ layout: archive
     {% endif %}
   {% endfor %}
 </div>
+
+{% if content_parts.size > 1 %}
+<div class="after-entries" style="clear: both; padding-top: 1em;">
+{{ content_parts[1] }}
+</div>
+{% endif %}
