@@ -1,6 +1,6 @@
 ---
 title: Walter Lucetti
-description: "Walter Lucetti (Myzhar), Italian computer engineer and Senior Software Engineer at Stereolabs, specializing in robotics, computer vision, AI, and autonomous systems."
+description: "Walter Lucetti (Myzhar), Italian computer engineer at StereoLabs, working on robotics, computer vision, AI and autonomous systems with ROS and Jetson."
 author: "Walter Lucetti"
 layout: collection
 permalink: /about/

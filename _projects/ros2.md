@@ -1,5 +1,6 @@
 ---
 title: "ROS 2 Projects"
+description: "Open source ROS 2 packages by Walter Lucetti: lidar drivers, lidar odometry, tools and integration libraries for robotics, with docs and source code."
 excerpt: "Open source ROS 2 packages for robotics: drivers, tools, and integration libraries."
 author: "Walter Lucetti"
 index: 2000

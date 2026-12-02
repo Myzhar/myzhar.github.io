@@ -6,8 +6,9 @@ remote_theme: mmistakes/minimal-mistakes
 
 minimal_mistakes_skin: "air"
 
-title: "Myzhar & MyzharBot - Robotics, Vision & AI"
+title: "Myzhar"
 masthead_title: "Myzhar & MyzharBot"
+copyright: "Myzhar & MyzharBot"
 subtitle: "Beyond Perception / Beyond Robotics"
 name: "Walter Lucetti"
 description: "Insights, projects, and stories about seeing, thinking, and moving machines."
@@ -15,6 +16,9 @@ url: "https://myzhar.tech"
 repository: "Myzhar/myzhar.github.io/"
 teaser: "/assets/images/MyzharbotLogo.png"
 logo: "/assets/images/MyzharbotLogo_transparent.png"
+og_image: "/assets/images/MyzharbotLogo.png"
+twitter:
+  username: "MyzharBot"
 
 author:
   name: "Walter Lucetti"
@@ -65,7 +69,7 @@ footer:
   links:
     - label: "Home"
       icon: "fas fa-fw fa-home"
-      url: "https://myzhar.tech"
+      url: "/"
     - label: "LinkTree"
       icon: "fab fa-fw fa-linktree"
       url: "https://linktr.ee/myzhar"

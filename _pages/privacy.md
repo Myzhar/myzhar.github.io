@@ -1,5 +1,6 @@
 ---
 title: "Terms and Privacy Policy"
+description: "Terms and privacy policy of myzhar.tech: which cookies and services are used, Google Analytics, AdSense, GoatCounter and Clarity, and how to manage consent."
 permalink: /privacy/
 redirect_from:
   - /terms/

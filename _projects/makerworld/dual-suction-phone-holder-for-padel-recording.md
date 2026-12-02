@@ -2,6 +2,7 @@
 makerworld_key: model_1817784
 makerworld_id: 1817784
 title: "Dual-Suction Phone Holder for Padel Recording"
+description: "A 3D printed phone holder with two suction cups to film padel matches from the glass walls of the court, steady even when the ball hits the glass."
 excerpt: "A dual suction cup phone holder to film padel matches from the glass walls of the court."
 author: "Walter Lucetti"
 index: 3150

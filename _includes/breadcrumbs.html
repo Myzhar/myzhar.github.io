@@ -22,7 +22,7 @@
               </li>
             {% else %}
               <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a href="{{ crumb_path | relative_url }}" itemprop="item"><span itemprop="name">{{ crumb | replace: "-", " " | capitalize }}</span></a>
+                <a href="{{ crumb_path | append: "/" | relative_url }}" itemprop="item"><span itemprop="name">{{ crumb | replace: "-", " " | capitalize }}</span></a>
                 <meta itemprop="position" content="{{ position }}" />
               </li>
               <span class="sep"> &nbsp;›&nbsp;</span>

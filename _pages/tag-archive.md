@@ -1,5 +1,6 @@
 ---
 title: "News by Tag"
+description: "All news from myzhar.tech grouped by tag: ROS 2, OpenCV, CUDA, NVIDIA Jetson, robotics projects, events and updates from Walter Lucetti's lab."
 excerpt: "All posts by Tag"
 permalink: /tags/
 layout: tags
@@ -18,9 +19,9 @@ header:
   teaser: /assets/images/post_default.jpg
   actions:
     - label: "📜 by Year"
-      url: "/posts"
+      url: "/posts/"
     - label: "🗃️ by Category"
-      url: "/categories"
+      url: "/categories/"
 sitemap: false
 noindex: true
 ---
