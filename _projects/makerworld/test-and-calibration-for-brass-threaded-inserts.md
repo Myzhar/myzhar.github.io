@@ -5,6 +5,7 @@ title: "Test and calibration for brass threaded inserts"
 description: "Find the right hole diameter for M2, M2.5 and M3 heat-set brass threaded inserts on your 3D printer and filament, with a step-by-step test procedure."
 excerpt: "Find the right hole diameter for M2, M2.5 and M3 heat-set brass inserts on your printer and filament."
 author: "Walter Lucetti"
+date: 2024-02-22 22:59:58 +01:00
 index: 3340
 header:
   overlay_color: "#000"

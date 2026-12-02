@@ -1,0 +1,20 @@
+{% comment %}
+  Selects the newest tutorials, projects and events for the "Latest Articles" block.
+  Sets `la_selected` (array of documents) and `la_selected_urls` ("|url|url|...|"),
+  so other blocks (e.g. related_pages) can avoid showing the same pages twice.
+  Only pages with a real publication date (front matter `date:`) and without `noindex`
+  are listed; section index pages (e.g. _tutorials/ros2.md) are skipped.
+{% endcomment %}
+{% assign la_limit = include.limit | default: 9 %}
+{% assign la_build = site.time | date: "%s" %}
+{% assign la_docs = site.tutorials | concat: site.projects | concat: site.events | sort: "date" | reverse %}
+{% assign la_selected = "" | split: "" %}
+{% assign la_selected_urls = "|" %}
+{% for post in la_docs %}
+  {% if la_selected.size >= la_limit %}{% break %}{% endif %}
+  {% assign la_depth = post.relative_path | split: "/" | size %}
+  {% assign la_date = post.date | date: "%s" %}
+  {% if post.noindex or la_depth < 3 or la_date == la_build or post.url == page.url %}{% continue %}{% endif %}
+  {% assign la_selected = la_selected | push: post %}
+  {% assign la_selected_urls = la_selected_urls | append: post.url | append: "|" %}
+{% endfor %}

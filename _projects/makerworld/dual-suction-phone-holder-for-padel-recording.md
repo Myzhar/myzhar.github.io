@@ -5,6 +5,7 @@ title: "Dual-Suction Phone Holder for Padel Recording"
 description: "A 3D printed phone holder with two suction cups to film padel matches from the glass walls of the court, steady even when the ball hits the glass."
 excerpt: "A dual suction cup phone holder to film padel matches from the glass walls of the court."
 author: "Walter Lucetti"
+date: 2025-09-22 12:55:10 +02:00
 index: 3150
 header:
   overlay_color: "#000"

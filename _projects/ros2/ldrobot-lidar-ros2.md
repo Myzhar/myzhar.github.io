@@ -2,6 +2,7 @@
 title: "LD Lidar ROS 2 Driver"
 excerpt: "ROS 2 driver for LDRobot LD19/LD06 DToF 2D lidars, built on Nav2 Lifecycle nodes with full robot integration support."
 author: "Walter Lucetti"
+date: 2021-10-24 12:43:56 +02:00
 index: 1100
 header:
   overlay_color: "#000"
