@@ -1,6 +1,5 @@
 ---
 title: "ROS 2 Lifecycle Nodes: Why, What and How"
-last_modified_at: 2026-12-02 18:59:48 +01:00
 short_title: "ROS 2 Lifecycle Nodes"
 description: "The ROS 2 lifecycle state machine from first principles: states, transitions, the callbacks to implement, and how Nav2's Lifecycle Manager uses them."
 excerpt: "Understand the ROS 2 lifecycle state machine from first principles: all states, all transitions, the callbacks you must implement, and how Nav2's Lifecycle Manager and real hardware drivers use it."

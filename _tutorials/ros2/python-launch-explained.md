@@ -1,6 +1,5 @@
 ---
 title: "ROS 2 Python launch file explained"
-last_modified_at: 2026-12-02 18:59:48 +01:00
 short_title: "ROS 2 Python Launch Files"
 description: "How to write and use ROS 2 launch files in Python: actions, substitutions, arguments, parameters and including other launch files, with best practices."
 excerpt: "This tutorial explains how to create and use launch files in ROS 2 using Python, with best practices."
