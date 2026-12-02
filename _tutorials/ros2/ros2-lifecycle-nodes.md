@@ -1,5 +1,5 @@
 ---
-title: "Lifecycle (managed) nodes: why, what, and how. With practical examples"
+title: "ROS 2 Lifecycle Nodes: Why, What and How"
 description: "The ROS 2 lifecycle state machine from first principles: states, transitions, the callbacks to implement, and how Nav2's Lifecycle Manager uses them."
 excerpt: "Understand the ROS 2 lifecycle state machine from first principles: all states, all transitions, the callbacks you must implement, and how Nav2's Lifecycle Manager and real hardware drivers use it."
 author: "Walter Lucetti"
