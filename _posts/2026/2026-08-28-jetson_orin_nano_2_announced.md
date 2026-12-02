@@ -1,5 +1,6 @@
 ---
 title: "NVIDIA® Announces Jetson™ Orin Nano 2 for Entry-Level Edge AI"
+description: "NVIDIA announced the Jetson Orin Nano 2: twice the inference performance of the Orin Nano Super at 40% lower power, shipping in the first half of 2027."
 excerpt: "NVIDIA® has unveiled the Jetson™ Orin Nano 2, a new entry-level robotics computer promising 2x the inference performance of the Orin Nano Super at 40% lower power, though it won't ship until H1 2027."
 date: 2026-08-27 22:00:00 +01:00
 author: "Walter Lucetti"
@@ -50,12 +51,12 @@ On the software side, it runs on NVIDIA®'s open [Jetson™ software stack](http
 
 NVIDIA® says more than **3 million developers** are already building on its robotics stack. Among the first to explore the Orin Nano 2 are:
 
-- **[Cognex](https://www.cognex.com/){:target="_blank"}**
+- **[Cognex](https://www.cognex.com/en/){:target="_blank"}**
 - **[Doosan Bobcat](https://www.doosanbobcat.com/en/){:target="_blank"}**
 - **[Matic Robots](https://maticrobots.com/){:target="_blank"}**, which is adopting it for its home cleaning robots (conversational AI, gesture detection, precision mapping)
 - **[Wing](https://wing.com/){:target="_blank"}** (Alphabet's drone delivery subsidiary), which currently runs Orin Nano Super and is evaluating the Orin Nano 2 for real-time perception and reasoning in its delivery drones
 
-Partners across the ecosystem, including [AAEON](https://www.aaeon.com/en){:target="_blank"}, [ADLINK](https://www.adlinktech.com/){:target="_blank"}, [Advantech](https://www.advantech.com/en-us){:target="_blank"}, [Connect Tech](https://connecttech.com/){:target="_blank"}, [RidgeRun](https://www.ridgerun.com/){:target="_blank"}, [Seeed Studio](https://www.seeedstudio.com/){:target="_blank"} and others, are already building carrier boards and reference designs around the module.
+Partners across the ecosystem, including [AAEON](https://www.aaeon.com/en){:target="_blank"}, [ADLINK](https://www.adlinktech.com/en/index.aspx){:target="_blank"}, [Advantech](https://www.advantech.com/en-us){:target="_blank"}, [Connect Tech](https://connecttech.com/){:target="_blank"}, [RidgeRun](https://www.ridgerun.com/){:target="_blank"}, [Seeed Studio](https://www.seeedstudio.com/){:target="_blank"} and others, are already building carrier boards and reference designs around the module.
 
 ## Availability
 

@@ -1,5 +1,6 @@
 ---
 title: "A New Chapter of My Life"
+description: "StereoLabs, my company since 2018, has been acquired by Ouster: a personal milestone that closes a circle started with my 3D LiDAR thesis back in 2003."
 excerpt: "My life has taken an exciting turn as the Company I work for, Stereolabs, has been acquired by Ouster."
 date: 2026-02-09 20:00:00 +01:00
 author: "Walter Lucetti"
@@ -29,7 +30,7 @@ tags:
   - robotics
 ---
 
-My life has taken an incredibly exciting turn recently. The company I’ve called home since 2018, [Stereolabs](https://www.stereolabs.com/), has been acquired by [Ouster](https://www.ouster.com/), a global leader in high-resolution digital 3D LiDAR technology. For me, this acquisition isn't just a corporate milestone or a change in the email signature, it marks a profound moment in my professional journey that feels both transformative and deeply personal.
+My life has taken an incredibly exciting turn recently. The company I’ve called home since 2018, [Stereolabs](https://www.stereolabs.com/), has been acquired by [Ouster](https://ouster.com/), a global leader in high-resolution digital 3D LiDAR technology. For me, this acquisition isn't just a corporate milestone or a change in the email signature, it marks a profound moment in my professional journey that feels both transformative and deeply personal.
 
 ## A Circle Closing?
 

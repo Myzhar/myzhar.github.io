@@ -37,7 +37,7 @@ gallery_photos:
 ---
 ## Overview
 
-A load-bearing shelf bracket designed in [OnShape](https://www.onshape.com/){: target="_blank"}, strong enough for books, tools or monitor arms.
+A load-bearing shelf bracket designed in [OnShape](https://www.onshape.com/en/){: target="_blank"}, strong enough for books, tools or monitor arms.
 
 Most brackets you can buy are either thin stamped metal that bends under a real load, or bulky decorative pieces that were never meant to carry much weight. I wanted something in between: a bracket shaped for the actual load path, solid enough to trust, without looking like an industrial part bolted to a living room wall.
 

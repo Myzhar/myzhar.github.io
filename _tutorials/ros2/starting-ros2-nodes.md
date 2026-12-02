@@ -175,7 +175,7 @@ Finally, the `generate_launch_description` function returns the `LaunchDescripti
 
 This launch file is extremely simple, but it demonstrates the basic structure of a ROS 2 launch file using Python.
 
-If you are curious, I suggest exploring more advanced launch files in one of my GitHub repositories, for example the one I created to start a ROS 2 node to use a LiDAR sensor: [ldlidar_bringup.launch.py](https://github.com/Myzhar/ldrobot-lidar-ros2/blob/devel/ldlidar_node/launch/ldlidar_bringup.launch.py).
+If you are curious, I suggest exploring more advanced launch files in one of my GitHub repositories, for example the one I created to start a ROS 2 node to use a LiDAR sensor: [ldlidar_bringup.launch.py](https://github.com/Myzhar/ldrobot-lidar-ros2/blob/main/ldlidar_node/launch/ldlidar_bringup.launch.py).
 
 #### Running the Launch File
 

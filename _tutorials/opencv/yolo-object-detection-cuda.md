@@ -113,11 +113,11 @@ Here is the official COCO detection performance of the YOLO11 family, all traine
 | YOLO11l | 53.4 | 238.6 ± 1.4 | 6.2 ± 0.1 | 25.3 | 86.9 |
 | YOLO11x | 54.7 | 462.8 ± 6.7 | 11.3 ± 0.2 | 56.9 | 194.9 |
 
-<sub>Source: [Ultralytics YOLO11 documentation](https://docs.ultralytics.com/models/yolo11/){:target="_blank"}. The TensorRT column is *not* what you will get from OpenCV DNN; it is there to show the relative cost of each scale.</sub>
+<sub>Source: [Ultralytics YOLO11 documentation](https://docs.ultralytics.com/models/yolo11){:target="_blank"}. The TensorRT column is *not* what you will get from OpenCV DNN; it is there to show the relative cost of each scale.</sub>
 
 For everyday indoor use on a desktop GPU, **YOLO11s** is the sweet spot: `n` misses too many small objects, `m` and above rarely pay for themselves unless you are running offline.
 
-> :pushpin: **Note on YOLO26**: Ultralytics released [YOLO26](https://docs.ultralytics.com/models/yolo26/){:target="_blank"} in January 2026, and it is genuinely better on paper. But its default head is **NMS-free and end-to-end**: it emits a `(1, 300, 6)` tensor of *already-suppressed* detections rather than the `(1, 84, 8400)` candidate grid we decode below. That is a nice simplification, but the decode is different, and the CUDA backend's coverage of its operator set is not something I would rely on yet. If you try it, open the ONNX file in [Netron](https://netron.app/){:target="_blank"} and confirm the output layout before writing any parsing code; do not assume it is `(x1, y1, x2, y2, conf, class_id)` just because that is the usual convention.
+> :pushpin: **Note on YOLO26**: Ultralytics released [YOLO26](https://docs.ultralytics.com/models/yolo26){:target="_blank"} in January 2026, and it is genuinely better on paper. But its default head is **NMS-free and end-to-end**: it emits a `(1, 300, 6)` tensor of *already-suppressed* detections rather than the `(1, 84, 8400)` candidate grid we decode below. That is a nice simplification, but the decode is different, and the CUDA backend's coverage of its operator set is not something I would rely on yet. If you try it, open the ONNX file in [Netron](https://netron.app/){:target="_blank"} and confirm the output layout before writing any parsing code; do not assume it is `(x1, y1, x2, y2, conf, class_id)` just because that is the usual convention.
 
 > :warning: **Read this before you ship anything.** Ultralytics YOLO models and code are released under **AGPL-3.0** or a paid Enterprise licence. AGPL is a strong copyleft licence with a network clause: if you deploy a product that uses these weights, you may be required to release your own source. For a hobby project or internal research this is a non-issue. For a commercial product it very much is one. If AGPL does not work for you, [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX){:target="_blank"} is **Apache-2.0**, is COCO-trained, and is explicitly supported by OpenCV's DNN module, and the pipeline below works for it too, with a different pre-processing normalisation and an output layout that includes an objectness column.
 
@@ -1317,8 +1317,8 @@ Happy detecting!
 - [OpenCV DNN module tutorials](https://docs.opencv.org/5.0/tutorials/dnn/table_of_content_dnn.html){:target="_blank"}
 - [OpenCV: YOLO DNNs tutorial](https://docs.opencv.org/5.0/tutorials/dnn/dnn_yolo/dnn_yolo.html){:target="_blank"}, the upstream reference, including the list of supported YOLO variants
 - [OpenCV 5 announcement](https://opencv.org/opencv-5/){:target="_blank"} and my write-up, [OpenCV 5 is Finally Here!](/posts/opencv5-released/)
-- [Ultralytics YOLO11 documentation](https://docs.ultralytics.com/models/yolo11/){:target="_blank"} and [export arguments](https://docs.ultralytics.com/modes/export/){:target="_blank"}
-- [Ultralytics YOLO26](https://docs.ultralytics.com/models/yolo26/){:target="_blank"}, the NMS-free successor
+- [Ultralytics YOLO11 documentation](https://docs.ultralytics.com/models/yolo11){:target="_blank"} and [export arguments](https://docs.ultralytics.com/modes/export){:target="_blank"}
+- [Ultralytics YOLO26](https://docs.ultralytics.com/models/yolo26){:target="_blank"}, the NMS-free successor
 - [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX){:target="_blank"}, an Apache-2.0 alternative, also supported by OpenCV DNN
 - [COCO dataset](https://cocodataset.org/){:target="_blank"}
 - [opencv/opencv#26566](https://github.com/opencv/opencv/issues/26566){:target="_blank"}, the YOLO11 + CUDA fusion bug, fixed by [PR #27326](https://github.com/opencv/opencv/pull/27326){:target="_blank"} in OpenCV 4.12.0
