@@ -8,8 +8,8 @@ last_modified_at: 2026-12-01
 header:
   overlay_color: "#000"
   overlay_filter: "0.5"
-  overlay_image: /assets/images/events/ROSCon2026/teaser.png
-  teaser: /assets/images/events/ROSCon2026/teaser.png
+  overlay_image: /assets/images/events/ROSCon2026/roscon2026-lightning-talk-title.jpg
+  teaser: /assets/images/events/ROSCon2026/roscon2026-lightning-talk-title.jpg
   actions:
     - label: "ROSCon Global 2026"
       url: "https://roscon.ros.org/2026/"
