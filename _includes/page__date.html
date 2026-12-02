@@ -1,0 +1,13 @@
+{% comment %}Override of the Minimal Mistakes page__date: show the publication date and, when different, the last update date.{% endcomment %}
+{% assign locale = include.locale | default: site.locale %}
+{% assign date_format = page.date_format | default: site.date_format | default: "%B %-d, %Y" %}
+{% assign pub_day = page.date | date: "%Y-%m-%d" %}
+{% assign build_s = site.time | date: "%s" %}{% assign pub_s = page.date | date: "%s" %}
+{% if pub_s == build_s %}{% assign pub_date = nil %}{% else %}{% assign pub_date = page.date %}{% endif %}
+{% assign upd_day = page.last_modified_at | date: "%Y-%m-%d" %}
+{% if pub_date or page.last_modified_at %}
+  <p class="page__date"><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i>
+    {% if pub_date %}<strong>Published:</strong> <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: date_format }}</time>{% endif %}
+    {% if page.last_modified_at and upd_day != pub_day %}{% if pub_date %} &middot; {% endif %}<strong>Updated:</strong> <time class="dt-updated" datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: date_format }}</time>{% endif %}
+  </p>
+{% endif %}
