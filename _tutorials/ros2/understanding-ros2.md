@@ -1,6 +1,5 @@
 ---
 title: "Understanding ROS 2"
-last_modified_at: 2026-12-02 17:44:18 +01:00
 date: 2026-01-25 00:15:08 +01:00
 excerpt: "A clear overview of ROS 2: why it was redesigned from ROS 1, its key concepts, nodes, topics, services, and actions, and when to choose it for your robot."
 author: "Walter Lucetti"
