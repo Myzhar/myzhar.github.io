@@ -67,7 +67,7 @@ We use cookies and similar technologies to operate and improve the Website, anal
 - **Analytics cookies:** Help us understand how visitors use the Website (Google Analytics, Microsoft Clarity).  
 - **Advertising cookies:** Used to show ads and measure ad performance (Google AdSense).
 
-The next section lists every third‑party service used on the Website. You can review and change your choices at any time through our consent manager, and you can also control cookies through your browser settings.
+The next section lists every third‑party service used on the Website. Visitors in the European Economic Area, the UK and Switzerland are asked for consent through Google's consent message; you can review and change your choices at any time with the “Privacy and cookie settings” link at the bottom of every page, and you can also control cookies through your browser settings.
 
 ## Services used on this Website
 
@@ -76,14 +76,14 @@ The table below lists all third‑party services that the Website may load, what
 | Service (provider) | Purpose | Cookies / storage | Consent required |
 | --- | --- | --- | --- |
 | **GitHub Pages** (GitHub / Microsoft) | Hosting and delivery of the Website. Your IP address appears in the hosting provider’s server logs. | None | No – strictly necessary |
-| **Klaro consent manager** (KiProtect GmbH) | Shows the consent banner and stores your privacy choices. | `klaro` cookie (approx. 60 days) | No – strictly necessary |
+| **Google consent management platform** (Google) | Shows the consent message to visitors in the EEA, the UK and Switzerland, and stores their privacy choices using the IAB Transparency and Consent Framework. | `FCCDCF`, `FCNEC` and similar consent cookies (up to 13 months) | No – strictly necessary |
 | **jsDelivr CDN** (Volentio JSD Ltd) | Delivers the Font Awesome icon font used across the Website. | None | No – strictly necessary |
 | **GitHub asset CDN** (GitHub / Microsoft) | Delivers the emoji images used in articles. | None | No – strictly necessary |
 | **GoatCounter** (Arp242 / goatcounter.com) | Privacy‑friendly page view counter: total visits, pages, referrers, browser, screen size and country. No personal data is stored. | None | No – no cookies or device storage, no personal data |
 | **Google Analytics 4** (Google) | Aggregated traffic and usage statistics. | `_ga`, `_ga_*` (up to 2 years) | Yes – analytics |
 | **Microsoft Clarity** (Microsoft) | Usage analytics, heatmaps and session replay of interactions with pages. | `_clck`, `_clsk` | Yes – analytics |
 | **Google AdSense** (Google) | Displays advertising and measures ad performance. May also contact `doubleclick.net` and related Google ad domains. | `__gads`, `__gpi` and similar Google advertising cookies | Yes – advertising |
-| **YouTube** (Google) | Video playback for embedded videos, in privacy‑enhanced mode (`youtube-nocookie.com`). Videos are **not** loaded until you accept embedded media in the consent manager, or click “Load video” on an individual video. | Set by YouTube only once a video is loaded | Yes – embedded media |
+| **YouTube** (Google) | Video playback for embedded videos, in privacy‑enhanced mode (`youtube-nocookie.com`). Videos are **not** loaded until you click “Load video” on an individual video. | Set by YouTube only once a video is loaded | Only loaded on request |
 | **Google Programmable Search** and **Internet Archive** | Used only on the “page not found” (404) page, to suggest alternative pages and archived versions. | Set by those providers on that page only | No – 404 page only |
 
 We do not use comment systems, newsletter services, social media widgets or A/B testing tools. Links to social networks are plain links: no request is sent to those platforms until you click one.
@@ -128,7 +128,7 @@ Clarity may record:
 Clarity is configured to mask text input, and we do not use it to identify individual visitors. Microsoft may use the data it collects in accordance with its own privacy statement:  
 https://privacy.microsoft.com/privacystatement
 
-You can opt out through our consent manager or by adjusting your browser’s privacy settings.
+You can opt out through the “Privacy and cookie settings” link at the bottom of every page or by adjusting your browser’s privacy settings.
 
 ## Google AdSense and advertising
 
@@ -143,7 +143,7 @@ You may opt out of personalized advertising by visiting:
 - For more information about how Google uses data in ads:  
   https://policies.google.com/technologies/ads  
 
-You may also manage third‑party advertising cookies through your browser and through our consent manager.
+You may also manage third‑party advertising cookies through your browser and through the “Privacy and cookie settings” link at the bottom of every page.
 
 ## Legal bases for processing (GDPR)
 
@@ -204,7 +204,7 @@ To exercise your rights, contact us using the contact information above.
 
 You can manage cookies and tracking in several ways:
 
-- Via our consent manager, which lets you enable or disable each group of services individually. It appears the first time you visit the Website, and you can reopen it at any time to review or withdraw your consent: <a href="#" onclick="if (window.klaro) { klaro.show(); } return false;">change your cookie settings</a>.  
+- Via Google's consent message, which lets you accept or refuse each purpose and each advertising partner individually. Visitors in the EEA, the UK and Switzerland see it on their first visit, and anyone can reopen it at any time to review or withdraw consent: <a href="#" data-privacy-settings>change your privacy and cookie settings</a>.  
 - Via your browser settings (block, delete or restrict cookies).  
 - For Google Analytics, Microsoft Clarity and Google Ads, using the tools listed in the sections above.
 
