@@ -25,28 +25,28 @@ intro:
 featured_tutorials:
   - image_path: /assets/images/ros2/understanding-ros2-qos.jpg
     alt: "ROS 2 QoS tutorial"
-    title: "ROS 2 QoS"
+    title: '<a href="/tutorials/ros2/understanding-ros2-qos/" rel="permalink">ROS 2 QoS</a>'
     excerpt: "Why your nodes aren't talking: every Quality of Service policy, compatibility rules and how to tune them."
     url: "/tutorials/ros2/understanding-ros2-qos/"
     btn_label: "Read"
     btn_class: "btn--info"
   - image_path: /assets/images/ros2/ros2-lifecycle-nodes.jpg
     alt: "ROS 2 lifecycle nodes tutorial"
-    title: "ROS 2 Lifecycle Nodes"
+    title: '<a href="/tutorials/ros2/ros2-lifecycle-nodes/" rel="permalink">ROS 2 Lifecycle Nodes</a>'
     excerpt: "The managed node state machine from first principles, and how Nav2 and real drivers use it."
     url: "/tutorials/ros2/ros2-lifecycle-nodes/"
     btn_label: "Read"
     btn_class: "btn--info"
   - image_path: /assets/images/tutorials/opencv5_cuda_install/opencv5-cuda-install-banner.svg
     alt: "OpenCV 5 with CUDA tutorial"
-    title: "OpenCV 5 with CUDA"
+    title: '<a href="/tutorials/opencv/installing-opencv5-cuda-ubuntu/" rel="permalink">OpenCV 5 with CUDA</a>'
     excerpt: "Build OpenCV 5 from source on Ubuntu 24.04 with CUDA and the DNN backend, and verify it really works."
     url: "/tutorials/opencv/installing-opencv5-cuda-ubuntu/"
     btn_label: "Read"
     btn_class: "btn--info"
   - image_path: /assets/images/tutorials/yolo_opencv_cuda/yolo-opencv-cuda-banner.svg
     alt: "YOLO with OpenCV DNN and CUDA tutorial"
-    title: "YOLO with OpenCV and CUDA"
+    title: '<a href="/tutorials/opencv/yolo-object-detection-cuda/" rel="permalink">YOLO with OpenCV and CUDA</a>'
     excerpt: "Real-time object detection with a COCO-trained YOLO model, OpenCV DNN and an NVIDIA GPU, in Python and C++."
     url: "/tutorials/opencv/yolo-object-detection-cuda/"
     btn_label: "Read"
@@ -89,6 +89,14 @@ feature_row:
   .featured-tutorials .feature__wrapper { display: flex; flex-wrap: wrap; gap: 1.5em; }
   .featured-tutorials .feature__item { float: none; width: 100%; margin: 0; }
   .featured-tutorials .archive__item-teaser { aspect-ratio: 2 / 1; overflow: hidden; }
+  /* Same-height cards with the Read button aligned at the bottom */
+  .featured-tutorials .feature__item { display: flex; }
+  .featured-tutorials .archive__item { display: flex; flex-direction: column; width: 100%; }
+  .featured-tutorials .archive__item-body { display: flex; flex-direction: column; flex: 1; }
+  .featured-tutorials .archive__item-excerpt { flex: 1; }
+  .featured-tutorials .archive__item-body > p:last-child { margin-bottom: 0; }
+  .featured-tutorials .archive__item-title a { text-decoration: none; }
+  .featured-tutorials .archive__item-title a:hover { text-decoration: underline; }
   .featured-tutorials .archive__item-teaser img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
   @media (min-width: 48em) { .featured-tutorials .feature__item { width: calc(50% - 0.75em); } }
   @media (min-width: 80em) { .featured-tutorials .feature__item { width: calc(25% - 1.125em); } }
