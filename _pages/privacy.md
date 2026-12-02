@@ -1,7 +1,7 @@
 ---
-title: "Terms and Privacy Policy"
+title: "Privacy Policy"
 last_modified_at: 2026-12-02 20:27:45 +01:00
-description: "Terms and privacy policy of myzhar.tech: which cookies and services are used, Google Analytics, AdSense, GoatCounter and Clarity, and how to manage consent."
+description: "Privacy policy of myzhar.tech: which cookies and services are used, Google Analytics, AdSense, GoatCounter and Clarity, your rights and how to manage consent."
 permalink: /privacy/
 redirect_from:
   - /terms/
@@ -21,11 +21,9 @@ share: false
 noindex: false
 ---
 
-_Last updated: 1 December 2026_
+_Last updated: {{ page.last_modified_at | default: page.date | date: "%-d %B %Y" }}_
 
-This Privacy Policy describes how **myzhar.tech** (“we”, “us”, “our”) collects, uses and protects information when you visit **https://myzhar.tech** (the “Website”).
-
-By using the Website, you agree to the collection and use of information in accordance with this policy.
+This Privacy Policy describes how **myzhar.tech** (“we”, “us”, “our”) collects, uses and protects information when you visit **[https://myzhar.tech](https://myzhar.tech)** (the “Website”), and which choices you have.
 
 ## Data controller
 
@@ -43,49 +41,48 @@ We collect information in the following ways:
 
 ### Information you provide directly
 
-When you interact with the Website, you may provide information such as:
-
-- Name and email address when you contact us via forms or email  
-- Any information you include in messages or comments  
+The Website has no forms, accounts or comments. If you contact us by email, we receive your email address, your name if you include it, and the content of your message.
 
 ### Information collected automatically
 
-When you visit the Website, certain data is collected automatically:
+When you visit the Website, certain data is collected automatically, depending on the services listed below and on your consent choices:
 
-- IP address and approximate location  
-- Browser type and version, device type and operating system  
-- Referring URLs and pages visited  
-- Date, time and duration of visits  
-- Other technical identifiers and diagnostic data  
+- IP address and approximate location
+- Browser type and version, device type and operating system
+- Referring URLs and pages visited
+- Date, time and duration of visits
+- Other technical identifiers and diagnostic data
 
-This information is mainly collected through cookies and similar tracking technologies.
+This information is collected through server logs, cookies and similar technologies.
 
 ## Cookies and tracking technologies
 
 We use cookies and similar technologies to operate and improve the Website, analyze traffic, and display advertising.
 
-- **Necessary cookies:** Required for the Website to function (security, basic functionality, storing your consent choices).  
-- **Analytics cookies:** Help us understand how visitors use the Website (Google Analytics, Microsoft Clarity).  
+- **Necessary cookies:** Required for the Website to function and to store your consent choices.
+- **Analytics cookies:** Help us understand how visitors use the Website (Google Analytics, Microsoft Clarity).
 - **Advertising cookies:** Used to show ads and measure ad performance (Google AdSense).
 
-The next section lists every third‑party service used on the Website. Visitors in the European Economic Area, the UK and Switzerland are asked for consent through Google's consent message; you can review and change your choices at any time with the “Privacy and cookie settings” link at the bottom of every page, and you can also control cookies through your browser settings.
+**Visitors in the European Economic Area (EEA), the UK and Switzerland** are asked for consent through Google's consent message, a consent management platform certified by Google that uses the IAB Transparency and Consent Framework. Analytics and advertising cookies are only set after you consent, and you can review or withdraw your choices at any time with the “Privacy and cookie settings” link at the bottom of every page.
+
+**Visitors in other regions** do not see the consent message: analytics and advertising services are enabled by default, and you can opt out with your browser settings or the opt-out tools listed in the sections below.
 
 ## Services used on this Website
 
 The table below lists all third‑party services that the Website may load, what they are used for, and what they store on your device.
 
-| Service (provider) | Purpose | Cookies / storage | Consent required |
+| Service (provider) | Purpose | Cookies / storage | Consent required (EEA, UK, Switzerland) |
 | --- | --- | --- | --- |
 | **GitHub Pages** (GitHub / Microsoft) | Hosting and delivery of the Website. Your IP address appears in the hosting provider’s server logs. | None | No – strictly necessary |
-| **Google consent management platform** (Google) | Shows the consent message to visitors in the EEA, the UK and Switzerland, and stores their privacy choices using the IAB Transparency and Consent Framework. | `FCCDCF`, `FCNEC` and similar consent cookies (up to 13 months) | No – strictly necessary |
+| **Google consent management platform** (Google) | Shows the consent message to visitors in the EEA, the UK and Switzerland, and stores their privacy choices. | `FCCDCF`, `FCNEC` and similar consent cookies (up to 13 months) | No – strictly necessary |
 | **jsDelivr CDN** (Volentio JSD Ltd) | Delivers the Font Awesome icon font used across the Website. | None | No – strictly necessary |
 | **GitHub asset CDN** (GitHub / Microsoft) | Delivers the emoji images used in articles. | None | No – strictly necessary |
 | **GoatCounter** (Arp242 / goatcounter.com) | Privacy‑friendly page view counter: total visits, pages, referrers, browser, screen size and country. No personal data is stored. | None | No – no cookies or device storage, no personal data |
 | **Google Analytics 4** (Google) | Aggregated traffic and usage statistics. | `_ga`, `_ga_*` (up to 2 years) | Yes – analytics |
-| **Microsoft Clarity** (Microsoft) | Usage analytics, heatmaps and session replay of interactions with pages. | `_clck`, `_clsk` | Yes – analytics |
-| **Google AdSense** (Google) | Displays advertising and measures ad performance. May also contact `doubleclick.net` and related Google ad domains. | `__gads`, `__gpi` and similar Google advertising cookies | Yes – advertising |
-| **YouTube** (Google) | Video playback for embedded videos, in privacy‑enhanced mode (`youtube-nocookie.com`). Videos are **not** loaded until you click “Load video” on an individual video. | Set by YouTube only once a video is loaded | Only loaded on request |
-| **Google Programmable Search** and **Internet Archive** | Used only on the “page not found” (404) page, to suggest alternative pages and archived versions. | Set by those providers on that page only | No – 404 page only |
+| **Microsoft Clarity** (Microsoft) | Usage analytics, heatmaps and session replay of interactions with pages. | `_clck` (up to 1 year), `_clsk` (1 day) | Yes – analytics |
+| **Google AdSense** (Google) | Displays advertising and measures ad performance. May also contact `doubleclick.net` and related Google ad domains. | `__gads`, `__gpi`, `__eoi` and similar Google advertising cookies (up to 13 months) | Yes – advertising |
+| **YouTube** (Google) | Video playback for embedded videos, in privacy‑enhanced mode (`youtube-nocookie.com`). Videos are **not** loaded until you click “Load video” on an individual video. | Set by YouTube only once a video is loaded | Only loaded when you click “Load video” |
+| **Google Programmable Search** and **Internet Archive** | Used only on the “page not found” (404) page, to suggest alternative pages and archived versions. | Set by those providers on that page only | Only on the 404 page |
 
 We do not use comment systems, newsletter services, social media widgets or A/B testing tools. Links to social networks are plain links: no request is sent to those platforms until you click one.
 
@@ -95,26 +92,27 @@ We use **GoatCounter** to count page views for all visitors, including those who
 
 GoatCounter does not set cookies, does not use local storage or any other device identifier, and does not track you across websites. For each page view it receives the page address, referrer, page title, screen width, browser and approximate country. To recognise repeated views, your IP address and user agent are kept only in the server's memory for up to 8 hours, mapped to a random identifier; they are never written to the database or disk. Data is hosted in the EU (Finland and Germany).
 
-For more details, see the GoatCounter privacy policy: https://www.goatcounter.com/help/privacy
+For more details, see the [GoatCounter privacy policy](https://www.goatcounter.com/help/privacy).
 
 ## Google Analytics
 
-We use **Google Analytics** to collect and analyze usage data to improve the Website.
+We use **Google Analytics 4** to collect and analyze usage data to improve the Website.
 
 Google Analytics may collect:
 
-- Pages visited and actions taken  
-- Your IP address (which may be anonymized depending on configuration)  
-- Device and browser information  
+- Pages visited and actions taken
+- Device and browser information
+- Approximate location, derived from your IP address; Google Analytics 4 does not log or store IP addresses
 
-Google processes this information on our behalf. For more details on how Google uses data, see:  
-https://policies.google.com/technologies/partner-sites
+In the EEA, the UK and Switzerland, Google Analytics only sets cookies after you consent. Without consent it only receives cookieless signals without identifiers (Google Consent Mode).
+
+Google processes this information on our behalf. For more details, see [how Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites).
 
 You can opt out of Google Analytics by:
 
-- Using the Google Analytics opt-out browser add-on:  
-  https://tools.google.com/dlpage/gaoptout  
-- Adjusting your browser’s privacy and cookie settings.
+- Withdrawing consent with the “Privacy and cookie settings” link at the bottom of every page (EEA, UK and Switzerland)
+- Using the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout)
+- Adjusting your browser’s privacy and cookie settings
 
 ## Microsoft Clarity
 
@@ -122,47 +120,46 @@ We use **Microsoft Clarity** to understand how the Website is used, through aggr
 
 Clarity may record:
 
-- Pages visited, clicks, scrolling and mouse movement  
-- Device, browser and screen information  
-- Your IP address (used by Microsoft for approximate location and fraud prevention)  
+- Pages visited, clicks, scrolling and mouse movement
+- Device, browser and screen information
+- Your IP address (used by Microsoft for approximate location and fraud prevention)
 
-Clarity is configured to mask text input, and we do not use it to identify individual visitors. Microsoft may use the data it collects in accordance with its own privacy statement:  
-https://privacy.microsoft.com/privacystatement
+Clarity masks the text you type, and we do not use it to identify individual visitors. In the EEA, the UK and Switzerland, Clarity is only loaded after you consent. Microsoft may use the data it collects in accordance with its own [privacy statement](https://privacy.microsoft.com/privacystatement).
 
-You can opt out through the “Privacy and cookie settings” link at the bottom of every page or by adjusting your browser’s privacy settings.
+You can opt out through the “Privacy and cookie settings” link at the bottom of every page (EEA, UK and Switzerland) or by adjusting your browser’s privacy settings.
 
 ## Google AdSense and advertising
 
 We use **Google AdSense** to display ads on the Website.
 
-- Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and/or other websites.  
-- Google’s use of advertising cookies enables it and its partners to serve ads based on your visits to this site and/or other sites on the Internet.  
+- Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and/or other websites.
+- Google’s use of advertising cookies enables it and its partners to serve ads based on your visits to this site and/or other sites on the Internet.
+- In the EEA, the UK and Switzerland, personalized ads are only shown if you consent; otherwise Google may show non-personalized or limited ads. The full list of advertising partners is available in the consent message.
 
 You may opt out of personalized advertising by visiting:
 
-- Google Ads Settings: https://adssettings.google.com  
-- For more information about how Google uses data in ads:  
-  https://policies.google.com/technologies/ads  
+- [Google My Ad Center](https://myadcenter.google.com/)
+- [www.aboutads.info](https://www.aboutads.info/choices/) (opt-out from other vendors that use cookies for personalized advertising)
 
-You may also manage third‑party advertising cookies through your browser and through the “Privacy and cookie settings” link at the bottom of every page.
+For more information about how Google uses data in ads, see [Google’s advertising technologies](https://policies.google.com/technologies/ads).
 
 ## Legal bases for processing (GDPR)
 
-If you are in the European Economic Area (EEA) or other regions with similar laws, we process your personal data on the following legal bases:
+If you are in the EEA, the UK, Switzerland or other regions with similar laws, we process your personal data on the following legal bases:
 
-- **Consent:** For analytics, advertising and other non‑essential cookies or tracking technologies.  
-- **Legitimate interests:** To maintain and improve the Website, prevent abuse, and secure our services.  
+- **Consent:** For analytics, advertising and other non‑essential cookies or tracking technologies (Google Analytics, Microsoft Clarity, Google AdSense).
+- **Legitimate interests:** To deliver, secure and maintain the Website (hosting and server logs), to count page views without cookies (GoatCounter), and to answer the emails you send us. Some advertising partners may also rely on legitimate interest for specific purposes; you can object to this in the consent message.
 - **Legal obligations:** To comply with applicable laws and regulations, requests from authorities, or to enforce our rights.
 
 ## How we use your information
 
 We use the information we collect to:
 
-- Operate, maintain and secure the Website  
-- Analyze traffic and usage to improve content and performance  
-- Diagnose technical issues  
-- Display and measure advertising  
-- Respond to your messages and support requests  
+- Operate, maintain and secure the Website
+- Analyze traffic and usage to improve content and performance
+- Diagnose technical issues
+- Display and measure advertising
+- Respond to your messages
 - Comply with legal obligations
 
 We do not sell your personal data.
@@ -171,33 +168,36 @@ We do not sell your personal data.
 
 We retain personal data only for as long as necessary to fulfill the purposes described in this policy, unless a longer retention period is required or permitted by law.
 
-Analytics and log data may be kept for a limited period defined in our tools’ settings and then aggregated or deleted.
+- **Analytics data** is kept for the period set in each tool and then deleted or aggregated.
+- **Cookies** expire after the periods listed in the table above, or earlier if you delete them or withdraw consent.
+- **Emails** are kept for as long as needed to handle your request and any follow-up.
 
 ## Sharing of information
 
 We may share information with:
 
-- **Service providers:** For hosting, consent management, analytics, content delivery and advertising, as listed in the “Services used on this Website” section above.  
+- **Service providers:** For hosting, consent management, analytics, content delivery and advertising, as listed in the “Services used on this Website” section above.
 - **Authorities:** When required by law, court order or to protect our rights or the rights of others.
 
 We do not share your personal data with third parties for their own direct marketing purposes.
 
 ## International data transfers
 
-Our service providers (including Google) may process data on servers located outside your country, including in countries that may not provide the same level of data protection as your jurisdiction.
+Some of our service providers (including Google and Microsoft) may process data on servers located outside the EEA, including in the United States.
 
-Where required by law, we take appropriate measures to ensure that such transfers comply with applicable data protection rules (for example, using standard contractual clauses).
+Where required by law, these transfers rely on appropriate safeguards, such as the EU-U.S. Data Privacy Framework, for providers certified under it, or the European Commission’s standard contractual clauses.
 
 ## Your rights (EEA and similar jurisdictions)
 
-Depending on your location and applicable law, you may have the right to:
+Depending on your location and applicable law, you have the right to:
 
-- Access the personal data we hold about you  
-- Request correction of inaccurate or incomplete data  
-- Request deletion of your data (“right to be forgotten”)  
-- Restrict or object to certain processing  
-- Withdraw consent at any time (without affecting processing already carried out)  
-- Lodge a complaint with your local data protection authority
+- Access the personal data we hold about you
+- Request correction of inaccurate or incomplete data
+- Request deletion of your data (“right to be forgotten”)
+- Restrict or object to certain processing, including processing based on legitimate interests
+- Receive your data in a portable format (data portability)
+- Withdraw consent at any time (without affecting processing already carried out)
+- Lodge a complaint with a data protection authority, for example the Italian [Garante per la protezione dei dati personali](https://www.garanteprivacy.it/) or the authority of your country
 
 To exercise your rights, contact us using the contact information above.
 
@@ -205,22 +205,28 @@ To exercise your rights, contact us using the contact information above.
 
 You can manage cookies and tracking in several ways:
 
-- Via Google's consent message, which lets you accept or refuse each purpose and each advertising partner individually. Visitors in the EEA, the UK and Switzerland see it on their first visit, and anyone can reopen it at any time to review or withdraw consent: <a href="#" data-privacy-settings>change your privacy and cookie settings</a>.  
-- Via your browser settings (block, delete or restrict cookies).  
-- For Google Analytics, Microsoft Clarity and Google Ads, using the tools listed in the sections above.
+- Via Google's consent message, which lets you accept or refuse each purpose and each advertising partner individually. Visitors in the EEA, the UK and Switzerland see it on their first visit and can reopen it at any time to review or withdraw consent: <a href="#" data-privacy-settings>change your privacy and cookie settings</a>.
+- Via your browser settings (block, delete or restrict cookies).
+- For Google Analytics, Microsoft Clarity and Google advertising, using the tools listed in the sections above.
 
 Please note that disabling certain cookies may affect the functionality and user experience of the Website.
 
+## Children
+
+The Website is not directed at children under 16, and we do not knowingly collect personal data from them. If you believe a child has sent us personal data, contact us and we will delete it.
+
 ## Security
 
-We take reasonable technical and organizational measures to protect personal data against unauthorized access, modification, disclosure or destruction. However, no method of transmission or storage is completely secure, and we cannot guarantee absolute security.
+We take reasonable technical and organizational measures to protect personal data against unauthorized access, modification, disclosure or destruction. The Website is served only over HTTPS. However, no method of transmission or storage is completely secure, and we cannot guarantee absolute security.
 
 ## Third‑party links
 
-The Website may contain links to third‑party websites, tools or services that are not operated by us. We have no control over and assume no responsibility for the content or privacy practices of those third parties. We recommend that you review their privacy policies separately.
+The Website contains links to third‑party websites, tools and services that are not operated by us. We have no control over and assume no responsibility for the content or privacy practices of those third parties. We recommend that you review their privacy policies separately.
 
 ## Changes to this Privacy Policy
 
-We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated “Last updated” date.
+We may update this Privacy Policy when we add or remove a service, change how consent is collected, or when the law requires it. The date at the top of this page shows when it was last updated, and every change is recorded in the [public history of this page](https://github.com/Myzhar/myzhar.github.io/commits/gh-pages/_pages/privacy.md).
+
+If a change affects the choices you made in the consent message, for example a new service that needs your consent, we will ask for your consent again.
 
 We encourage you to review this page periodically to stay informed about our privacy practices.
