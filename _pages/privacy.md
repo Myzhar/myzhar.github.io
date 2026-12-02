@@ -1,5 +1,6 @@
 ---
 title: "Terms and Privacy Policy"
+last_modified_at: 2026-12-02 20:27:45 +01:00
 description: "Terms and privacy policy of myzhar.tech: which cookies and services are used, Google Analytics, AdSense, GoatCounter and Clarity, and how to manage consent."
 permalink: /privacy/
 redirect_from:
