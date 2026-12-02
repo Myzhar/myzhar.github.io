@@ -3,6 +3,7 @@ title: "MyzharBot v1: My First Tracked Robot, Built in 2012"
 description: "MyzharBot v1, the first version of my tracked robot: how the project started, the hardware it used and the lessons that shaped the next versions."
 excerpt: "The first version of MyzharBot"
 author: "Walter Lucetti"
+date: 2012-01-01 12:00:00 +01:00
 index: 100
 header:
   overlay_color: "#000"
