@@ -37,3 +37,11 @@ layout: archive
 {{ content_parts[1] }}
 </div>
 {% endif %}
+
+<style>
+  /* Hub pages: keep the card grid inside the page (the theme's negative right margin made it overflow),
+     and show every card image in the same 2:1 frame, centred, instead of a 120 px strip cut from the top. */
+  .archive > .grid__wrapper { margin-right: 0; }
+  .archive > .grid__wrapper .archive__item-teaser { aspect-ratio: 2 / 1; height: auto; max-height: none; overflow: hidden; }
+  .archive > .grid__wrapper .archive__item-teaser img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+</style>
