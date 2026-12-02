@@ -1,5 +1,5 @@
 ---
-title: "MyzharBot-v1"
+title: "MyzharBot v1: My First Tracked Robot, Built in 2012"
 description: "MyzharBot v1, the first version of my tracked robot: how the project started, the hardware it used and the lessons that shaped the next versions."
 excerpt: "The first version of MyzharBot"
 author: "Walter Lucetti"
