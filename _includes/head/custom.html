@@ -1,19 +1,31 @@
 <!-- start custom head snippets -->
 
 <!-- Google Consent Mode v2 defaults + Google tag + Google Tag Manager bootstrap -->
-<!-- Must run BEFORE gtag.js, gtm.js, AdSense and Klaro, so that no hit is sent without a consent state -->
+<!-- Must run BEFORE gtag.js, gtm.js and AdSense, so that no hit is sent without a consent state. -->
+<!-- Consent is collected by Google's certified consent message (AdSense > Privacy & messaging, -->
+<!-- "European regulations"), which updates these signals through its Consent Mode integration. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
 
-  // 1. Consent defaults: everything denied until the visitor chooses in Klaro.
-  //    No wait_for_update: Klaro pushes its own late "consent default", which
-  //    makes gtag drop the page_view held back while waiting.
+  // 1. Consent defaults.
+  //    EEA, UK and Switzerland: everything denied until the visitor answers Google's consent message.
+  //    wait_for_update gives the message time to restore a previous choice before tags fire.
   gtag('consent', 'default', {
     'ad_storage': 'denied',
     'analytics_storage': 'denied',
     'ad_user_data': 'denied',
-    'ad_personalization': 'denied'
+    'ad_personalization': 'denied',
+    'wait_for_update': 500,
+    'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT',
+               'LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+  });
+  //    Rest of the world: granted (no consent message is shown there).
+  gtag('consent', 'default', {
+    'ad_storage': 'granted',
+    'analytics_storage': 'granted',
+    'ad_user_data': 'granted',
+    'ad_personalization': 'granted'
   });
   gtag('set', 'ads_data_redaction', true);
   gtag('set', 'url_passthrough', true);
@@ -24,6 +36,47 @@
 
   // 3. Google Tag Manager start event
   dataLayer.push({'gtm.start': new Date().getTime(), 'event': 'gtm.js'});
+
+  // 4. Consent helper for the scripts that Google tags don't cover (Microsoft Clarity).
+  //    Reads the IAB TCF signal written by Google's consent message:
+  //    - gdprApplies false (visitor outside EEA, UK, Switzerland): everything allowed;
+  //    - otherwise analytics needs purposes 1 (store/access information on a device)
+  //      and 8 (measure content performance).
+  //    Without the TCF API (message blocked, e.g. by an ad blocker) nothing is allowed.
+  window.myzharConsent = (function () {
+    var listeners = [], state = { analytics: false };
+
+    function notify() { listeners.forEach(function (cb) { cb(state); }); }
+
+    function read(tcData) {
+      var p = (tcData && tcData.purpose && tcData.purpose.consents) || {};
+      state = { analytics: tcData.gdprApplies === false || (p[1] === true && p[8] === true) };
+      notify();
+    }
+
+    function hook() {
+      if (typeof window.__tcfapi !== "function") return false;
+      window.__tcfapi("addEventListener", 2, function (tcData, ok) {
+        if (ok && (tcData.eventStatus === "tcloaded" || tcData.eventStatus === "useractioncomplete")) read(tcData);
+      });
+      return true;
+    }
+
+    // The TCF API is defined by the AdSense script once it has loaded
+    var tries = 0, timer = setInterval(function () {
+      if (hook() || ++tries > 40) clearInterval(timer);
+    }, 250);
+
+    return {
+      onChange: function (cb) { listeners.push(cb); cb(state); },
+      // Reopens Google's consent message so visitors can review or withdraw their choices
+      showSettings: function () {
+        window.googlefc = window.googlefc || {};
+        window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+        window.googlefc.callbackQueue.push(function () { window.googlefc.showRevocationMessage(); });
+      }
+    };
+  })();
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYMBS7K65Z"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WPN5V2NZ"></script>
@@ -33,44 +86,6 @@
 {% if site.goatcounter_code and site.goatcounter_code != "" %}
 <script data-goatcounter="https://{{ site.goatcounter_code }}.goatcounter.com/count" async src="{{ '/assets/js/stats.js' | relative_url }}"></script>
 {% endif %}
-
-<!-- Cookie KiProtect / Klaro -->
-<script defer src="https://api.kiprotect.com/v1/privacy-managers/b5fd1fcfcf3323c6537a72e06707373d/klaro.js"></script>
-
-<!-- Sync Klaro choices with Google Consent Mode, on every page load and on every change -->
-<script>
-  (function () {
-    var GA_SERVICE  = "google-analytics";          // Klaro service name for GA4
-    var ADS_SERVICE = "google-marketing-platform"; // Klaro service name for ads / AdSense
-    var hooked = false;
-
-    function state(manager, service) {
-      return (manager && manager.confirmed && manager.consents[service]) ? 'granted' : 'denied';
-    }
-
-    function apply(manager) {
-      var ads = state(manager, ADS_SERVICE);
-      gtag('consent', 'update', {
-        'analytics_storage': state(manager, GA_SERVICE),
-        'ad_storage': ads,
-        'ad_user_data': ads,
-        'ad_personalization': ads
-      });
-    }
-
-    function hook() {
-      if (hooked || !window.klaro || typeof window.klaro.getManager !== "function") return;
-      hooked = true;
-      var manager = window.klaro.getManager();
-      apply(manager);
-      manager.watch({ update: function () { apply(manager); } });
-    }
-
-    hook();
-    document.addEventListener("DOMContentLoaded", hook);
-    window.addEventListener("load", hook);
-  })();
-</script>
 
 <!-- insert favicons. use https://realfavicongenerator.net/ -->
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png">
@@ -91,7 +106,7 @@
 <!-- LCP preload: hero background image used on splash/home pages -->
 {% if page.header.overlay_image %}<link rel="preload" as="image" href="{{ page.header.overlay_image | relative_url }}" fetchpriority="high">{% endif %}
 
-<!-- Adsense (reads the Consent Mode state set above) -->
+<!-- AdSense: serves the ads and Google's consent message (Privacy & messaging) -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4858725679126097" crossorigin="anonymous"></script>
 
 <!-- Adsense Meta -->
@@ -141,12 +156,11 @@
 {% endif %}{% endif %}
 
 <!-- Microsoft Clarity tracking code for https://myzhar.tech/ -->
-<!-- Loaded only once the analytics group is accepted in the consent manager, see /privacy/ -->
+<!-- Loaded only when analytics consent is given (or not required), see window.myzharConsent above and /privacy/ -->
 <script>
     (function () {
         var CLARITY_ID = "x1tuf2d0al";
-        var SERVICE = "microsoft clarity"; // service name as declared in the consent manager
-        var loaded = false, hooked = false;
+        var loaded = false;
 
         function loadClarity() {
             if (loaded) return;
@@ -158,7 +172,7 @@
             })(window, document, "clarity", "script", CLARITY_ID);
         }
 
-        // Clarity keeps its own first-party cookies, which the consent manager does not
+        // Clarity keeps its own first-party cookies, which the consent message does not
         // know about, so they have to be dropped by hand when consent is withdrawn.
         function clearClarityCookies() {
             document.cookie.split(";").forEach(function (entry) {
@@ -170,28 +184,10 @@
             });
         }
 
-        function accepted(manager) {
-            return Boolean(manager && manager.confirmed && manager.consents[SERVICE]);
-        }
-
-        function apply(manager) {
-            if (accepted(manager)) loadClarity();
+        window.myzharConsent.onChange(function (state) {
+            if (state.analytics) loadClarity();
             else clearClarityCookies();
-        }
-
-        function hook() {
-            if (hooked || !window.klaro || typeof window.klaro.getManager !== "function") return;
-            hooked = true;
-            var manager = window.klaro.getManager();
-            apply(manager);
-            manager.watch({ update: function () { apply(manager); } });
-        }
-
-        // The consent manager is deferred, so it is only guaranteed to be there once
-        // the document has been parsed.
-        hook();
-        document.addEventListener("DOMContentLoaded", hook);
-        window.addEventListener("load", hook);
+        });
     })();
 </script>
 
