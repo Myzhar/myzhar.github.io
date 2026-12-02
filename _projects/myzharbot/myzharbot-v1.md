@@ -4,6 +4,8 @@ description: "MyzharBot v1, the first version of my tracked robot: how the proje
 excerpt: "The first version of MyzharBot"
 author: "Walter Lucetti"
 date: 2012-01-01 12:00:00 +01:00
+sitemap: false
+noindex: true
 index: 100
 header:
   overlay_color: "#000"
