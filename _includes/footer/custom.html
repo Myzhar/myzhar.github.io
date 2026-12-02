@@ -1,5 +1,6 @@
 <!-- start custom footer snippets -->
 {% unless page.url == "/" %}
+  {% include related_pages %}
   {% include latest_articles id="latest_articles" %}
 {% endunless %}
 <!-- end custom footer snippets -->

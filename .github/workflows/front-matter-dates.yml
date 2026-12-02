@@ -1,9 +1,12 @@
 name: Update front matter dates
 
 # Runs on every push to the published branch, including merges of pull requests.
-# Sets `last_modified_at` on the content pages changed by the push, and `date`
-# (publication date and time) on new pages that don't have one yet.
+# 1. Sets `last_modified_at` on the content pages changed by the push, and `date`
+#    (publication date and time) on new pages that don't have one yet.
+#    Skipped when the commit message contains "[skip dates]".
+# 2. Regenerates _data/related.yml (the "Related" block), always.
 on:
+  workflow_dispatch:
   push:
     branches:
       - gh-pages
@@ -14,6 +17,7 @@ on:
       - "_events/**"
       - "_pages/**"
       - "index.md"
+      - ".github/scripts/update_related_pages.py"
 
 permissions:
   contents: write   # commit the updated front matter
@@ -28,7 +32,9 @@ jobs:
     runs-on: ubuntu-latest
     # Commits pushed with GITHUB_TOKEN never start new workflow runs, so the
     # bot commit below can't loop. The check is a second safety net.
-    if: ${{ !contains(github.event.head_commit.message, '[skip dates]') }}
+    if: ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, '[skip dates]') }}
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,9 +59,36 @@ jobs:
           git push origin HEAD:gh-pages
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
+  related-pages:
+    needs: update-dates
+    # Runs also when update-dates is skipped ("[skip dates]" or manual run)
+    if: ${{ always() && needs.update-dates.result != 'failure' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages   # includes the date commit pushed by the previous job
+
+      - name: Regenerate related pages
+        run: python3 .github/scripts/update_related_pages.py
+
+      - name: Commit and push the changes
+        id: commit
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update related pages [skip dates]"
+          git pull --rebase origin gh-pages
+          git push origin HEAD:gh-pages
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
       # Pushes made with GITHUB_TOKEN don't trigger the Pages build on their own
       - name: Rebuild GitHub Pages
-        if: steps.commit.outputs.changed == 'true'
+        if: steps.commit.outputs.changed == 'true' || needs.update-dates.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

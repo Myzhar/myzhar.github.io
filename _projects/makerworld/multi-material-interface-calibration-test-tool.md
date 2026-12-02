@@ -5,6 +5,7 @@ title: "Multi‑Material Interface Calibration & Test Tool"
 description: "Dial in multi-material support interfaces in Bambu Studio, including PETG as a cheap support interface for PLA prints, with tested settings and flush volumes."
 excerpt: "Dial in multi-material support interfaces, including PETG as a cheap support interface for PLA prints."
 author: "Walter Lucetti"
+date: 2024-05-15 12:26:46 +02:00
 index: 3240
 header:
   overlay_color: "#000"

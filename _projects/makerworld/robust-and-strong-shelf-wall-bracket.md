@@ -5,6 +5,7 @@ title: "Robust and Strong Shelf Wall Bracket"
 description: "A parametric, load-bearing shelf bracket designed in OnShape, to print in PETG or ABS: design choices, recommended print settings and orientation."
 excerpt: "A parametric, load-bearing shelf bracket designed in OnShape, to print in PETG or ABS."
 author: "Walter Lucetti"
+date: 2024-02-02 13:59:26 +01:00
 index: 3410
 header:
   overlay_color: "#000"
