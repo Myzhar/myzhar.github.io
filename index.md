@@ -22,35 +22,15 @@ header:
 intro:
   - excerpt: "**Welcome to my personal lab space!**<br/>I'm Walter 'Myzhar' Lucetti, a Computer Engineer who loves robotics.<br/>This is where my robots come alive. It's a place fueled by code, sensors, and my endless curiosity about machines that can see and think for themselves. Here, you'll find my hands-on tutorials, in-depth guides, and honest stories from my projects. I dive into everything from **ROS 2** and stereo vision to **NVIDIA® Jetson**, **CUDA**, **3D printing**, and **AI**... always keeping things grounded in real hardware and the actual problems I'm trying to solve."
 
-featured_tutorials:
-  - image_path: /assets/images/ros2/understanding-ros2-qos.jpg
-    alt: "ROS 2 QoS tutorial"
-    title: '<a href="/tutorials/ros2/understanding-ros2-qos/" rel="permalink">ROS 2 QoS</a>'
-    excerpt: "Why your nodes aren't talking: every Quality of Service policy, compatibility rules and how to tune them."
-    url: "/tutorials/ros2/understanding-ros2-qos/"
-    btn_label: "Read"
-    btn_class: "btn--info"
-  - image_path: /assets/images/ros2/ros2-lifecycle-nodes.jpg
-    alt: "ROS 2 lifecycle nodes tutorial"
-    title: '<a href="/tutorials/ros2/ros2-lifecycle-nodes/" rel="permalink">ROS 2 Lifecycle Nodes</a>'
-    excerpt: "The managed node state machine from first principles, and how Nav2 and real drivers use it."
-    url: "/tutorials/ros2/ros2-lifecycle-nodes/"
-    btn_label: "Read"
-    btn_class: "btn--info"
-  - image_path: /assets/images/tutorials/opencv5_cuda_install/opencv5-cuda-install-banner.svg
-    alt: "OpenCV 5 with CUDA tutorial"
-    title: '<a href="/tutorials/opencv/installing-opencv5-cuda-ubuntu/" rel="permalink">OpenCV 5 with CUDA</a>'
-    excerpt: "Build OpenCV 5 from source on Ubuntu 24.04 with CUDA and the DNN backend, and verify it really works."
-    url: "/tutorials/opencv/installing-opencv5-cuda-ubuntu/"
-    btn_label: "Read"
-    btn_class: "btn--info"
-  - image_path: /assets/images/tutorials/yolo_opencv_cuda/yolo-opencv-cuda-banner.svg
-    alt: "YOLO with OpenCV DNN and CUDA tutorial"
-    title: '<a href="/tutorials/opencv/yolo-object-detection-cuda/" rel="permalink">YOLO with OpenCV and CUDA</a>'
-    excerpt: "Real-time object detection with a COCO-trained YOLO model, OpenCV DNN and an NVIDIA GPU, in Python and C++."
-    url: "/tutorials/opencv/yolo-object-detection-cuda/"
-    btn_label: "Read"
-    btn_class: "btn--info"
+# "Featured Tutorials" shows the most visited tutorials of the last 30 days (_data/top_tutorials.yml,
+# updated daily by .github/workflows/top-tutorials.yml). This list is used to complete it when
+# fewer tutorials have visits, and as a fallback when the data file is missing.
+featured_tutorials_fallback:
+  - "/tutorials/ros2/understanding-ros2-qos/"
+  - "/tutorials/ros2/ros2-lifecycle-nodes/"
+  - "/tutorials/opencv/installing-opencv5-cuda-ubuntu/"
+  - "/tutorials/opencv/yolo-object-detection-cuda/"
+  - "/tutorials/ros2/understanding-ros2-middleware/"
 
 feature_row:
   - image_path: /assets/images/robots_default.jpg
@@ -82,7 +62,7 @@ feature_row:
 <h2 class="feature__title">Featured Tutorials</h2>
 
 <div class="featured-tutorials">
-{% include feature_row id="featured_tutorials" %}
+{% include featured_tutorials %}
 </div>
 
 <style>
@@ -99,7 +79,8 @@ feature_row:
   .featured-tutorials .archive__item-title a:hover { text-decoration: underline; }
   .featured-tutorials .archive__item-teaser img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
   @media (min-width: 48em) { .featured-tutorials .feature__item { width: calc(50% - 0.75em); } }
-  @media (min-width: 80em) { .featured-tutorials .feature__item { width: calc(25% - 1.125em); } }
+  @media (min-width: 64em) { .featured-tutorials .feature__item { width: calc((100% - 3em) / 3); } }
+  @media (min-width: 80em) { .featured-tutorials .feature__item { width: calc((100% - 6em) / 5); } }
 </style>
 
 {% include latest_posts %}

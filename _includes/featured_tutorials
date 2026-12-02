@@ -1,0 +1,36 @@
+{% comment %}
+  "Featured Tutorials" cards on the home page: the most visited tutorials of the last 30 days,
+  from _data/top_tutorials.yml (updated daily by the "Update top tutorials" workflow).
+  Falls back to `featured_tutorials_fallback` in the page front matter when the data file is missing.
+  Card title: `short_title` from the tutorial front matter, or its `title`.
+{% endcomment %}
+{% assign ft_urls = site.data.top_tutorials | default: page.featured_tutorials_fallback %}
+{% assign ft_limit = include.limit | default: 5 %}
+{% assign ft_count = 0 %}
+<div class="feature__wrapper">
+  {% for ft_url in ft_urls %}
+    {% if ft_count >= ft_limit %}{% break %}{% endif %}
+    {% assign f = site.tutorials | where: "url", ft_url | first %}
+    {% if f == nil %}{% continue %}{% endif %}
+    {% assign ft_count = ft_count | plus: 1 %}
+    {% assign ft_title = f.short_title | default: f.title %}
+    <div class="feature__item">
+      <div class="archive__item">
+        {% if f.header.teaser %}
+          <div class="archive__item-teaser">
+            <a href="{{ f.url | relative_url }}" tabindex="-1" aria-hidden="true" style="display: block; height: 100%;">
+              <img src="{{ f.header.teaser | relative_url }}" alt="{{ ft_title | strip_html | escape }}" loading="lazy">
+            </a>
+          </div>
+        {% endif %}
+        <div class="archive__item-body">
+          <h2 class="archive__item-title"><a href="{{ f.url | relative_url }}" rel="permalink">{{ ft_title }}</a></h2>
+          {% if f.excerpt %}
+            <div class="archive__item-excerpt">{{ f.excerpt | markdownify | strip_html | truncate: 160 }}</div>
+          {% endif %}
+          <p><a href="{{ f.url | relative_url }}" class="btn btn--info">Read</a></p>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
