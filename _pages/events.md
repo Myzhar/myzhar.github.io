@@ -13,6 +13,8 @@ sort_order: reverse
 
 Conferences and community events where I present, exhibit or simply meet the robotics community, mostly around ROS 2, stereo vision and AI.
 
+<!-- after-entries -->
+
 - **[ROSCon Global 2026](/events/2026/roscon2026/)**, Toronto: my main-stage lightning talk on making ROS 2 middleware handle stereo camera point clouds, with the slides.
 - **[ROSCon Italia 2026](/events/2026/roscon-italia-2026/)**, Bologna: the first Italian ROSCon, sold out with more than 150 participants.
 - **[ROSCon 2025](/events/2025/roscon2025/)**, Singapore: my first ROSCon, with StereoLabs as sponsor and exhibitor.
