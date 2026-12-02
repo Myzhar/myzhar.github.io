@@ -1,0 +1,56 @@
+name: Update top tutorials
+
+# Ranks the tutorials by visitors in the last 30 days (GoatCounter) and updates
+# _data/top_tutorials.yml, used by "Featured Tutorials" on the home page.
+# Needs the repository secret GOATCOUNTER_TOKEN (GoatCounter API key that can read statistics).
+on:
+  schedule:
+    - cron: "17 3 * * *"   # every day, 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commit the updated ranking
+  pages: write      # request a new Pages build for that commit
+
+concurrency:
+  group: top-tutorials
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+
+      - name: Rank tutorials by visitors
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: python3 .github/scripts/update_top_tutorials.py
+
+      - name: Commit and push the changes
+        id: commit
+        run: |
+          if git diff --quiet && git ls-files --error-unmatch _data/top_tutorials.yml >/dev/null 2>&1; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/top_tutorials.yml
+          git commit -m "Update top tutorials [skip dates]"
+          git pull --rebase origin gh-pages
+          git push origin HEAD:gh-pages
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN don't trigger the Pages build on their own
+      - name: Rebuild GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -sS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds"

@@ -1,5 +1,6 @@
 ---
 title: "Understanding ROS 2 Node Names and Namespaces"
+short_title: "ROS 2 Names and Namespaces"
 excerpt: "Learn how ROS 2 node names and namespaces work, how to rename and remap nodes at launch time, and best practices for organizing multi-robot systems cleanly."
 author: "Walter Lucetti"
 index: 1080

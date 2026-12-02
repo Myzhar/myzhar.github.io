@@ -1,5 +1,6 @@
 ---
 title: "Detecting Everyday Objects with YOLO, OpenCV DNN and CUDA"
+short_title: "YOLO with OpenCV and CUDA"
 description: "Run a COCO-trained YOLO model in real time with OpenCV DNN and CUDA: complete Python and C++ code, letterbox and output decoding, and OpenCV 5 pitfalls."
 excerpt: "Run a COCO-trained YOLO model in real time with nothing but OpenCV and an NVIDIA GPU. Complete Python and C++ code, the letterbox and output-tensor maths explained, CUDA build instructions, and the OpenCV 5 engine trap that sends your inference back to the CPU behind two warning lines."
 author: "Walter Lucetti"
