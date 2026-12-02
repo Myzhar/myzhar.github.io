@@ -463,7 +463,7 @@ Check, in this order:
 6. In the module list further up, `python3` and `highgui` both appear under **`To be built`** and not under `Unavailable`.
 7. **`GUI: GTK+: YES`** with a version. If this says `NO`, `highgui` still builds, but `imshow()` and `waitKey()` become no-ops or throw at run time instead of failing here; see [Part 8](#part-8-troubleshooting).
 
-> :bulb: **Tip**: add `-D ENABLE_CONFIG_VERIFICATION=ON` to turn every silent downgrade into a configure error. Every `WITH_*` option carries a `VERIFY HAVE_*` clause, so asking for `WITH_CUDNN=ON` on a machine without cuDNN then fails immediately instead of quietly producing a build without it. Be aware of `WITH_NVCUVID` and `WITH_NVCUVENC`: they default to `ON` whenever CUDA is enabled, and they need the [NVIDIA Video Codec SDK](https://developer.nvidia.com/nvidia-video-codec-sdk){:target="_blank"} headers, which the CUDA Toolkit does not ship. You will see this in the configure output even without verification:
+> :bulb: **Tip**: add `-D ENABLE_CONFIG_VERIFICATION=ON` to turn every silent downgrade into a configure error. Every `WITH_*` option carries a `VERIFY HAVE_*` clause, so asking for `WITH_CUDNN=ON` on a machine without cuDNN then fails immediately instead of quietly producing a build without it. Be aware of `WITH_NVCUVID` and `WITH_NVCUVENC`: they default to `ON` whenever CUDA is enabled, and they need the [NVIDIA Video Codec SDK](https://developer.nvidia.com/video-codec-sdk){:target="_blank"} headers, which the CUDA Toolkit does not ship. You will see this in the configure output even without verification:
 
 ```text
 -- NVCUVID: Header not found, WITH_NVCUVID requires Nvidia decoding library header

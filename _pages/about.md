@@ -56,7 +56,7 @@ These technologies come together in projects that mix research ideas with practi
 
 ## My Philosophy
 
-Behind every project on this site is a simple idea: **robots should help people, and knowledge should be shared**. I enjoy mentoring, writing documentation, and helping others debug, learn, and build, both through my blog and through my presence in robotics communities such as [Pizza Robotics](http://pizzarobotics.org) and various online forums.
+Behind every project on this site is a simple idea: **robots should help people, and knowledge should be shared**. I enjoy mentoring, writing documentation, and helping others debug, learn, and build, both through my blog and through my presence in robotics communities such as [Pizza Robotics](https://pizzarobotics.org) and various online forums.
 
 By publishing my work openly, I aim to:
 

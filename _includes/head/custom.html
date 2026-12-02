@@ -115,7 +115,7 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "{% if page.collection == 'tutorials' %}TechArticle{% elsif page.collection == 'posts' %}BlogPosting{% else %}Article{% endif %}",
+  "@type": "{% if page.collection == 'posts' %}BlogPosting{% else %}Article{% endif %}",
   "headline": {{ page.title | strip_html | jsonify }},
   "description": {{ ld_desc | jsonify }},
   "image": {{ ld_image | jsonify }},

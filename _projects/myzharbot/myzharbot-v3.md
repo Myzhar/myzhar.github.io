@@ -385,7 +385,7 @@ The source code is still available on [GitHub](https://github.com/Myzhar/ros_rob
 
 ## Hardware Upgrades
 
-The hardware received significant upgrades. I redesigned the laser-cut plastic chassis to accommodate the Jetson™ TK1 board and replaced the dual-webcam setup with an Asus Xtion Pro Live RGB-D camera. This addition provided depth information for obstacle detection and mapping at zero cost, thanks to the open-source [OpenNI](https://structure.io/openni) drivers.
+The hardware received significant upgrades. I redesigned the laser-cut plastic chassis to accommodate the Jetson™ TK1 board and replaced the dual-webcam setup with an Asus Xtion Pro Live RGB-D camera. This addition provided depth information for obstacle detection and mapping at zero cost, thanks to the open-source [OpenNI](https://structure.io/openni/) drivers.
 
 {% include video id="Ks3mqgFWzCo" provider="youtube" %}
 

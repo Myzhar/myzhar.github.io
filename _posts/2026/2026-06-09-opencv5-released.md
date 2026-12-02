@@ -1,5 +1,6 @@
 ---
 title: "OpenCV 5 is Finally Here!"
+description: "OpenCV 5 launched at CVPR 2026: a rewritten DNN engine, native LLM and VLM support, FP16 and BF16 types, HAL acceleration and a reorganized 3D module."
 excerpt: "After years of development, OpenCV 5 officially launched at CVPR 2026. A complete DNN engine rewrite, native LLM/VLM support, FP16/BF16 types, HAL hardware acceleration, and a major 3D vision reorganization make this the biggest OpenCV release in years."
 date: 2026-06-08 22:00:00 +01:00
 author: "Walter Lucetti"
@@ -71,7 +72,7 @@ This is a thoughtful migration path. You get the new engine's benefits immediate
 
 ### LLM and VLM support, natively
 
-This one genuinely surprised me. OpenCV 5 can now run **large language models and vision-language models** natively, with a built-in tokenizer (no external dependency), KV-cache for autoregressive decoding, and support for [Qwen 2.5](https://github.com/QwenLM/Qwen2.5){:target="_blank"}, [Gemma 3](https://ai.google.dev/gemma){:target="_blank"}, [PaliGemma](https://ai.google.dev/gemma/docs/paligemma){:target="_blank"}, and the [GPT](https://openai.com){:target="_blank"} family. The team reports token-for-token accuracy matching ONNX Runtime. Running a VLM from OpenCV directly is not something I expected to see in 2026, but here we are.
+This one genuinely surprised me. OpenCV 5 can now run **large language models and vision-language models** natively, with a built-in tokenizer (no external dependency), KV-cache for autoregressive decoding, and support for [Qwen 2.5](https://github.com/QwenLM/Qwen2.5){:target="_blank"}, [Gemma 3](https://deepmind.google/models/gemma){:target="_blank"}, [PaliGemma](https://gemma.ai/models/paligemma/){:target="_blank"}, and the [GPT](https://openai.com){:target="_blank"} family. The team reports token-for-token accuracy matching ONNX Runtime. Running a VLM from OpenCV directly is not something I expected to see in 2026, but here we are.
 
 {% include figure popup=true image_path="/assets/images/opencv5/opencv5-llm-output.jpg" alt="Qwen 2.5 running via OpenCV DNN, output matching ONNX Runtime token for token" caption="Qwen 2.5 running natively via OpenCV DNN; output matches ONNX Runtime token for token on the same prompt." max_width="400px" %}
 
@@ -126,13 +127,13 @@ I wouldn't have predicted this one a couple of years ago. OpenCV 5 ships with **
 
 On the Python side: **[NumPy 2.x](https://numpy.org/doc/stable/release/2.0.0-notes.html){:target="_blank"} support** is here at last, named (keyword) arguments work properly for algorithm classes, and the bindings have been modernized throughout. If you've spent time fighting NumPy deprecation warnings in OpenCV, this update is for you.
 
-On the C++ side: **[C++17](https://en.cppreference.com/w/cpp/17){:target="_blank"} is now the minimum recommended standard**, with [C++20](https://en.cppreference.com/w/cpp/20){:target="_blank"} modules planned for later 5.x releases. The legacy C API (the old `cvXxx` function style) is officially deprecated in this release. It's been a long time coming; the C API has been a maintenance burden and a source of confusion for newcomers for years.
+On the C++ side: **[C++17](https://en.cppreference.com/cpp/17){:target="_blank"} is now the minimum recommended standard**, with [C++20](https://en.cppreference.com/cpp/20){:target="_blank"} modules planned for later 5.x releases. The legacy C API (the old `cvXxx` function style) is officially deprecated in this release. It's been a long time coming; the C API has been a maintenance burden and a source of confusion for newcomers for years.
 
 The documentation has also been migrated from [Doxygen](https://www.doxygen.nl){:target="_blank"} to [Sphinx](https://www.sphinx-doc.org){:target="_blank"} + Doxygen, with persistent navigation, hand-written tutorials alongside the API reference, and Python and C++ signatures shown together. A small change in appearance, but a big improvement in day-to-day usability.
 
 ## What's coming next in the 5.x cycle
 
-The work isn't done. The team has committed to GPU acceleration for the new DNN engine ([CUDA](https://developer.nvidia.com/cuda-toolkit){:target="_blank"} and [TensorRT](https://developer.nvidia.com/tensorrt){:target="_blank"}), a non-CPU HAL for accelerated pre/post-processing that avoids GPU-to-CPU round trips during inference, and C++20 module support. These are the pieces that will make OpenCV 5 really complete for production deep learning pipelines; right now the new engine is CPU-only, which limits where you'd actually deploy it.
+The work isn't done. The team has committed to GPU acceleration for the new DNN engine ([CUDA](https://developer.nvidia.com/cuda/toolkit){:target="_blank"} and [TensorRT](https://developer.nvidia.com/tensorrt){:target="_blank"}), a non-CPU HAL for accelerated pre/post-processing that avoids GPU-to-CPU round trips during inference, and C++20 module support. These are the pieces that will make OpenCV 5 really complete for production deep learning pipelines; right now the new engine is CPU-only, which limits where you'd actually deploy it.
 
 ## Final thoughts
 

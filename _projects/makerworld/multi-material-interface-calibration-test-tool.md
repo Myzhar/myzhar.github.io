@@ -90,7 +90,7 @@ These are the best settings I found with **PLA** as the main material and **PETG
 
 ## Flushing volumes
 
-Tune the **flushing volumes** for a clean filament switch with as little waste and printing time as possible. I estimated mine with [AMS Purge Calibration V2](https://makerworld.com/en/models/112380){: target="_blank"} by [Ciuf_Ciuf](https://makerworld.com/en/@Ciuf_Ciuf){: target="_blank"}:
+Tune the **flushing volumes** for a clean filament switch with as little waste and printing time as possible. I estimated mine with [AMS Purge Calibration V2](https://makerworld.com/en/models/112380-ams-purge-calibration-v2){: target="_blank"} by [Ciuf_Ciuf](https://makerworld.com/en/@Ciuf_Ciuf){: target="_blank"}:
 
 - **PLA → PETG:** 150
 - **PETG → PLA:** 325

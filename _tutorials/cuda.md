@@ -11,7 +11,7 @@ header:
   teaser: /assets/images/tutorials/cuda-tutorials-banner.svg
   actions:
     - label: "<i class='fas fa-microchip'></i> NVIDIA Developer"
-      url: "https://developer.nvidia.com/cuda-zone"
+      url: "https://developer.nvidia.com/cuda"
       target: _blank
 layout: single
 classes: wide

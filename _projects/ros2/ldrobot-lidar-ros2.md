@@ -150,7 +150,7 @@ ros2 launch ldlidar_node ldlidar_slam.launch.py
 
 ## Node Parameters
 
-All parameters are loaded from [`ldlidar.yaml`](https://github.com/Myzhar/ldrobot-lidar-ros2/blob/devel/ldlidar_node/params/ldlidar.yaml){: target="_blank"} and can be edited before launching.
+All parameters are loaded from [`ldlidar.yaml`](https://github.com/Myzhar/ldrobot-lidar-ros2/blob/main/ldlidar_node/params/ldlidar.yaml){: target="_blank"} and can be edited before launching.
 
 | Parameter | Description |
 | --- | --- |
@@ -195,7 +195,7 @@ The key integration points are:
 
 2. **Lifecycle management**: include `ldlidar_with_mgr.launch.py` in your robot's bringup launch file. The embedded Nav2 `lifecycle_manager` will automatically handle configure/activate transitions, exactly like any other Nav2-managed node.
 
-3. **YAML configuration**: update [`ldlidar.yaml`](https://github.com/Myzhar/ldrobot-lidar-ros2/blob/devel/ldlidar_node/params/ldlidar.yaml){: target="_blank"} to match your robot's serial port, model, and mounting orientation before launching.
+3. **YAML configuration**: update [`ldlidar.yaml`](https://github.com/Myzhar/ldrobot-lidar-ros2/blob/main/ldlidar_node/params/ldlidar.yaml){: target="_blank"} to match your robot's serial port, model, and mounting orientation before launching.
 
 4. **Scan topic**: the activated node publishes `sensor_msgs/msg/LaserScan` on `/ldlidar_node/scan`, which is consumed directly by Nav2's costmap and AMCL nodes.
 
