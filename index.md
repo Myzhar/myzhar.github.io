@@ -88,6 +88,8 @@ feature_row:
 <style>
   .featured-tutorials .feature__wrapper { display: flex; flex-wrap: wrap; gap: 1.5em; }
   .featured-tutorials .feature__item { float: none; width: 100%; margin: 0; }
+  .featured-tutorials .archive__item-teaser { aspect-ratio: 2 / 1; overflow: hidden; }
+  .featured-tutorials .archive__item-teaser img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
   @media (min-width: 48em) { .featured-tutorials .feature__item { width: calc(50% - 0.75em); } }
   @media (min-width: 80em) { .featured-tutorials .feature__item { width: calc(25% - 1.125em); } }
 </style>
