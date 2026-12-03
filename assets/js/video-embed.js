@@ -14,8 +14,11 @@
 
     var iframe = document.createElement("iframe");
     // The click already asked for the video: start playing right away
-    var src = button.dataset.videoSrc;
-    iframe.src = src + (src.indexOf("?") === -1 ? "?" : "&") + "autoplay=1";
+    // Keep a "#t=..." start time (Vimeo) after the query string
+    var parts = button.dataset.videoSrc.split("#");
+    var src = parts[0];
+    var hash = parts.length > 1 ? "#" + parts.slice(1).join("#") : "";
+    iframe.src = src + (src.indexOf("?") === -1 ? "?" : "&") + "autoplay=1" + hash;
     iframe.title = button.dataset.videoTitle;
     iframe.frameBorder = "0";
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";

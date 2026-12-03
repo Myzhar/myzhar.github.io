@@ -1,13 +1,14 @@
 {% capture video_id %}{{ include.id }}{% endcapture %}
 {% capture video_provider %}{{ include.provider }}{% endcapture %}
 {% capture video_danmaku %}{{ include.danmaku | default: 0 }}{% endcapture %}
+{% assign video_start = include.start | default: 0 | plus: 0 %}
 
 {% capture video_src %}
   {% case video_provider %}
   {% when "vimeo" %}
-    https://player.vimeo.com/video/{{ video_id }}?dnt=true
+    https://player.vimeo.com/video/{{ video_id }}?dnt=true{% if video_start > 0 %}#t={{ video_start }}s{% endif %}
   {% when "youtube" %}
-    https://www.youtube-nocookie.com/embed/{{ video_id }}
+    https://www.youtube-nocookie.com/embed/{{ video_id }}{% if video_start > 0 %}?start={{ video_start }}{% endif %}
   {% when "google-drive" %}
     https://drive.google.com/file/d/{{ video_id }}/preview
   {% when "bilibili" %}
@@ -19,9 +20,9 @@
 {% capture video_url %}
   {% case video_provider %}
   {% when "vimeo" %}
-    https://vimeo.com/{{ video_id }}
+    https://vimeo.com/{{ video_id }}{% if video_start > 0 %}#t={{ video_start }}s{% endif %}
   {% when "youtube" %}
-    https://www.youtube.com/watch?v={{ video_id }}
+    https://www.youtube.com/watch?v={{ video_id }}{% if video_start > 0 %}&t={{ video_start }}s{% endif %}
   {% when "google-drive" %}
     https://drive.google.com/file/d/{{ video_id }}/view
   {% when "bilibili" %}
@@ -36,7 +37,7 @@
   YouTube thumbnails and titles are served from this site: they are downloaded by
   .github/scripts/update_video_thumbnails.py into assets/images/video-thumbs/ and _data/videos.yml.
 {% endcomment %}
-{% assign video_title = site.data.videos[video_id] | default: "Video" %}
+{% assign video_title = site.data.videos[video_id] | default: include.title | default: "Video" %}
 {% assign video_thumb = "" %}
 {% if video_provider == "youtube" %}
   {% capture video_thumb_path %}/assets/images/video-thumbs/{{ video_id }}.jpg{% endcapture %}

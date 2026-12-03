@@ -83,7 +83,11 @@ In five minutes I presented two fixes and one principle:
 
     {% include figure popup=true image_path="/assets/images/events/ROSCon2026/roscon2026-lightning-talk-send-less-data.jpg" alt="Send less data slide" caption="Send less data, then tune the wire" %}
 
-Everything in the talk is documented, with copy-and-paste commands, in the [ZED ROS 2 documentation](https://docs.stereolabs.com/docs/integrations/ros-2){: target="_blank"}. If you want the background on DDS, RMW implementations and QoS, my tutorials on [the ROS 2 communication middleware](/tutorials/ros2/understanding-ros2-middleware/) and [ROS 2 QoS](/tutorials/ros2/understanding-ros2-qos/) cover it step by step.
+Everything in the talk is documented, with copy-and-paste commands, in two pages of the ZED ROS 2 documentation: [DDS and Network Tuning for ROS 2](https://docs.stereolabs.com/docs/integrations/ros-2/dds-and-network-tuning){: target="_blank"} and [Stereo Node Frequency Tuning](https://docs.stereolabs.com/docs/integrations/ros-2/node-frequency-tuning){: target="_blank"}. If you want the background on DDS, RMW implementations and QoS, my tutorials on [the ROS 2 communication middleware](/tutorials/ros2/understanding-ros2-middleware/) and [ROS 2 QoS](/tutorials/ros2/understanding-ros2-qos/) cover it step by step.
+
+The recording is now online: the talk starts at 13:25 of the first lightning talks session.
+
+{% include video id="1233903312" provider="vimeo" start="805" title="ROSCon Global 2026, Lightning Talks 1: Where Did My Point Cloud Go?" %}
 
 [Download the slides (PDF)](/assets/docs/events/ROSCon2026_Lightning_StereoLabs_Walter_Lucetti.pdf){: .btn .btn--info target="_blank"}
 
