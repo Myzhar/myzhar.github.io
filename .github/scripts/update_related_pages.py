@@ -20,10 +20,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 COLLECTIONS = ("tutorials", "projects", "events")
 OUTPUT = ROOT / "_data" / "related.yml"
-MAX_RELATED = 30       # candidates stored per page; the include shows up to 6 not already in Latest Articles
+MAX_RELATED = 20       # candidates stored per page; the include shows up to 6 not already in Latest Articles
 MIN_SCORE = 0.05       # ignore matches that only share generic words
 MIN_SAME_FOLDER_SCORE = 0.01  # same-folder fallback candidates
-MIN_WEAK_SCORE = 0.02  # weaker matches from other folders, last fallback
 
 STOPWORDS = set("""
 a about above after again against all also am an and any are as at be because been
@@ -130,8 +129,6 @@ def main():
         # in "Latest Articles", so it needs spare candidates.
         picks = [u for s, u, same in scored if not same and s >= MIN_SCORE]
         picks += [u for s, u, same in scored if same and s >= MIN_SAME_FOLDER_SCORE]
-        # Weaker matches last, so the block stays full when the best ones are in "Latest Articles"
-        picks += [u for s, u, same in scored if not same and MIN_WEAK_SCORE <= s < MIN_SCORE]
         picks = picks[: args.max]
         if picks:
             lines.append(f'"{p["url"]}":')
