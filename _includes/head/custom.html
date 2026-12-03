@@ -84,7 +84,7 @@
 <!-- GoatCounter: cookieless page view counter (no cookies, no personal data), so it does not wait for consent. -->
 <!-- The script is self-hosted (copy of https://gc.zgo.at/count.js) so fewer filter lists block it. -->
 {% if site.goatcounter_code and site.goatcounter_code != "" %}
-<script data-goatcounter="https://{{ site.goatcounter_code }}.goatcounter.com/count" async src="{{ '/assets/js/stats.js' | relative_url }}"></script>
+<script data-goatcounter="https://{{ site.goatcounter_code }}.goatcounter.com/count" async src="{{ '/assets/js/stats.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% endif %}
 
 <!-- insert favicons. use https://realfavicongenerator.net/ -->
