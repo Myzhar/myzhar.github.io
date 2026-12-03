@@ -298,3 +298,23 @@ nav.pagination {
   font-display: swap;
   src: url("https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/webfonts/fa-brands-400.woff2") format("woff2");
 }
+
+/* Sidebar section menu (_includes/sidebar-custom.html): bulleted list, one page per item */
+.sidebar .section-nav .nav__items li ul {
+  list-style: disc outside;
+  margin: 0.5em 0 1em;
+  padding-left: 1.1em;
+
+  li {
+    display: list-item;
+    margin-bottom: 0.45em;
+    line-height: 1.35;
+
+    &::marker { color: $primary-color; }
+
+    a {
+      display: inline;
+      padding: 0;
+    }
+  }
+}
