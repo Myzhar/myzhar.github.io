@@ -1,8 +1,9 @@
 /*
  * Third-party video embeds (YouTube, Vimeo, ...).
  *
- * Embeds start as a click-to-load placeholder, so no request reaches the provider
- * until the visitor asks for the video.
+ * Embeds start as a click-to-play placeholder (thumbnail served from this site), so no
+ * request reaches the provider until the visitor clicks Play. This also keeps pages fast:
+ * a YouTube player is loaded only for the video that is actually watched.
  */
 (function () {
   function loadEmbed(container) {
@@ -12,7 +13,9 @@
     if (!button || !button.dataset.videoSrc) return;
 
     var iframe = document.createElement("iframe");
-    iframe.src = button.dataset.videoSrc;
+    // The click already asked for the video: start playing right away
+    var src = button.dataset.videoSrc;
+    iframe.src = src + (src.indexOf("?") === -1 ? "?" : "&") + "autoplay=1";
     iframe.title = button.dataset.videoTitle;
     iframe.frameBorder = "0";
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
@@ -20,6 +23,7 @@
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
 
     container.replaceChildren(iframe);
+    container.style.backgroundImage = "";
     container.classList.add("video-embed--loaded");
   }
 

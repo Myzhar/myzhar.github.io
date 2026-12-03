@@ -81,7 +81,7 @@ The table below lists all third‑party services that the Website may load, what
 | **Google Analytics 4** (Google) | Aggregated traffic and usage statistics. | `_ga`, `_ga_*` (up to 2 years) | Yes – analytics |
 | **Microsoft Clarity** (Microsoft) | Usage analytics, heatmaps and session replay of interactions with pages. | `_clck` (up to 1 year), `_clsk` (1 day) | Yes – analytics |
 | **Google AdSense** (Google) | Displays advertising and measures ad performance. May also contact `doubleclick.net` and related Google ad domains. | `__gads`, `__gpi`, `__eoi` and similar Google advertising cookies (up to 13 months) | Yes – advertising |
-| **YouTube** (Google) | Video playback for embedded videos, in privacy‑enhanced mode (`youtube-nocookie.com`). Videos are **not** loaded until you click “Load video” on an individual video. | Set by YouTube only once a video is loaded | Only loaded when you click “Load video” |
+| **YouTube** (Google) | Video playback for embedded videos, in privacy‑enhanced mode (`youtube-nocookie.com`). Videos are **not** loaded until you click Play on an individual video; until then the Website only shows a preview image served from myzhar.tech. | Set by YouTube only once a video is loaded | Only loaded when you click Play |
 | **Google Programmable Search** and **Internet Archive** | Used only on the “page not found” (404) page, to suggest alternative pages and archived versions. | Set by those providers on that page only | Only on the 404 page |
 
 We do not use comment systems, newsletter services, social media widgets or A/B testing tools. Links to social networks are plain links: no request is sent to those platforms until you click one.
