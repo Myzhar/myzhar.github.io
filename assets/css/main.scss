@@ -419,3 +419,99 @@ nav.pagination {
 .page__content blockquote {
   line-height: 1.65;
 }
+
+/* ---------------------------------------------------------------------------
+   Layout polish: less empty space, clearer links, consistent cards
+   --------------------------------------------------------------------------- */
+
+/* Header bar: about 70px instead of 90px */
+.masthead__inner-wrap {
+  padding-top: 0.5em;
+  padding-bottom: 0.5em;
+}
+
+/* Title area of articles and section pages: half the empty space */
+.page__hero--overlay {
+  padding: 2em 0;
+  margin-bottom: 1em;
+}
+
+/* Footer: less space above it */
+.page__footer {
+  margin-top: 1.5em;
+}
+
+/* Home page and footer section titles (Featured Tutorials, Latest News, ...) */
+.feature__title {
+  margin-top: 1.25em;
+}
+
+/* Home intro: left-aligned, normal text size, with its own title */
+.home-intro {
+  .feature__item {
+    width: 100%;
+    float: none;
+  }
+
+  .archive__item-title {
+    margin-top: 0;
+    font-size: 1.25em;
+  }
+
+  .archive__item-excerpt {
+    font-size: 1em;
+    line-height: 1.65;
+  }
+}
+
+/* Home Projects / Tutorials / Events: wide images instead of squares */
+.home-sections .archive__item-teaser {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+/* Featured Tutorials cards: titles smaller than the section title */
+.featured-tutorials .archive__item-title {
+  font-size: 0.95em;
+  margin-top: 0.5em;
+}
+
+/* Links in text: site blue, darker shade for readable contrast (5:1 on the page background) */
+.page__content a:not(.btn) {
+  color: #006d96;
+
+  &:hover,
+  &:focus {
+    color: $primary-color;
+  }
+}
+
+/* Card titles everywhere (Featured, Latest, Related, lists): dark, no underline until hover */
+.archive__item-title a,
+.page__content .archive__item-title a {
+  color: $text-color;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    color: $text-color;
+    text-decoration: underline;
+  }
+}
+
+/* Keep the colours of the table of contents, pagers and video notes */
+.page__content .toc a,
+.page__content .pagination a {
+  color: inherit;
+}
+
+.page__content .video-embed__note a {
+  color: #fff;
+}

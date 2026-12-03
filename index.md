@@ -20,7 +20,8 @@ header:
     url: "/tutorials/opencv/"
 
 intro:
-  - excerpt: "**Welcome to my personal lab space!**<br/>I'm Walter 'Myzhar' Lucetti, a Computer Engineer who loves robotics.<br/>This is where my robots come alive. It's a place fueled by code, sensors, and my endless curiosity about machines that can see and think for themselves. Here, you'll find my hands-on tutorials, in-depth guides, and honest stories from my projects. I dive into everything from **ROS 2** and stereo vision to **NVIDIA® Jetson**, **CUDA**, **3D printing**, and **AI**... always keeping things grounded in real hardware and the actual problems I'm trying to solve."
+  - title: "Welcome to my personal lab space!"
+    excerpt: "I'm Walter 'Myzhar' Lucetti, a Computer Engineer who loves robotics. This is where my robots come alive. It's a place fueled by code, sensors, and my endless curiosity about machines that can see and think for themselves.\n\nHere, you'll find my hands-on tutorials, in-depth guides, and honest stories from my projects. I dive into everything from **ROS 2** and stereo vision to **NVIDIA® Jetson**, **CUDA**, **3D printing**, and **AI**... always keeping things grounded in real hardware and the actual problems I'm trying to solve."
 
 # "Featured Tutorials" shows the most visited tutorials of the last 30 days (_data/top_tutorials.yml,
 # updated daily by .github/workflows/top-tutorials.yml). This list is used to complete it when
@@ -57,7 +58,9 @@ feature_row:
 
 ---
 
-{% include feature_row id="intro" type="center" %}
+<div class="home-intro">
+{% include feature_row id="intro" %}
+</div>
 
 <h2 class="feature__title">Featured Tutorials</h2>
 
@@ -75,8 +78,6 @@ feature_row:
   .featured-tutorials .archive__item-body { display: flex; flex-direction: column; flex: 1; }
   .featured-tutorials .archive__item-excerpt { flex: 1; }
   .featured-tutorials .archive__item-body > p:last-child { margin-bottom: 0; }
-  .featured-tutorials .archive__item-title a { text-decoration: none; }
-  .featured-tutorials .archive__item-title a:hover { text-decoration: underline; }
   .featured-tutorials .archive__item-teaser img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
   @media (min-width: 48em) { .featured-tutorials .feature__item { width: calc(50% - 0.75em); } }
   @media (min-width: 64em) { .featured-tutorials .feature__item { width: calc((100% - 3em) / 3); } }
@@ -85,4 +86,6 @@ feature_row:
 
 {% include latest_posts %}
 
+<div class="home-sections">
 {% include feature_row %}
+</div>
