@@ -738,6 +738,16 @@ The initial prototype utilized laser-cut wood, which I later replaced with a ref
 
 I embarked on creating a custom robotics framework from scratch, implementing core functionalities including motor control, webcam image acquisition, and network-based image data publishing. This approach consumed considerable time, as I initially avoided leveraging existing libraries or frameworks. This experience taught me a valuable lesson about the importance of utilizing established tools to accelerate development and enhance efficiency.
 
+To drive the robot and watch what it saw, I evolved the Qt application of the first version into the **Simple Robot GUI**. It connected to the robot over TCP on the WiFi network and showed:
+
+- the live video stream from the robot's webcam;
+- the linear speed (m/s) and the rotation speed (°/s);
+- the state of the motor controller features: PID, speed ramps, settings saved, and the watchdog (WD) that stops the motors if the connection is lost;
+- a virtual joypad to drive the robot;
+- the battery voltage (15.96 V of a maximum of 16.80 V on the 4S LiPo) and the connection status.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v2/simple-robot-gui.jpg" alt="Simple Robot GUI: live webcam view, speed displays, motor controller status, virtual joypad and battery level" caption="The Simple Robot GUI connected to MyzharBot v2 over WiFi" %}
+
 {% include video id="Rzh8ulo-hr4" provider="youtube" %}
 
 Development continued for nearly two years until mid-2014, when I transitioned to the third version of MyzharBot, upgrading to the NVIDIA® Jetson™ TK1 as the primary computing platform.
