@@ -103,6 +103,10 @@
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
 
+<!-- Preload the two fonts used above the fold (text and headings) -->
+<link rel="preload" href="{{ '/assets/fonts/inter-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/space-grotesk-latin-700-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+
 <!-- LCP preload: hero background image used on splash/home pages -->
 {% if page.header.overlay_image %}<link rel="preload" as="image" href="{{ page.header.overlay_image | relative_url }}" fetchpriority="high">{% endif %}
 
