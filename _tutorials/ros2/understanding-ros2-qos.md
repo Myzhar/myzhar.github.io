@@ -24,7 +24,6 @@ categories:
   - "Tutorials"
 tags:
   - "ROS 2"
-  - "ROS 2 Concepts"
   - "QoS"
 ---
 

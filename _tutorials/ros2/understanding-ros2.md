@@ -20,7 +20,6 @@ categories:
 tags:
   - "ROS 2"
   - "ROS 1"
-  - "ROS 2 Concepts"
 ---
 
 ## Introduction

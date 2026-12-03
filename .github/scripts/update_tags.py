@@ -9,6 +9,7 @@ and the body. Then:
 - a tag the page already has is kept while its score stays at KEEP_SCORE or more
   (a lower bar, so tags don't flip on small edits);
 - tags not in _data/tags.yml are converted through their aliases, or removed;
+- tags listed under `pinned_tags:` in the page's front matter are always kept;
 - at most MAX_TAGS tags are kept, highest score first; pages always keep at least
   MIN_TAGS tags when enough tags reach MIN_FILL_SCORE.
 
@@ -136,15 +137,17 @@ def score_tags(vocab, title, summary, body):
     return scores
 
 
-def choose_tags(vocab, scores, current):
+def choose_tags(vocab, scores, current, pinned=()):
     names = {t["name"] for t in vocab}
     alias = {a.lower(): t["name"] for t in vocab for a in t["aliases"]}
     alias.update({t["name"].lower(): t["name"] for t in vocab})
     existing = {alias[c.lower()] for c in current if c.lower() in alias}
 
-    chosen = [n for n in names if scores[n] >= ADD_SCORE or (n in existing and scores[n] >= KEEP_SCORE)]
+    pins = [alias[p.lower()] for p in pinned if p.lower() in alias]
+    chosen = [n for n in names if n not in pins and
+              (scores[n] >= ADD_SCORE or (n in existing and scores[n] >= KEEP_SCORE))]
     chosen.sort(key=lambda n: (-scores[n], n))
-    chosen = chosen[:MAX_TAGS]
+    chosen = (pins + chosen)[:max(MAX_TAGS, len(pins))]
     if len(chosen) < MIN_TAGS:
         extra = sorted((n for n in names if n not in chosen and scores[n] >= MIN_FILL_SCORE), key=lambda n: (-scores[n], n))
         chosen += extra[: MIN_TAGS - len(chosen)]
@@ -183,7 +186,7 @@ def main():
         summary = " ".join(scalar(fm, k) for k in ("description", "excerpt"))
         scores = score_tags(vocab, title, summary, clean(body))
         old_tags, old_cats = list_value(fm, "tags"), list_value(fm, "categories")
-        tags = choose_tags(vocab, scores, old_tags)
+        tags = choose_tags(vocab, scores, old_tags, list_value(fm, "pinned_tags"))
         cats = choose_categories(kind, old_cats)
 
         rel = path.relative_to(ROOT).as_posix()

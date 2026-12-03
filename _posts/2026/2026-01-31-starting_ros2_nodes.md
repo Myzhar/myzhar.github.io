@@ -20,7 +20,7 @@ categories:
   - "Site Updates"
 tags:
   - "ROS 2"
-  - "ROS 2 Concepts"
+  - "Launch Files"
 ---
 I’m excited to share another key entry in my ROS 2 series: [Starting ROS 2 Nodes](/tutorials/ros2/starting-ros2-nodes/).
 

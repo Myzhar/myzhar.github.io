@@ -18,9 +18,12 @@ header:
 
 categories:
   - "Site Updates"
+pinned_tags:
+  - "Website"
 tags:
   - "CUDA"
   - "Mobile Robots"
+  - "Website"
 ---
 
 I'm absolutely thrilled to share some significant updates to my website! It's been a labor of love, and I believe these additions will make the site even more valuable for anyone interested in robotics, computer vision, and embedded systems. My goal has always been to share my journey and the lessons I've learned, and these new sections are a big step in that direction.

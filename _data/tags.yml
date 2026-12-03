@@ -11,6 +11,9 @@
 # aliases:  old tag spellings converted to this tag
 #
 # A keyword starting with "re:" is a regular expression (case-sensitive).
+#
+# To force a tag on one page regardless of its keywords, list it under
+# `pinned_tags:` in that page's front matter (it must still be a tag of this list).
 
 - name: "ROS 2"
   keywords: ["ROS 2", "ROS2", "rclcpp", "rclpy", "colcon", "ros2 run", "ros2 launch", "ros2 topic", "ROSCon"]
@@ -18,10 +21,6 @@
 
 - name: "ROS 1"
   keywords: ["ROS 1", "ROS1", "re:\\bROS\\b(?!\\s?2)(?!Con)", "roscore", "catkin", "rosrun", "roslaunch", "ROS Indigo", "ROS Kinetic", "ROS Melodic", "ROS Noetic"]
-  aliases: []
-
-- name: "ROS 2 Concepts"
-  keywords: ["node", "nodes", "topic", "topics", "publisher", "subscriber", "service", "services", "executor", "callback"]
   aliases: []
 
 - name: "Middleware"
