@@ -34,10 +34,10 @@ See: https://github.com/mmistakes/minimal-mistakes/issues/1219#issuecomment-3268
   the "Breakpoints" section of "_variables.scss"?
 */
 html {
-  font-size: 14px; // change to whatever
+  font-size: 16px; // phones: 16px is the readable minimum (was 14px)
 
   @include breakpoint($small) {
-    font-size: 14px; // change to whatever
+    font-size: 16px; // small tablets (was 14px, smaller than phones)
   }
 
   @include breakpoint($medium) {
@@ -410,4 +410,12 @@ nav.pagination {
   font-weight: 700;
   font-display: swap;
   src: url("/assets/fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2");
+}
+
+/* More line spacing for running text: Inter has tall lowercase letters, and lines
+   hold about 75 to 85 characters. Headings, menus, cards and code keep the theme's values. */
+.page__content p,
+.page__content li,
+.page__content blockquote {
+  line-height: 1.65;
 }
