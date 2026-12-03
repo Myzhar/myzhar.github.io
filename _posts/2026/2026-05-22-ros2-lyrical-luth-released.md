@@ -22,17 +22,11 @@ header:
       target: _blank
 
 categories:
-  - news
-  - robotics
+  - "News"
 tags:
-  - ROS
-  - ROS_2
-  - robotics
-  - news
-  - release
-  - lyrical_luth
-  - ubuntu
-  - lyrical
+  - "ROS 2"
+  - "Linux"
+  - "Releases"
 ---
 
 

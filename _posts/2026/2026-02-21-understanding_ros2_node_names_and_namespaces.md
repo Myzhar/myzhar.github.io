@@ -16,21 +16,12 @@ header:
   overlay_image: /assets/images/ros2/understanding-ros2-node-names-namespaces.jpg
   overlay_filter: "0.5"
 
-categories: 
-  - updates
-  - website
-  - tutorials
+categories:
+  - "Site Updates"
 tags:
-  - updates
-  - website
-  - tutorials
-  - ROS
-  - ROS_2
-  - robotics
-  - node_name
-  - namespace
-  - rqt
-  - rqt_graph
+  - "ROS 2"
+  - "ROS 2 Concepts"
+  - "Mobile Robots"
 ---
 
 I've made a commitment to release at least one new tutorial each week, and I'm particularly excited about this one: it's all about understanding ROS 2 node names and namespaces. While these might seem like simple, foundational concepts, I can tell you from personal experience that mastering them is absolutely crucial for anyone serious about organizing and managing robotic applications effectively.

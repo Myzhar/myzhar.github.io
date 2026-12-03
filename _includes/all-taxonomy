@@ -1,0 +1,46 @@
+{% comment %}
+  Tag or category index over posts, tutorials, projects and events
+  (the theme's version only lists posts). Usage: {% include all-taxonomy key="tags" %}
+  Most used first, same markup as the theme's posts-taxonomy.html.
+{% endcomment %}
+{% assign locale = include.locale | default: site.locale %}
+{% assign tx_docs = site.posts | concat: site.tutorials | concat: site.projects | concat: site.events %}
+{% assign tx_names = "" | split: "" %}
+{% for d in tx_docs %}{% for t in d[include.key] %}{% assign tx_names = tx_names | push: t %}{% endfor %}{% endfor %}
+{% assign tx_names = tx_names | uniq | sort_natural %}
+
+{% assign tx_max = 0 %}
+{% for name in tx_names %}
+  {% if include.key == "tags" %}{% assign tx_items = tx_docs | where_exp: "d", "d.tags contains name" %}{% else %}{% assign tx_items = tx_docs | where_exp: "d", "d.categories contains name" %}{% endif %}
+  {% if tx_items.size > tx_max %}{% assign tx_max = tx_items.size %}{% endif %}
+{% endfor %}
+
+<ul class="taxonomy__index">
+  {% for i in (1..tx_max) reversed %}
+    {% for name in tx_names %}
+      {% if include.key == "tags" %}{% assign tx_items = tx_docs | where_exp: "d", "d.tags contains name" %}{% else %}{% assign tx_items = tx_docs | where_exp: "d", "d.categories contains name" %}{% endif %}
+      {% if tx_items.size == i %}
+        <li><a href="#{{ name | slugify }}"><strong>{{ name }}</strong> <span class="taxonomy__count">{{ i }}</span></a></li>
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+</ul>
+
+{% assign entries_layout = page.entries_layout | default: 'list' %}
+{% for i in (1..tx_max) reversed %}
+  {% for name in tx_names %}
+    {% if include.key == "tags" %}{% assign tx_items = tx_docs | where_exp: "d", "d.tags contains name" %}{% else %}{% assign tx_items = tx_docs | where_exp: "d", "d.categories contains name" %}{% endif %}
+    {% if tx_items.size == i %}
+      <section id="{{ name | slugify }}" class="taxonomy__section">
+        <h2 class="archive__subtitle">{{ name }}</h2>
+        <div class="entries-{{ entries_layout }}">
+          {% assign tx_sorted = tx_items | sort: "date" | reverse %}
+          {% for post in tx_sorted %}
+            {% include archive-single.html locale=locale type=entries_layout %}
+          {% endfor %}
+        </div>
+        <a href="#page-title" class="back-to-top">{{ site.data.ui-text[locale].back_to_top | default: 'Back to Top' }} &uarr;</a>
+      </section>
+    {% endif %}
+  {% endfor %}
+{% endfor %}

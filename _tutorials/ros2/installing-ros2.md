@@ -16,6 +16,11 @@ header:
       target: _blank
 layout: single
 classes: single
+categories:
+  - "Tutorials"
+tags:
+  - "ROS 2"
+  - "Linux"
 ---
 
 ## Introduction

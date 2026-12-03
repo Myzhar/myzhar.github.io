@@ -47,6 +47,11 @@ gallery:
       image_path: /assets/images/events/ROSConItalia2026/roscon-italia-2026-rover.jpg
       alt: "A compact wheeled rover in the exhibition area"
       title: "A compact wheeled rover in the exhibition area"
+categories:
+  - "Events"
+tags:
+  - "ROS 2"
+  - "Conferences"
 ---
 
 On November 3, 2026, I was in Bologna for [ROSCon Italia 2026](https://roscon.ros.org/it/2026/){: target="_blank"}, the first official Italian event in the ROSCon series of local conferences, at the Hotel Regency Savoia. After two ROSCon Global editions abroad, in [Singapore](/events/2025/roscon2025/) and [Toronto](/events/2026/roscon2026/), it was a pleasure to meet the ROS community in my own country.

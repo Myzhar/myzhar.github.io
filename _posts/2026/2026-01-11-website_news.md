@@ -16,19 +16,11 @@ header:
   overlay_image: /assets/images/tutorials/compute_capability/geforce-rtx-50series-nv-sfg-thumbnail-1920x1080.jpeg
   overlay_filter: "0.5"
 
-categories: 
-  - updates
-  - website
-  - tutorials
-  - projects
+categories:
+  - "Site Updates"
 tags:
-  - updates
-  - website
-  - tutorials
-  - projects
-  - myzharbot
-  - cuda
-  - compute capability
+  - "CUDA"
+  - "Mobile Robots"
 ---
 
 I'm absolutely thrilled to share some significant updates to my website! It's been a labor of love, and I believe these additions will make the site even more valuable for anyone interested in robotics, computer vision, and embedded systems. My goal has always been to share my journey and the lessons I've learned, and these new sections are a big step in that direction.

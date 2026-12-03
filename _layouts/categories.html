@@ -1,0 +1,9 @@
+---
+layout: archive
+---
+{%- comment -%}Override of the theme layout: lists posts, tutorials, projects and events (the theme lists posts only).{%- endcomment -%}
+{%- assign locale = page.locale | default: layout.locale | default: site.locale %}
+
+{{ content }}
+
+{% include all-taxonomy key="categories" locale=locale %}

@@ -16,17 +16,11 @@ header:
   overlay_image: /assets/images/ros2/ROS2_TM_Color.svg
   overlay_filter: "0.5"
 
-categories: 
-  - updates
-  - website
-  - tutorials
+categories:
+  - "Site Updates"
 tags:
-  - updates
-  - website
-  - tutorials
-  - ROS
-  - ROS_2
-  - robotics
+  - "ROS 2"
+  - "Mobile Robots"
 ---
 I'm really happy to finally announce that I've hit the "publish" button on my first set of tutorials dedicated to ROS 2 (Robot Operating System). This has been a long time coming, and for me, it represents more than just adding content to my site; it's about documenting my own transition into what has become the industry standard for modern robotics.
 

@@ -23,6 +23,13 @@ header:
       target: _blank
 layout: single
 classes: single
+categories:
+  - "Tutorials"
+tags:
+  - "OpenCV"
+  - "Deep Learning"
+  - "Object Detection"
+  - "CUDA"
 ---
 
 {: .notice--info}

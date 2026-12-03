@@ -24,17 +24,11 @@ header:
       url: "/tutorials/opencv/installing-opencv5-cuda-ubuntu/"
 
 categories:
-  - news
-  - computer_vision
+  - "News"
 tags:
-  - OpenCV
-  - computer_vision
-  - deep_learning
-  - news
-  - release
-  - opencv5
-  - DNN
-  - ONNX
+  - "OpenCV"
+  - "Deep Learning"
+  - "Releases"
 ---
 
 It's out! **OpenCV 5** has officially been released, and honestly, this one feels like a bigger deal than most people might realize at first glance.

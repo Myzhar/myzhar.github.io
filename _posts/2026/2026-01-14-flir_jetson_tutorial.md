@@ -16,20 +16,12 @@ header:
   overlay_image: /assets/images/tutorials/flir_jetson/breadboard.jpg
   overlay_filter: "0.5"
 
-categories: 
-  - updates
-  - website
-  - tutorials
+categories:
+  - "Site Updates"
 tags:
-  - updates
-  - website
-  - tutorials
-  - Jetson
-  - FLIR
-  - thermal imaging
-  - NVIDIA
-  - embedded
-  - Lepton3
+  - "Computer Vision"
+  - "NVIDIA Jetson"
+  - "Thermal Imaging"
 
 gallery: 
   - url: /assets/images/tutorials/flir_jetson/breadboard.jpg

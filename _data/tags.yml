@@ -1,0 +1,137 @@
+# Allowed tags for posts, tutorials, projects and events.
+#
+# Tags are assigned automatically by .github/scripts/update_tags.py (run by the
+# "Update front matter dates" workflow on every content push): a tag is added when
+# its keywords appear often enough in the page, and removed when they don't.
+# To change how pages are tagged, edit this list, not the pages.
+#
+# name:     tag shown on the site (keep it short)
+# keywords: words or phrases that show a page is about the tag (case-insensitive,
+#           whole words; the first keyword in the title or description counts more)
+# aliases:  old tag spellings converted to this tag
+#
+# A keyword starting with "re:" is a regular expression (case-sensitive).
+
+- name: "ROS 2"
+  keywords: ["ROS 2", "ROS2", "rclcpp", "rclpy", "colcon", "ros2 run", "ros2 launch", "ros2 topic", "ROSCon"]
+  aliases: ["ROS_2", "ros2", "ROS"]
+
+- name: "ROS 1"
+  keywords: ["ROS 1", "ROS1", "re:\\bROS\\b(?!\\s?2)(?!Con)", "roscore", "catkin", "rosrun", "roslaunch", "ROS Indigo", "ROS Kinetic", "ROS Melodic", "ROS Noetic"]
+  aliases: []
+
+- name: "ROS 2 Concepts"
+  keywords: ["node", "nodes", "topic", "topics", "publisher", "subscriber", "service", "services", "executor", "callback"]
+  aliases: []
+
+- name: "Middleware"
+  keywords: ["middleware", "DDS", "RMW", "Zenoh", "Fast DDS", "Cyclone DDS", "zero-copy", "intra-process"]
+  aliases: ["ipc"]
+
+- name: "QoS"
+  keywords: ["QoS", "Quality of Service", "reliability", "durability", "best effort", "transient local"]
+  aliases: []
+
+- name: "Launch Files"
+  keywords: ["launch file", "launch files", "LaunchDescription", "ros2 launch", "launch argument", "launch arguments"]
+  aliases: ["launch_files"]
+
+- name: "Parameters"
+  keywords: ["parameter", "parameters", "declare_parameter", "get_parameter", "ros2 param"]
+  aliases: ["parameters", "configure"]
+
+- name: "Node Composition"
+  keywords: ["composition", "component", "components", "component container", "ComposableNode", "composable"]
+  aliases: ["composition"]
+
+- name: "Lifecycle Nodes"
+  keywords: ["lifecycle", "managed node", "managed nodes", "LifecycleNode", "on_configure", "on_activate"]
+  aliases: []
+
+- name: "Lidar"
+  keywords: ["lidar", "LD19", "LD06", "LDRobot", "laser scan", "LaserScan", "point cloud"]
+  aliases: ["ldrobot", "LD19", "LD06"]
+
+- name: "Odometry & SLAM"
+  keywords: ["odometry", "SLAM", "ICP", "localization", "scan matching", "mapping"]
+  aliases: ["odometry", "ICP", "SLAM"]
+
+- name: "Navigation"
+  keywords: ["Nav2", "navigation", "autonomous navigation", "path planning", "obstacle avoidance"]
+  aliases: []
+
+- name: "OpenCV"
+  keywords: ["OpenCV", "cv::", "cv2"]
+  aliases: ["opencv5"]
+
+- name: "Computer Vision"
+  keywords: ["computer vision", "image processing", "camera", "cameras", "image", "images", "frame", "frames"]
+  aliases: ["computer_vision"]
+
+- name: "Deep Learning"
+  keywords: ["deep learning", "neural network", "DNN", "ONNX", "inference", "YOLO", "TensorRT"]
+  aliases: ["deep_learning", "DNN", "ONNX"]
+
+- name: "Object Detection"
+  keywords: ["object detection", "YOLO", "bounding box", "bounding boxes", "detections", "COCO"]
+  aliases: []
+
+- name: "CUDA"
+  keywords: ["CUDA", "cuDNN", "GPU", "GPUs", "compute capability", "nvcc"]
+  aliases: []
+
+- name: "NVIDIA Jetson"
+  keywords: ["Jetson", "JetPack", "Orin", "Xavier", "TK1", "TX1", "TX2", "Jetson Nano"]
+  aliases: ["NVIDIA®", "Jetson™", "Jetson™ Orin Nano"]
+
+- name: "Edge AI"
+  keywords: ["edge AI", "embedded AI", "on-device", "TOPS"]
+  aliases: ["edge AI"]
+
+- name: "Thermal Imaging"
+  keywords: ["thermal", "FLIR", "Lepton", "infrared", "radiometric"]
+  aliases: []
+
+- name: "Electronics"
+  keywords: ["SPI", "I2C", "GPIO", "UART", "microcontroller", "Arduino", "STM32", "PCB", "breakout board", "wiring"]
+  aliases: ["embedded"]
+
+- name: "Mobile Robots"
+  keywords: ["MyzharBot", "tracked robot", "rover", "chassis", "motors", "tracks", "mobile robot", "robot"]
+  aliases: ["robotics"]
+
+- name: "3D Printing"
+  keywords: ["3D print", "3D printing", "3D printed", "filament", "PLA", "PETG", "ABS", "ASA", "Bambu", "MakerWorld", "nozzle", "slicer", "print profile"]
+  aliases: []
+
+- name: "Calibration"
+  keywords: ["calibration", "calibrate", "tolerance", "tolerances", "test print", "stress test"]
+  aliases: []
+
+- name: "Linux"
+  keywords: ["Ubuntu", "Linux", "apt", "bash", "terminal", "Debian"]
+  aliases: ["ubuntu"]
+
+- name: "C++"
+  keywords: ["C++", "CMakeLists", "CMake", "rclcpp", "std::"]
+  aliases: []
+
+- name: "Python"
+  keywords: ["Python", "rclpy", "pip", ".py"]
+  aliases: ["python"]
+
+- name: "Conferences"
+  keywords: ["ROSCon", "conference", "lightning talk", "keynote", "talk", "talks", "speakers", "attendees", "participants"]
+  aliases: []
+
+- name: "Releases"
+  keywords: ["released", "release", "new version", "distribution", "LTS", "announces", "announced", "is out", "is here", "finally here"]
+  aliases: ["release", "news"]
+
+- name: "Website"
+  keywords: ["website", "this site", "new section", "GitHub Pages", "Jekyll", "WordPress"]
+  aliases: ["website", "updates"]
+
+- name: "Career"
+  keywords: ["acquired", "acquisition", "career", "new chapter", "joined"]
+  aliases: []

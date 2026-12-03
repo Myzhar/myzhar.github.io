@@ -22,21 +22,11 @@ header:
       target: _blank
 
 categories:
-  - news
-  - projects
-  - robotics
+  - "News"
 tags:
-  - ROS
-  - ROS_2
-  - robotics
-  - lidar
-  - odometry
-  - ICP
-  - SLAM
-  - ldrobot
-  - LD19
-  - LD06
-  - yalio
+  - "ROS 2"
+  - "Lidar"
+  - "Odometry & SLAM"
 ---
 
 In the few spare hours I've managed to carve out lately, I started working on a nice little project that I'm quite excited about: using **cheap 2D lidars to calculate robot odometry**. It’s one of those technical challenges that seems straightforward on paper but gets surprisingly deep once I started looking at the noise profiles of budget sensors and the nuances of real-time scan matching.

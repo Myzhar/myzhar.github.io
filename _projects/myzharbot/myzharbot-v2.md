@@ -707,6 +707,11 @@ gallery_v2:
   image_path: /assets/images/projects/myzharbot/v2/Qt-Compiling-on-Pandaboard-ES.JPG
   alt: "MyzharBot v2 robot, development and testing"
   title: "MyzharBot v2"
+categories:
+  - "Projects"
+tags:
+  - "Navigation"
+  - "Mobile Robots"
 ---
 
 ## MyzharBot v2

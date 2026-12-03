@@ -17,17 +17,11 @@ header:
   overlay_filter: "0.45"
 
 categories:
-  - updates
-  - website
-  - tutorials
+  - "Site Updates"
 tags:
-  - updates
-  - website
-  - tutorials
-  - ROS
-  - ROS_2
-  - robotics
-  - learning
+  - "ROS 2"
+  - "Middleware"
+  - "Website"
 ---
 I've always believed that the best way to learn robotics is by doing, but I also know how easy it is to read a long technical guide, nod along, and then realize five minutes later that I didn't actually retain the core concepts. When I was learning ROS 2 myself, I often found myself re-reading the same documentation pages over and over because I hadn't properly tested my understanding of the "why" behind certain features.
 

@@ -17,20 +17,11 @@ header:
   overlay_filter: "0.5"
 
 categories:
-  - updates
-  - website
-  - tutorials
+  - "Site Updates"
 tags:
-  - updates
-  - website
-  - tutorials
-  - ROS
-  - ROS_2
-  - robotics
-  - lifecycle
-  - managed_nodes
-  - nav2
-  - hardware_drivers
+  - "ROS 2"
+  - "ROS 2 Concepts"
+  - "Lifecycle Nodes"
 ---
 
 New tutorial out tonight: **[Lifecycle (Managed) Nodes: why, what, and how](/tutorials/ros2/ros2-lifecycle-nodes/)**.

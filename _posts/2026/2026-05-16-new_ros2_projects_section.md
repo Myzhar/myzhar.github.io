@@ -30,21 +30,12 @@ gallery_ldlidar:
     alt: "LD19 on its 3D-printed mount"
     title: "LD19 on its 3D-printed mount"
 
-categories: 
-  - updates
-  - website
-  - projects
+categories:
+  - "Site Updates"
 tags:
-  - updates
-  - website
-  - projects
-  - ROS
-  - ROS_2
-  - robotics
-  - lidar
-  - ldrobot
-  - LD19
-  - LD06
+  - "ROS 2"
+  - "Lidar"
+  - "Website"
 ---
 
 I've always felt that tutorials are a fantastic way to learn individual concepts, but there’s a different kind of value in seeing how those concepts actually come together in a real-world, production-ready piece of software. I've spent a lot of my time over the last few years building various ROS 2 packages to support my own robots and experiments, and I recently realized that just having them tucked away on GitHub wasn't enough. I wanted a place here on my site where I could explain the "why" behind the technical choices I've made.

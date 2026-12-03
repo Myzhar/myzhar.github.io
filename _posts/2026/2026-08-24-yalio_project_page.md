@@ -23,22 +23,12 @@ header:
       target: _blank
 
 categories:
-  - news
-  - projects
-  - website
-  - robotics
+  - "News"
 tags:
-  - updates
-  - website
-  - projects
-  - ROS
-  - ROS_2
-  - robotics
-  - lidar
-  - odometry
-  - ICP
-  - SLAM
-  - yalio
+  - "ROS 2"
+  - "Lidar"
+  - "Odometry & SLAM"
+  - "Mobile Robots"
 ---
 
 When I first announced **YALIO**, *Yet Another Lidar ICP Odometry*, I described it as a small but ambitious side project: a ROS 2 package that estimates a robot's motion from consecutive 2D lidar scans. I have now added a dedicated [YALIO project page](/projects/ros2/yalio/) to the ROS 2 Projects section, where I can explain the ideas behind the package in more detail than a repository README or a short announcement can comfortably hold.

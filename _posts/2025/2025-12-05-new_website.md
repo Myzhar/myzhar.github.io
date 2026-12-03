@@ -16,14 +16,10 @@ header:
   overlay_image: /assets/images/post_default.jpg
   overlay_filter: "0.5"
 
-categories: 
-  - updates
-  - website
+categories:
+  - "Site Updates"
 tags:
-  - website
-  - updates
-  - jekyll
-  - github pages
+  - "Website"
 ---
 
 After many years with **WordPress**, it’s time for a change. Managing a complex website has become more than I can handle alongside everything else in life, so I’ve decided to move to a simpler, cleaner solution, **GitHub Pages with Jekyll**.
