@@ -34,8 +34,8 @@
   - "/events/2025/roscon2025/"
   - "/tutorials/ros2/understanding-ros2-middleware/"
   - "/tutorials/ros2/ros2-node-composition-explained/"
-  - "/tutorials/ros2/installing-ros2/"
   - "/tutorials/ros2/understanding-ros2-qos/"
+  - "/tutorials/ros2/installing-ros2/"
   - "/tutorials/ros2/understanding-ros2/"
   - "/tutorials/ros2/understanding-ros2-namespace-node-name/"
   - "/projects/ros2/ldrobot-lidar-ros2/"
@@ -68,9 +68,13 @@
   - "/projects/makerworld/multi-material-interface-calibration-test-tool/"
   - "/projects/makerworld/robust-and-strong-shelf-wall-bracket/"
   - "/projects/makerworld/dual-suction-phone-holder-for-padel-recording/"
+"/projects/myzharbot/myzharbot-v1/":
+  - "/tutorials/electronics/flir-lepton-on-jetson/"
+  - "/projects/myzharbot/myzharbot-v3/"
 "/projects/myzharbot/myzharbot-v3/":
   - "/tutorials/cuda/cuda-compute-capability/"
   - "/tutorials/electronics/flir-lepton-on-jetson/"
+  - "/projects/myzharbot/myzharbot-v1/"
 "/projects/ros2/ldrobot-lidar-ros2/":
   - "/tutorials/ros2/ros2-lifecycle-nodes/"
   - "/tutorials/ros2/starting-ros2-nodes/"
@@ -102,10 +106,11 @@
 "/tutorials/cuda/cuda-compute-capability/":
   - "/projects/myzharbot/myzharbot-v3/"
   - "/tutorials/opencv/installing-opencv5-cuda-ubuntu/"
-  - "/tutorials/opencv/yolo-object-detection-cuda/"
   - "/tutorials/electronics/flir-lepton-on-jetson/"
+  - "/tutorials/opencv/yolo-object-detection-cuda/"
 "/tutorials/electronics/flir-lepton-on-jetson/":
   - "/projects/myzharbot/myzharbot-v3/"
+  - "/projects/myzharbot/myzharbot-v1/"
   - "/tutorials/cuda/cuda-compute-capability/"
 "/tutorials/opencv/installing-opencv5-cuda-ubuntu/":
   - "/tutorials/ros2/installing-ros2/"
@@ -199,9 +204,9 @@
   - "/tutorials/ros2/understanding-ros2-namespace-node-name/"
   - "/tutorials/ros2/configure-node-with-parameters/"
   - "/tutorials/ros2/installing-ros2/"
+  - "/tutorials/ros2/ros2-node-composition-explained/"
   - "/tutorials/ros2/understanding-ros2/"
   - "/tutorials/ros2/understanding-ros2-middleware/"
-  - "/tutorials/ros2/ros2-node-composition-explained/"
   - "/tutorials/ros2/ros2-lifecycle-nodes/"
   - "/tutorials/ros2/understanding-ros2-qos/"
 "/tutorials/ros2/understanding-ros2-middleware/":
