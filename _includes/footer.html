@@ -25,10 +25,20 @@
 </div>
 {% endif %}
 
-<div class="page__footer-copyright">&copy; {% assign site_time = site.time | date: '%Y' %}{% if site.footer.since and site_time != site.footer.since %}{{ site.footer.since }} - {% endif %}{{ site_time }} <a href="{{ site.copyright_url | default: site.url }}">{{ site.copyright | default: site.title | escape_once | strip }}</a>. {{ site.data.ui-text[locale].powered_by | default: "Powered by" }} <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
-
-{% comment %}Reopens Google's consent message (see window.myzharConsent in _includes/head/custom.html){% endcomment %}
-<div class="page__footer-copyright"><a href="#" data-privacy-settings>Privacy and cookie settings</a></div>
+{% comment %}
+  Copyright on the left, "Privacy and cookie settings" on the right (stacked on narrow screens).
+  The settings control is a <button>, not an <a href="#">, so Google's link decoration (_gl=...) is not added to it.
+  It reopens Google's consent message (see window.myzharConsent in _includes/head/custom.html).
+{% endcomment %}
+<div class="page__footer-copyright footer-bottom">
+  <span>&copy; {% assign site_time = site.time | date: '%Y' %}{% if site.footer.since and site_time != site.footer.since %}{{ site.footer.since }} - {% endif %}{{ site_time }} <a href="{{ site.copyright_url | default: site.url }}">{{ site.copyright | default: site.title | escape_once | strip }}</a>. {{ site.data.ui-text[locale].powered_by | default: "Powered by" }} <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</span>
+  <button type="button" class="footer-privacy-settings" data-privacy-settings>Privacy and cookie settings</button>
+</div>
+<style>
+  .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25em 1em; }
+  .footer-privacy-settings { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: none; }
+  .footer-privacy-settings:hover, .footer-privacy-settings:focus-visible { text-decoration: underline; }
+</style>
 <script>
   document.addEventListener("click", function (event) {
     var link = event.target.closest("[data-privacy-settings]");
