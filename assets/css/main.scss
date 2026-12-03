@@ -339,3 +339,8 @@ nav.pagination {
 .greedy-nav .visible-links li.masthead__menu-item:not(.masthead__menu-item--lg) {
   display: inline-flex;
 }
+
+/* Bulleted lists in page content: accent-coloured bullets, like the header and sidebar menus */
+.page__content ul > li::marker {
+  color: $primary-color;
+}
