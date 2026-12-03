@@ -30,12 +30,29 @@
 {% endcapture %}
 {% assign video_url = video_url | strip %}
 
+{% comment %}
+  Click-to-play placeholder: nothing is requested from the video provider until the visitor
+  clicks Play (or has already given consent, see assets/js/video-embed.js).
+  YouTube thumbnails and titles are served from this site: they are downloaded by
+  .github/scripts/update_video_thumbnails.py into assets/images/video-thumbs/ and _data/videos.yml.
+{% endcomment %}
+{% assign video_title = site.data.videos[video_id] | default: "Video" %}
+{% assign video_thumb = "" %}
+{% if video_provider == "youtube" %}
+  {% capture video_thumb_path %}/assets/images/video-thumbs/{{ video_id }}.jpg{% endcapture %}
+  {% assign video_thumb_file = site.static_files | where: "path", video_thumb_path | first %}
+  {% if video_thumb_file %}{% assign video_thumb = video_thumb_path | relative_url %}{% endif %}
+{% endif %}
+{% capture video_provider_name %}{% case video_provider %}{% when "youtube" %}YouTube{% when "vimeo" %}Vimeo{% when "google-drive" %}Google Drive{% when "bilibili" %}Bilibili{% endcase %}{% endcapture %}
+
 {% unless video_src == "" %}
-  <div class="responsive-video-container video-embed" data-video-embed data-video-provider="{{ video_provider }}">
-    <div class="video-embed__placeholder">
-      <p>This video is hosted by a third party. Loading it allows the provider to set its own cookies.</p>
-      <button type="button" class="btn btn--info" data-video-load data-video-src="{{ video_src }}" data-video-title="YouTube video player">Load video</button>
-      <a href="{{ video_url }}" target="_blank" rel="noopener noreferrer">Watch on its original platform <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+  <div class="responsive-video-container video-embed{% if video_thumb != "" %} video-embed--thumb{% endif %}" data-video-embed data-video-provider="{{ video_provider }}"{% if video_thumb != "" %} style="background-image: url('{{ video_thumb }}');"{% endif %}>
+    <button type="button" class="video-embed__play" data-video-load data-video-src="{{ video_src }}" data-video-title="{{ video_title | escape }}" aria-label="Play video: {{ video_title | escape }}">
+      <svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true"><path class="video-embed__play-bg" d="M66.5 7.7c-.8-2.9-3-5.2-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4c-3 .8-5.2 3.1-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3c.8 2.9 3 5.2 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4c3-.8 5.2-3.1 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z"/><path d="M45 24 27 14v20z" fill="#fff"/></svg>
+    </button>
+    <div class="video-embed__info">
+      {% if video_title != "Video" %}<span class="video-embed__title">{{ video_title }}</span>{% endif %}
+      <span class="video-embed__note">Plays from {{ video_provider_name }}, which may set cookies. <a href="{{ '/privacy/' | relative_url }}">Privacy</a> &middot; <a href="{{ video_url }}" target="_blank" rel="noopener noreferrer">Watch on {{ video_provider_name }} <i class="fas fa-external-link-alt" aria-hidden="true"></i></a></span>
     </div>
   </div>
 {% endunless %}

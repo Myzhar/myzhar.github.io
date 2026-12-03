@@ -7,6 +7,7 @@ name: Update front matter dates
 # 2. Always (also with "[skip dates]"):
 #    - assigns tags and categories from _data/tags.yml (adds missing tags, removes
 #      wrong or unknown ones), see .github/scripts/update_tags.py;
+#    - downloads thumbnails and titles of new embedded YouTube videos;
 #    - regenerates _data/related.yml (the "Related" block), based on those tags.
 on:
   workflow_dispatch:
@@ -23,6 +24,7 @@ on:
       - "_data/tags.yml"
       - ".github/scripts/update_tags.py"
       - ".github/scripts/update_related_pages.py"
+      - ".github/scripts/update_video_thumbnails.py"
 
 permissions:
   contents: write   # commit the updated front matter
@@ -82,19 +84,23 @@ jobs:
       - name: Assign tags and categories
         run: python3 .github/scripts/update_tags.py
 
+      - name: Download thumbnails and titles of embedded YouTube videos
+        run: python3 .github/scripts/update_video_thumbnails.py
+
       - name: Regenerate related pages
         run: python3 .github/scripts/update_related_pages.py
 
       - name: Commit and push the changes
         id: commit
         run: |
-          if git diff --quiet; then
+          git add -A _posts _tutorials _projects _events _data assets/images/video-thumbs
+          if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Update tags and related pages [skip dates]"
+          git commit -m "Update tags, related pages and video thumbnails [skip dates]"
           git pull --rebase origin gh-pages
           git push origin HEAD:gh-pages
           echo "changed=true" >> "$GITHUB_OUTPUT"
