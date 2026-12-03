@@ -5,8 +5,6 @@ description: "MyzharBot v2: the first steps of my tracked robot toward autonomou
 excerpt: "First steps toward autonomous navigation"
 author: "Walter Lucetti"
 date: 2012-10-01 12:00:00 +02:00
-sitemap: false
-noindex: true
 index: 200
 header:
   overlay_color: "#000"
@@ -737,9 +735,15 @@ The initial prototype utilized laser-cut wood, which I later replaced with a ref
 
 ## Software Development
 
-I embarked on creating a custom robotics framework from scratch, implementing core functionalities including motor control, webcam image acquisition, and network-based image data publishing. This approach consumed considerable time, as I initially avoided leveraging existing libraries or frameworks. This experience taught me a valuable lesson about the importance of utilizing established tools to accelerate development and enhance efficiency.
+MyzharBot v2 still didn't use ROS. I still wanted to design everything myself, from scratch... and I did it, with many limitations, using **Qt4**.
 
-To drive the robot and watch what it saw, I evolved the Qt application of the first version into the **Simple Robot GUI**. It connected to the robot over TCP on the WiFi network and showed:
+I built my own robotics framework on top of Qt4, implementing the core functionalities one by one: motor control, webcam image acquisition, and publishing the image data over the network. It worked, but every feature took a lot of time, because I was avoiding existing libraries and frameworks and kept reinventing pieces that already existed. The hardest part was the video. To stream the webcam images to the ground station I designed a rough communication protocol on top of **raw UDP**: each frame was split into fragments small enough to fit in a datagram, and the receiver had to put them back together, dealing with fragments arriving out of order or never arriving at all. It was a pain, but when the first images finally appeared smoothly on the GUI, it was a big satisfaction.
+
+Without AI assistants, this was real C++ programming: protocols, threads and sockets written and debugged line by line. It was slow and often frustrating, but I don't regret those days, because they taught me how things work under the hood.
+
+This experience also taught me a valuable lesson about using established tools to speed up development, and it's the main reason why [MyzharBot v3](/projects/myzharbot/myzharbot-v3/) finally moved to ROS.
+
+To drive the robot and watch what it saw, I evolved the Qt application of the first version into the **Simple Robot GUI**, also written in Qt4. It connected to the robot over TCP on the WiFi network and showed:
 
 - the live video stream from the robot's webcam;
 - the linear speed (m/s) and the rotation speed (°/s);

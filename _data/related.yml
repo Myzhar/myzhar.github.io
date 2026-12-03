@@ -71,10 +71,15 @@
 "/projects/myzharbot/myzharbot-v1/":
   - "/tutorials/electronics/flir-lepton-on-jetson/"
   - "/projects/myzharbot/myzharbot-v3/"
+  - "/projects/myzharbot/myzharbot-v2/"
+"/projects/myzharbot/myzharbot-v2/":
+  - "/projects/myzharbot/myzharbot-v1/"
+  - "/projects/myzharbot/myzharbot-v3/"
 "/projects/myzharbot/myzharbot-v3/":
   - "/tutorials/cuda/cuda-compute-capability/"
   - "/tutorials/electronics/flir-lepton-on-jetson/"
   - "/projects/myzharbot/myzharbot-v1/"
+  - "/projects/myzharbot/myzharbot-v2/"
 "/projects/ros2/ldrobot-lidar-ros2/":
   - "/tutorials/ros2/ros2-lifecycle-nodes/"
   - "/tutorials/ros2/starting-ros2-nodes/"
@@ -106,8 +111,8 @@
 "/tutorials/cuda/cuda-compute-capability/":
   - "/projects/myzharbot/myzharbot-v3/"
   - "/tutorials/opencv/installing-opencv5-cuda-ubuntu/"
-  - "/tutorials/electronics/flir-lepton-on-jetson/"
   - "/tutorials/opencv/yolo-object-detection-cuda/"
+  - "/tutorials/electronics/flir-lepton-on-jetson/"
 "/tutorials/electronics/flir-lepton-on-jetson/":
   - "/projects/myzharbot/myzharbot-v3/"
   - "/projects/myzharbot/myzharbot-v1/"
@@ -130,8 +135,8 @@
   - "/tutorials/ros2/understanding-ros2-namespace-node-name/"
   - "/tutorials/ros2/understanding-ros2-qos/"
   - "/tutorials/ros2/installing-ros2/"
-  - "/tutorials/ros2/understanding-ros2-middleware/"
   - "/tutorials/ros2/ros2-lifecycle-nodes/"
+  - "/tutorials/ros2/understanding-ros2-middleware/"
   - "/tutorials/ros2/understanding-ros2/"
   - "/tutorials/ros2/python-launch-explained/"
   - "/tutorials/ros2/ros2-node-composition-explained/"
@@ -143,8 +148,8 @@
   - "/events/2026/roscon2026/"
   - "/projects/ros2/yalio/"
   - "/tutorials/ros2/understanding-ros2-namespace-node-name/"
-  - "/tutorials/ros2/understanding-ros2/"
   - "/tutorials/ros2/starting-ros2-nodes/"
+  - "/tutorials/ros2/understanding-ros2/"
   - "/tutorials/ros2/understanding-ros2-middleware/"
   - "/tutorials/ros2/configure-node-with-parameters/"
   - "/tutorials/ros2/ros2-lifecycle-nodes/"
@@ -160,8 +165,8 @@
   - "/tutorials/ros2/configure-node-with-parameters/"
   - "/tutorials/ros2/ros2-node-composition-explained/"
   - "/tutorials/ros2/ros2-lifecycle-nodes/"
-  - "/tutorials/ros2/installing-ros2/"
   - "/tutorials/ros2/understanding-ros2/"
+  - "/tutorials/ros2/installing-ros2/"
   - "/tutorials/ros2/understanding-ros2-middleware/"
   - "/tutorials/ros2/understanding-ros2-qos/"
 "/tutorials/ros2/ros2-lifecycle-nodes/":
@@ -174,8 +179,8 @@
   - "/tutorials/ros2/understanding-ros2-namespace-node-name/"
   - "/tutorials/ros2/configure-node-with-parameters/"
   - "/tutorials/ros2/understanding-ros2-middleware/"
-  - "/tutorials/ros2/installing-ros2/"
   - "/tutorials/ros2/understanding-ros2/"
+  - "/tutorials/ros2/installing-ros2/"
   - "/tutorials/ros2/ros2-node-composition-explained/"
   - "/tutorials/ros2/understanding-ros2-qos/"
   - "/tutorials/ros2/python-launch-explained/"
@@ -237,8 +242,8 @@
   - "/tutorials/ros2/understanding-ros2-middleware/"
   - "/tutorials/ros2/understanding-ros2/"
   - "/tutorials/ros2/python-launch-explained/"
-  - "/tutorials/ros2/understanding-ros2-qos/"
   - "/tutorials/ros2/ros2-lifecycle-nodes/"
+  - "/tutorials/ros2/understanding-ros2-qos/"
   - "/tutorials/ros2/ros2-node-composition-explained/"
 "/tutorials/ros2/understanding-ros2-qos/":
   - "/projects/ros2/ldrobot-lidar-ros2/"
@@ -256,8 +261,8 @@
   - "/tutorials/ros2/ros2-node-composition-explained/"
   - "/tutorials/ros2/python-launch-explained/"
 "/tutorials/ros2/understanding-ros2/":
-  - "/events/2026/roscon-italia-2026/"
   - "/projects/ros2/ldrobot-lidar-ros2/"
+  - "/events/2026/roscon-italia-2026/"
   - "/events/2025/roscon2025/"
   - "/events/2026/roscon2026/"
   - "/projects/ros2/yalio/"
