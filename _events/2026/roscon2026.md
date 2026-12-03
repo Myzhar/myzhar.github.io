@@ -85,9 +85,9 @@ In five minutes I presented two fixes and one principle:
 
 Everything in the talk is documented, with copy-and-paste commands, in the [ZED ROS 2 documentation](https://docs.stereolabs.com/docs/integrations/ros-2){: target="_blank"}. If you want the background on DDS, RMW implementations and QoS, my tutorials on [the ROS 2 communication middleware](/tutorials/ros2/understanding-ros2-middleware/) and [ROS 2 QoS](/tutorials/ros2/understanding-ros2-qos/) cover it step by step.
 
-The recording is now online: the talk starts at 14:04 of the first lightning talks session.
+The recording is now online: the talk starts at 13:25 of the first lightning talks session.
 
-{% include video id="1233903312" provider="vimeo" start="844" title="ROSCon Global 2026, Lightning Talks 1: Where Did My Point Cloud Go?" %}
+{% include video id="1233903312" provider="vimeo" start="805" title="ROSCon Global 2026, Lightning Talks 1: Where Did My Point Cloud Go?" %}
 
 [Download the slides (PDF)](/assets/docs/events/ROSCon2026_Lightning_StereoLabs_Walter_Lucetti.pdf){: .btn .btn--info target="_blank"}
 
