@@ -321,3 +321,21 @@ nav.pagination {
     }
   }
 }
+
+/* Header menu: a bullet in the accent colour before each item, like the sidebar section menu.
+   Added on the <li> because the theme already uses a::before for the hover underline. */
+.greedy-nav .visible-links li.masthead__menu-item:not(.masthead__menu-item--lg),
+.greedy-nav .hidden-links li.masthead__menu-item {
+  display: flex;
+  align-items: center;
+
+  &::before {
+    content: "\2022";
+    color: $primary-color;
+  }
+
+  > a { margin-left: 0.35em; }
+}
+.greedy-nav .visible-links li.masthead__menu-item:not(.masthead__menu-item--lg) {
+  display: inline-flex;
+}
