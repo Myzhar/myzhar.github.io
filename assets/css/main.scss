@@ -68,7 +68,7 @@ html {
   }
 }
 
-/* Latest News section: force 5-column grid with compact text and images */
+/* Latest Articles / Related: 1, 2 or 6 columns (12 cards = always full rows) */
 .latest-news .grid__wrapper {
   display: flex;
   flex-wrap: wrap;

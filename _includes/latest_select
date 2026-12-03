@@ -5,7 +5,7 @@
   Only pages with a real publication date (front matter `date:`) and without `noindex`
   are listed; section index pages (e.g. _tutorials/ros2.md) are skipped.
 {% endcomment %}
-{% assign la_limit = include.limit | default: 9 %}
+{% assign la_limit = include.limit | default: 12 %}
 {% assign la_build = site.time | date: "%s" %}
 {% assign la_docs = site.tutorials | concat: site.projects | concat: site.events | sort: "date" | reverse %}
 {% assign la_selected = "" | split: "" %}
