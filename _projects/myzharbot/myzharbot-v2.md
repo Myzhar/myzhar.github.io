@@ -5,8 +5,6 @@ description: "MyzharBot v2: the first steps of my tracked robot toward autonomou
 excerpt: "First steps toward autonomous navigation"
 author: "Walter Lucetti"
 date: 2012-10-01 12:00:00 +02:00
-sitemap: false
-noindex: true
 index: 200
 header:
   overlay_color: "#000"
