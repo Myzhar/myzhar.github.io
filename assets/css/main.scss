@@ -307,13 +307,16 @@ nav.pagination {
 
   li {
     display: list-item;
+    list-style: disc outside;   /* the theme sets list-style: none on nav items */
     margin-bottom: 0.45em;
     line-height: 1.35;
 
     &::marker { color: $primary-color; }
 
-    a {
+    a,
+    a.active {
       display: inline;
+      margin: 0;               /* the theme shifts the active item left */
       padding: 0;
     }
   }
