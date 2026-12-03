@@ -50,7 +50,10 @@ The talk covers two fixes and one principle:
 2. **Zenoh, if you don't love DDS**: TCP transport, a router instead of multicast discovery, and one QoS trap to know about with `KEEP_LAST`.
 3. **Send less data before tuning the wire**: lower the publishing rates, compress, and downscale preview streams.
 
-The details, with the slides, are in my [ROSCon Global 2026 event page](/events/2026/roscon2026/), and you can [download the slides (PDF)](/assets/docs/events/ROSCon2026_Lightning_StereoLabs_Walter_Lucetti.pdf){:target="_blank"}. All the configurations are documented, with copy-and-paste commands, in the [ZED ROS 2 documentation](https://docs.stereolabs.com/docs/integrations/ros-2){:target="_blank"}.
+The details, with the slides, are in my [ROSCon Global 2026 event page](/events/2026/roscon2026/), and you can [download the slides (PDF)](/assets/docs/events/ROSCon2026_Lightning_StereoLabs_Walter_Lucetti.pdf){:target="_blank"}. The talk is based on two pages of the ZED ROS 2 documentation, where every configuration is described with copy-and-paste commands:
+
+- [DDS and Network Tuning for ROS 2](https://docs.stereolabs.com/docs/integrations/ros-2/dds-and-network-tuning){:target="_blank"}: changing the DDS middleware, tuning for large messages, MTU size, compressed topics and lighter preview data.
+- [Stereo Node Frequency Tuning](https://docs.stereolabs.com/docs/integrations/ros-2/node-frequency-tuning){:target="_blank"}: minimizing end-to-end latency, optimizing CPU usage and tuning the output frequency of each topic.
 
 ## Also in the same session: Isaac ROS 5
 
