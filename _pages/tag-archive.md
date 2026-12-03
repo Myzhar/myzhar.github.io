@@ -1,7 +1,7 @@
 ---
-title: "News by Tag"
-description: "All news from myzhar.tech grouped by tag: ROS 2, OpenCV, CUDA, NVIDIA Jetson, robotics projects, events and updates from Walter Lucetti's lab."
-excerpt: "All posts by Tag"
+title: "Browse by Tag"
+description: "Tutorials, projects, events and news from myzhar.tech grouped by tag: ROS 2, OpenCV, CUDA, NVIDIA Jetson, lidar, 3D printing and more."
+excerpt: "Tutorials, projects, events and news by tag"
 permalink: /tags/
 layout: tags
 entries_layout: grid

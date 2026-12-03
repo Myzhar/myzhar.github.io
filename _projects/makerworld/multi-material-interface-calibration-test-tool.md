@@ -32,6 +32,11 @@ gallery_photos:
   - url: /assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/gallery-4.jpg
     image_path: /assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/gallery-4.jpg
     alt: "Multi‑Material Interface Calibration & Test Tool"
+categories:
+  - "Projects"
+tags:
+  - "3D Printing"
+  - "Calibration"
 ---
 ## Overview
 

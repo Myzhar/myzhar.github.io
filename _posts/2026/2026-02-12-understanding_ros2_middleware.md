@@ -16,20 +16,11 @@ header:
   overlay_image: /assets/images/ros2/understanding-ros2-middleware.jpg
   overlay_filter: "0.5"
 
-categories: 
-  - updates
-  - website
-  - tutorials
+categories:
+  - "Site Updates"
 tags:
-  - updates
-  - website
-  - tutorials
-  - ROS
-  - ROS_2
-  - robotics
-  - parameters
-  - configure
-  - rqt
+  - "ROS 2"
+  - "Middleware"
 ---
 
 I’m thrilled to announce a brand-new addition to my ROS 2 tutorial series: [**Understanding the ROS 2 Communication Middleware**](/tutorials/ros2/understanding-ros2-middleware/)!

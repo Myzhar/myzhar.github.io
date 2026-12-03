@@ -16,20 +16,12 @@ header:
   overlay_image: /assets/images/ros2/configure-ros2-nodes.jpg
   overlay_filter: "0.5"
 
-categories: 
-  - updates
-  - website
-  - tutorials
+categories:
+  - "Site Updates"
 tags:
-  - updates
-  - website
-  - tutorials
-  - ROS
-  - ROS_2
-  - robotics
-  - middleware
-  - dds
-  - zenoh
+  - "ROS 2"
+  - "ROS 2 Concepts"
+  - "Parameters"
 ---
 
 I'm particularly active in this period, and I'm glad to announce the release of a [new ROS 2 tutorial on **Configuring Nodes**](/tutorials/ros2/configure-node-with-parameters/)! This is one of those foundational topics that might not sound as flashy as SLAM or AI, but I can tell you from years of experience building robots that mastering node configuration is absolutely essential for creating robust, adaptable, and maintainable robotic applications.

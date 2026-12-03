@@ -22,14 +22,11 @@ header:
       target: _blank
 
 categories:
-  - news
+  - "News"
 tags:
-  - NVIDIA®
-  - Jetson™
-  - Jetson™ Orin Nano
-  - edge AI
-  - robotics
-  - embedded
+  - "NVIDIA Jetson"
+  - "Edge AI"
+  - "Releases"
 ---
 
 NVIDIA® just announced the **Jetson™ Orin Nano 2**, a new robotics computer aimed at entry-level edge AI. It's worth noting right away: this is a different product from the older **Jetson™ Orin Nano 2GB**, a low-cost developer kit variant released a couple of years ago; the naming is close enough to cause confusion, but the "2" here refers to a second-generation Orin Nano, not a memory configuration.

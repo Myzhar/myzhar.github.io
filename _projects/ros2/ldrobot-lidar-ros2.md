@@ -42,6 +42,11 @@ gallery_screens:
     image_path: /assets/images/projects/ldrobot-lidar-ros2/ldlidar_tf.png
     alt: "TF transform tree"
     title: "TF transform tree"
+categories:
+  - "Projects"
+tags:
+  - "ROS 2"
+  - "Lidar"
 ---
 
 ## Overview

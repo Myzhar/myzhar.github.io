@@ -54,6 +54,13 @@ gallery_demo:
     image_path: /assets/images/tutorials/flir_jetson/FeverAlert.png
     alt: "Fever Alert Detected"
     title: "Fever Alert Detected" 
+categories:
+  - "Tutorials"
+tags:
+  - "Computer Vision"
+  - "NVIDIA Jetson"
+  - "Thermal Imaging"
+  - "Electronics"
 ---
 
 ## Introduction

@@ -16,6 +16,12 @@ header:
       target: _blank
 layout: single
 classes: single
+categories:
+  - "Projects"
+tags:
+  - "ROS 2"
+  - "Lidar"
+  - "Odometry & SLAM"
 ---
 
 ## Overview

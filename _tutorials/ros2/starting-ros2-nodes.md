@@ -15,6 +15,12 @@ header:
       target: _blank
 layout: single
 classes: single
+categories:
+  - "Tutorials"
+tags:
+  - "ROS 2"
+  - "ROS 2 Concepts"
+  - "Launch Files"
 ---
 
 ## Introduction

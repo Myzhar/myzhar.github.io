@@ -43,6 +43,12 @@ gallery:
       image_path: /assets/images/events/ROSCon2026/roscon2026-toronto-skyline.jpg
       alt: "The Toronto skyline at night, after the last day of the conference"
       title: "The Toronto skyline at night, after the last day of the conference"
+categories:
+  - "Events"
+tags:
+  - "ROS 2"
+  - "Middleware"
+  - "Conferences"
 ---
 
 From September 22 to 24, 2026, I was in Toronto for [ROSCon Global 2026](https://roscon.ros.org/2026/){: target="_blank"}, representing [Ouster](https://ouster.com/){: target="_blank"} and [StereoLabs](https://www.stereolabs.com/){: target="_blank"}. It was my second ROSCon after [ROSCon 2025 in Singapore](/events/2025/roscon2025/), and the first since StereoLabs and Ouster combined lidar, stereo cameras, compute and perception software into one platform.

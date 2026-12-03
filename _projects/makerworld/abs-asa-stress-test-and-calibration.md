@@ -34,6 +34,11 @@ gallery_photos:
   - url: /assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/gallery-4.jpg
     image_path: /assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/gallery-4.jpg
     alt: "ABS ASA stress test and calibration"
+categories:
+  - "Projects"
+tags:
+  - "3D Printing"
+  - "Calibration"
 ---
 ## Overview
 

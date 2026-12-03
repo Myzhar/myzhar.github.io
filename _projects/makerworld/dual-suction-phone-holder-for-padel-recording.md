@@ -32,6 +32,10 @@ gallery_photos:
   - url: /assets/images/projects/makerworld/dual-suction-phone-holder-for-padel-recording/gallery-4.jpg
     image_path: /assets/images/projects/makerworld/dual-suction-phone-holder-for-padel-recording/gallery-4.jpg
     alt: "Dual-Suction Phone Holder for Padel Recording"
+categories:
+  - "Projects"
+tags:
+  - "3D Printing"
 ---
 ## Overview
 

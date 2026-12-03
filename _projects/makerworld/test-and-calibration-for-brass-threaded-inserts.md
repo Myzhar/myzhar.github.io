@@ -32,6 +32,11 @@ gallery_photos:
   - url: /assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/gallery-4.jpg
     image_path: /assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/gallery-4.jpg
     alt: "Test and calibration for brass threaded inserts"
+categories:
+  - "Projects"
+tags:
+  - "3D Printing"
+  - "Calibration"
 ---
 ## Overview
 

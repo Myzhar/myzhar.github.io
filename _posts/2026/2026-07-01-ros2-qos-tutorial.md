@@ -17,20 +17,11 @@ header:
   overlay_filter: "0.5"
 
 categories:
-  - updates
-  - website
-  - tutorials
+  - "Site Updates"
 tags:
-  - updates
-  - website
-  - tutorials
-  - ROS
-  - ROS_2
-  - robotics
-  - qos
-  - quality_of_service
-  - dds
-  - middleware
+  - "ROS 2"
+  - "ROS 2 Concepts"
+  - "QoS"
 ---
 
 New tutorial out today: **[ROS 2 QoS: Why Your Nodes Aren't Talking (and How to Fix It)](/tutorials/ros2/understanding-ros2-qos/)**.

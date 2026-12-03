@@ -346,6 +346,11 @@ gallery_myzharbot_v3:
       image_path: /assets/images/projects/myzharbot/v3/wp-1412263298162.jpg
       alt: "MyzharBot v3 robot, development, testing and showcase"
       title: "MyzharBot v3"
+categories:
+  - "Projects"
+tags:
+  - "NVIDIA Jetson"
+  - "Mobile Robots"
 ---
 
 ## MyzharBot v3 - The Beginning of a New Era

@@ -23,26 +23,12 @@ header:
       target: _blank
 
 categories:
-  - news
-  - tutorials
-  - website
-  - computer_vision
+  - "News"
 tags:
-  - updates
-  - website
-  - tutorials
-  - OpenCV
-  - opencv5
-  - computer_vision
-  - deep_learning
-  - DNN
-  - ONNX
-  - CUDA
-  - NVIDIA
-  - YOLO
-  - COCO
-  - object detection
-  - ubuntu
+  - "OpenCV"
+  - "Deep Learning"
+  - "Object Detection"
+  - "CUDA"
 ---
 
 When I wrote about the [OpenCV 5 release](/posts/opencv5-released/) back in June, I ended the post with the usual promise to follow up with something practical. That follow-up is now online, and it turned out to be two tutorials rather than one, because the honest answer to *"how do I run a neural network on my GPU with OpenCV?"* has two halves that are very hard to explain at the same time.

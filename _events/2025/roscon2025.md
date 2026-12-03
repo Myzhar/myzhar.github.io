@@ -66,6 +66,11 @@ gallery:
       image_path: /assets/images/events/ROSCon2025/20251026_152431.jpg
       alt: "Yes, I was there!"
       title: "Yes, I was there!"
+categories:
+  - "Events"
+tags:
+  - "ROS 2"
+  - "Conferences"
 ---
 
 On October 27-29, 2025, I had the opportunity to attend [ROSCon 2025 in Singapore](https://roscon.ros.org/2025/), representing [Stereolabs](https://www.stereolabs.com) as a sponsor and exhibitor. It was my first time at ROSCon, and also my first time in Singapore; so the whole trip felt like a double adventure from the very start.

@@ -34,6 +34,12 @@ gallery_rqt_lifecycle_manager:
     image_path: /assets/images/ros2/rqt_lifecycle_mgr_yalio.jpg
     alt: "rqt_lifecycle_manager showing yalio, Active"
     title: "yalio, Active"
+categories:
+  - "Tutorials"
+tags:
+  - "ROS 2"
+  - "ROS 2 Concepts"
+  - "Lifecycle Nodes"
 ---
 
 ## Introduction

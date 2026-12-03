@@ -35,6 +35,10 @@ gallery_photos:
   - url: /assets/images/projects/makerworld/robust-and-strong-shelf-wall-bracket/gallery-4.jpg
     image_path: /assets/images/projects/makerworld/robust-and-strong-shelf-wall-bracket/gallery-4.jpg
     alt: "Robust and Strong Shelf Wall Bracket"
+categories:
+  - "Projects"
+tags:
+  - "3D Printing"
 ---
 ## Overview
 

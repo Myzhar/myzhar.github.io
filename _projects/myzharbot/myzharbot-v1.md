@@ -14,6 +14,10 @@ header:
   teaser: /assets/images/projects/myzharbot/v1/MyzharBot-v1.0.jpg
 layout: single
 classes: single
+categories:
+  - "Projects"
+tags:
+  - "Mobile Robots"
 ---
 
 ## MyzharBot v1

@@ -1,7 +1,7 @@
 ---
-title: "News by Category"
-description: "All news from myzhar.tech grouped by category: tutorials, projects, events and site updates about ROS 2, computer vision, CUDA and robotics."
-excerpt: "All posts by Category"
+title: "Browse by Category"
+description: "Everything on myzhar.tech grouped by category: tutorials, projects, events, news and site updates."
+excerpt: "Tutorials, projects, events and news by category"
 layout: categories
 entries_layout: grid
 permalink: /categories/

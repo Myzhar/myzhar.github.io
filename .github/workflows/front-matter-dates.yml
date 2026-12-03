@@ -4,7 +4,10 @@ name: Update front matter dates
 # 1. Sets `last_modified_at` on the content pages changed by the push, and `date`
 #    (publication date and time) on new pages that don't have one yet.
 #    Skipped when the commit message contains "[skip dates]" (or "[skip_dates]", "[skip-dates]").
-# 2. Regenerates _data/related.yml (the "Related" block), always.
+# 2. Always (also with "[skip dates]"):
+#    - assigns tags and categories from _data/tags.yml (adds missing tags, removes
+#      wrong or unknown ones), see .github/scripts/update_tags.py;
+#    - regenerates _data/related.yml (the "Related" block), based on those tags.
 on:
   workflow_dispatch:
   push:
@@ -17,6 +20,8 @@ on:
       - "_events/**"
       - "_pages/**"
       - "index.md"
+      - "_data/tags.yml"
+      - ".github/scripts/update_tags.py"
       - ".github/scripts/update_related_pages.py"
 
 permissions:
@@ -64,7 +69,7 @@ jobs:
           git push origin HEAD:gh-pages
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
-  related-pages:
+  tags-and-related:
     needs: update-dates
     # Runs also when update-dates is skipped ("[skip dates]" or manual run)
     if: ${{ always() && needs.update-dates.result != 'failure' }}
@@ -73,6 +78,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: gh-pages   # includes the date commit pushed by the previous job
+
+      - name: Assign tags and categories
+        run: python3 .github/scripts/update_tags.py
 
       - name: Regenerate related pages
         run: python3 .github/scripts/update_related_pages.py
@@ -86,7 +94,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Update related pages [skip dates]"
+          git commit -am "Update tags and related pages [skip dates]"
           git pull --rebase origin gh-pages
           git push origin HEAD:gh-pages
           echo "changed=true" >> "$GITHUB_OUTPUT"

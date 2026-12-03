@@ -16,17 +16,11 @@ header:
   overlay_image: /assets/images/ros2/starting-ros2-nodes.jpg
   overlay_filter: "0.5"
 
-categories: 
-  - updates
-  - website
-  - tutorials
+categories:
+  - "Site Updates"
 tags:
-  - updates
-  - website
-  - tutorials
-  - ROS
-  - ROS_2
-  - robotics
+  - "ROS 2"
+  - "ROS 2 Concepts"
 ---
 I’m excited to share another key entry in my ROS 2 series: [Starting ROS 2 Nodes](/tutorials/ros2/starting-ros2-nodes/).
 

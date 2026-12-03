@@ -16,21 +16,14 @@ header:
   overlay_image: /assets/images/ros2/python-launch-explained.jpg
   overlay_filter: "0.5"
 
-categories: 
-  - updates
-  - website
-  - tutorials
+categories:
+  - "Site Updates"
 tags:
-  - updates
-  - website
-  - tutorials
-  - ROS
-  - ROS_2
-  - robotics
-  - python
-  - launch_files
-  - composition
-  - ipc
+  - "ROS 2"
+  - "ROS 2 Concepts"
+  - "Launch Files"
+  - "Node Composition"
+  - "Python"
 ---
 
 I have to admit that I wasn't able to keep my promise of releasing at least one ROS 2 tutorial every week. Life happens, and between a series of unexpected events and some health issues, I was forced to step away from my workstation for much longer than I ever intended. It was incredibly frustrating to have all these ideas for new content and projects swirling in my head while being physically unable to sit down and actually build them. But the good news is that I'm back now, feeling much better, and I'm ready to dive right back into the rhythm of things!
