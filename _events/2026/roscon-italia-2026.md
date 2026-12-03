@@ -56,6 +56,12 @@ tags:
 
 On November 3, 2026, I was in Bologna for [ROSCon Italia 2026](https://roscon.ros.org/it/2026/){: target="_blank"}, the first official Italian event in the ROSCon series of local conferences, at the Hotel Regency Savoia. After two ROSCon Global editions abroad, in [Singapore](/events/2025/roscon2025/) and [Toronto](/events/2026/roscon2026/), it was a pleasure to meet the ROS community in my own country.
 
+## Why I was there
+
+I attended as a visitor for [StereoLabs](https://www.stereolabs.com), but for me this event was also a reunion. **Raffaello Bonghi**, one of the organisers, is an old friend: we share a passion for robotics and are both part of **Pizza Robotics**, a group of Italian robotics enthusiasts. **Giovanni Di Dio Bruno**, another member of the group, was there too, as a speaker for Arduino.
+
+And there was a nice jump back in time: **Mirko Ferrati**, one of the main organisers, worked on his bachelor thesis back in 2011, when I was working for Rekno and the Centro Gustavo Stefanini. Fifteen years later, we met again at the first Italian ROSCon, both still working with robots.
+
 ## The first Italian ROSCon, and an unexpected success
 
 This was the first Italian ROSCon ever, and it turned out to be an unexpected success: the event was sold out, and the opening session started with the numbers of the day:
@@ -79,10 +85,13 @@ One slide of the opening wasn't technical at all. The organisers reminded everyo
 
 ## Talks
 
-The program covered the whole path from research to deployment, for example:
+The program covered the whole path from research to deployment. These are the three talks I enjoyed most:
 
-- **Agricultural robotics in the field.** A team presented the robot they built for the Field Robot Event 2026, and what it takes to make a robot work among real crops instead of on a lab floor.
-- **An outdoor mobile manipulator.** Fraunhofer presented the hardware and software architecture of their platform: a custom chassis with omnidirectional wheel modules, a robotic arm, and a sensor suite with IMU, GNSS with RTK, 3D lidar and stereo cameras, followed by results from outdoor tests.
+- **robo-boy**, by Riccardo Franceschini and Gennaro Scarati. An open-source, console-inspired web app to monitor and control ROS 2 robots, designed to work well on a phone. I found it interesting as a lightweight alternative to RViz2 for the many situations where you just need to check a robot in the field, without a laptop and a full desktop setup.
+- **RouterBridge_ROS: a new way to connect ROS 2 to microcontrollers**, by Giovanni Di Dio Bruno (Arduino). Connecting ROS 2 to the microcontroller that drives motors and reads sensors is a problem every robot builder meets sooner or later. I've solved it several times myself, starting from the serial protocol of the first [MyzharBot](/projects/myzharbot/), so it was good to see a cleaner approach built on Arduino's RouterBridge library.
+- **ROBO&M: field robotics for the photovoltaic sector**, by Samuel Manfredi, Simone Fortuna and Michael Terzer (Fraunhofer Italia). An outdoor mobile manipulator for solar plants: a custom chassis with omnidirectional wheel modules, a robotic arm, and a sensor suite with IMU, GNSS with RTK, 3D lidar and stereo cameras, followed by results from outdoor tests. Of course I was especially pleased to see a multi-camera setup built on ZED stereo cameras working in a real outdoor application.
+
+The program also included field robotics for agriculture, with a team presenting the robot they built for the Field Robot Event 2026 and what it takes to make a robot work among real crops instead of on a lab floor.
 
 {% include figure popup=true image_path="/assets/images/events/ROSConItalia2026/roscon-italia-2026-mobile-manipulator-architecture.jpg" alt="Hardware and software architecture of an outdoor mobile manipulator" caption="Hardware and software architecture of an outdoor mobile manipulator" %}
 
@@ -92,6 +101,10 @@ The program covered the whole path from research to deployment, for example:
 Between talks, the exhibition area had real robots to look at, from a mobile manipulator to a compact wheeled rover.
 
 {% include figure popup=true image_path="/assets/images/events/ROSConItalia2026/roscon-italia-2026-rover.jpg" alt="A compact wheeled rover" caption="A compact rover in the exhibition area" %}
+
+## My takeaway
+
+Italy has a large ROS community: many university research groups and a growing number of interesting young companies building robots with ROS 2. Until now, though, it had no official ROS event of its own, and people met mostly abroad or at general robotics fairs. ROSCon Italia filled that gap, and the sold-out room showed how much it was needed. I hope it becomes a regular appointment, and I'll be happy to be there again next year.
 
 ## Photos
 
