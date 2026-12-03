@@ -20,7 +20,6 @@ categories:
   - "Site Updates"
 tags:
   - "ROS 2"
-  - "ROS 2 Concepts"
   - "Mobile Robots"
 ---
 
