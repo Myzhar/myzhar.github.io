@@ -9,30 +9,157 @@ index: 500
 header:
   overlay_color: "#000"
   overlay_filter: "0.5"
-  overlay_image: /assets/images/projects/makerworld/myzharbot-v5-tracks/teaser.jpg
-  teaser: /assets/images/projects/makerworld/myzharbot-v5-tracks/teaser.jpg
+  overlay_image: /assets/images/projects/myzharbot/v5/makerfaire-2024-robot.jpg
+  teaser: /assets/images/projects/myzharbot/v5/makerfaire-2024-robot.jpg
 layout: single
 classes: single
+
+gallery_first:
+    - url: /assets/images/projects/myzharbot/v5/first-tracks-cad-2019.jpg
+      image_path: /assets/images/projects/myzharbot/v5/first-tracks-cad-2019.jpg
+      alt: "OnShape model of the first v5 track, with the drive sprocket raised above two lower wheels"
+      title: "The first track design in OnShape, October 2019"
+    - url: /assets/images/projects/myzharbot/v5/first-tracks-tensioner.jpg
+      image_path: /assets/images/projects/myzharbot/v5/first-tracks-tensioner.jpg
+      alt: "Yellow and blue printed track tensioner with green printed springs and a metal hub"
+      title: "The track tensioner with printed springs, December 2019"
+    - url: /assets/images/projects/myzharbot/v5/first-tracks-yellow-blue.jpg
+      image_path: /assets/images/projects/myzharbot/v5/first-tracks-yellow-blue.jpg
+      alt: "The yellow and blue printed track frame with the black rubber track"
+      title: "The first printed track, January 2020"
+    - url: /assets/images/projects/myzharbot/v5/first-tracks-yellow-blue-motor.jpg
+      image_path: /assets/images/projects/myzharbot/v5/first-tracks-yellow-blue-motor.jpg
+      alt: "The yellow and blue track frame with the motor mounted on the raised drive sprocket"
+      title: "The motor on the raised drive sprocket, February 2020"
+
+gallery_linear:
+    - url: /assets/images/projects/myzharbot/v5/linear-tracks-cad-2021.jpg
+      image_path: /assets/images/projects/myzharbot/v5/linear-tracks-cad-2021.jpg
+      alt: "OnShape model of the linear track layout with two big sprockets on each side"
+      title: "The linear layout in OnShape, July 2021"
+    - url: /assets/images/projects/myzharbot/v5/red-track-module.jpg
+      image_path: /assets/images/projects/myzharbot/v5/red-track-module.jpg
+      alt: "Red printed track frame with a W shape, between two big black sprockets and a rubber track"
+      title: "The red track module, March 2022"
+    - url: /assets/images/projects/myzharbot/v5/red-tracks-and-motors.jpg
+      image_path: /assets/images/projects/myzharbot/v5/red-tracks-and-motors.jpg
+      alt: "The two red track modules connected by the two gearmotors"
+      title: "The two tracks and the motors, April 2022"
+
+gallery_mf2023:
+    - url: /assets/images/projects/myzharbot/v5/red-chassis-frame.jpg
+      image_path: /assets/images/projects/myzharbot/v5/red-chassis-frame.jpg
+      alt: "The red printed chassis frame with aluminium profiles between the two tracks"
+      title: "The chassis frame, October 2023"
+    - url: /assets/images/projects/myzharbot/v5/red-chassis-electronics.jpg
+      image_path: /assets/images/projects/myzharbot/v5/red-chassis-electronics.jpg
+      alt: "The red chassis with the motors, the battery and the electronics inside"
+      title: "The electronics inside the chassis"
+    - url: /assets/images/projects/myzharbot/v5/red-body-logo.jpg
+      image_path: /assets/images/projects/myzharbot/v5/red-body-logo.jpg
+      alt: "Close-up of the red body with the MyzharBot and Pizza Robotics logos printed in relief"
+      title: "The logos printed in the body"
+    - url: /assets/images/projects/myzharbot/v5/makerfaire-2023-robot.jpg
+      image_path: /assets/images/projects/myzharbot/v5/makerfaire-2023-robot.jpg
+      alt: "MyzharBot v5 with red body, white top and the stereo camera on its mast"
+      title: "Ready for Maker Faire Rome 2023"
+    - url: /assets/images/projects/myzharbot/v5/makerfaire-2023-robot-side.jpg
+      image_path: /assets/images/projects/myzharbot/v5/makerfaire-2023-robot-side.jpg
+      alt: "Three-quarter view of the red MyzharBot v5 with the stereo camera"
+      title: "MyzharBot v5, October 2023"
+    - url: /assets/images/projects/myzharbot/v5/makerfaire-2023-stand.jpg
+      image_path: /assets/images/projects/myzharbot/v5/makerfaire-2023-stand.jpg
+      alt: "The red MyzharBot v5 on a case at the Maker Faire Rome 2023 stand, next to the stereo camera demo"
+      title: "At the Pizza Robotics stand, Maker Faire Rome 2023"
+    - url: /assets/images/projects/myzharbot/v5/red-version-cad-2024.jpg
+      image_path: /assets/images/projects/myzharbot/v5/red-version-cad-2024.jpg
+      alt: "OnShape model of the red version of MyzharBot v5 with the camera mast"
+      title: "The red version in OnShape, March 2024"
+
+gallery_mf2024:
+    - url: /assets/images/projects/myzharbot/v5/makerfaire-2024-robot-front.jpg
+      image_path: /assets/images/projects/myzharbot/v5/makerfaire-2024-robot-front.jpg
+      alt: "Front view of MyzharBot v5 with the yellow and black body, the status display and the stereo camera"
+      title: "The new yellow and black body, October 2024"
+    - url: /assets/images/projects/myzharbot/v5/makerfaire-2024-robot.jpg
+      image_path: /assets/images/projects/myzharbot/v5/makerfaire-2024-robot.jpg
+      alt: "MyzharBot v5 with the yellow and black body and the red track modules"
+      title: "With the red tracks of 2023"
+    - url: /assets/images/projects/myzharbot/v5/makerfaire-2024-stand.jpg
+      image_path: /assets/images/projects/myzharbot/v5/makerfaire-2024-stand.jpg
+      alt: "The yellow MyzharBot v5 on a table at the Maker Faire Rome 2024 stand"
+      title: "At Maker Faire Rome 2024"
+    - url: /assets/images/projects/myzharbot/v5/yellow-body-inside.jpg
+      image_path: /assets/images/projects/myzharbot/v5/yellow-body-inside.jpg
+      alt: "The open yellow body with the electronics mounted inside the frame"
+      title: "Inside the yellow body, December 2024"
+
+gallery_dolphin:
+    - url: /assets/images/projects/myzharbot/v5/dolphin-sprocket-abs-gf.jpg
+      image_path: /assets/images/projects/myzharbot/v5/dolphin-sprocket-abs-gf.jpg
+      alt: "Black ABS-GF printed sprocket inside a light gray rubber track from a pool cleaner"
+      title: "A new ABS-GF sprocket with the Dolphin track"
+    - url: /assets/images/projects/myzharbot/v5/dolphin-printed-parts.jpg
+      image_path: /assets/images/projects/myzharbot/v5/dolphin-printed-parts.jpg
+      alt: "Black ABS-GF printed segments and tools on a cutting mat"
+      title: "The printed parts"
+    - url: /assets/images/projects/myzharbot/v5/dolphin-sprocket-segments.jpg
+      image_path: /assets/images/projects/myzharbot/v5/dolphin-sprocket-segments.jpg
+      alt: "Two arcs of printed sprocket teeth, one black and one dark gray"
+      title: "Sprocket segments"
+    - url: /assets/images/projects/myzharbot/v5/dolphin-track-on-sprocket.jpg
+      image_path: /assets/images/projects/myzharbot/v5/dolphin-track-on-sprocket.jpg
+      alt: "The light gray Dolphin rubber track mounted on a black printed sprocket"
+      title: "The track mounted on the sprocket"
+    - url: /assets/images/projects/myzharbot/v5/dolphin-track-test.jpg
+      image_path: /assets/images/projects/myzharbot/v5/dolphin-track-test.jpg
+      alt: "Hand holding the Dolphin rubber track around a black printed sprocket"
+      title: "Fitting test, November 2026"
 categories:
   - "Projects"
 tags:
   - "NVIDIA Jetson"
   - "Mobile Robots"
+  - "3D Printing"
 ---
 
 ## MyzharBot v5
 
 MyzharBot v5 is not an evolution of [MyzharBot v4](/projects/myzharbot/myzharbot-v4/): it is a completely new project. v4 had serious traction problems: I had badly underestimated the power needed to move its rubber tracks, and the motors and the motor driver suffered for it. With v5 I started again from a blank page, keeping only what worked.
 
-This page collects what I wrote about v5 on my old website. The project is still in progress, so some of the choices below may change.
+The project is still in progress, so some of the choices below may change. The whole robot is 3D printed, and the tracks went through three generations so far: a first yellow and blue test, the red tracks shown at Maker Faire Rome, and the new black tracks I'm testing now.
 
-## The new track layout
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/makerfaire-2024-robot.jpg" alt="MyzharBot v5 with the yellow and black body, the red track modules and the stereo camera" caption="MyzharBot v5 in October 2024" %}
+
+## The first printed tracks (2019 to 2020)
+
+The first tracks of v5 were a quick test, printed in yellow and blue. They still had a raised drive sprocket, with the motor on top and two wheels on the ground, and a tensioner with printed springs to keep the rubber track tight.
+
+{% include gallery id="gallery_first" %}
+
+<figure class="video-local">
+  <video controls muted playsinline preload="none" poster="/assets/videos/projects/myzharbot/v5/first-tracks-test-2020.jpg" style="width: 100%; max-height: 640px; background: #000;">
+    <source src="/assets/videos/projects/myzharbot/v5/first-tracks-test-2020.mp4" type="video/mp4">
+  </video>
+  <figcaption>Testing the first printed track, January 2020</figcaption>
+</figure>
+
+<figure class="video-local">
+  <video controls muted playsinline preload="none" poster="/assets/videos/projects/myzharbot/v5/first-tracks-running-2020.jpg" style="width: 100%; max-height: 640px; background: #000;">
+    <source src="/assets/videos/projects/myzharbot/v5/first-tracks-running-2020.mp4" type="video/mp4">
+  </video>
+  <figcaption>The first track running, May 2020</figcaption>
+</figure>
+
+## The new track layout (2021 to 2022)
 
 v5 still has two rubber tracks, but the structure is no longer triangular. The tracks run on a linear layout with two big sprockets, 150 mm in diameter. A bigger sprocket reduces the effort of the motors and the vibrations generated by the teeth of the rubber tracks, the two problems that stopped v4.
 
 All the 3D printable parts of the two tracks are available [on MakerWorld](https://makerworld.com/en/models/44175-myzharbot-v5-tracks){:target="_blank"}.
 
 {% include figure popup=true image_path="/assets/images/projects/makerworld/myzharbot-v5-tracks/teaser.jpg" alt="The 3D printed parts of the MyzharBot v5 tracks" caption="The 3D printed tracks of MyzharBot v5" %}
+
+{% include gallery id="gallery_linear" %}
 
 ## The starting points (2021)
 
@@ -50,6 +177,41 @@ In 2021 the project started from a few fixed points:
 After the motor driver problems of v4, the Sabertooth offers plenty of current headroom, and the Kangaroo closes the speed loop on the encoders, so the Jetson only has to send speed commands.
 
 The mechanics are designed in OnShape, and the CAD project is [public](https://cad.onshape.com/documents/913659ccf77ccc023b906686/w/7f6f4f1a511c01ef2a911d06/e/ac4eea6b6d28f57934359ca2){:target="_blank"}.
+
+## Maker Faire Rome 2023
+
+In October 2023 MyzharBot v5 made its debut at [Maker Faire Rome](https://makerfairerome.eu/edizioni/edizione-2023/espositori/?bb=140){:target="_blank"}: a fully 3D printed robot, with an NVIDIA® Jetson™ and a StereoLabs stereo camera. It used the 3D data from the camera to plan its route, set its speed to stay safe around people, and adjust its trajectory according to the kind of obstacles it detected.
+
+As in every edition, I was at the stand of **Pizza Robotics**, the group I share with my friends Giovanni Bernardo, Giovanni Di Dio Bruno, Raffaello Bonghi, Alessio Morale and Simone Tolomei.
+
+{% include gallery id="gallery_mf2023" %}
+
+<figure class="video-local">
+  <video controls muted playsinline preload="none" poster="/assets/videos/projects/myzharbot/v5/makerfaire-2023-driving.jpg" style="width: 100%; max-height: 640px; background: #000;">
+    <source src="/assets/videos/projects/myzharbot/v5/makerfaire-2023-driving.mp4" type="video/mp4">
+  </video>
+  <figcaption>MyzharBot v5 driving among the visitors at Maker Faire Rome 2023</figcaption>
+</figure>
+
+## MyzharBot v5.1 at Maker Faire Rome 2024
+
+For [Maker Faire Rome 2024](https://makerfairerome.eu/edizioni/edizione-2024/espositori/?bb=434){:target="_blank"} the robot became **MyzharBot v5.1**, again at the Pizza Robotics stand. It got a new yellow and black body, with a status display on the front, while the red tracks stayed the same. Its navigation now used AI to fuse the data of a 2D laser scanner and of 3D cameras, for safe navigation all around the robot.
+
+{% include gallery id="gallery_mf2024" %}
+
+In 2025 I worked on new mounts for the stereo camera.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/camera-mount-2025.jpg" alt="The printed yellow and black stereo camera mount on the workbench" caption="The printed camera mount, February 2025" %}
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/camera-mount-cad-2025.jpg" alt="OnShape model of the new stereo camera mount" caption="The new camera mount in OnShape, October 2025" %}
+
+## The next tracks: Maytronics Dolphin (2026)
+
+The next version of MyzharBot v5 will be black, printed in **ABS-GF** (glass fiber reinforced ABS), with new rubber tracks: the tracks of a **Maytronics Dolphin** pool cleaner. They should give smoother movements than the red tracks and require less effort from the motors. The sprockets are designed around the track and printed in segments.
+
+This is work in progress: these are the first fitting tests, from November 2026.
+
+{% include gallery id="gallery_dolphin" %}
 
 ## Abandoned experiments
 
