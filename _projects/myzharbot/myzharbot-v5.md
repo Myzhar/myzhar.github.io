@@ -118,7 +118,6 @@ gallery_dolphin:
 categories:
   - "Projects"
 tags:
-  - "NVIDIA Jetson"
   - "Mobile Robots"
   - "3D Printing"
 ---
