@@ -43,6 +43,7 @@ In 2021 the project started from a few fixed points:
 | Chassis | Fully 3D printed, with metal inserts for robustness and TPU dampers |
 | Main processor | [NVIDIA® Jetson™ Xavier NX](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/){:target="_blank"} |
 | Main sensor | [ZED 2](https://www.stereolabs.com/){:target="_blank"} stereo camera, for 2D and 3D vision |
+| Motors | Two [Micromotors e192-12-18](https://www.micromotors.eu/motoriduttori/serie-e192/){:target="_blank"} gearmotors |
 | Motor driver | [Sabertooth 2x32](https://www.dimensionengineering.com/products/sabertooth2x32){:target="_blank"} dual 32 A driver, with a [Kangaroo x2](https://www.dimensionengineering.com/products/kangaroo){:target="_blank"} motion controller |
 | Encoders | Two [AMT102-V](https://www.sameskydevices.com/product/motion-and-control/rotary-encoders/incremental/modular/amt102-v){:target="_blank"} quadrature encoders, for velocity control and wheel odometry |
 
@@ -50,9 +51,9 @@ After the motor driver problems of v4, the Sabertooth offers plenty of current h
 
 The mechanics are designed in OnShape, and the CAD project is [public](https://cad.onshape.com/documents/913659ccf77ccc023b906686/w/7f6f4f1a511c01ef2a911d06/e/ac4eea6b6d28f57934359ca2){:target="_blank"}.
 
-## Another idea: brushless motors
+## Motors: no brushless after all
 
-The old website also had a different parts list for v5, based on an NVIDIA® Jetson™ TX2 on an Auvidea J120 carrier board, a first-generation ZED camera, and brushless motors: two Keda KD 53-30 190 KV outrunners driven by an ODrive v3.4 48 V controller, powered by a 6S 5000 mAh LiPo battery. The DCDC-USB converter and the [Power Distribution board](/projects/myzharbot/myzharbot-v1/) from the previous versions completed the power section.
+For a while I considered brushless motors: two Keda KD 53-30 190 KV outrunners driven by an ODrive v3.4 controller, powered by a 6S LiPo battery. I abandoned that idea. MyzharBot v5 stays with the [Micromotors e192-12-18](https://www.micromotors.eu/motoriduttori/serie-e192/){:target="_blank"} gearmotors, the same family used since [MyzharBot v1](/projects/myzharbot/myzharbot-v1/), and I will probably test the e192-12-25 version in the near future.
 
 ## Follow the progress
 
