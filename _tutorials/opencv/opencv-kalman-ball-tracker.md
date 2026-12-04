@@ -638,8 +638,46 @@ The results, which you can read on the plot:
 - The error during the occlusion is not zero because the last two accepted measurements, taken while the ball was starting to slide behind the obstacle, were already slightly cut. They pulled the estimated velocity down from 240 to about 218 px/s, and the box width from 45 to 42 px. Partial occlusions are the real enemy of this kind of tracker, more than total ones.
 - At each **bounce** the error jumps to about 10 px for a few frames: the constant velocity model keeps the ball going in the old direction until the measurements pull it back. This is the price of the linear model described above.
 
+## Replacing the color detector with an AI detector
+
+The weak point of this tracker is not the Kalman filter, it is the detector. HSV segmentation works on a table with a blue ball and a uniform background, but it breaks easily: a change of lighting shifts the hue, any other blue object in the scene becomes a candidate, and a ball of a different color needs new thresholds. A neural network detector does not look for a color, it looks for an **object class**. The YOLO models trained on the COCO dataset, for example, already know a `sports ball` class, so they find a ball whatever its color, under different lighting and against a cluttered background.
+
+The good news is that the two halves of this tutorial are independent. The Kalman filter does not care where its measurements come from: it only needs, at each frame, a measurement `[zx, zy, zw, zh]` or the information that there is none. So replacing the color detector with an AI detector means replacing only the function that returns the detections, `detect_balls()` in the Python version or the HSV and contour block in the C++ version. The model, the matrices and the predict / correct cycle stay exactly as they are, and so does the occlusion handling: frames without a detection still run only `predict()`.
+
+My [YOLO with OpenCV and CUDA tutorial](/tutorials/opencv/yolo-object-detection-cuda/) shows how to run such a detector with the OpenCV DNN module on an NVIDIA® GPU. To plug it into this tracker:
+
+1. **Filter by class and confidence.** Keep only the detections of the class you want to track (for example `sports ball`) with a confidence above a threshold, and convert each box to its center and size, which become `zx`, `zy`, `zw`, `zh`.
+2. **Choose one detection.** With a single object, the simplest choice is the detection with the highest confidence. A more robust choice is the detection closest to the position the filter has just predicted, ignoring detections too far from it (*gating*): this rejects false positives that a single wrong frame would otherwise feed into the filter.
+3. **Retune R.** The measurement noise of a neural detector is different from that of the HSV blobs: its boxes are usually more stable on the object, but they can jitter in size from frame to frame. Start from the current values and adjust the measurement noise covariance by looking at how much the estimated box shakes.
+4. **Handle a slower detector.** A neural network may run slower than the camera, especially on an embedded board. This is where the Kalman filter helps again: run `predict()` on every frame, and call `correct()` only on the frames where a new detection is available. Use the real time between frames for `dT`, as the code already does, so the motion model stays correct.
+
+A sketch of the change in the Python version, where `ai_detect()` stands for your neural detector and returns a list of `(x, y, w, h, confidence, class_name)` tuples with `x`, `y` at the top-left corner of the box:
+
+```python
+def detect_balls_ai(frame, predicted_center=None, min_conf=0.5, max_dist=100.0):
+    """Same output as detect_balls(): a list with at most one box (x, y, w, h), and no mask."""
+    boxes = [(x, y, w, h, conf) for (x, y, w, h, conf, cls) in ai_detect(frame)
+             if cls == "sports ball" and conf >= min_conf]
+    if not boxes:
+        return [], None
+    if predicted_center is None:  # no track yet: take the most confident detection
+        best = max(boxes, key=lambda b: b[4])
+    else:  # tracking: take the detection closest to the prediction (gating)
+        px, py = predicted_center
+        def dist(b):
+            return ((b[0] + b[2] / 2 - px) ** 2 + (b[1] + b[3] / 2 - py) ** 2) ** 0.5
+        best = min(boxes, key=dist)
+        if dist(best) > max_dist:
+            return [], None
+    return [best[:4]], None
+```
+
+It returns the same `(boxes, mask)` pair as `detect_balls()`, so the rest of the loop does not change. I checked the selection logic with a fake detector, but it is a sketch, not tested with a real model: `ai_detect()` depends on the detector and the model you choose.
+
+Tracking **many objects** at the same time is the natural next step: one Kalman filter for each object, plus a *data association* step that decides which detection belongs to which track, usually by comparing the predicted boxes with the detected ones. This is exactly the idea behind well-known trackers such as SORT, which combines a detector, a constant velocity Kalman filter like the one in this tutorial, and the Hungarian algorithm for the association.
+
 ## Conclusions
 
-The detection part of this tracker is deliberately basic, and today you would probably replace it with a neural network detector like the one in my [YOLO with OpenCV and CUDA tutorial](/tutorials/opencv/yolo-object-detection-cuda/). The Kalman filter part, instead, has not aged at all: the same predict / correct cycle, with a constant velocity model, is still at the core of many multi-object trackers used on top of modern detectors. Understanding it on a single blue ball is the easiest way to understand it everywhere.
+The detection part of this tracker is deliberately basic, and today you would probably replace it with a neural network detector, as explained [above](#replacing-the-color-detector-with-an-ai-detector). The Kalman filter part, instead, has not aged at all: the same predict / correct cycle, with a constant velocity model, is still at the core of many multi-object trackers used on top of modern detectors. Understanding it on a single blue ball is the easiest way to understand it everywhere.
 
 If you have questions or suggestions, feel free to [contact me](mailto:info@myzhar.com).
