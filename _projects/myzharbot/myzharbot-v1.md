@@ -45,6 +45,8 @@ I wanted a robot that could run on every type of floor, and tracks looked like t
 
 | MyzharBot v1 | |
 | --- | --- |
+| Chassis | laser cut, with a single horizontal base |
+| Tracks | two tracks, 7 cm wide |
 | Size | about 40 × 40 cm |
 | Weight | 4 to 5 kg |
 | Battery | 4S LiPo |
@@ -128,6 +130,15 @@ The heart of the robot was a custom motor driver board based on an **STM32 micro
 To control the robot I wrote a **Qt-based control application**. It showed the odometry computed from the encoders and a few telemetry values, and it had a virtual joypad to drive the robot from a touch screen.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v1/qt-control-gui-tablet.jpg" alt="The Qt control application running on a touch screen, connected to MyzharBot v1 with a USB cable" caption="The Qt control application with its virtual joypad, connected to the robot over a serial link (frame from the GUI test video)" %}
+
+In 2012 the robot made its first movements, and the software grew around them:
+
+- the development of the **RoboController-SDK** started, the C++ library to talk to the motor board over Modbus;
+- a **PID speed controller for each motor** ran on the motor board, so the PC only had to send speed setpoints;
+- the first GUI let me drive the motors manually with a real **joypad** or with the **virtual joypad** on screen, while showing the encoder counts, the PWM values and the battery level;
+- I started to write the **TCP/UDP communication infrastructure** for data and video streaming, the piece that would cost me so much time with [MyzharBot v2](/projects/myzharbot/myzharbot-v2/).
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v1/robocontroller-gui-2012.jpg" alt="The RoboController GUI on a Linux desktop: control type, PWM parameters, encoder and speed readings for both motors, and a green virtual joypad" caption="The first RoboController GUI, August 2012: direct PWM control, encoder readings and the virtual joypad" %}
 
 ## What went wrong
 
