@@ -84,7 +84,7 @@ Everything is described in two FLIR documents, the *Lepton 3 Long Wave Infrared 
 
 ## The 3D printed case
 
-To protect the sensor and mount it on a robot, I designed a small 3D printed case for the Lepton3 breakout board: a front half that holds the board with an opening for the lens, and a back cover with ventilation slots.
+To protect the sensor and mount it on a robot, I designed a small 3D printed case for the Lepton3 breakout board: a front half that holds the board with an opening for the lens, and a back cover with ventilation slots. The model is free to download on [MakerWorld](https://makerworld.com/en/models/44186-flir-lepton3-breakout-case){:target="_blank"}.
 
 {% include gallery id="gallery_case" caption="The 3D printed case I designed for the FLIR Lepton3 breakout board." %}
 

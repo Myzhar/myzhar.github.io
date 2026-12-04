@@ -5,7 +5,7 @@ short_title: "Ultrasonic Bumper Board"
 description: "Four HC-SR04 ultrasonic sensors on an ST Nucleo32 (STM32F303K8): firmware, USART binary protocol and ROS driver for a robot safety bumper."
 excerpt: "Four HC-SR04 ultrasonic sensors driven by an ST Nucleo32 board, with a simple binary protocol and a ROS driver: the safety bumper of MyzharBot."
 author: "Walter Lucetti"
-date: 2016-02-10 18:43:56 +01:00
+date: 2016-02-06 12:00:00 +01:00
 index: 2020
 header:
   overlay_color: "#000"

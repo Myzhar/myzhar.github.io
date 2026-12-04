@@ -181,13 +181,15 @@ In 2021 the project started from a few fixed points:
 | Part | Choice |
 | --- | --- |
 | Chassis | Fully 3D printed, with metal inserts for robustness and TPU dampers |
-| Main processor | [NVIDIA® Jetson™ Xavier NX](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/){:target="_blank"} |
+| Main processor | [NVIDIA® Jetson™ Xavier NX](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/){:target="_blank"}, later replaced (see below) |
 | Main sensor | [ZED 2](https://www.stereolabs.com/){:target="_blank"} stereo camera, for 2D and 3D vision |
 | Motors | Two [Micromotors e192-12-18](https://www.micromotors.eu/motoriduttori/serie-e192/){:target="_blank"} gearmotors |
 | Motor driver | [Sabertooth 2x32](https://www.dimensionengineering.com/products/sabertooth2x32){:target="_blank"} dual 32 A driver, with a [Kangaroo x2](https://www.dimensionengineering.com/products/kangaroo){:target="_blank"} motion controller |
 | Encoders | Two [AMT102-V](https://www.sameskydevices.com/product/motion-and-control/rotary-encoders/incremental/modular/amt102-v){:target="_blank"} quadrature encoders, for velocity control and wheel odometry |
 
 After the motor driver problems of v4, the Sabertooth offers plenty of current headroom, and the Kangaroo closes the speed loop on the encoders, so the Jetson only has to send speed commands.
+
+The main processor changed while the robot grew: I started with the Jetson Xavier NX, then moved to the Jetson AGX Xavier, and finally to the [NVIDIA® Jetson™ AGX Orin](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/){:target="_blank"}, the board that powers MyzharBot v5 today.
 
 The mechanics are designed in OnShape, and the CAD project is [public](https://cad.onshape.com/documents/50acc1b7a8077e4c66d50557/w/84be38947baf954e1690c6ee/e/338f26cf9fb7ff02372a65f8){:target="_blank"}.
 
