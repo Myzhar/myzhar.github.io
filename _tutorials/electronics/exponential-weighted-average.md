@@ -5,7 +5,7 @@ date: 2018-03-04 19:33:34 +01:00
 description: "Smooth noisy sensor data with one line of code: the exponential weighted average, its window length, bias correction and a fixed-point C version for MCUs."
 excerpt: "Replace the circular buffer of a moving average with one state variable: the exponential weighted average, its equivalent window, start-up bias correction, and C/C++ code for microcontrollers."
 author: "Walter Lucetti"
-index: 2020
+index: 2030
 header:
   overlay_color: "#000"
   overlay_filter: "0.5"
