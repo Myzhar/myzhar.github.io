@@ -30,9 +30,9 @@ gallery:
 categories:
   - "Events"
 tags:
-  - "Conferences"
-  - "Mobile Robots"
   - "ROS 1"
+  - "Mobile Robots"
+  - "Conferences"
 ---
 
 On 30 April 2015 I was in Milan for **RoboBusiness 2015**, with a talk about MyzharBot in the session "Robotics enabling technology, platforms and standards". [MyzharBot v3](/projects/myzharbot/myzharbot-v3/) was on show in the exhibition area, at the **Officine Robotiche** stand, together with 4UDE, the robot of my friend [Raffaello Bonghi](https://rnext.it/){:target="_blank"}.

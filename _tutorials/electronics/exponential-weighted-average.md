@@ -16,7 +16,7 @@ classes: single
 categories:
   - "Tutorials"
 tags:
-  - "Electronics"
+  - "C++"
 ---
 
 {: .notice--info}

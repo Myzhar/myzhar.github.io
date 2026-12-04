@@ -16,9 +16,9 @@ breadcrumbs: false
 categories:
   - "Events"
 tags:
-  - "Conferences"
-  - "Mobile Robots"
   - "Odometry & SLAM"
+  - "Mobile Robots"
+  - "Conferences"
 ---
 
 On 23 and 24 May 2015 Rome hosted the second edition of **Officine Robotiche**, the robotics meeting organised by the group of the same name. A year after the [first edition](/events/2014/officine-robotiche-2014/), MyzharBot was on show again, now as [MyzharBot v3](/projects/myzharbot/myzharbot-v3/), but this time the plan was not to keep it standing on a table: it was going to wander around the legs of the visitors, about 300 of them expected.

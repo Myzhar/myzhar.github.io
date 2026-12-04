@@ -30,7 +30,7 @@ gallery:
 categories:
   - "Events"
 tags:
-  - "Conferences"
+  - "OpenCV"
   - "Mobile Robots"
 ---
 

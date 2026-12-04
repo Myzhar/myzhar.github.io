@@ -42,7 +42,6 @@ gallery:
 categories:
   - "Events"
 tags:
-  - "Conferences"
   - "Mobile Robots"
 ---
 
