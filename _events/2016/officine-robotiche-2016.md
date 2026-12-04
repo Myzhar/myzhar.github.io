@@ -37,6 +37,6 @@ The slides, "Robots that see like humans: real time stereo vision with ZED camer
 
 ## MyzharBot v4
 
-After [GTC 2016](/events/2016/gtc-2016/), Officine Robotiche was the next event for [MyzharBot v4](/projects/myzharbot/myzharbot-v4/), which was planned to be on show in Rome with its redesigned, 3D printed sprockets: very different from the version I had brought to San Jose a few weeks before.
+After [GTC 2016](/events/2016/gtc-2016/), Officine Robotiche was the next event for [MyzharBot v4](/projects/myzharbot/myzharbot-v4/), which was on show in Rome with its redesigned, 3D printed sprockets: very different from the version I had brought to San Jose a few weeks before.
 
 Two years later, I joined StereoLabs: the ZED camera I recommended in this talk became my daily work.
