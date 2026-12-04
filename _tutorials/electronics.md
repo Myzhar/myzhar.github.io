@@ -36,6 +36,7 @@ Sensor datasheets and vendor SDKs tell you what a chip can do, but rarely how to
 |  | Tutorial | Description |
 | :----: | :------: | :---------- |
 | [![Using a FLIR Lepton3 Thermal Camera with NVIDIA Jetson](/assets/images/tutorials/flir_jetson/breadboard.jpg)](/tutorials/electronics/flir-lepton-on-jetson/) | [**Using a FLIR Lepton3 Thermal Camera with NVIDIA® Jetson**](/tutorials/electronics/flir-lepton-on-jetson/) | A comprehensive step-by-step guide to interfacing a FLIR® Lepton3 thermal camera with NVIDIA® Jetson™ platforms. |
+| [![Exponential Weighted Average: a Better Moving Window Average](/assets/images/tutorials/exponential_weighted_average/ewa-header.jpg)](/tutorials/electronics/exponential-weighted-average/) | [**Exponential Weighted Average: a Better Moving Window Average**](/tutorials/electronics/exponential-weighted-average/) | Smooth noisy sensor data with one state variable instead of a circular buffer: derivation, equivalent window length, start-up bias correction, and C/C++ code for microcontrollers, including a fixed-point version. |
 {: style="table-layout: fixed;" }
 
 <style>
