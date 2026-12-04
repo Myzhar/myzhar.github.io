@@ -239,6 +239,71 @@ The application demonstrates practical use of thermal imaging for health screeni
 
 {% include video id="SFStaq--3-U" provider="youtube" %}
 
+## Jetson Fever Control with a ZED 2 (2020 Prototype)
+
+In October 2020 I extended the demo into the "Jetson Fever Control" application. It detects the 3D position of the people in front of the camera, calculates the body temperature of each of them, and raises an alarm if the nearest person is above 37.5°C, the common fever threshold used for COVID-19 screening.
+
+To detect people I added a [StereoLabs](http://www.stereolabs.com){:target="_blank"} [ZED 2](https://www.stereolabs.com/products/zed-2){:target="_blank"} stereo camera. The [ZED SDK object detection module](https://docs.stereolabs.com/docs/development/zed-sdk/modules/object-detection){:target="_blank"} provides bounding boxes, skeletons and 3D tracking of people out of the box, so I did not need to train any neural network.
+
+{% include video id="gtIGR2IzNro" provider="youtube" %}
+
+### Hardware
+
+* 1x NVIDIA® Jetson™ Nano 2GB Developer Kit
+* 1x FLIR® Lepton3 sensor
+* 1x GroupGets FLIR breakout board v1.4
+* 1x prototype PCB used as carrier board for the breakout board (the one described above)
+* 1x StereoLabs ZED 2
+* 1x tripod for the ZED 2
+
+The ZED 2 needs CUDA to compute depth and to run the deep learning models that detect and track people, so a Jetson is the natural embedded host. The Jetson Nano 2GB was the cheapest option at the time (59 USD at launch). 2GB of RAM looked too little for deep learning, but my tests proved it is enough: a swap file is required to start the application, but while running it used about 1.2GB of CPU RAM and 557.4MB of GPU RAM, 1.8GB in total, measured with the [jtop tool](https://github.com/rbonghi/jetson_stats){:target="_blank"} by my friend [Raffaello Bonghi](https://rnext.it/){:target="_blank"}.
+
+### Assembly and Cable Connections
+
+I fixed the FLIR® Lepton3 carrier board above the left camera sensor of the ZED 2, so that the thermal image is horizontally aligned with the left RGB image.
+
+{% include figure popup=true image_path="/assets/images/tutorials/flir_jetson/zed2-lepton3-assembly.jpg" alt="FLIR Lepton3 in its 3D printed enclosure mounted on top of a StereoLabs ZED 2, above the left camera sensor" caption="The FLIR® Lepton3 aligned with the left camera sensor of the ZED 2" %}
+
+This assembly is rough: its only purpose was to test the software. For a stable setup, a 3D printed bracket can easily keep all the components together.
+
+Connections are simple:
+
+* the ZED 2 connects to a USB 3 port of the Jetson™;
+* the FLIR® Lepton3 uses I²C and SPI, wired exactly as described in [Wiring the FLIR® Lepton3 to NVIDIA® Jetson](#wiring-the-flir-lepton3-to-nvidia-jetson).
+
+### Software
+
+The application is written in C++ with [Qt5](https://www.qt.io/){:target="_blank"}, and the code is in the `qt_check_fever` folder of the [Lepton3_Jetson](https://github.com/Myzhar/Lepton3_Jetson){:target="_blank"} repository. It runs on every Jetson™ board, not only on the Jetson™ Nano 2GB.
+
+The top-level CMake project builds `qt_check_fever` only when both Qt5 and the ZED SDK are found. Note that the code was written in 2020 for ZED SDK 3.x and the CMake file explicitly requires version 3, so it will need porting to work with current ZED SDK releases.
+
+### User Interface
+
+The interface is simple. It displays the RGB image of the ZED 2 and, when a person's face is detected, draws the colorized thermal data over it:
+
+| Color  | Temperature range  | Meaning                                  |
+|--------|--------------------|------------------------------------------|
+| Gray   | outside [34.5°C, 42°C] | not in the human body temperature range |
+| Green  | below 37°C         | normal                                   |
+| Orange | [37°C, 37.5°C)     | warning                                  |
+| Red    | 37.5°C and above   | alarm (fever threshold)                  |
+
+The faces of the tracked people are highlighted by a bounding box that shows their mean measured temperature and their distance from the camera. Above the live view, the application shows the temperature and distance of the nearest person, together with a clear alarm status.
+
+### System Calibration
+
+The thermal overlay must be calibrated to match the RGB frames. The FLIR® Lepton3 has a narrower field of view than the ZED 2, and there is always a vertical offset between the two sensors because their optical axes cannot be mechanically aligned.
+
+For this reason, the GUI can be expanded to show the calibration controls:
+
+* **top**: the full grayscale thermal image from the FLIR® Lepton3;
+* **just below the thermal image**: a control that adds a few degrees Celsius to the measured body temperature, to verify that warnings and alarms work;
+* **middle**: a checkbox to display the skeletons of all detected people, useful to check how well people are detected and tracked;
+* **bottom**: controls for the horizontal and vertical offsets and the scale of the thermal overlay.
+
+**Note**: this was a quick prototype built in 2020 to explore thermal imaging and 3D people detection on Jetson™. It is not a certified medical device and must not be used for real health screening.
+{: .notice--warning}
+
 ## Conclusion
 
 If you have questions about the implementation, feel free to [contact me](mailto:info@myzhar.com).
