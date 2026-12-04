@@ -231,7 +231,7 @@ The motors have their own switch, so I can turn on the control electronics and t
 
 ### Ultrasonic sensors, always on board
 
-Below the panel there are ultrasonic sensors, always on board. They are driven by my old [Ultrasonic Bumper Board](/projects/myzharbot/myzharbot-v4/#ultrasonic-bumpers), the one I designed for MyzharBot v4. Stereo cameras and lidars cannot see some obstacles: mirrors, glass doors and glass walls reflect or let through the light they rely on. Sound bounces back from all of them, so the ultrasonic sensors are the last safety net before the robot hits something the other sensors missed.
+Below the panel there are ultrasonic sensors, always on board. They are driven by my old [Ultrasonic Bumper Board](/tutorials/electronics/ultrasonic-bumper-board/), the one I designed for MyzharBot v4. Stereo cameras and lidars cannot see some obstacles: mirrors, glass doors and glass walls reflect or let through the light they rely on. Sound bounces back from all of them, so the ultrasonic sensors are the last safety net before the robot hits something the other sensors missed.
 
 ### A bad test, an easy fix
 
