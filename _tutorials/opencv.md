@@ -33,7 +33,9 @@ The series is organized as a progression, from a working build to a running infe
 
 **2. Putting the DNN module to work.** With a CUDA-enabled build in hand, [Detecting Everyday Objects with YOLO, OpenCV DNN and CUDA](/tutorials/opencv/yolo-object-detection-cuda/) runs a COCO-trained YOLO model in real time using nothing but OpenCV and the GPU you just configured. It covers complete Python and C++ code, the letterbox and output-tensor math behind YOLO-style detectors, and the OpenCV 5 engine trap that silently pushes inference back onto the CPU if you miss one setting.
 
-**3. What's next.** Future tutorials in this series will build on this foundation to cover additional DNN architectures, video pipeline optimization, and integration with frameworks like ROS 2, so bookmark this page and check back as new content is added.
+**3. Classic computer vision: tracking.** Not every vision problem needs a neural network. [Tracking a Colored Ball with OpenCV and a Kalman Filter](/tutorials/opencv/opencv-kalman-ball-tracker/) finds a ball by its color with HSV segmentation and contour filtering, then uses a Kalman filter to keep tracking it while it is hidden behind an obstacle. It explains the filter model step by step and comes with modernized C++ and Python code; no GPU is needed.
+
+**4. What's next.** Future tutorials in this series will build on this foundation to cover additional DNN architectures, video pipeline optimization, and integration with frameworks like ROS 2, so bookmark this page and check back as new content is added.
 
 ## Technical prerequisites
 
