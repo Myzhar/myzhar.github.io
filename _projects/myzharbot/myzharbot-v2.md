@@ -1,6 +1,6 @@
 ---
 title: "MyzharBot v2: First Steps to Autonomous Navigation"
-last_modified_at: 2026-12-04 19:59:46 +01:00
+last_modified_at: 2026-12-04 20:44:13 +01:00
 description: "MyzharBot v2: the first steps of my tracked robot toward autonomous navigation, with new hardware, sensors and software compared with the first version."
 excerpt: "First steps toward autonomous navigation: a new chassis, the RoboController v2 board and stereo vision experiments."
 author: "Walter Lucetti"
