@@ -94,6 +94,20 @@ gallery_mf2024:
       alt: "The open yellow body with the electronics mounted inside the frame"
       title: "Inside the yellow body, December 2024"
 
+gallery_repair:
+    - url: /assets/images/projects/myzharbot/v5/damage-after-test.jpg
+      image_path: /assets/images/projects/myzharbot/v5/damage-after-test.jpg
+      alt: "The yellow MyzharBot v5 after a failed test, with pieces of the front panel on the ground"
+      title: "After a bad test, February 2025"
+    - url: /assets/images/projects/myzharbot/v5/damaged-front-panel.jpg
+      image_path: /assets/images/projects/myzharbot/v5/damaged-front-panel.jpg
+      alt: "Close-up of the cracked yellow front panel with the broken MyzharBot lettering"
+      title: "The broken front panel"
+    - url: /assets/images/projects/myzharbot/v5/reprinted-front-panel.jpg
+      image_path: /assets/images/projects/myzharbot/v5/reprinted-front-panel.jpg
+      alt: "The yellow MyzharBot v5 with a new, intact MyzharBot front panel"
+      title: "The reprinted panel, the same day"
+
 gallery_dolphin:
     - url: /assets/images/projects/myzharbot/v5/dolphin-sprocket-abs-gf.jpg
       image_path: /assets/images/projects/myzharbot/v5/dolphin-sprocket-abs-gf.jpg
@@ -197,6 +211,12 @@ As in every edition, I was at the stand of **Pizza Robotics**, the group I share
 For [Maker Faire Rome 2024](https://makerfairerome.eu/edizioni/edizione-2024/espositori/?bb=434){:target="_blank"} the robot became **MyzharBot v5.1**, again at the Pizza Robotics stand. It got a new yellow and black body, with a status display on the front, while the red tracks stayed the same. Its navigation now used AI to fuse the data of a 2D laser scanner and of 3D cameras, for safe navigation all around the robot.
 
 {% include gallery id="gallery_mf2024" %}
+
+### A bad test, an easy fix
+
+Testing a robot means breaking it, sooner or later. In February 2025 a test went badly and the front panel of the yellow body cracked into pieces. This is one of the advantages of a fully 3D printed robot: I printed a new panel and the robot was ready again the same day.
+
+{% include gallery id="gallery_repair" %}
 
 In 2025 I worked on new mounts for the stereo camera.
 
