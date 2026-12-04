@@ -94,6 +94,20 @@ gallery_mf2024:
       alt: "The open yellow body with the electronics mounted inside the frame"
       title: "Inside the yellow body, December 2024"
 
+gallery_repair:
+    - url: /assets/images/projects/myzharbot/v5/damage-after-test.jpg
+      image_path: /assets/images/projects/myzharbot/v5/damage-after-test.jpg
+      alt: "The yellow MyzharBot v5 after a failed test, with pieces of the front panel on the ground"
+      title: "After a bad test, 23 February 2025"
+    - url: /assets/images/projects/myzharbot/v5/damaged-front-panel.jpg
+      image_path: /assets/images/projects/myzharbot/v5/damaged-front-panel.jpg
+      alt: "Close-up of the cracked yellow front panel with the broken MyzharBot lettering"
+      title: "The broken front panel, before the repair"
+    - url: /assets/images/projects/myzharbot/v5/reprinted-front-panel.jpg
+      image_path: /assets/images/projects/myzharbot/v5/reprinted-front-panel.jpg
+      alt: "The yellow MyzharBot v5 with a new, intact MyzharBot front panel"
+      title: "The reprinted panel, 25 February 2025"
+
 gallery_dolphin:
     - url: /assets/images/projects/myzharbot/v5/dolphin-sprocket-abs-gf.jpg
       image_path: /assets/images/projects/myzharbot/v5/dolphin-sprocket-abs-gf.jpg
@@ -101,12 +115,12 @@ gallery_dolphin:
       title: "A new ABS-GF sprocket with the Dolphin track"
     - url: /assets/images/projects/myzharbot/v5/dolphin-printed-parts.jpg
       image_path: /assets/images/projects/myzharbot/v5/dolphin-printed-parts.jpg
-      alt: "Black ABS-GF printed segments and tools on a cutting mat"
-      title: "The printed parts"
+      alt: "Black ABS-GF printed test segments and tools on a cutting mat"
+      title: "Test segments to find the right pitch"
     - url: /assets/images/projects/myzharbot/v5/dolphin-sprocket-segments.jpg
       image_path: /assets/images/projects/myzharbot/v5/dolphin-sprocket-segments.jpg
-      alt: "Two arcs of printed sprocket teeth, one black and one dark gray"
-      title: "Sprocket segments"
+      alt: "Two printed test arcs of sprocket teeth, one black and one dark gray"
+      title: "Test arcs to find the right sprocket radius"
     - url: /assets/images/projects/myzharbot/v5/dolphin-track-on-sprocket.jpg
       image_path: /assets/images/projects/myzharbot/v5/dolphin-track-on-sprocket.jpg
       alt: "The light gray Dolphin rubber track mounted on a black printed sprocket"
@@ -198,6 +212,33 @@ For [Maker Faire Rome 2024](https://makerfairerome.eu/edizioni/edizione-2024/esp
 
 {% include gallery id="gallery_mf2024" %}
 
+### The power control panel
+
+The front of the yellow body hosts the power control panel:
+
+- **fuses** that protect the power lines against short circuits;
+- a **switch to recharge the battery** without removing it from the robot, through the recharge connector on the panel;
+- an **LCD display** that shows the charge status of the battery;
+- a **protected trigger switch**, with a red safety cover, that gives power to the motors.
+
+The battery is recharged through an Amass XT60E-F panel connector, protected by a cap when it is not in use.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/recharge-connector.jpg" alt="Yellow Amass XT60E-F panel connector with its cap lifted, under the RECHARGE label on the black front panel" caption="The XT60 recharge connector, with its protective cap lifted" %}
+
+The motors have their own switch, so I can turn on the control electronics and the NVIDIA® Jetson™ AGX Orin while the motors stay off. This way I can test new software safely, with no power to the motors.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/power-control-panel.jpg" alt="Black power control panel on the front of MyzharBot v5: red covered toggle switch for motor power, battery LCD showing 100 percent, power and recharge fuses, run and charge switch, and the yellow-capped recharge connector" caption="The power control panel: motor power switch, battery monitor, fuses, recharge switch and recharge connector" %}
+
+### Ultrasonic sensors, always on board
+
+Below the panel there are ultrasonic sensors, always on board. They are driven by my old [Ultrasonic Bumper Board](/projects/myzharbot/myzharbot-v4/#ultrasonic-bumpers), the one I designed for MyzharBot v4. Stereo cameras and lidars cannot see some obstacles: mirrors, glass doors and glass walls reflect or let through the light they rely on. Sound bounces back from all of them, so the ultrasonic sensors are the last safety net before the robot hits something the other sensors missed.
+
+### A bad test, an easy fix
+
+Testing a robot means breaking it, sooner or later. In February 2025 a test went badly and the front panel of the yellow body cracked into pieces. This is one of the advantages of a fully 3D printed robot: I printed a new panel, and two days later the robot was ready again.
+
+{% include gallery id="gallery_repair" %}
+
 In 2025 I worked on new mounts for the stereo camera.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/camera-mount-2025.jpg" alt="The printed yellow and black stereo camera mount on the workbench" caption="The printed camera mount, February 2025" %}
@@ -206,7 +247,7 @@ In 2025 I worked on new mounts for the stereo camera.
 
 ## The next tracks: Maytronics Dolphin (2026)
 
-The next version of MyzharBot v5 will be black, printed in **ABS-GF** (glass fiber reinforced ABS), with new rubber tracks: the tracks of a **Maytronics Dolphin** pool cleaner. They should give smoother movements than the red tracks and require less effort from the motors. The sprockets are designed around the track and printed in segments.
+The next version of MyzharBot v5 will be black, printed in **ABS-GF** (glass fiber reinforced ABS), with new rubber tracks: the tracks of a **Maytronics Dolphin** pool cleaner. They should give smoother movements than the red tracks and require less effort from the motors. There is no technical information available online about these tracks, so I am printing test segments to find the right pitch and sprocket radius.
 
 This is work in progress: these are the first fitting tests, from November 2026.
 
