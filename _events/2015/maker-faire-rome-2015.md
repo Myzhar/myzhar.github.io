@@ -1,5 +1,6 @@
 ---
 title: "Maker Faire Rome 2015"
+last_modified_at: 2026-12-04 18:21:46 +01:00
 description: "Maker Faire Rome 2015, the European Edition: the debut of MyzharBot v4, demonstrating the uNav motor control board at the Officine Robotiche stand."
 excerpt: "The debut of MyzharBot v4 at the Officine Robotiche stand, demonstrating the uNav motor control board. With 4UDE on top, it looked like Wall-E."
 author: "Walter Lucetti"

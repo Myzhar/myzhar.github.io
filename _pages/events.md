@@ -1,5 +1,6 @@
 ---
 title: Events
+last_modified_at: 2026-12-04 18:21:46 +01:00
 description: "Conferences and community events where Walter Lucetti presents and attends, on ROS 2, robotics, computer vision and AI, in Italy and around the world."
 layout: collection
 author: "Walter Lucetti"
