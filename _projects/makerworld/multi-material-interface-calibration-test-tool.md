@@ -41,7 +41,7 @@ tags:
 ---
 ## Overview
 
-A test model to dial in multi-material support interfaces, so supports break away cleanly and leave a smooth surface on the final print. It works with the Bambu Lab [Support for PLA](https://store.bambulab.com/collections/support/products/support-for-pla){: target="_blank"} and [Support for PA/PET](https://store.bambulab.com/collections/support/products/support-for-pa-pet){: target="_blank"} materials, and with a cheaper trick: **PETG as the support interface for PLA prints**.
+A test model to dial in multi-material support interfaces, so supports break away cleanly and leave a smooth surface on the final print. It works with the Bambu Lab [Support for PLA](https://store.bambulab.com/products/support-for-pla-new){: target="_blank"} and [Support for PA/PET](https://store.bambulab.com/collections/support/products/support-for-pa-pet){: target="_blank"} materials, and with a cheaper trick: **PETG as the support interface for PLA prints**.
 
 PLA and PETG print at similar temperatures, but they bond poorly to each other. That weakness is exactly what you want in a support interface: the supports come off easily without damaging the PLA part.
 
