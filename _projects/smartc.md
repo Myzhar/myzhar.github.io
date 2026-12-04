@@ -1,5 +1,6 @@
 ---
 title: "SmarTC: Smart Thermal Camera"
+last_modified_at: 2026-12-04 19:17:09 +01:00
 description: "SmarTC, the smart thermal camera built with a FLIR Lepton3 and a BeagleBone Blue that won the 2017 FLIR Lepton 3 and BeagleBone Blue challenge."
 excerpt: "A FLIR® Lepton3 thermal sensor and a BeagleBone Blue turned into a smart sensor for robots: the winner of the 2017 Lepton 3/BeagleBone Blue challenge."
 author: "Walter Lucetti"
