@@ -175,7 +175,7 @@ In 2021 the project started from a few fixed points:
 
 After the motor driver problems of v4, the Sabertooth offers plenty of current headroom, and the Kangaroo closes the speed loop on the encoders, so the Jetson only has to send speed commands.
 
-The mechanics are designed in OnShape, and the CAD project is [public](https://cad.onshape.com/documents/913659ccf77ccc023b906686/w/7f6f4f1a511c01ef2a911d06/e/ac4eea6b6d28f57934359ca2){:target="_blank"}.
+The mechanics are designed in OnShape, and the CAD project is [public](https://cad.onshape.com/documents/50acc1b7a8077e4c66d50557/w/84be38947baf954e1690c6ee/e/338f26cf9fb7ff02372a65f8){:target="_blank"}.
 
 ## Maker Faire Rome 2023
 
@@ -211,6 +211,19 @@ The next version of MyzharBot v5 will be black, printed in **ABS-GF** (glass fib
 This is work in progress: these are the first fitting tests, from November 2026.
 
 {% include gallery id="gallery_dolphin" %}
+
+## The printers behind v5
+
+Every part of MyzharBot v5 is 3D printed, and the printers grew together with the robot:
+
+| Period | Printer |
+| --- | --- |
+| Until 2023 | [Creality Ender 3](https://www.creality.com/products/ender-3-3d-printer){:target="_blank"}, strongly modified |
+| From 2023, just before Maker Faire Rome 2023 | [Bambu Lab P1S](https://eu.store.bambulab.com/products/p1s){:target="_blank"} |
+| Since March 2026 | [Bambu Lab P2S](https://bambulab.com/en/p2s){:target="_blank"} |
+| Probably in 2027 | [Bambu Lab X2D](https://bambulab.com/en/x2d){:target="_blank"} |
+
+The X2D would bring a dual nozzle and a heated chamber, for better prints with technical materials like the ABS-GF of the new black parts.
 
 ## Abandoned experiments
 
