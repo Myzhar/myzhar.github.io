@@ -1,5 +1,6 @@
 ---
 title: "Tracking a Colored Ball with OpenCV and a Kalman Filter"
+last_modified_at: 2026-12-04 18:18:04 +01:00
 short_title: "Kalman Ball Tracker"
 description: "Track a colored ball through occlusions with OpenCV: HSV color segmentation, contour filtering and a Kalman filter. Modern C++ and Python code."
 excerpt: "A small OpenCV program that finds a blue ball by its color and keeps tracking it when it disappears behind an obstacle. HSV segmentation, contour filtering and the Kalman filter model explained, with modernized C++ and Python code."

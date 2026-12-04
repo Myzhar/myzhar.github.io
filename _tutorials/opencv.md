@@ -1,5 +1,6 @@
 ---
 title: "OpenCV Tutorials"
+last_modified_at: 2026-12-04 18:18:04 +01:00
 excerpt: "Practical OpenCV tutorials on computer vision and deep learning inference, from the DNN module to GPU-accelerated real-time pipelines."
 author: "Walter Lucetti"
 index: 4000
