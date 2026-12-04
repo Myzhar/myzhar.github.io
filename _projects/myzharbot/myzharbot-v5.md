@@ -180,7 +180,9 @@ The mechanics are designed in OnShape, and the CAD project is [public](https://c
 
 ## Maker Faire Rome 2023
 
-In October 2023 MyzharBot v5 made its debut at Maker Faire Rome, at the stand of Pizza Robotics: a fully 3D printed robot, with an NVIDIA® Jetson™ and a StereoLabs stereo camera. It used the 3D data from the camera to plan its route, set its speed to stay safe around people, and adjust its trajectory according to the kind of obstacles it detected.
+In October 2023 MyzharBot v5 made its debut at [Maker Faire Rome](https://makerfairerome.eu/edizioni/edizione-2023/espositori/?bb=140){:target="_blank"}: a fully 3D printed robot, with an NVIDIA® Jetson™ and a StereoLabs stereo camera. It used the 3D data from the camera to plan its route, set its speed to stay safe around people, and adjust its trajectory according to the kind of obstacles it detected.
+
+As in every edition, I was at the stand of **Pizza Robotics**, the group I share with my friends Giovanni Bernardo, Giovanni Di Dio Bruno, Raffaello Bonghi, Alessio Morale and Simone Tolomei.
 
 {% include gallery id="gallery_mf2023" %}
 
@@ -191,9 +193,9 @@ In October 2023 MyzharBot v5 made its debut at Maker Faire Rome, at the stand of
   <figcaption>MyzharBot v5 driving among the visitors at Maker Faire Rome 2023</figcaption>
 </figure>
 
-## A new body for Maker Faire Rome 2024
+## MyzharBot v5.1 at Maker Faire Rome 2024
 
-For Maker Faire Rome 2024 the robot got a new yellow and black body, with a status display on the front, while the red tracks stayed the same.
+For [Maker Faire Rome 2024](https://makerfairerome.eu/edizioni/edizione-2024/espositori/?bb=434){:target="_blank"} the robot became **MyzharBot v5.1**, again at the Pizza Robotics stand. It got a new yellow and black body, with a status display on the front, while the red tracks stayed the same. Its navigation now used AI to fuse the data of a 2D laser scanner and of 3D cameras, for safe navigation all around the robot.
 
 {% include gallery id="gallery_mf2024" %}
 
