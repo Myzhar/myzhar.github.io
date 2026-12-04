@@ -29,6 +29,8 @@ gallery:
       title: "At the Pizza Robotics stand"
 categories:
   - "Events"
+pinned_tags:
+  - "Navigation"
 tags:
   - "Navigation"
   - "Mobile Robots"

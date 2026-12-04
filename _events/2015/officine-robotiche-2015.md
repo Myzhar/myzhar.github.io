@@ -15,6 +15,8 @@ classes: single
 breadcrumbs: false
 categories:
   - "Events"
+pinned_tags:
+  - "Conferences"
 tags:
   - "Odometry & SLAM"
   - "Mobile Robots"

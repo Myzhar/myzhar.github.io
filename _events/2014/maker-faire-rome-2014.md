@@ -47,6 +47,7 @@ categories:
   - "Events"
 tags:
   - "ROS 1"
+  - "NVIDIA Jetson"
   - "Mobile Robots"
 ---
 

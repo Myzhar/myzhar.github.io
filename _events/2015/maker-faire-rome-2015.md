@@ -34,6 +34,7 @@ gallery:
 categories:
   - "Events"
 tags:
+  - "Computer Vision"
   - "Mobile Robots"
 ---
 
