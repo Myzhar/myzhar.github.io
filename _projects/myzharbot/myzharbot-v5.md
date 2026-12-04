@@ -221,9 +221,17 @@ The front of the yellow body hosts the power control panel:
 - an **LCD display** that shows the charge status of the battery;
 - a **protected trigger switch**, with a red safety cover, that gives power to the motors.
 
+The battery is recharged through an Amass XT60E-F panel connector, protected by a cap when it is not in use.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/recharge-connector.jpg" alt="Yellow Amass XT60E-F panel connector with its cap lifted, under the RECHARGE label on the black front panel" caption="The XT60 recharge connector, with its protective cap lifted" %}
+
 The motors have their own switch, so I can turn on the control electronics and the NVIDIA® Jetson™ AGX Orin while the motors stay off. This way I can test new software safely, with no power to the motors.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/power-control-panel.jpg" alt="Black power control panel on the front of MyzharBot v5: red covered toggle switch for motor power, battery LCD showing 100 percent, power and recharge fuses, run and charge switch, and the yellow-capped recharge connector" caption="The power control panel: motor power switch, battery monitor, fuses, recharge switch and recharge connector" %}
+
+### Ultrasonic sensors, always on board
+
+Below the panel there are ultrasonic sensors, a feature that every MyzharBot has had since [v2](/projects/myzharbot/myzharbot-v2/#robodiscovery-f4-the-ears) and the [ultrasonic bumpers of v4](/projects/myzharbot/myzharbot-v4/#ultrasonic-bumpers). Stereo cameras and lidars cannot see some obstacles: mirrors, glass doors and glass walls reflect or let through the light they rely on. Sound bounces back from all of them, so the ultrasonic sensors are the last safety net before the robot hits something the other sensors missed.
 
 ### A bad test, an easy fix
 
