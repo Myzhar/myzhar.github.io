@@ -743,7 +743,7 @@ MyzharBot was the first project to reach 100% of its funding on the platform. Wh
 
 The old website called this chassis **MyzharBot v3.1**: in those years I counted the chassis revisions, not the robot generations, so it belongs to the second version of the robot described on this page.
 
-The chassis is made of laser-cut sheets, cut by the [Vectorealism](https://www.vectorealism.com/){:target="_blank"} service. The first chassis was 3 mm thick, then 4 mm, and this one 5 mm: the thicker the sheets, the more robust the structure. Finding 2.5" M3 tapped spacers to keep the track bases at the right distance turned out to be very hard, so I replaced them with three spacers designed to be laser cut together with the other parts. In December 2013 I received the pieces in wood to check every measurement, and in March 2014 the final chassis was ready in black plastic.
+The chassis is made of laser-cut sheets, cut by the [Vectorealism](https://www.vectorealism.com/it/){:target="_blank"} service. The first chassis was 3 mm thick, then 4 mm, and this one 5 mm: the thicker the sheets, the more robust the structure. Finding 2.5" M3 tapped spacers to keep the track bases at the right distance turned out to be very hard, so I replaced them with three spacers designed to be laser cut together with the other parts. In December 2013 I received the pieces in wood to check every measurement, and in March 2014 the final chassis was ready in black plastic.
 
 {% include video id="Kv3baPGNWyo" provider="youtube" %}
 

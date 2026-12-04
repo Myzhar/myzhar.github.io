@@ -14,7 +14,7 @@ header:
   teaser: /assets/images/tutorials/opencv_kalman_tracker/kalman-tracker-frames.jpg
   actions:
     - label: "<i class='fas fa-book'></i> cv::KalmanFilter Reference"
-      url: "https://docs.opencv.org/4.x/dd/d6a/classcv_1_1KalmanFilter.html"
+      url: "https://docs.opencv.org/4.13.0/dd/d6a/classcv_1_1KalmanFilter.html"
       target: _blank
     - label: "<i class='fab fa-github'></i> Original Source Code"
       url: "https://github.com/Myzhar/simple-opencv-kalman-tracker"

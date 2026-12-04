@@ -1,10 +1,15 @@
 {% assign profiles = site.data.makerworld_profiles[page.makerworld_key] %}
+{%- comment -%}Model URL with its slug, as in the page's "Download on MakerWorld" button: /models/<id> alone answers with a redirect{%- endcomment -%}
+{%- assign mw_model_url = "https://makerworld.com/en/models/" | append: page.makerworld_id -%}
+{%- for action in page.header.actions -%}
+  {%- if action.url contains "makerworld.com/en/models/" -%}{%- assign mw_model_url = action.url | split: "#" | first -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
 {% if profiles and profiles.size > 0 %}
 The following profiles are authored by Myzhar and currently available on MakerWorld. They are synchronized from its public design API; select a profile to open it on MakerWorld.
 
 | Profile | Materials | Weight | Print time |
 | --- | --- | ---: | ---: |
-{% for profile in profiles %}| [{{ profile.title }}](https://makerworld.com/en/models/{{ page.makerworld_id }}#profileId-{{ profile.id }}){: target="_blank"} | {{ profile.materials }} | {{ profile.weight }} | {{ profile.print_time }} |
+{% for profile in profiles %}| [{{ profile.title }}]({{ mw_model_url }}#profileId-{{ profile.id }}){: target="_blank"} | {{ profile.materials }} | {{ profile.weight }} | {{ profile.print_time }} |
 {% endfor %}
 {% else %}
 No public print profiles are currently available for this model on MakerWorld.

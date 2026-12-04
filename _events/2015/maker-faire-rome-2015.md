@@ -46,7 +46,7 @@ From 16 to 18 October 2015, [MyzharBot v4](/projects/myzharbot/myzharbot-v4/) ma
 
 ## Demonstrating uNav
 
-MyzharBot v4 was there to demonstrate an application of **uNav**, the motor control board made by Officine Robotiche. The new robot had a transparent laser-cut chassis, new rubber tracks, and a [StereoLabs](http://www.stereolabs.com){:target="_blank"} ZED stereo camera on top, which, for the occasion, wore a pair of red sunglasses.
+MyzharBot v4 was there to demonstrate an application of **uNav**, the motor control board made by Officine Robotiche. The new robot had a transparent laser-cut chassis, new rubber tracks, and a [StereoLabs](https://www.stereolabs.com/){:target="_blank"} ZED stereo camera on top, which, for the occasion, wore a pair of red sunglasses.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/makerfaire-2015-myzharbot-v4.jpg" alt="MyzharBot v4 with red sunglasses on the ZED camera" caption="MyzharBot v4 is cool!" %}
 

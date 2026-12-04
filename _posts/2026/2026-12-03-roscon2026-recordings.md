@@ -43,7 +43,7 @@ My main-stage lightning talk is in the first lightning talks session, sponsored 
 
 {% include video id="1233903312" provider="vimeo" start="805" title="ROSCon Global 2026, Lightning Talks 1: Where Did My Point Cloud Go?" %}
 
-In five minutes I tried to answer a question I read every week in support tickets: why does RViz, or your application, stop receiving the point cloud of a [StereoLabs](http://www.stereolabs.com){:target="_blank"} [ZED camera](https://www.stereolabs.com/store/collections/cameras){:target="_blank"} as soon as you leave the default configuration? A single HD1200 XYZRGBA point cloud is about **36 MB**, and the [ZED ROS 2 Wrapper](https://github.com/stereolabs/zed-ros2-wrapper){:target="_blank"} can publish it up to 60 times per second; the default ROS 2 middleware settings were simply not designed for that.
+In five minutes I tried to answer a question I read every week in support tickets: why does RViz, or your application, stop receiving the point cloud of a [StereoLabs](https://www.stereolabs.com/){:target="_blank"} [ZED camera](https://www.stereolabs.com/store/collections/cameras){:target="_blank"} as soon as you leave the default configuration? A single HD1200 XYZRGBA point cloud is about **36 MB**, and the [ZED ROS 2 Wrapper](https://github.com/stereolabs/zed-ros2-wrapper){:target="_blank"} can publish it up to 60 times per second; the default ROS 2 middleware settings were simply not designed for that.
 
 The talk covers two fixes and one principle:
 

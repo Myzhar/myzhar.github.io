@@ -28,6 +28,11 @@ on:
       - ".github/scripts/update_video_thumbnails.py"
       - ".github/scripts/optimize_images.py"
       - "assets/images/**"
+      - "_includes/**"
+      - "_layouts/**"
+      - "_data/**"
+      - "assets/js/**"
+      - ".github/scripts/build_fa_subset.py"
   workflow_run:
     workflows: ["Update front matter dates"]
     types: [completed]

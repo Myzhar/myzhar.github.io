@@ -34,7 +34,7 @@ This page collects the original documentation of the board: the reasons behind i
 
 ## Why ultrasonic sensors
 
-The optical 3D sensors I used on MyzharBot v3 and v4 have an intrinsic limitation: they cannot perceive obstacles that are too close along the forward direction of motion. The Asus Xtion Pro Live could not see obstacles closer than 50 cm, and the [StereoLabs](http://www.stereolabs.com){:target="_blank"} ZED of those years not closer than 1 meter.
+The optical 3D sensors I used on MyzharBot v3 and v4 have an intrinsic limitation: they cannot perceive obstacles that are too close along the forward direction of motion. The Asus Xtion Pro Live could not see obstacles closer than 50 cm, and the [StereoLabs](https://www.stereolabs.com/){:target="_blank"} ZED of those years not closer than 1 meter.
 
 This blind zone is not a problem in a static environment, but it is really dangerous in a dynamic one, where other robots, people and children can suddenly appear in front of the robot.
 

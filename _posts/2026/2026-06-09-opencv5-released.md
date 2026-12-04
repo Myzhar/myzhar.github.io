@@ -67,7 +67,7 @@ This is a thoughtful migration path. You get the new engine's benefits immediate
 
 ### LLM and VLM support, natively
 
-This one genuinely surprised me. OpenCV 5 can now run **large language models and vision-language models** natively, with a built-in tokenizer (no external dependency), KV-cache for autoregressive decoding, and support for [Qwen 2.5](https://github.com/QwenLM/Qwen2.5){:target="_blank"}, [Gemma 3](https://deepmind.google/models/gemma){:target="_blank"}, [PaliGemma](https://gemma.ai/models/paligemma/){:target="_blank"}, and the [GPT](https://openai.com){:target="_blank"} family. The team reports token-for-token accuracy matching ONNX Runtime. Running a VLM from OpenCV directly is not something I expected to see in 2026, but here we are.
+This one genuinely surprised me. OpenCV 5 can now run **large language models and vision-language models** natively, with a built-in tokenizer (no external dependency), KV-cache for autoregressive decoding, and support for [Qwen 2.5](https://qwen.ai/blog?id=qwen2.5){:target="_blank"}, [Gemma 3](https://deepmind.google/models/gemma/){:target="_blank"}, [PaliGemma](https://gemma.ai/models/paligemma/){:target="_blank"}, and the [GPT](https://openai.com){:target="_blank"} family. The team reports token-for-token accuracy matching ONNX Runtime. Running a VLM from OpenCV directly is not something I expected to see in 2026, but here we are.
 
 {% include figure popup=true image_path="/assets/images/opencv5/opencv5-llm-output.jpg" alt="Qwen 2.5 running via OpenCV DNN, output matching ONNX Runtime token for token" caption="Qwen 2.5 running natively via OpenCV DNN; output matches ONNX Runtime token for token on the same prompt." max_width="400px" %}
 
@@ -88,7 +88,7 @@ On raw performance: the team reports **up to 2x improvements** on mathematical w
 
 ## Hardware Acceleration Layer (HAL)
 
-This is a feature that I think will have a big long-term impact: OpenCV 5 introduces an automatic dispatch mechanism to **vendor-optimized kernels** through a Hardware Acceleration Layer. Currently supported backends include [Intel IPP](https://www.intel.com/content/www/us/en/developer/tools/oneapi/ipp.html){:target="_blank"} (IPPICV) for x86/x64 with SSE/AVX, [Arm KleidiCV](https://gitlab.arm.com/kleidi/kleidicv){:target="_blank"} for AArch64, [Qualcomm FastCV](https://developer.qualcomm.com/software/fastcv-sdk){:target="_blank"} for Snapdragon/Hexagon DSP, and [RISC-V Vector](https://github.com/riscv/riscv-v-spec){:target="_blank"} extensions. The dispatch is automatic; the same OpenCV code just runs faster on each platform.
+This is a feature that I think will have a big long-term impact: OpenCV 5 introduces an automatic dispatch mechanism to **vendor-optimized kernels** through a Hardware Acceleration Layer. Currently supported backends include [Intel IPP](https://www.intel.com/content/www/us/en/developer/tools/oneapi/ipp.html){:target="_blank"} (IPPICV) for x86/x64 with SSE/AVX, [Arm KleidiCV](https://gitlab.arm.com/kleidi/kleidicv){:target="_blank"} for AArch64, [Qualcomm FastCV](https://www.qualcomm.com/developer/software/qualcomm-fastcv-sdk){:target="_blank"} for Snapdragon/Hexagon DSP, and [RISC-V Vector](https://github.com/riscvarchive/riscv-v-spec){:target="_blank"} extensions. The dispatch is automatic; the same OpenCV code just runs faster on each platform.
 
 For robotics and edge deployments, this is a big deal. You write once and the library adapts to the hardware underneath without any extra configuration.
 

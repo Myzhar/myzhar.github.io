@@ -933,7 +933,7 @@ Happy building!
 ## References
 
 - [OpenCV 5.0.0 release](https://github.com/opencv/opencv/releases/tag/5.0.0){:target="_blank"} and the [OpenCV 5 wiki page](https://github.com/opencv/opencv/wiki/OpenCV-5){:target="_blank"}, which is the authoritative list of what changed
-- [OpenCV 5.0 documentation](https://docs.opencv.org/5.0/){:target="_blank"} and the [CUDA module introduction](https://docs.opencv.org/4.x/d2/dbc/cuda_intro.html){:target="_blank"}
+- [OpenCV 5.0 documentation](https://docs.opencv.org/5.0/){:target="_blank"} and the [CUDA module introduction](https://docs.opencv.org/4.13.0/d2/dbc/cuda_intro.html){:target="_blank"}
 - [OpenCV 5 announcement](https://opencv.org/opencv-5/){:target="_blank"} and my write-up, [OpenCV 5 is Finally Here!](/posts/opencv5-released/)
 - [CUDA Installation Guide for Linux](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html){:target="_blank"}, for the current package names and host-compiler support matrix
 - [Installing cuDNN on Linux](https://docs.nvidia.com/deeplearning/cudnn/installation/latest/linux.html){:target="_blank"}

@@ -4,7 +4,6 @@
   - Font Awesome is pinned to a fixed version instead of "latest".
 {%- endcomment -%}
 {%- assign asset_v = site.time | date: "%s" -%}
-{%- assign fa_version = "7.3.1" -%}
 {% assign locale = include.locale | default: site.locale %}
 <meta charset="utf-8">
 
@@ -26,8 +25,9 @@
 
 <!-- For all browsers -->
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ asset_v }}">
-<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@{{ fa_version }}/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@{{ fa_version }}/css/all.min.css"></noscript>
+<!-- Font Awesome: only the icons the site uses (built by .github/scripts/build_fa_subset.py, fonts from jsDelivr) -->
+<link rel="preload" href="{{ '/assets/css/fa-subset.min.css' | relative_url }}?v={{ asset_v }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="{{ '/assets/css/fa-subset.min.css' | relative_url }}?v={{ asset_v }}"></noscript>
 
 {% if site.head_scripts %}
   {% for script in site.head_scripts %}
