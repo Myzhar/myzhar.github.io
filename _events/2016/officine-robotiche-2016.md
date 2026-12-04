@@ -21,7 +21,7 @@ tags:
   - "Conferences"
 ---
 
-On 21 and 22 May 2016, Rome hosted the yearly robotics event organised by **Officine Robotiche**, the non-profit association I was a member of, as in [2014](/events/2014/officine-robotiche-2014/) and [2015](/events/2015/officine-robotiche-2015/). I gave a simple talk about artificial vision applied to robotics: a subject too often taken for granted, and much more complicated than it may seem.
+On 21 and 22 May 2016, Rome hosted the yearly robotics event organised by **Officine Robotiche**, the non-profit association I was one of the founders of, as in [2014](/events/2014/officine-robotiche-2014/) and [2015](/events/2015/officine-robotiche-2015/). I gave a simple talk about artificial vision applied to robotics: a subject too often taken for granted, and much more complicated than it may seem.
 
 ## Robots that see like humans
 

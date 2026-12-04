@@ -23,7 +23,7 @@ tags:
   - "Conferences"
 ---
 
-On 23 and 24 May 2015 Rome hosted the second edition of **Officine Robotiche**, the robotics meeting organised by the group of the same name. A year after the [first edition](/events/2014/officine-robotiche-2014/), MyzharBot was on show again, now as [MyzharBot v3](/projects/myzharbot/myzharbot-v3/), but this time it did not stand still on a table: it wandered among the legs of the visitors, about 300 of whom were expected.
+On 23 and 24 May 2015 Rome hosted the second edition of **Officine Robotiche**, the robotics meeting organised by the association of the same name, which I was one of the founders of. A year after the [first edition](/events/2014/officine-robotiche-2014/), MyzharBot was on show again, now as [MyzharBot v3](/projects/myzharbot/myzharbot-v3/), but this time it did not stand still on a table: it wandered among the legs of the visitors, about 300 of whom were expected.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/20150305_180031.jpg" alt="MyzharBot v3 seen from the front, with the Asus Xtion Pro Live on top of the chassis" caption="MyzharBot v3 in March 2015, a couple of months before Officine Robotiche 2015" %}
 

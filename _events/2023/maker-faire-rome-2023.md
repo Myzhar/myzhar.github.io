@@ -77,7 +77,7 @@ The Sabertooth offers plenty of current headroom, and the Kangaroo closes the sp
 
 ## Pizza Robotics
 
-**Pizza Robotics** is the group of Italian robotics enthusiasts I share with my friends [Giovanni Bernardo (CyB3rn0id)](https://www.settorezero.com/){:target="_blank"}, Giovanni Di Dio Bruno, [Raffaello Bonghi](https://rnext.it/){:target="_blank"}, Alessio Morale and Simone Tolomei. Our [exhibitor page](https://makerfairerome.eu/edizioni/edizione-2023/espositori/?bb=140){:target="_blank"} is still on the Maker Faire Rome website. One year later, MyzharBot was back with a new look at [Maker Faire Rome 2024](/events/2024/maker-faire-rome-2024/).
+**Pizza Robotics** was born from a few former members of Officine Robotiche, the association I had co-founded years before. I left it because I no longer agreed with some of its plans and decisions, and together with other ex members we started something lighter: a group that blends high spirits and goofing around with genuine, highly advanced amateur-level robotics. Pizza Robotics is the group I share with my friends [Giovanni Bernardo (CyB3rn0id)](https://www.settorezero.com/){:target="_blank"}, Giovanni Di Dio Bruno, [Raffaello Bonghi](https://rnext.it/){:target="_blank"}, Alessio Morale and Simone Tolomei. Our [exhibitor page](https://makerfairerome.eu/edizioni/edizione-2023/espositori/?bb=140){:target="_blank"} is still on the Maker Faire Rome website. One year later, MyzharBot was back with a new look at [Maker Faire Rome 2024](/events/2024/maker-faire-rome-2024/).
 
 ## Photos
 
