@@ -25,7 +25,7 @@ I currently serve as a **Senior Software Engineer at [Stereolabs](http://www.ste
 
 At the heart of my work is **MyzharBot**, my intelligent tracked mobile robot used as a development and experimentation platform for autonomous navigation, computer vision, and AI-based obstacle avoidance. Largely **3D-printed** and powered by embedded GPU hardware, MyzharBot embodies my approach: hands-on, open, and focused on turning advanced algorithms into working robots.
 
-Other work includes humanoid and mobile robots, thermal-imaging systems such as **SmarTC – Smart Thermal Camera**, and practical tools for depth and stereo sensors. Explore the full collection in the [Projects section](/projects/).
+Other work includes humanoid and mobile robots, thermal-imaging systems such as **[SmarTC – Smart Thermal Camera](/projects/smartc/)**, and practical tools for depth and stereo sensors. Explore the full collection in the [Projects section](/projects/).
 
 ## Open Source
 
@@ -53,6 +53,18 @@ My daily toolbox includes:
 - **Fabrication:** 3D printing for robot parts and practical everyday objects
 
 These technologies come together in projects that mix research ideas with practical engineering, aiming for systems that are not only clever in theory but also reliable in real-world scenarios.
+
+## Press and Mentions
+
+A few places where MyzharBot and my work have been featured over the years:
+
+- **2024**: MyzharBot v5.1 at [Maker Faire Rome 2024](https://makerfairerome.eu/edizioni/edizione-2024/espositori/?bb=434){:target="_blank"} with [Pizza Robotics](https://pizzarobotics.org){:target="_blank"}.
+- **2023**: MyzharBot v5 at Maker Faire Rome 2023, see the [exhibitor page](https://makerfairerome.eu/edizioni/edizione-2023/espositori/?bb=140){:target="_blank"} and the [Maker Faire yearbook entry](https://makerfaire.com/yearbook/projects/myzharbot-v5-a-fully-3d-printed-intelligent-ground-robot-2023/){:target="_blank"}.
+- **April 2015**: a talk about MyzharBot and a live demo at RoboBusiness 2015 in Milan.
+- **March 2015**: [Jetson TK1 Based Robots - GTC 2015](https://www.youtube.com/watch?v=lyHADs-qIxk){:target="_blank"}, a video by JetsonHacks featuring MyzharBot at the NVIDIA GPU Technology Conference.
+- **March 2015**: [MyzharBot on Taiwanese TV news](https://www.youtube.com/watch?v=g4OY0clOLWE){:target="_blank"}, a report filmed at GTC 2015 (Mandarin).
+- **March 2015**: [Al GTC un robot capace di esplorare ambienti sconosciuti](https://www.hwupgrade.it/news/skvideo/al-gtc-un-robot-capace-di-esplorare-ambienti-sconosciuti_56500.html){:target="_blank"}, Hardware Upgrade interview with [Raffaello Bonghi](https://rnext.it/){:target="_blank"} and me about MyzharBot and 4UDE at GTC 2015 (Italian).
+- **May 2014**: [interview about MyzharBot](https://www.mixcloud.com/radiostonata/radiostonatacrowdfunding14052014myzhartbottakeoffcrowdfundingsilosproductionpdb/){:target="_blank"} and its TakeOff Crowdfunding campaign on the web radio Radio Stonata (Italian).
 
 ## My Philosophy
 

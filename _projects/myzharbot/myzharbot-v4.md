@@ -1,6 +1,6 @@
 ---
 title: "MyzharBot v4: A Hard Lesson to Learn"
-last_modified_at: 2026-12-04 17:54:49 +01:00
+last_modified_at: 2026-12-04 18:19:33 +01:00
 description: "MyzharBot v4, the outdoor tracked robot with ZED stereo vision, Jetson TX1 and ultrasonic bumpers that taught me to never underestimate track friction."
 excerpt: "A hard lesson to learn"
 author: "Walter Lucetti"
@@ -126,7 +126,7 @@ In October 2015 MyzharBot v4 was at Maker Faire Rome, at the Officine Robotiche 
 
 Optical 3D sensors have a blind zone in front of the robot: the Asus Xtion Pro Live could not see obstacles closer than 50 cm, and the ZED of those years not closer than 1 meter. This is not a problem in a static environment, but it is dangerous where people, children or other robots can suddenly appear in front of the robot. Optical sensors also cannot see glass.
 
-For this reason I designed an **ultrasonic bumper board** with four HC-SR04 sensors, controlled by an ST Nucleo32 board with an STM32F303K8 microcontroller. Ultrasound is reflected by glass too, so the robot could also sense the obstacles invisible to the cameras. The firmware ([UltrasonicBumperBoard](https://github.com/Myzhar/UltrasonicBumperBoard){:target="_blank"}) and the ROS driver ([ros_ultrasonic_bumper](https://github.com/Myzhar/ros_ultrasonic_bumper){:target="_blank"}) are on GitHub.
+For this reason I designed an **ultrasonic bumper board** with four HC-SR04 sensors, controlled by an ST Nucleo32 board with an STM32F303K8 microcontroller. Ultrasound is reflected by glass too, so the robot could also sense the obstacles invisible to the cameras. The firmware ([UltrasonicBumperBoard](https://github.com/Myzhar/UltrasonicBumperBoard){:target="_blank"}) and the ROS driver ([ros_ultrasonic_bumper](https://github.com/Myzhar/ros_ultrasonic_bumper){:target="_blank"}) are on GitHub. The full documentation of the board, with the wiring, the firmware and the binary protocol, is in the [Ultrasonic Bumper Board](/tutorials/electronics/ultrasonic-bumper-board/) tutorial.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/ultrasonic-board-prototype.jpg" alt="Prototype of the ultrasonic bumper board with the ST Nucleo32 board" caption="The ultrasonic bumper board prototype, February 2016" %}
 
