@@ -57,7 +57,7 @@ Electrically, it is a third-order **CLC (Pi) low-pass filter** placed between th
 | Stage | Components |
 | --- | --- |
 | Input capacitors | 1000 µF 63 V electrolytic, in parallel with 0.1 µF |
-| Series inductor | [Coilcraft PCV-2-473-10L](https://www.coilcraft.com/en-us/products/power/high-current-inductors/axial-and-radial-leaded-inductors/pcv/pcv-2/){:target="_blank"}, 47 µH, 9.6 A |
+| Series inductor | [Coilcraft PCV-2-473-10L](https://www.coilcraft.com/en-us/products/power/unshielded-inductors/radial-lead/pcv/pcv-2/){:target="_blank"}, 47 µH, 9.6 A |
 | Output capacitors | 1000 µF 63 V electrolytic, in parallel with 0.1 µF |
 
 The big electrolytics absorb the energy of the spikes, the small capacitors take care of the high frequency noise, and the inductor blocks the current ripple between the two sides. With 47 µH and 1000 µF the LC corner frequency is about 0.7 kHz; above it, a third-order filter attenuates the noise by 60 dB per decade. The filter was sized for a continuous current up to 10 A, enough for all the logic modules of the robot.
