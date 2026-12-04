@@ -82,8 +82,8 @@
   - "/projects/myzharbot/myzharbot-v2/"
 "/projects/myzharbot/myzharbot-v2/":
   - "/projects/myzharbot/myzharbot-v3/"
-  - "/projects/myzharbot/myzharbot-v4/"
   - "/projects/myzharbot/myzharbot-v5/"
+  - "/projects/myzharbot/myzharbot-v4/"
   - "/projects/myzharbot/myzharbot-v1/"
 "/projects/myzharbot/myzharbot-v3/":
   - "/tutorials/cuda/cuda-compute-capability/"
