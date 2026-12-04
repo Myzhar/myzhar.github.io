@@ -4,7 +4,7 @@ description: "The first Italian ROSCon, in Bologna, was an unexpected success: s
 excerpt: "The first Italian ROSCon, in Bologna, was an unexpected success: sold out, with 150+ participants. Numbers, talks and robots from a day with the Italian ROS 2 community."
 author: "Walter Lucetti"
 date: 2026-09-12 00:00:00 +01:00
-last_modified_at: 2026-12-03 20:34:18 +01:00
+last_modified_at: 2026-12-04 17:54:49 +01:00
 header:
   overlay_color: "#000"
   overlay_filter: "0.5"

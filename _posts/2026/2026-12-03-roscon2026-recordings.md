@@ -1,6 +1,6 @@
 ---
 title: "ROSCon Global 2026 Recordings Are Online, My Lightning Talk Included"
-last_modified_at: 2026-12-03 21:31:39 +01:00
+last_modified_at: 2026-12-04 17:54:49 +01:00
 description: "The ROSCon Global 2026 talks from Toronto are now free to watch on Vimeo. My lightning talk on ROS 2 middleware and stereo point clouds starts at 13:25 of Lightning Talks 1."
 excerpt: "Open Robotics published the ROSCon Global 2026 recordings on Vimeo, ad-free. You can now watch my main-stage lightning talk, \"Where Did My Point Cloud Go?\", on making ROS 2 middleware handle stereo camera data."
 date: 2026-12-03 10:00:00 +01:00
