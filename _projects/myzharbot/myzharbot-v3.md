@@ -380,7 +380,9 @@ It was an unforgettable experience because we also had the chance to visit San F
 
 ## Software Overhaul: Embracing ROS
 
-Around the same time, I decided to abandon my custom robotics framework and adopt [ROS (Robot Operating System)](https://www.ros.org/) as MyzharBot's primary software platform. Whether it was [ROS Hydro or Indigo](https://wiki.ros.org/Distributions#List_of_Distributions), within weeks I replicated my previous functionality while leveraging ROS's extensive ecosystem. Most importantly, I could finally focus on **high-level robotics software** without worrying about low-level details like data communication, hardware abstraction, or control interfaces; ROS handled it all.
+In May 2014 I chose the new brain: the NVIDIA® Jetson™ TK1, at the time the most powerful embedded ARM board on the market. It needed a new chassis to be mounted properly, and a new 3D sensor joined it, the Asus Xtion Pro Live. Then came the big question: to ROS or not to ROS? The answer was another question, *"Why reinvent the wheel?"*: I could keep developing my own framework and solving computer science problems, or migrate to ROS and finally write the algorithms that make a robot autonomous. In September 2014 the migration to ROS started.
+
+So I abandoned my custom robotics framework and adopted [ROS (Robot Operating System)](https://www.ros.org/) as MyzharBot's primary software platform. Whether it was [ROS Hydro or Indigo](https://wiki.ros.org/Distributions#List_of_Distributions), within weeks I replicated my previous functionality while leveraging ROS's extensive ecosystem. Most importantly, I could finally focus on **high-level robotics software** without worrying about low-level details like data communication, hardware abstraction, or control interfaces; ROS handled it all.
 
 {% include gallery id="gallery_ros" %}
 
@@ -437,7 +439,15 @@ By the spring of 2015, as presented at [RoboBusiness 2015](/events/2015/robobusi
 - **Low level**, for power distribution, motors and simple sensors: the power distribution board with the "Mickey Mouse" filter, the RoboController v2 by Mauro Soligo (by then sharing its firmware with the uNav board of Officine Robotiche), the RoboPonte-MD dual motor driver based on the L6205 full bridge (8 to 52 V, 2.8 A continuous, 5.6 A peak) and a DCDC-USB converter that gave the Jetson™ a stable 12 V supply, free from the residual noise of the motors.
 - **High level**: the NVIDIA® Jetson™ TK1, with four Cortex-A15 cores at 2.3 GHz, a 192-core CUDA™ GPU, 2 GB of DDR3 RAM and Linux4Tegra, derived from Ubuntu 14.04.
 
-Three kinds of sensors told the robot about itself and the world around it: two quadrature encoders for speed and odometry, the ST iNemo-M1 9-DOF IMU for acceleration and attitude, and the Asus Xtion Pro Live for 3D sensing, all processed in real time on the Jetson™. On the software side, a ROS bridge node for the motor board, the OpenNI2 RGB-D node, the iNemo-M1 IMU node and a keyboard teleoperation node, with RViz on a remote PC, were enough to let MyzharBot wander safely in an unknown environment, avoiding obstacles.
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/power-connections-diagram.jpg" alt="Diagram of the MyzharBot power connections: battery and power switch to the power distribution board, which feeds the RoboPonte-MD motor driver, the RoboController v2, the DCDC-USB for the Jetson TK1 and three XL4015 DC-DC step-down converters for the other voltages" caption="The power connections of MyzharBot v3: everything starts from the power distribution board" %}
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/power-distribution-and-filter.jpg" alt="MyzharBot v3 from the front with the power distribution and the power filter circled, and below the layout of the Power Distribution v1.0 PCB" caption="Power distribution and power filtering on the robot, and the layout of the Power Distribution v1.0 board" %}
+
+The power distribution board also fed three adjustable XL4015 DC-DC step-down converters, for the other voltages needed on board.
+
+Three kinds of sensors told the robot about itself and the world around it: two quadrature encoders for speed and odometry, the ST iNemo-M1 9-DOF IMU for acceleration and attitude, and the Asus Xtion Pro Live for 3D sensing, all processed in real time on the Jetson™. On the software side, a ROS bridge node for the motor board, the OpenNI2 RGB-D node, the iNemo-M1 IMU node and a keyboard teleoperation node, with RViz on a remote PC, were enough to let MyzharBot wander safely in an unknown environment, avoiding obstacles. In practice, I connected to the Jetson™ over SSH to start the nodes, used a remote console to drive the robot with the keyboard, and followed everything in RViz on a remote PC.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/ros-running-teleop-rviz.jpg" alt="Linux desktop with terminals running the ROS nodes and the keyboard teleoperation, and RViz showing the robot model and the odometry" caption="ROS running: the nodes on the robot over SSH, the keyboard teleoperation and RViz on the remote PC" %}
 
 ## An Encounter That Changed My Life
 

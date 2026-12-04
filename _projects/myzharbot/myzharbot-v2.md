@@ -749,6 +749,14 @@ The chassis is made of laser-cut sheets, cut by the [Vectorealism](https://www.v
 
 {% include video id="xIRTPj3u1bc" provider="youtube" %}
 
+The chassis was fully designed in 3D CAD before going to the laser cutter: two horizontal bases joined by vertical spacers, and two triangular track frames on the sides, all locked together with slot joints.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v2/chassis-cad-assembled.jpg" alt="CAD rendering of the assembled black chassis with the two motors and the two tracks" caption="The CAD model of the assembled chassis, with the motors and the tracks" %}
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v2/chassis-cad-track-frame.jpg" alt="CAD rendering of a triangular track frame of the black chassis, with its spacers" caption="A track frame with its laser-cut spacers" %}
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v2/chassis-cad-slot-joint.jpg" alt="Close-up CAD rendering of a slot joint between two black chassis plates" caption="A slot joint between two chassis plates" %}
+
 ## The electronics: RoboController v2
 
 The low-level electronics were designed by my friend Mauro Soligo of Katodo:
@@ -772,6 +780,10 @@ The PandaBoard ES was not alone. A **Cubieboard2** was meant to run the navigati
 After the eyes, MyzharBot needed ears. With Mauro I designed **RoboDiscovery-F4**, a carrier board for the STM32F4-Discovery to handle up to 16 HC-SR04 ultrasonic sensors, each with an RGB LED to show its status. It also had a BMP085 barometric pressure and temperature sensor, RS232 and RS485 serial ports, a ZigBee socket, and two encoder inputs and two PWM outputs for motor control. MyzharBot only needed 4 sonars, but bigger robots could use all 16. The firmware was based on the then new STM32CubeMX tool, and the schematics, the firmware and the Gerber files are on [GitHub](https://github.com/Myzhar/RoboDiscovery-F4){:target="_blank"}.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v2/robodiscovery-f4-pcb.jpg" alt="PCB layout of the RoboDiscovery-F4 sonar carrier board for the STM32F4-Discovery" caption="The RoboDiscovery-F4 PCB, May 2014" %}
+
+## The road of 2013 and 2014
+
+2013 was the year of hard development of the SDK. The wooden prototype was really robust, but getting a stable TCP/UDP communication took a lot of work, and porting Qt5 and the TCP/UDP servers to the embedded ARM Linux of the PandaBoard ES brought a lot of problems; the first success arrived only at the end of the year. In early 2014 the protocol was finally working on the PandaBoard ES, even if the SDK was still not really stable, and MyzharBot made its first remote-controlled runs over WiFi before its first public presentation at Officine Robotiche, in April. At the same time I was already evaluating a new brain for the robot: the BeagleBone Black or the Cubieboard2? In the end, the answer was neither, as told on the [MyzharBot v3 page](/projects/myzharbot/myzharbot-v3/).
 
 ## Software Development
 
