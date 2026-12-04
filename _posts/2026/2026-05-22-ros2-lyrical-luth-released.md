@@ -1,5 +1,6 @@
 ---
 title: "ROS 2 Lyrical Luth is Here!"
+last_modified_at: 2026-12-04 19:59:46 +01:00
 description: "ROS 2 Lyrical Luth is out: a new LTS distribution on Ubuntu 26.04 with performance gains, async Python support and zero-copy GPU transfers."
 excerpt: "The twelfth ROS 2 release: a new LTS distribution on Ubuntu 26.04 with performance gains, async Python support, zero-copy GPU transfers and much more."
 date: 2026-05-22 22:00:00 +01:00

@@ -1,5 +1,6 @@
 ---
 title: "3D Printing Projects"
+last_modified_at: 2026-12-04 19:59:46 +01:00
 excerpt: "3D printable designs I modeled and tested myself, published on MakerWorld: printer calibration tools, robotics parts and household fixes."
 author: "Walter Lucetti"
 index: 3000

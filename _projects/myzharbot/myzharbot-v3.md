@@ -1,6 +1,6 @@
 ---
 title: "MyzharBot v3: Jetson TK1 and the Jetson Champions"
-last_modified_at: 2026-12-04 17:54:49 +01:00
+last_modified_at: 2026-12-04 19:59:46 +01:00
 description: "MyzharBot v3, the tracked robot built on NVIDIA Jetson and stereo vision that made me one of the first NVIDIA Jetson Champions in 2015."
 excerpt: "The Jetson TK1 robot, with ROS and stereo vision, that made me one of the first Jetson™ Champions."
 author: "Walter Lucetti"

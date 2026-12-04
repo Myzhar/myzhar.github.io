@@ -1,5 +1,6 @@
 ---
 title: "New ROS 2 Tutorial: Quality of Service (QoS)"
+last_modified_at: 2026-12-04 19:59:46 +01:00
 excerpt: "A new in-depth ROS 2 QoS tutorial: why two healthy nodes refuse to talk, every QoS policy explained, compatibility tables and tuning with qos_overrides."
 description: "New ROS 2 tutorial on Quality of Service: why healthy nodes refuse to talk, every QoS policy, compatibility tables and tuning with qos_overrides."
 date: 2026-07-01 20:00:00 +01:00

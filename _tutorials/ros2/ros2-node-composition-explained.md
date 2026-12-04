@@ -1,5 +1,6 @@
 ---
 title: "ROS 2 Node Composition Explained"
+last_modified_at: 2026-12-04 19:59:46 +01:00
 excerpt: "Learn how to use ROS 2 node composition to run multiple nodes in a single process, reducing overhead and enabling zero-copy intra-process communication."
 author: "Walter Lucetti"
 index: 1100

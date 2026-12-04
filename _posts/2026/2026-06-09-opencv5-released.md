@@ -1,5 +1,6 @@
 ---
 title: "OpenCV 5 is Finally Here!"
+last_modified_at: 2026-12-04 19:59:46 +01:00
 description: "OpenCV 5 launched at CVPR 2026: a rewritten DNN engine, native LLM and VLM support, FP16 and BF16 types, HAL acceleration and a reorganized 3D module."
 excerpt: "OpenCV 5 launched at CVPR 2026: a rewritten DNN engine, native LLM/VLM support, FP16/BF16 types, HAL acceleration and a reorganized 3D vision module."
 date: 2026-06-08 22:00:00 +01:00

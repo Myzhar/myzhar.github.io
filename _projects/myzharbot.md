@@ -1,6 +1,6 @@
 ---
 title: "MyzharBot: an Open Source Robotic Platform"
-last_modified_at: 2026-12-04 17:19:36 +01:00
+last_modified_at: 2026-12-04 19:59:46 +01:00
 excerpt: "MyzharBot is an open source and open hardware robotic platform born to study sensor fusion algorithms for autonomous navigation"
 author: "Walter Lucetti"
 index: 1000

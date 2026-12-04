@@ -1,6 +1,6 @@
 ---
 title: "ROSCon Global 2026 Recordings, My Talk Included"
-last_modified_at: 2026-12-04 17:54:49 +01:00
+last_modified_at: 2026-12-04 19:59:46 +01:00
 description: "The ROSCon Global 2026 talks from Toronto are free on Vimeo. My lightning talk on ROS 2 middleware and stereo point clouds starts at 13:25."
 excerpt: "The ROSCon Global 2026 recordings are on Vimeo, ad-free, including my lightning talk \"Where Did My Point Cloud Go?\" on ROS 2 and stereo camera data."
 date: 2026-12-03 10:00:00 +01:00

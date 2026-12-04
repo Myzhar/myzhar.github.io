@@ -1,5 +1,6 @@
 ---
 title: "Contact Walter Lucetti"
+last_modified_at: 2026-12-04 19:59:46 +01:00
 description: "Get in touch with Walter Lucetti, robotics engineer, ROS 2 expert and computer vision specialist, by email or on LinkedIn, GitHub and social platforms."
 author: "Walter Lucetti"
 layout: collection

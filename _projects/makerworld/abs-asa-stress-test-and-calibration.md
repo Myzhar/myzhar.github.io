@@ -2,6 +2,7 @@
 makerworld_key: model_187139
 makerworld_id: 187139
 title: "ABS ASA stress test and calibration"
+last_modified_at: 2026-12-04 19:59:46 +01:00
 excerpt: "One test print to check bed adhesion, flow, walls, overhangs, dimensions and layer adhesion when tuning ASA, ABS and other filaments."
 author: "Walter Lucetti"
 date: 2024-02-15 12:32:28 +01:00

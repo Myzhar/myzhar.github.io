@@ -1,5 +1,6 @@
 ---
 title: "CUDA GPU Programming Tutorials"
+last_modified_at: 2026-12-04 19:59:46 +01:00
 description: "Tutorials on NVIDIA CUDA programming and GPU computing, from fundamental concepts such as compute capability to practical applications on Jetson and PC."
 excerpt: "Tutorials on NVIDIA CUDA programming and GPU computing, from fundamental concepts to practical applications."
 author: "Walter Lucetti"

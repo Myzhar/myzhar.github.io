@@ -1,6 +1,6 @@
 ---
 title: "Exponential Weighted Average vs Moving Average"
-last_modified_at: 2026-12-04 18:22:36 +01:00
+last_modified_at: 2026-12-04 19:59:46 +01:00
 short_title: "Exponential Weighted Average"
 date: 2018-03-04 19:33:34 +01:00
 description: "Smooth noisy sensor data with one line of code: the exponential weighted average, its window length, bias correction and a fixed-point C version for MCUs."

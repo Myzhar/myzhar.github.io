@@ -1,6 +1,6 @@
 ---
 title: "Officine Robotiche 2014"
-last_modified_at: 2026-12-04 18:21:46 +01:00
+last_modified_at: 2026-12-04 19:59:46 +01:00
 description: "The first Officine Robotiche in Rome, April 2014: a robotics meeting made by amateurs, where MyzharBot v2 was on show with many other robots."
 excerpt: "The first edition of Officine Robotiche in Rome: a robotics meeting made by amateurs, with MyzharBot v2 among the robots on show."
 author: "Walter Lucetti"

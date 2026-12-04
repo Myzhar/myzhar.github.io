@@ -1,6 +1,6 @@
 ---
 title: "FLIR Lepton3 Thermal Camera on NVIDIA® Jetson"
-last_modified_at: 2026-12-04 18:20:42 +01:00
+last_modified_at: 2026-12-04 19:59:46 +01:00
 short_title: "FLIR Lepton 3 on Jetson"
 date: 2026-01-14 20:24:23 +01:00
 excerpt: "A comprehensive step-by-step guide to interfacing a FLIR® Lepton3 thermal camera with NVIDIA® Jetson™ platforms."

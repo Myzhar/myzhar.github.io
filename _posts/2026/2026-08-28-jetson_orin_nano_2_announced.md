@@ -1,5 +1,6 @@
 ---
 title: "NVIDIA® Jetson™ Orin Nano 2: Entry-Level Edge AI"
+last_modified_at: 2026-12-04 19:59:46 +01:00
 description: "NVIDIA announced the Jetson Orin Nano 2: twice the inference performance of the Orin Nano Super at 40% lower power, shipping in the first half of 2027."
 excerpt: "NVIDIA® unveiled the Jetson™ Orin Nano 2: 2x the inference performance of the Orin Nano Super at 40% lower power, but it won't ship until H1 2027."
 date: 2026-08-27 22:00:00 +01:00

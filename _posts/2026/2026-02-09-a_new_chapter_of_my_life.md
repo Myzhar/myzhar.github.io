@@ -1,5 +1,6 @@
 ---
 title: "A New Chapter of My Life"
+last_modified_at: 2026-12-04 19:59:46 +01:00
 description: "StereoLabs, my company since 2018, has been acquired by Ouster: a personal milestone that closes a circle started with my 3D LiDAR thesis back in 2003."
 excerpt: "My life has taken an exciting turn as the company I work for, StereoLabs, has been acquired by Ouster."
 date: 2026-02-09 20:00:00 +01:00

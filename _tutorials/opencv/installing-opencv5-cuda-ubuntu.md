@@ -1,5 +1,6 @@
 ---
 title: "Install OpenCV 5 with CUDA and DNN on Ubuntu 24.04"
+last_modified_at: 2026-12-04 19:59:46 +01:00
 short_title: "OpenCV 5 with CUDA"
 description: "Build OpenCV 5 from source on Ubuntu 24.04 with CUDA and the DNN backend: NVIDIA stack, key CMake flags, the NumPy 2 trap and how to verify the build."
 excerpt: "Build OpenCV 5.0.0 from source on Ubuntu 24.04 with the CUDA DNN backend: the NVIDIA stack, the CMake flags that matter, the NumPy 2 trap and GPU checks."

@@ -1,5 +1,6 @@
 ---
 title: "Object Detection with YOLO, OpenCV DNN and CUDA"
+last_modified_at: 2026-12-04 19:59:46 +01:00
 short_title: "YOLO with OpenCV and CUDA"
 description: "Run a COCO-trained YOLO model in real time with OpenCV DNN and CUDA: complete Python and C++ code, letterbox and output decoding, and OpenCV 5 pitfalls."
 excerpt: "Run a COCO-trained YOLO model in real time with OpenCV DNN and CUDA: complete Python and C++ code, letterbox and output-tensor maths, and the OpenCV 5 trap."

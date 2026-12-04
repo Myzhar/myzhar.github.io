@@ -1,5 +1,6 @@
 ---
 title: "Test Your Knowledge - A New Section in the ROS 2 Tutorials"
+last_modified_at: 2026-12-04 19:59:46 +01:00
 excerpt: "All ROS 2 tutorials now include a 'Test Your Knowledge' section with multiple-choice questions so you can verify how well you've understood the material."
 date: 2026-05-23 12:15:00 +01:00
 author: "Walter Lucetti"

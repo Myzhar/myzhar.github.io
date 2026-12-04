@@ -1,5 +1,6 @@
 ---
 title: "Announcing YALIO, Yet Another Lidar ICP Odometry"
+last_modified_at: 2026-12-04 19:59:46 +01:00
 description: "YALIO, my new ROS 2 package, turns cheap 2D lidars like the LDRobot LD19 and LD06 into a reliable odometry source with Point-to-Line ICP matching."
 excerpt: "YALIO, a new ROS 2 package that turns cheap 2D lidars like the LDRobot LD19/LD06 into a reliable odometry source with Point-to-Line ICP scan matching."
 date: 2026-06-11 22:00:00 +01:00

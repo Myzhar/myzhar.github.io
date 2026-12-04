@@ -1,5 +1,6 @@
 ---
 title: "New ROS 2 Tutorial: Understanding the ROS 2 Communication Middleware"
+last_modified_at: 2026-12-04 19:59:46 +01:00
 excerpt: "I released a new tutorial on understanding the ROS 2 communication middleware."
 date: 2026-02-12 00:00:00 +01:00
 author: "Walter Lucetti"

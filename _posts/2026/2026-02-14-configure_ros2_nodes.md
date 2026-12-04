@@ -1,5 +1,6 @@
 ---
 title: "New ROS 2 Tutorial: Configure ROS 2 Nodes"
+last_modified_at: 2026-12-04 19:59:46 +01:00
 excerpt: "I released a new tutorial on configuring ROS 2 nodes."
 description: "New ROS 2 tutorial on configuring nodes with parameters: declaring defaults, overriding values, the command line, rqt and YAML parameter files."
 date: 2026-02-14 18:00:00 +01:00

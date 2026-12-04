@@ -1,5 +1,6 @@
 ---
 title: "The YALIO Project Page Is Now Available"
+last_modified_at: 2026-12-04 19:59:46 +01:00
 excerpt: "A dedicated YALIO page in the ROS 2 Projects section: lifecycle architecture, Point-to-Line ICP scan matching and practical use on a robot."
 description: "The new YALIO project page explains its ROS 2 lifecycle architecture, Point-to-Line ICP scan matching and how to use it for 2D lidar odometry."
 date: 2026-08-24 18:00:00 +02:00
