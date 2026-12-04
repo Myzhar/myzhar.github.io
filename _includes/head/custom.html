@@ -159,6 +159,52 @@
 </script>
 {% endif %}{% endif %}
 
+<!-- Structured data: Product schema for the MakerWorld model pages (free 3D printable designs) -->
+{% if page.collection == "projects" and page.makerworld_id %}
+{%- assign mw_url = nil -%}
+{%- for action in page.header.actions -%}
+  {%- if action.url contains "makerworld.com" -%}{%- assign mw_url = action.url -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{%- assign mw_desc = page.description | default: page.excerpt | markdownify | strip_html | strip_newlines | strip -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": {{ page.title | strip_html | jsonify }},
+  "description": {{ mw_desc | jsonify }},
+  "image": [{% if page.gallery_photos %}{% for photo in page.gallery_photos %}{{ photo.image_path | absolute_url | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% else %}{{ page.header.teaser | default: site.og_image | absolute_url | jsonify }}{% endif %}],
+  "sku": {{ page.makerworld_id | append: "" | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "brand": { "@type": "Brand", "name": "Myzhar" },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/InStock",
+    "url": {{ mw_url | default: page.url | absolute_url | jsonify }}
+  }
+}
+</script>
+{% endif %}
+
+<!-- Structured data: ItemList for the 3D Printing Projects page, listing the designs that have their own page -->
+{% if page.url == "/projects/makerworld/" %}
+{%- assign mw_models = site.projects | where_exp: "item", "item.makerworld_id" | sort: "index" | reverse -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": {{ page.title | strip_html | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "itemListOrder": "https://schema.org/ItemListUnordered",
+  "numberOfItems": {{ mw_models | size }},
+  "itemListElement": [{% for model in mw_models %}
+    { "@type": "ListItem", "position": {{ forloop.index }}, "url": {{ model.url | absolute_url | jsonify }}, "name": {{ model.title | strip_html | jsonify }} }{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+}
+</script>
+{% endif %}
+
 <!-- Microsoft Clarity tracking code for https://myzhar.tech/ -->
 <!-- Loaded only when analytics consent is given (or not required), see window.myzharConsent above and /privacy/ -->
 <script>

@@ -1,17 +1,45 @@
 name: Submit URLs to IndexNow
 
+# IndexNow must be pinged once the FINAL version of the site is live.
+# A push that touches content starts "Update front matter dates", which pushes
+# bot commits (dates, tags, related pages, images) and then requests a new Pages
+# build. Pinging after the first build would announce pages whose content changes
+# again a few minutes later. So:
+# - pushes that touch content are handled when "Update front matter dates" ends
+#   (workflow_run), after its rebuild request;
+# - pushes that don't touch content (layouts, includes, config...) are handled
+#   directly (push). The paths below must match the paths of front-matter-dates.yml.
+# In both cases the job waits until the latest Pages build is "built" AND was made
+# from the current head of gh-pages, so the submitted pages are the final ones.
 on:
   push:
     branches:
-      - gh-pages        # change to 'master' if that's your default branch
+      - gh-pages
+    paths-ignore:
+      - "_posts/**"
+      - "_tutorials/**"
+      - "_projects/**"
+      - "_events/**"
+      - "_pages/**"
+      - "index.md"
+      - "_data/tags.yml"
+      - ".github/scripts/update_tags.py"
+      - ".github/scripts/update_related_pages.py"
+      - ".github/scripts/update_video_thumbnails.py"
+      - ".github/scripts/optimize_images.py"
+      - "assets/images/**"
+  workflow_run:
+    workflows: ["Update front matter dates"]
+    types: [completed]
+    branches: [gh-pages]
   workflow_dispatch:
 
 permissions:
-  pages: read       # needed to read Pages build status
+  contents: read    # read the head commit of gh-pages
+  pages: read       # read the Pages build status
 
-# Several pushes in a row (PR merges plus the commits pushed by the
-# "Update front matter dates" workflow) start one run each. Only the newest
-# one matters: it submits the sitemap once the final Pages build is done.
+# Several runs in a row (PR merges, bot commits) only need one submission:
+# the newest run cancels the older ones and submits once the site is final.
 concurrency:
   group: indexnow
   cancel-in-progress: true
@@ -19,48 +47,51 @@ concurrency:
 jobs:
   indexnow:
     runs-on: ubuntu-latest
+    # A cancelled "Update front matter dates" run was replaced by a newer one,
+    # which will start its own IndexNow run when it ends.
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled' }}
     steps:
-      - name: Wait for GitHub Pages build to finish
+      - name: Wait for the Pages build of the current gh-pages head
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
           # A new push cancels the Pages build in progress, and the Pages API
           # reports a cancelled build as "errored". So an "errored" status is
-          # only trusted when it stays unchanged for several checks in a row,
-          # with no newer build started in the meantime.
-          echo "Waiting for the latest Pages build to reach 'built'..."
-          sleep 30   # let the build for this push register first
+          # only trusted when it stays unchanged for several checks in a row
+          # on the current head commit.
+          api() {
+            curl -sS -H "Authorization: Bearer $GH_TOKEN" \
+                 -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$REPO/$1"
+          }
+          sleep 30   # let a build requested just before this run register first
           errored_streak=0
-          last_id=""
           for i in $(seq 1 45); do
-            read -r status build_id < <(curl -s \
-              -H "Authorization: Bearer $GH_TOKEN" \
-              -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/$REPO/pages/builds/latest" \
-              | python3 -c "import sys, json; d=json.load(sys.stdin); print(d.get('status',''), d.get('url','').rsplit('/',1)[-1])") || true
-            echo "Attempt $i: status=$status build=$build_id"
-            if [ "$status" = "built" ]; then
-              echo "Pages build complete."
-              # Brief grace period for the CDN to serve the new files
-              sleep 15
-              exit 0
-            fi
-            if [ "$status" = "errored" ] && [ "$build_id" = "$last_id" ]; then
-              errored_streak=$((errored_streak + 1))
-            elif [ "$status" = "errored" ]; then
-              errored_streak=1
+            head=$(api commits/gh-pages | python3 -c "import sys, json; print(json.load(sys.stdin).get('sha', ''))") || head=""
+            read -r status commit < <(api pages/builds/latest \
+              | python3 -c "import sys, json; d = json.load(sys.stdin); print(d.get('status') or '-', d.get('commit') or '-')") || true
+            echo "Attempt $i: head=${head:0:7} build commit=${commit:0:7} status=$status"
+            if [ -n "$head" ] && [ "$commit" = "$head" ]; then
+              if [ "$status" = "built" ]; then
+                echo "Pages build of the current head is live."
+                sleep 15   # grace period for the CDN to serve the new files
+                exit 0
+              fi
+              if [ "$status" = "errored" ]; then
+                errored_streak=$((errored_streak + 1))
+                if [ "$errored_streak" -ge 6 ]; then
+                  echo "Pages build of the current head errored; aborting submission."
+                  exit 1
+                fi
+              else
+                errored_streak=0
+              fi
             else
               errored_streak=0
             fi
-            if [ "$errored_streak" -ge 6 ]; then
-              echo "Pages build errored and no newer build started; aborting submission."
-              exit 1
-            fi
-            last_id="$build_id"
             sleep 20
           done
-          echo "Timed out waiting for Pages build."
+          echo "Timed out waiting for the Pages build of the current head."
           exit 1
 
       - name: Submit sitemap URLs to IndexNow

@@ -1,0 +1,52 @@
+{%- comment -%}
+  Overrides the theme's _includes/schema.html, which seo.html includes on the home page only.
+  The theme emits either a Person or an Organization; this emits both, plus the WebSite:
+  - Person: Walter Lucetti, the author of every page;
+  - Organization: the "Myzhar & MyzharBot" brand behind the site, founded by that Person,
+    with logo and sameAs on the Organization item itself (Ahrefs "Organization schema missing or incomplete");
+  - WebSite: the site, published by the Organization.
+  sameAs lists only profiles Walter controls (site.social.links in _config.yml).
+{%- endcomment -%}
+{%- assign schema_home = '/' | absolute_url -%}
+{%- assign schema_logo = site.og_image | default: site.logo | absolute_url -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": {{ schema_home | append: "#person" | jsonify }},
+      "name": {{ site.author.name | default: site.name | jsonify }},
+      "alternateName": "Myzhar",
+      "url": {{ '/about/' | absolute_url | jsonify }}{% if site.author.avatar %},
+      "image": {{ site.author.avatar | absolute_url | jsonify }}{% endif %}{% if site.author.bio %},
+      "description": {{ site.author.bio | jsonify }}{% endif %}{% if site.social.links %},
+      "sameAs": {{ site.social.links | jsonify }}{% endif %}
+    },
+    {
+      "@type": "Organization",
+      "@id": {{ schema_home | append: "#organization" | jsonify }},
+      "name": {{ site.masthead_title | default: site.title | jsonify }},
+      "alternateName": {{ site.title | jsonify }},
+      "url": {{ schema_home | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "logo": {
+        "@type": "ImageObject",
+        "url": {{ schema_logo | jsonify }}
+      },
+      "founder": { "@id": {{ schema_home | append: "#person" | jsonify }} }{% if site.social.links %},
+      "sameAs": {{ site.social.links | jsonify }}{% endif %}
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ schema_home | append: "#website" | jsonify }},
+      "name": {{ site.masthead_title | default: site.title | jsonify }},
+      "url": {{ schema_home | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "inLanguage": "en",
+      "publisher": { "@id": {{ schema_home | append: "#organization" | jsonify }} },
+      "author": { "@id": {{ schema_home | append: "#person" | jsonify }} }
+    }
+  ]
+}
+</script>
