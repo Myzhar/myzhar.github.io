@@ -26,7 +26,6 @@ categories:
 tags:
   - "Electronics"
   - "Mobile Robots"
-  - "ROS 1"
 ---
 
 The **Ultrasonic Bumper Board** is a small electronic board that drives up to four HC-SR04 ultrasonic range sensors and sends the measured distances to the main computer of a robot over a serial line. I designed it in February 2016 for [MyzharBot v4](/projects/myzharbot/myzharbot-v4/#ultrasonic-bumpers), and it is still on board today on [MyzharBot v5](/projects/myzharbot/myzharbot-v5/), as an always-on safety layer.
