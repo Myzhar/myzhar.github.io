@@ -54,6 +54,14 @@ From 3 to 5 October 2014, MyzharBot was at [Maker Faire Rome, The European Editi
 
 It was the first public appearance of [MyzharBot v3](/projects/myzharbot/myzharbot-v3/), with the new NVIDIA® Jetson™ TK1 on board, and I was thrilled to show its new capabilities.
 
+## The second Maker Faire Rome
+
+2014 was the second edition of Maker Faire Rome, and the first one at the Auditorium Parco della Musica, the music complex designed by Renzo Piano. Its halls and outdoor spaces became a "village of innovation" of about 70,000 square meters, with around 600 projects from all over the world, and the faire closed a whole Innovation Week that included the Open Hardware Summit. The final numbers were impressive: about 90,000 visitors, 15,000 of them children, against the 35,000 visitors of the first edition in 2013.
+
+## From PandaBoard to Jetson TK1
+
+The biggest change from [MyzharBot v2](/projects/myzharbot/myzharbot-v2/) was the brain. The PandaBoard ES, with its dual-core ARM Cortex-A9, gave way to the NVIDIA® Jetson™ TK1: a quad-core ARM Cortex-A15 with a 192-core Kepler GPU that can be programmed with CUDA™. For a robot built around computer vision, that GPU changed everything: image processing that was impossible on the PandaBoard could now run on board, in real time. The comparison between the two boards is on the [MyzharBot v3 page](/projects/myzharbot/myzharbot-v3/), and a few months later the Jetson TK1 took MyzharBot to [GTC 2015](/events/2015/gtc-2015/).
+
 ## A month of ROS
 
 In the weeks before the faire I had very little time for the blog: I was writing C++ code full time for the migration of MyzharBot to ROS. By the faire, the ROS node that controls the robot through the RoboController board was ready, with a Modbus driver based on libmodbus, all the services to configure the robot, and all the status messages: telemetry, odometry and so on.

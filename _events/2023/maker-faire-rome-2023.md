@@ -44,6 +44,10 @@ tags:
 
 From 20 to 22 October 2023, Maker Faire Rome was at the Fiera di Roma, and [MyzharBot v5](/projects/myzharbot/myzharbot-v5/) made its debut there, at the stand of **Pizza Robotics**. My first Maker Faire Rome with MyzharBot was in [2014](/events/2014/maker-faire-rome-2014/); this time I brought a completely new robot.
 
+## Back at the Fiera di Roma
+
+The eleventh edition of Maker Faire Rome went back to the Fiera di Roma, its historic venue, and it was a big one: 7 pavilions and about 100,000 square meters of exhibition space, with more than 600 exhibitors, twice the 300 of the 2022 edition. Robotics and artificial intelligence were everywhere, together with digital manufacturing, the Internet of Things, an Ed Tech area for schools and a B2B area for startups and investors.
+
 ## MyzharBot v5
 
 MyzharBot v5 is fully 3D printed, with an NVIDIA® Jetson™ as its brain and a [StereoLabs](http://www.stereolabs.com){:target="_blank"} stereo camera as its main sensor. At the faire it used the 3D data from the camera to plan its route, set its speed to stay safe around people, and adjust its trajectory according to the kind of obstacles it detected.
@@ -56,6 +60,20 @@ MyzharBot v5 is fully 3D printed, with an NVIDIA® Jetson™ as its brain and a 
 </figure>
 
 The red body even carries the MyzharBot and Pizza Robotics logos, printed in relief. The full story of the robot, from the first printed tracks of 2019 to the parts used at the faire, is on the [MyzharBot v5 page](/projects/myzharbot/myzharbot-v5/).
+
+## Inside MyzharBot v5
+
+Every choice in v5 comes from a lesson of the previous versions, in particular from the motor problems of [MyzharBot v4](/projects/myzharbot/myzharbot-v4/):
+
+| Part | Choice |
+| --- | --- |
+| Chassis | Fully 3D printed, with metal inserts for robustness and TPU dampers |
+| Main sensor | [StereoLabs](http://www.stereolabs.com){:target="_blank"} ZED 2 stereo camera, for 2D and 3D vision |
+| Motors | Two Micromotors e192-12-18 gearmotors |
+| Motor driver | Sabertooth 2x32 dual 32 A driver, with a Kangaroo x2 motion controller |
+| Encoders | Two AMT102-V quadrature encoders, for velocity control and wheel odometry |
+
+The Sabertooth offers plenty of current headroom, and the Kangaroo closes the speed loop on the encoders, so the Jetson™ only has to send speed commands and can spend all its power on perception and navigation. The mechanics are designed in Onshape, and the [CAD project is public](https://cad.onshape.com/documents/50acc1b7a8077e4c66d50557/w/84be38947baf954e1690c6ee/e/338f26cf9fb7ff02372a65f8){:target="_blank"}.
 
 ## Pizza Robotics
 

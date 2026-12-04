@@ -36,6 +36,10 @@ tags:
 
 From 25 to 27 October 2024, Maker Faire Rome moved to the Gazometro Ostiense, and MyzharBot was there again at the stand of **Pizza Robotics**, one year after its debut at [Maker Faire Rome 2023](/events/2023/maker-faire-rome-2023/). This time it was **MyzharBot v5.1**.
 
+## A faire in a gasworks
+
+The twelfth edition of Maker Faire Rome took place at the Gazometro Ostiense, a former industrial gasworks area in the heart of Rome, now turned into an innovation hub. More than 350 stands were split into three thematic areas: Innovation, Creativity and Discovery. Robotics had a special place: I-RIM 3D 2024, the event of the Italian Institute of Robotics and Intelligent Machines, ran in parallel to present the progress of Italian robotics research.
+
 ## What was new in v5.1
 
 - **A new body**: yellow and black, with a status display on the front. The red track modules of 2023 stayed the same.
@@ -44,6 +48,12 @@ From 25 to 27 October 2024, Maker Faire Rome moved to the Gazometro Ostiense, an
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/makerfaire-2024-robot-front.jpg" alt="Front view of MyzharBot v5.1 with the yellow and black body and the stereo camera" caption="MyzharBot v5.1 at Maker Faire Rome 2024" %}
 
 The details of the new body, of the power control panel and of the ultrasonic sensors on board are on the [MyzharBot v5 page](/projects/myzharbot/myzharbot-v5/).
+
+## A panel to power the robot safely
+
+The most practical novelty of v5.1 was the **power control panel** on the front of the robot. It has a switch to recharge the battery without removing it from the robot, through an XT60 panel connector protected by a cap, and an LCD display that shows the charge status of the battery. The motors have their own switch, so I can turn on the control electronics and the NVIDIA® Jetson™ AGX Orin while the motors stay off, and test new software safely, with no power to the motors.
+
+Below the panel, the ultrasonic sensors are always on board. They are driven by my old [Ultrasonic Bumper Board](/tutorials/electronics/ultrasonic-bumper-board/), designed for MyzharBot v4: stereo cameras and lidars cannot see some obstacles, like glass doors and mirrors, while sound bounces back from them.
 
 ## Pizza Robotics
 

@@ -59,6 +59,13 @@ The picture shows the test versions I printed before the final design, which is 
 
 My first attempt used a spring to keep the jaws closed. On paper it's the obvious solution, but a spring clamp strong enough to hold two suction cups under load, and printable without extra hardware, meant fighting with spring geometry, wall thickness and initial tension. I switched to **interlocking saw teeth**: you press the two halves together, the teeth catch and hold, and there is no spring to get wrong or wear out. The mechanically simpler solution is the one that survives repeated use best.
 
+## Recording tips
+
+- **Choose the right glass.** The back wall, behind the baseline, gives the classic broadcast view of the whole court. Mount the phone high enough to see over the net, and in landscape orientation.
+- **Clean before you stick.** Dust and sweat are the enemies of suction cups: wipe the glass and the cups with a damp cloth, then press both cups firmly and check that they hold before the first rally.
+- **Prepare the phone.** A long match drains the battery and fills the storage. Start charged, check the free space, and turn on airplane or do-not-disturb mode, so a call doesn't stop the recording halfway through a set.
+- **Mind the sun.** On outdoor courts in summer, glass and phone can get hot. PLA starts to soften at around 55 to 60 °C, while ABS stays stiff well above that, so for outdoor courts the black ABS version is the safer choice.
+
 ## Print settings
 
 The final version is printed in **PLA** and in **ABS**; both work. Start from the profiles below.

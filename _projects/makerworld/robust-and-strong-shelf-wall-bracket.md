@@ -51,6 +51,15 @@ Most brackets you can buy are either thin stamped metal that bends under a real 
 
 The model is parametric: variables in the Onshape project set the main dimensions, so you can size the bracket for your own shelf depth and wall before printing it. This matters for a load-bearing part, because a bracket with the wrong depth or angle will not hold up whatever material you use.
 
+## How the load flows
+
+A shelf bracket is a cantilever. The weight on the shelf creates a bending moment where the bracket meets the wall: the top of the bracket tries to pull away from the wall, while the bottom pushes against it. The diagonal of the triangle turns most of that bending into compression along the strut, which is the way plastic, and printed plastic in particular, carries load best.
+
+Two practical consequences:
+
+- **The top screws work in tension.** They are the ones that can be pulled out of the wall, so choose wall plugs rated for your wall type (concrete, brick or plasterboard) and for the load you expect. The strongest bracket is useless with the wrong anchors.
+- **Print orientation matters.** A printed part is weakest between its layers. Printing the bracket lying on its side, as in the photos, keeps the layers running along the arms and the diagonal, so the bending stress never tries to split one layer from the next.
+
 ## Print settings
 
 - **Material:** **PETG** or **ABS**. The design is also structurally sound in **PLA**, but PETG and ABS stay robust over time.
