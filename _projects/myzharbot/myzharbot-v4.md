@@ -2,7 +2,7 @@
 title: "MyzharBot v4: A Hard Lesson to Learn"
 last_modified_at: 2026-12-04 18:19:33 +01:00
 description: "MyzharBot v4, the outdoor tracked robot with ZED stereo vision, Jetson TX1 and ultrasonic bumpers that taught me to never underestimate track friction."
-excerpt: "A hard lesson to learn"
+excerpt: "An outdoor robot with a ZED camera, Jetson TX1 and ultrasonic bumpers, and a hard lesson about track friction."
 author: "Walter Lucetti"
 date: 2015-06-16 12:00:00 +02:00
 index: 400
@@ -83,7 +83,7 @@ tags:
 
 ## MyzharBot v4
 
-MyzharBot v4 should have been a big step forward from [MyzharBot v3](/projects/myzharbot/myzharbot-v3/): an outdoor robot, able to see in 3D under the sun, with a closed chassis to protect its electronics. It turned out to be the hardest lesson of the whole project.
+MyzharBot v4 was meant to be a big step forward from [MyzharBot v3](/projects/myzharbot/myzharbot-v3/): an outdoor robot, able to see in 3D under the sun, with a closed chassis to protect its electronics. It turned out to be the hardest lesson of the whole project.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/MyzharBot-v4.1.jpg" alt="MyzharBot v4 with its transparent laser-cut chassis and rubber tracks" caption="MyzharBot v4" %}
 
@@ -158,7 +158,7 @@ It was not enough. The real problem was the **power** needed to move the new rub
 
 {% include video id="fjsk-5f837k" provider="youtube" %}
 
-Despite all of this, MyzharBot v4 had a good life on stage. Since 2016 it was part of the robot patrol of the RoboSec team, which developed robots for autonomous surveillance indoors and outdoors, and it was shown at Maker Faire Rome in 2016 and 2017.
+Despite all of this, MyzharBot v4 had a good life on stage. From 2016 it was part of the robot patrol of the RoboSec team, which developed robots for autonomous surveillance indoors and outdoors, and it was shown at Maker Faire Rome in 2016 and 2017.
 
 ## Lessons for MyzharBot v5
 

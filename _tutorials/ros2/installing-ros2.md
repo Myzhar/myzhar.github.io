@@ -1,5 +1,5 @@
 ---
-title: "Installing ROS 2"
+title: "Installing ROS 2 on Ubuntu"
 date: 2026-01-25 00:15:08 +01:00
 description: "Learn how to install ROS 2 on Ubuntu and set up a working ROS 2 environment, from sources and keys to colcon and your first workspace for robotics projects."
 excerpt: "Learn how to install ROS 2 and set up a functional ROS 2 environment ready for your robotics projects."
@@ -31,7 +31,7 @@ In my previous tutorial, [Understanding ROS 2](/tutorials/ros2/understanding-ros
 
 While ROS 2 can be installed on various operating systems, this tutorial focuses on installing ROS 2 on Ubuntu, which is the most commonly used platform for ROS development. Ensure you have the following prerequisites:
 
-1. A 64-bit version of Ubuntu 20.04 (Focal Fossa), 22.04 (Jammy Jellyfish), or 24.04 (Noble Numbat) installed on your machine.
+1. A 64-bit version of Ubuntu 22.04 (Jammy Jellyfish), 24.04 (Noble Numbat), or 26.04 (Resolute Raccoon) installed on your machine.
 2. A user account with sudo privileges.
 3. Basic knowledge of using the terminal and command-line interface.
 4. An active internet connection to download the necessary packages.
@@ -183,7 +183,7 @@ Then, apply the changes by running:
 source ~/.bashrc
 ```
 
-After this, you can verigy that your ROS 2 environment is set up correctly by running:
+After this, you can verify that your ROS 2 environment is set up correctly by running:
 
 ```bash
 echo $COLCON_PREFIX_PATH
@@ -273,7 +273,7 @@ source ~/.ros2_config.bash
 
 Now, every time you open a new terminal, your ROS 2 environment will be set up according to your preferences, and you'll see a summary of your ROS 2 configuration:
 
-{% include figure popup=true image_path="/assets/images/tutorials/install_ros2/ros2-terminal.png" alt="ROS 2 Terminal" caption="The ROS 2 Terminal" %}
+{% include figure popup=true image_path="/assets/images/tutorials/install_ros2/ros2-terminal.png" alt="Terminal showing the ROS 2 setup summary: distro jazzy, middleware rmw_fastrtps_cpp, the workspaces, domain ID 0 and the local IP" caption="The ROS 2 Terminal" %}
 
 In future tutorials, I will explain in detail the meaning of the environment variables `ROS_DOMAIN_ID` and `RMW_IMPLEMENTATION`, and how to use them effectively in your ROS 2 projects.
 
@@ -306,7 +306,7 @@ Installing from binary packages is the recommended method for most users. Buildi
 - a) To support non-ASCII node names
 - b) Because the ROS 2 build tools and package names depend on proper locale settings
 - c) To enable multilingual documentation generation
-- d) To allow YAML parameter files with unicode characters
+- d) To allow YAML parameter files with Unicode characters
 
 <details>
 <summary>Show correct answer</summary>

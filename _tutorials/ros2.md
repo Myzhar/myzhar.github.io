@@ -1,5 +1,5 @@
 ---
-title: "ROS 2 Tutorials"
+title: "ROS 2 Tutorials for Robotics Developers"
 excerpt: "Structured ROS 2 tutorials for all skill levels, covering nodes, topics, services, middleware, namespaces, parameters, launch files, and node composition."
 author: "Walter Lucetti"
 index: 1000
@@ -37,11 +37,11 @@ Rather than a random collection of how-tos, this series is organized as a progre
 
 ## What you'll need
 
-Most tutorials assume a recent Ubuntu LTS release (22.04 or 24.04) with a supported ROS 2 distribution installed; the [Installing ROS 2](/tutorials/ros2/installing-ros2/) tutorial covers this step by step if you haven't done it yet. A terminal, a text editor, and a willingness to run a few commands are all you really need to get value out of these guides. Code examples are provided in Python and, where relevant, C++, so pick whichever language matches your project.
+Most tutorials assume a recent Ubuntu LTS release (22.04, 24.04 or 26.04) with a supported ROS 2 distribution installed; the [Installing ROS 2](/tutorials/ros2/installing-ros2/) tutorial covers this step by step if you haven't done it yet. A terminal, a text editor, and a willingness to run a few commands are all you really need to get value out of these guides. Code examples are provided in Python and, where relevant, C++, so pick whichever language matches your project.
 
 ## Why ROS 2, and why this series
 
-ROS 2 was built to address the real-time, security, and multi-robot requirements that its predecessor couldn't fully satisfy, and it has since become the de facto standard for robot software development across academia and industry. Understanding it well pays off far beyond any single project: the concepts covered here, node communication, parameters, namespaces, launch files, composition, lifecycle management, and QoS, form the backbone of almost every ROS 2-based system you'll encounter, including popular stacks like Nav2 and MoveIt.
+ROS 2 was built to address the real-time, security, and multi-robot requirements that its predecessor couldn't fully satisfy, and it has since become the de facto standard for robot software development across academia and industry. Understanding it well pays off far beyond any single project: the concepts covered here (node communication, parameters, namespaces, launch files, composition, lifecycle management, and QoS) form the backbone of almost every ROS 2-based system you'll encounter, including popular stacks like Nav2 and MoveIt.
 
 This series exists because these concepts are often scattered across official documentation, forum threads, and outdated blog posts. Each tutorial here distills a single topic into a focused, up-to-date explanation with runnable examples, so you can build a solid mental model instead of just copying commands. Bookmark this page and come back to it as your projects grow in complexity; new tutorials are added regularly as the ROS 2 ecosystem evolves.
 

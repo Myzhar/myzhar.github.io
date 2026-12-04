@@ -1,7 +1,7 @@
 ---
 title: "ROS 2 Lyrical Luth is Here!"
 description: "ROS 2 Lyrical Luth is out: a new LTS distribution on Ubuntu 26.04 with performance gains, async Python support and zero-copy GPU transfers."
-excerpt: "The twelfth ROS 2 release lands today. A new LTS distribution built on Ubuntu 26.04, packed with performance gains, async Python support, zero-copy GPU transfers, and much more."
+excerpt: "The twelfth ROS 2 release: a new LTS distribution on Ubuntu 26.04 with performance gains, async Python support, zero-copy GPU transfers and much more."
 date: 2026-05-22 22:00:00 +01:00
 author: "Walter Lucetti"
 layout: single
@@ -18,7 +18,7 @@ header:
   overlay_filter: "0.4"
   actions:
     - label: "Official Announcement"
-      url: "https://discourse.openrobotics.org/t/ros-2-lyrical-luth-released/"
+      url: "https://discourse.openrobotics.org/t/ros-2-lyrical-luth-released/55021"
       target: _blank
 
 categories:
@@ -33,7 +33,7 @@ tags:
 
 It's out! **ROS 2 Lyrical Luth** has officially landed, and I have to say: this is the release I've been looking forward to for a while. It's the twelfth ROS 2 distribution and a brand new **Long-Term Support (LTS)** release, supported until **May 2031**.
 
-{% include figure popup=true image_path="/assets/images/ros2/ros2-lyrical-luth-release.jpg" alt="ROS 2 Lyrical Luth" max_width="300px" %}
+{% include figure popup=true image_path="/assets/images/ros2/ros2-lyrical-luth-release.jpg" alt="ROS 2 Lyrical Luth release artwork: a turtle dressed as a medieval bard playing a lute among jellyfish" max_width="300px" %}
 
 It pairs with **Ubuntu 26.04 "Resolute"** as its primary Tier 1 platform, which makes total sense: Lyrical Luth + Ubuntu 26.04 is the LTS-on-LTS combo that most production teams have been waiting for. If you're still on ROS 2 Humble with Ubuntu 22.04, now is a great time to start planning your migration.
 
@@ -45,7 +45,7 @@ Jazzy Jalisco was a good release, but Lyrical Luth brings some things that genui
 
 ### Callback Group Events Executor
 
-This one is huge for performance. The new `CallbackGroupEventsExecutor` uses **10–15% less CPU** than the classic `SingleThreadedExecutor` and `MultiThreadedExecutor`. It also comes with proper support for multiple time sources and finer threading control. On nodes with a lot of callbacks, this is a meaningful free win; **you just switch executor type and get better efficiency for nothing**. Can't wait to try it on my setups!
+This one is huge for performance. The new Callback Group Events Executor (`rclcpp::executors::EventsCBGExecutor`) uses **10–15% less CPU** than the classic `SingleThreadedExecutor` and `MultiThreadedExecutor`. It also comes with proper support for multiple time sources and finer threading control. On nodes with a lot of callbacks, this is a meaningful free win; **you just switch executor type and get better efficiency for nothing**. Can't wait to try it on my setups!
 
 ### Async ROS Nodes in Python (`AsyncNode`)
 
@@ -53,7 +53,7 @@ Finally! `rclpy` now has an `AsyncNode` base class that integrates ROS callbacks
 
 ### Zero-Copy GPU Data Transfer
 
-This is the one I'm personally most excited about. `rosidl::Buffer` now lets you publish and subscribe to ROS messages **without copying data between CPU and GPU memory**. The initial support is for `rmw_fastrtps_cpp`, but it's a game changer for any pipeline that touches deep learning or computer vision; the cost of memcpy between GPU frames has always been a silent killer of latency budgets.
+This is the one I'm personally most excited about. `rosidl::Buffer` now lets you publish and subscribe to ROS messages **without copying data between CPU and GPU memory**. The initial support is for `rmw_fastrtps_cpp` and `rmw_zenoh_cpp`, and it's a game changer for any pipeline that touches deep learning or computer vision; the cost of memcpy between GPU frames has always been a silent killer of latency budgets.
 
 ### Parameters and configuration
 
@@ -99,7 +99,7 @@ The robot description format gets a proper update:
 
 For anyone doing serious performance work:
 
-- **Runtime opt-out** via `TRACETOOLS_RUNTIME_DISABLE=1` disable instrumentation without a rebuild
+- **Runtime opt-out** via `TRACETOOLS_RUNTIME_DISABLE=1` to disable instrumentation without a rebuild
 - **Snapshot mode** with LTTng for "flight recorder" style memory-buffered capture
 - **Dual session tracing** with separate sessions for initialization and runtime events
 

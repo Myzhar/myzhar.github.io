@@ -13,7 +13,7 @@ header:
     - label: "<i class='fab fa-github'></i> GitHub repository"
       url: "https://github.com/Myzhar/ldrobot-lidar-ros2"
       target: _blank
-    - label: "<i class='fas fa-cube'></i> 3D Model on OnShape"
+    - label: "<i class='fas fa-cube'></i> 3D Model on Onshape"
       url: "https://cad.onshape.com/documents/4e5c55c6b4197b7f25b0cb59/w/637dce9ca9784ab347b00f37/e/17d181a96866326011512344?renderMode=0&uiState=6a059468a37a177b9db00729"
       target: _blank
 layout: single
@@ -53,13 +53,13 @@ tags:
 
 Back in 2021 I backed the [LDRobot Kickstarter campaign](https://www.kickstarter.com/projects/ldrobot/ld-air-lidar-360-tof-sensor-for-all-robotic-applications){: target="_blank"} and got my hands on the **LD19**, a compact, affordable DToF 360° lidar I was planning to mount on [MyzharBot](/projects/myzharbot/) to improve its obstacle detection. When the sensor arrived, I hit an immediate wall: there was no ROS 2 driver for it. A ROS 1 package existed, but I had already committed to building MyzharBot's new stack entirely on ROS 2, so that was no help.
 
-Rather than waiting for someone else to write it, I wrote it myself. What started as a quick weekend project to get a `/scan` topic publishing turned into a proper driver, Lifecycle nodes, Nav2 lifecycle manager integration, full YAML configuration, SLAM Toolbox support, and a URDF 3D model. If the sensor was going to live on my robot, it had to work like a real robot component, not a prototype script.
+Rather than waiting for someone else to write it, I wrote it myself. What started as a quick weekend project to get a `/scan` topic publishing turned into a proper driver, with Lifecycle nodes, Nav2 lifecycle manager integration, full YAML configuration, SLAM Toolbox support, and a URDF 3D model. If the sensor was going to live on my robot, it had to work like a real robot component, not a prototype script.
 
 The repository contains three ROS 2 packages:
 
 - **`ldlidar`**, meta-package that groups the other two, so a single `rosdep install` pulls everything in.
 - **`ldlidar_component`**, the actual driver, implemented as a ROS 2 Lifecycle component. It handles serial communication with the sensor, parses the DToF scan data, and publishes `sensor_msgs/msg/LaserScan`. Being a component means it can be loaded into a shared container process, reducing inter-process overhead.
-- **`ldlidar_node`**, packages the container executable together with the launch files, YAML parameter files, and the URDF description. This is the entry point most users interact with.
+- **`ldlidar_node`** packages the container executable together with the launch files, YAML parameter files, and the URDF description. This is the entry point most users interact with.
 
 The driver supports the **LD19** (tested extensively) and the **LD06** (community-reported), and works on ROS 2 **Humble** and **Jazzy**.
 
@@ -82,7 +82,7 @@ sudo apt install libudev-dev
 
 ### udev rules
 
-The LD19 connects to the host via a **CP210x UART/USB adapter** that is included in the box. This adapter does more than just bridging serial data: it also supplies **power to the sensor** and generates the **PWM signal that controls the motor rotation speed**. Plugging in a single USB cable is all you need to get the lidar spinning and communicating.
+The LD19 connects to the host via a **CP210x UART/USB adapter** that is included in the box. This adapter does more than just bridge serial data: it also supplies **power to the sensor** and generates the **PWM signal that controls the motor rotation speed**. Plugging in a single USB cable is all you need to get the lidar spinning and communicating.
 
 > :pushpin: **NOTE - Direct UART connection**: it is possible to wire the LD19 directly to a UART port (e.g. on a Jetson or Raspberry Pi), but in that case you must supply the sensor's operating voltage and provide the PWM signal yourself to spin the motor; the adapter board handles both automatically.
 
@@ -179,17 +179,17 @@ All parameters are loaded from [`ldlidar.yaml`](https://github.com/Myzhar/ldrobo
 
 ## 3D Model for URDF
 
-Integrating the sensor into a robot's URDF requires a 3D model for visualization and collision geometry, and LDRobot didn't provide one. So I modelled the LD19 myself in **OnShape**, matching the real sensor dimensions as accurately as I could.
+Integrating the sensor into a robot's URDF requires a 3D model for visualization and collision geometry, and LDRobot didn't provide one. So I modelled the LD19 myself in **Onshape**, matching the real sensor dimensions as accurately as I could.
 
-{% include figure popup=true image_path="/assets/images/projects/ldrobot-lidar-ros2/ld19_3d_preview.png" alt="LDRobot LD19 3D model" caption="LDRobot LD19, 3D model created on OnShape" %}
+{% include figure popup=true image_path="/assets/images/projects/ldrobot-lidar-ros2/ld19_3d_preview.png" alt="LDRobot LD19 3D model" caption="LDRobot LD19, 3D model created on Onshape" %}
 
-[View LD19 3D model on OnShape](https://cad.onshape.com/documents/4e5c55c6b4197b7f25b0cb59/w/637dce9ca9784ab347b00f37/e/17d181a96866326011512344?renderMode=0&uiState=6a059468a37a177b9db00729){: .btn .btn--info target="_blank"}
+[View LD19 3D model on Onshape](https://cad.onshape.com/documents/4e5c55c6b4197b7f25b0cb59/w/637dce9ca9784ab347b00f37/e/17d181a96866326011512344?renderMode=0&uiState=6a059468a37a177b9db00729){: .btn .btn--info target="_blank"}
 
-The STEP and STL files exported from the model are also included in the [`3d_model/`](https://github.com/Myzhar/ldrobot-lidar-ros2/tree/devel/3d_model){: target="_blank"} folder of the repository, ready to drop into your own URDF or Xacro description.
+The STEP and STL files exported from the model are also included in the [`3d_model/`](https://github.com/Myzhar/ldrobot-lidar-ros2/tree/main/3d_model){: target="_blank"} folder of the repository, ready to drop into your own URDF or Xacro description.
 
 {% include figure popup=true image_path="/assets/images/projects/ldrobot-lidar-ros2/ld19_3d_mount.jpg" alt="LD19 mounted on its 3D-printed support" caption="The LD19 sensor sitting on its 3D-printed mount, with the CP210x USB adapter board visible in the foreground." %}
 
-> :bulb: [Here](https://cad.onshape.com/documents/40fcb88eb6de4606b1b1d8ff/w/455c5d0bc08102377dab4448/e/3b8b783e54150826bc9fcfa2?renderMode=0&uiState=6a05a961cbc86a6a355bf9fc) you can find the OnShape project of the magnetic mount to be 3D printed.
+> :bulb: [Here](https://cad.onshape.com/documents/40fcb88eb6de4606b1b1d8ff/w/455c5d0bc08102377dab4448/e/3b8b783e54150826bc9fcfa2?renderMode=0&uiState=6a05a961cbc86a6a355bf9fc) you can find the Onshape project of the 3D printable magnetic mount.
 
 ## Nav2 Integration
 

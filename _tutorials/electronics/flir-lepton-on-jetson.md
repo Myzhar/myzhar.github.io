@@ -1,5 +1,5 @@
 ---
-title: "Using a FLIR Lepton3 Thermal Camera with NVIDIA® Jetson"
+title: "FLIR Lepton3 Thermal Camera on NVIDIA® Jetson"
 last_modified_at: 2026-12-04 18:20:42 +01:00
 short_title: "FLIR Lepton 3 on Jetson"
 date: 2026-01-14 20:24:23 +01:00
@@ -35,11 +35,11 @@ gallery_pcb:
 gallery_case:
   - url: /assets/images/tutorials/flir_jetson/case_lepton.jpg
     image_path: /assets/images/tutorials/flir_jetson/case_lepton.jpg
-    alt: "3D Printed Enclosure for FLIR Lepton3 Breakout Board"
+    alt: "Closed white 3D printed case on the Lepton3 breakout board, with the lens in the center and colored wires on top"
     title: "3D Printed Enclosure for FLIR Lepton3 Breakout Board"
   - url: /assets/images/tutorials/flir_jetson/case.jpg
     image_path: /assets/images/tutorials/flir_jetson/case.jpg
-    alt: "3D Printed Enclosure for FLIR Lepton3 Breakout Board"
+    alt: "The two open halves of the white 3D printed case for the Lepton3 breakout board"
     title: "3D Printed Enclosure for FLIR Lepton3 Breakout Board"
 
 gallery_demo:
@@ -110,7 +110,7 @@ Recent boards include a VSYNC signal for improved frame synchronization.
 
 The following diagram shows the connections between the FLIR® Lepton3 breakout board and NVIDIA® Jetson:
 
-{% include figure popup=true image_path="/assets/images/tutorials/flir_jetson/connections.png" alt="Wiring Diagram" caption="Wiring Diagram between FLIR® Lepton3 breakout board and NVIDIA® Jetson" %}
+{% include figure popup=true image_path="/assets/images/tutorials/flir_jetson/connections.png" alt="Wiring diagram: Lepton3 pins CS, MISO, CLK, GND, VIN, SDA and SCL go to Jetson Nano header pins 24, 21, 23, 6, 1, 27 and 28; MOSI is not connected" caption="Wiring Diagram between FLIR® Lepton3 breakout board and NVIDIA® Jetson" %}
 
 ### Connection Table
 
@@ -127,11 +127,11 @@ The following table shows connections for the NVIDIA® Jetson™ Nano developmen
 | 7                | SDA    | 27         | I2C1-SDA    | Orange     |
 | 8                | SCL    | 28         | I2C1-SCL    | Brown      |
 
-{% include figure popup=true image_path="/assets/images/tutorials/flir_jetson/connections.jpg" alt="Wiring on Carrier Board" caption="Wiring on Carrier Board" %}
+{% include figure popup=true image_path="/assets/images/tutorials/flir_jetson/connections.jpg" alt="Close-up of the colored jumper wires plugged into the Jetson Nano 40-pin expansion header" caption="Wiring on Carrier Board" %}
 
 I created a carrier board using a protoboard to mount the FLIR® Lepton3 vertically, but you can connect cables directly to the breakout board headers.
 
-**Optional**: Add a 10KΩ resistor between MOSI and GND for improved connection stability.
+**Optional**: Add a 10 kΩ resistor between MOSI and GND for improved connection stability.
 
 {% include gallery id="gallery_pcb" %}
 
@@ -257,11 +257,11 @@ To detect people I added a [StereoLabs](http://www.stereolabs.com){:target="_bla
 * 1x StereoLabs ZED 2
 * 1x tripod for the ZED 2
 
-The ZED 2 needs CUDA to compute depth and to run the deep learning models that detect and track people, so a Jetson is the natural embedded host. The Jetson Nano 2GB was the cheapest option at the time (59 USD at launch). 2GB of RAM looked too little for deep learning, but my tests proved it is enough: a swap file is required to start the application, but while running it used about 1.2GB of CPU RAM and 557.4MB of GPU RAM, 1.8GB in total, measured with the [jtop tool](https://github.com/rbonghi/jetson_stats){:target="_blank"} by my friend [Raffaello Bonghi](https://rnext.it/){:target="_blank"}.
+The ZED 2 needs CUDA to compute depth and to run the deep learning models that detect and track people, so a Jetson is the natural embedded host. The Jetson Nano 2GB was the cheapest option at the time (59 USD at launch). 2GB of RAM looked too little for deep learning, but my tests proved it was enough. A swap file is needed to start the application; once running, it used about 1.2GB of CPU RAM and 557.4MB of GPU RAM, 1.8GB in total, measured with the [jtop tool](https://github.com/rbonghi/jetson_stats){:target="_blank"} by my friend [Raffaello Bonghi](https://rnext.it/){:target="_blank"}.
 
 ### Assembly and Cable Connections
 
-I fixed the FLIR® Lepton3 carrier board above the left camera sensor of the ZED 2, so that the thermal image is horizontally aligned with the left RGB image.
+I mounted the FLIR® Lepton3 carrier board above the left camera sensor of the ZED 2, so that the thermal image is horizontally aligned with the left RGB image.
 
 {% include figure popup=true image_path="/assets/images/tutorials/flir_jetson/zed2-lepton3-assembly.jpg" alt="FLIR Lepton3 in its 3D printed enclosure mounted on top of a StereoLabs ZED 2, above the left camera sensor" caption="The FLIR® Lepton3 aligned with the left camera sensor of the ZED 2" %}
 
@@ -272,7 +272,7 @@ Connections are simple:
 * the ZED 2 connects to a USB 3 port of the Jetson™;
 * the FLIR® Lepton3 uses I²C and SPI, wired exactly as described in [Wiring the FLIR® Lepton3 to NVIDIA® Jetson](#wiring-the-flir-lepton3-to-nvidia-jetson).
 
-### Software
+### Fever Control Software
 
 The application is written in C++ with [Qt5](https://www.qt.io/){:target="_blank"}, and the code is in the `qt_check_fever` folder of the [Lepton3_Jetson](https://github.com/Myzhar/Lepton3_Jetson){:target="_blank"} repository. It runs on every Jetson™ board, not only on the Jetson™ Nano 2GB.
 

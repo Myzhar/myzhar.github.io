@@ -26,7 +26,7 @@ tags:
 
 Robot Operating System 2 (ROS 2) is an open-source framework designed to facilitate the development of robotic applications. It provides a collection of tools, libraries, and conventions that simplify the process of building complex and robust robot software systems. ROS 2 is the successor to ROS 1, addressing many of its limitations and introducing new features to enhance performance, scalability, and security.
 
-## ROS 2
+## What Is ROS 2?
 
 When diving into robotics development, one of the most powerful tools at your disposal is the Robot Operating System 2 (ROS 2). But what exactly is ROS 2, and why has it become a cornerstone in the robotics community?
 
@@ -34,31 +34,29 @@ ROS 2 is not an operating system in the traditional sense; rather, it is a flexi
 
 ### A Little History
 
-ROS 2 is the successor to ROS 1, which was first released in 2010. While ROS 1 laid the groundwork for robotic software development, it had limitations that became apparent as robotics applications grew more complex. ROS 2 was developed to address these limitations and introduce new features that enhance performance, scalability, and security.
+ROS 2 is the successor to ROS 1, which was first released in 2010. While ROS 1 laid the groundwork for robotic software development, it had limitations that became apparent as robotics applications grew more complex. ROS 2 was designed from the ground up to overcome them.
 
 Around 2007, at Stanford University, the first concepts of what would become ROS were born. The goal was to create a framework that would simplify the development of robotic applications by providing a set of tools and libraries that could be reused across different projects.
 
 The most important project using the early ROS was the PR1, a hardware robot prototype. This robot was designed to perform household tasks, and it served as a testbed for many of the concepts that would later be incorporated into ROS.
 
-{% include figure popup=true image_path="/assets/images/ros2/robot-pr1.jpg" alt="PR1" caption="The PR1 robot prototype" %}
+{% include figure popup=true image_path="/assets/images/ros2/robot-pr1.jpg" alt="The PR1 robot prototype: a blue and white mobile base with two arms covered in gray fabric" caption="The PR1 robot prototype" %}
 
-A little later, the creators of ROS, Eric Berger and Keenan Wyrobek, met Scott Hassan, the founder of Willow Garage, a technology incubator that was working on an autonomous SUV and a solar autonomous boat. Impressed by the potential of ROS, Willow Garage decided to support its development, leading to the first official release of ROS in 2010, driving the famous PR2 robot.
+A little later, the creators of ROS, Eric Berger and Keenan Wyrobek, met Scott Hassan, the founder of Willow Garage, a technology incubator that was working on an autonomous SUV and a solar autonomous boat. Impressed by the potential of ROS, Willow Garage decided to support its development, leading to the first official release of ROS in 2010, which powered the famous PR2 robot.
 
-{% include figure popup=true image_path="/assets/images/ros2/robot-pr2.jpg" alt="PR2" caption="The PR2 robot" %}
+{% include figure popup=true image_path="/assets/images/ros2/robot-pr2.jpg" alt="The PR2 robot by Willow Garage: white torso, two gray arms with grippers and a sensor head" caption="The PR2 robot" %}
 
-The development of ROS continued to evolve. In 2013, the Open Source Robotics Foundation (OSRF) was founded to oversee the development of ROS and other open-source robotics projects, while Willow Garage was "dissolved." OSRF played a crucial role in the growth of the ROS community, providing resources and support for developers worldwide.
+The development of ROS continued to evolve. In 2012, the Open Source Robotics Foundation (OSRF) was founded; from 2013 it took over the development of ROS and other open-source robotics projects, while Willow Garage was "dissolved." OSRF played a crucial role in the growth of the ROS community, providing resources and support for developers worldwide.
 
 In 2015, OSRF launched the development of ROS 2, with the goal of addressing the limitations of ROS 1 and introducing new features to meet the evolving needs of the robotics community. The first official release of ROS 2, named Ardent Apalone, was made available in December 2017.
 
-In 2017, OSRF became Open Robotics, a subsidiary of OSRF, which continues to lead the development of ROS 2 today.
+In 2017, OSRF began operating as Open Robotics, which continues to lead the development of ROS 2 today.
 
 Finally, in 2020, the first "almost ready for production" version of ROS 2, named Foxy Fitzroy, was released, providing a stable foundation for developers to build upon.
 
 *Read more about the [History of ROS on Wikipedia](https://en.wikipedia.org/wiki/Robot_Operating_System){:target="_blank"}.*
 
-### Understanding ROS 2
-
-Robot Operating System 2 (ROS 2) is an open-source framework designed to facilitate the development of robotic applications. It provides a collection of tools, libraries, and conventions that simplify the process of building complex and robust robot software systems. ROS 2 is the successor to ROS 1, addressing many of its limitations and introducing new features to enhance performance, scalability, and security.
+### Why Build on ROS 2 Instead of from Scratch
 
 When you start working on a robotics project, you might think that writing everything from scratch is the best approach to create a custom, fast, and efficient solution. However, this is not always the case, especially when dealing with complex systems like robots.
 
@@ -82,7 +80,7 @@ ROS 2 provides a modular architecture that allows developers to leverage existin
 
 ROS 2 follows a distribution model similar to that of Linux distributions, with regular releases and long-term support (LTS) versions, following the release schedule of Ubuntu. Each ROS 2 distribution is a stable release that includes a specific set of features, bug fixes, and improvements.
 
-No one uses the word "distribution" in the ROS 2 community, but it is the correct term. Instead, people usually refer to them as "ROS 2 distros."
+"Distribution" is the correct term, but hardly anyone in the ROS 2 community uses it: people usually say "ROS 2 distros."
 
 At the time of writing, the ROS 2 distros are:
 
@@ -95,15 +93,15 @@ At the time of writing, the ROS 2 distros are:
 | Eloquent Elusor        | November 2019 | EOL 11/2020       | ![Eloquent Logo](/assets/images/ros2/distributions/eloquent-small.png) |
 | Foxy Fitzroy           | June 2020     | LTS - EOL 06/2023 | ![Foxy Logo](/assets/images/ros2/distributions/foxy-small.png)         |
 | Galactic Geochelone    | May 2021      | EOL 12/2022       | ![Galactic Logo](/assets/images/ros2/distributions/galactic-small.png) |
-| **Humble Hawksbill**   | May 2022      | LTS - EOL 06/2027 | ![Humble Logo](/assets/images/ros2/distributions/humble-small.png)     |
+| **Humble Hawksbill**   | May 2022      | LTS - EOL 05/2027 | ![Humble Logo](/assets/images/ros2/distributions/humble-small.png)     |
 | Iron Irwini            | May 2023      | EOL 12/2024       | ![Iron Logo](/assets/images/ros2/distributions/iron-small.png)         |
 | **Jazzy Jalisco**      | May 2024      | LTS - EOL 05/2029 | ![Jazzy Logo](/assets/images/ros2/distributions/jazzy-small.png)       |
-| **Kilted Kaiju**       | May 2025      | EOL 12/2026       | ![Kilted Logo](/assets/images/ros2/distributions/kilted-small.png)     |
-| Lyrical Luthier        | May 2026      | LTS - EOL 05/2031 | TBD                                                                    |
+| Kilted Kaiju           | May 2025      | EOL 11/2026       | ![Kilted Logo](/assets/images/ros2/distributions/kilted-small.png)     |
+| **Lyrical Luth**       | May 2026      | LTS - EOL 05/2031 | TBD                                                                    |
 
 For details on upcoming features, see the [roadmap](https://docs.ros.org/en/rolling/The-ROS2-Project/Roadmap.html).
 
-### The Particular Rolling Ridley Distro
+### The Special Rolling Ridley Distro
 
 In addition to the regular distros, ROS 2 also offers a Rolling Ridley distro. The Rolling Ridley distro is a continuously updated version of ROS 2 that includes the latest features and improvements. It is intended for developers who want to stay on the cutting edge of ROS 2 development and are willing to accept the potential instability that comes with using a rolling release.
 
@@ -137,7 +135,7 @@ To improve communication performance, nodes can be loaded into the same process 
 - [**Message**](https://docs.ros.org/en/rolling/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html){:target="_blank"}: A data structure used for communication between nodes, containing information such as sensor readings or control commands.
 - [**Service**](https://docs.ros.org/en/rolling/Concepts/Basic/About-Services.html){:target="_blank"}: A synchronous communication mechanism that allows nodes to request specific actions from other nodes.
 - [**Action**](https://docs.ros.org/en/rolling/Concepts/Basic/About-Actions.html){:target="_blank"}: An asynchronous communication mechanism that enables nodes to send requests and continue their operations without waiting for a response.
-- [**Package**](https://docs.ros.org/en/rolling/Concepts/Basic/About-Packages.html){:target="_blank"}: A collection of related nodes, libraries, and resources that can be easily shared and reused.
+- [**Package**](https://docs.ros.org/en/rolling/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html){:target="_blank"}: A collection of related nodes, libraries, and resources that can be easily shared and reused.
 - [**Launch File**](https://docs.ros.org/en/rolling/Concepts/Basic/About-Launch.html){:target="_blank"}: A configuration file used to start multiple nodes and set parameters for a ROS 2 application.
 - [**Middleware**](https://docs.ros.org/en/rolling/Concepts/Intermediate/About-Different-Middleware-Vendors.html){:target="_blank"}: The underlying communication layer that facilitates data exchange between nodes in ROS 2.
 
@@ -180,7 +178,7 @@ ROS 2 is not an operating system in the traditional sense; it is a flexible fram
 <summary>Show correct answer</summary>
 <br>
 <strong>c) Open Robotics</strong><br>
-In 2017, OSRF became Open Robotics, which continues to lead the development of ROS 2 today.
+In 2017, OSRF began operating as Open Robotics, which continues to lead the development of ROS 2 today.
 </details>
 
 ---
@@ -224,13 +222,13 @@ ROS 2 uses DDS for communication, allowing for more efficient and reliable data 
 - b) Humble Hawksbill
 - c) Iron Irwini
 - d) Jazzy Jalisco
-- e) Lyrical Luthier
+- e) Lyrical Luth
 
 <details>
 <summary>Show correct answers</summary>
 <br>
-<strong>b) Humble Hawksbill, d) Jazzy Jalisco, e) Lyrical Luthier</strong><br>
-Humble Hawksbill (EOL 06/2027), Jazzy Jalisco (EOL 05/2029), and Lyrical Luthier (EOL 05/2031) are the current and upcoming LTS distributions. Foxy Fitzroy was an LTS but reached EOL in 06/2023. Iron Irwini is not an LTS release.
+<strong>b) Humble Hawksbill, d) Jazzy Jalisco, e) Lyrical Luth</strong><br>
+Humble Hawksbill (EOL 05/2027), Jazzy Jalisco (EOL 05/2029), and Lyrical Luth (EOL 05/2031) are the current LTS distributions. Foxy Fitzroy was an LTS but reached EOL in 06/2023. Iron Irwini is not an LTS release.
 </details>
 
 ---

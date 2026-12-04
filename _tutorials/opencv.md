@@ -1,5 +1,5 @@
 ---
-title: "OpenCV Tutorials"
+title: "OpenCV Computer Vision Tutorials"
 last_modified_at: 2026-12-04 18:18:04 +01:00
 excerpt: "Practical OpenCV tutorials on computer vision and deep learning inference, from the DNN module to GPU-accelerated real-time pipelines."
 author: "Walter Lucetti"
@@ -24,7 +24,7 @@ Welcome to the **OpenCV Tutorials** series! OpenCV (Open Source Computer Vision 
 
 ## Who this series is for
 
-These tutorials are aimed at developers, roboticists, and researchers who already know their way around a terminal and want to move past toy examples straight to a working, GPU-accelerated setup. You do not need prior experience with OpenCV's DNN module or CUDA internals; each tutorial explains the concepts it introduces before putting them to work. You do need a Linux machine (Ubuntu is the reference platform throughout), a working knowledge of Python or C++, and, for the GPU-focused tutorials, an NVIDIA GPU; the CUDA and cuDNN stack itself is covered as part of the build process, so you don't need to have it configured beforehand.
+These tutorials are aimed at developers, roboticists, and researchers who already know their way around a terminal and want to move past toy examples straight to a working, GPU-accelerated setup. You do not need prior experience with OpenCV's DNN module or CUDA internals; each tutorial explains the concepts it introduces before putting them to work.
 
 ## A structured learning path
 
@@ -49,7 +49,7 @@ Official OpenCV documentation explains individual API calls well, but rarely wal
 |  | Tutorial | Description |
 | :----: | :------: | :---------- |
 | [![Installing OpenCV 5 with CUDA and DNN support on Ubuntu 24.04](/assets/images/tutorials/opencv5_cuda_install/opencv5-cuda-install-banner.svg)](/tutorials/opencv/installing-opencv5-cuda-ubuntu/) | [**Installing OpenCV 5 with CUDA and DNN Support on Ubuntu 24.04**](/tutorials/opencv/installing-opencv5-cuda-ubuntu/) | Build OpenCV 5.0.0 from source with the CUDA DNN backend. The NVIDIA driver, CUDA and cuDNN stack, every CMake flag that decides whether GPU inference works, the NumPy 2 trap Ubuntu 24.04 sets for you, and a five-step verification ladder that catches the failures OpenCV never reports. |
-| [![Object detection with YOLO, OpenCV and CUDA](/assets/images/tutorials/yolo_opencv_cuda/yolo-opencv-cuda-banner.svg)](/tutorials/opencv/yolo-object-detection-cuda/) | [**Detecting Everyday Objects with YOLO, OpenCV DNN and CUDA**](/tutorials/opencv/yolo-object-detection-cuda/) | Run a COCO-trained YOLO model in real time using nothing but OpenCV and an NVIDIA® GPU. Complete Python and C++ code, the letterbox and output-tensor maths explained, CUDA build instructions, and the OpenCV 5 engine trap that silently sends your inference back to the CPU. |
+| [![Object detection with YOLO, OpenCV and CUDA](/assets/images/tutorials/yolo_opencv_cuda/yolo-opencv-cuda-banner.svg)](/tutorials/opencv/yolo-object-detection-cuda/) | [**Detecting Everyday Objects with YOLO, OpenCV DNN and CUDA**](/tutorials/opencv/yolo-object-detection-cuda/) | Run a COCO-trained YOLO model in real time using nothing but OpenCV and an NVIDIA® GPU. Complete Python and C++ code, the letterbox and output-tensor math explained, CUDA build instructions, and the OpenCV 5 engine trap that silently sends your inference back to the CPU. |
 | [![Tracking a colored ball with OpenCV and a Kalman filter](/assets/images/tutorials/opencv_kalman_tracker/kalman-tracker-frames.jpg)](/tutorials/opencv/opencv-kalman-ball-tracker/) | [**Tracking a Colored Ball with OpenCV and a Kalman Filter**](/tutorials/opencv/opencv-kalman-ball-tracker/) | Find a blue ball by its color and keep tracking it when it disappears behind an obstacle. HSV segmentation, contour filtering and the Kalman filter model (state, transition and measurement matrices, noise covariances, predict and correct) explained, with modernized C++ and Python code tested on a synthetic video. |
 {: style="table-layout: fixed;" }
 

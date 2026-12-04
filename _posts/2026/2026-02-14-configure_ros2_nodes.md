@@ -1,6 +1,7 @@
 ---
 title: "New ROS 2 Tutorial: Configure ROS 2 Nodes"
 excerpt: "I released a new tutorial on configuring ROS 2 nodes."
+description: "New ROS 2 tutorial on configuring nodes with parameters: declaring defaults, overriding values, the command line, rqt and YAML parameter files."
 date: 2026-02-14 18:00:00 +01:00
 author: "Walter Lucetti"
 layout: single
@@ -23,7 +24,7 @@ tags:
   - "Parameters"
 ---
 
-I'm particularly active in this period, and I'm glad to announce the release of a [new ROS 2 tutorial on **Configuring Nodes**](/tutorials/ros2/configure-node-with-parameters/)! This is one of those foundational topics that might not sound as flashy as SLAM or AI, but I can tell you from years of experience building robots that mastering node configuration is absolutely essential for creating robust, adaptable, and maintainable robotic applications.
+I'm particularly active at the moment, and I'm glad to announce the release of a [new ROS 2 tutorial on **Configuring Nodes**](/tutorials/ros2/configure-node-with-parameters/)! This is one of those foundational topics that might not sound as flashy as SLAM or AI, but I can tell you from years of experience building robots that mastering node configuration is absolutely essential for creating robust, adaptable, and maintainable robotic applications.
 
 I remember countless times in the early days of MyzharBot when I would hardcode values directly into my C++ or Python nodes. Every time I wanted to change a PID gain, a sensor threshold, or even just a topic name, I had to recompile or restart everything. It was a huge time sink and a source of constant frustration. That's why I quickly learned to appreciate the power of ROS 2 parameters.
 

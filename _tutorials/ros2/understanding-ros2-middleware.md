@@ -75,13 +75,13 @@ ROS 2 currently supports multiple DDS/RTPS vendors through different RMW impleme
 
 [Fast DDS](https://fast-dds.docs.eprosima.com/en/stable/) (formerly Fast RTPS) is a popular default ROS 2 middleware, especially in Ubuntu-based desktop/server deployments. It's the default DDS middleware in Foxy, Humble, Iron, Jazzy, and Kilted.
 
-### Strengths
+### Fast DDS strengths
 
 - Widely deployed, battle-tested in many ROS 2 tutorials and community projects, including typical `RMW_IMPLEMENTATION=rmw_fastrtps_cpp` setups.
 - Good performance for large numbers of topics and nodes, with extensive QoS support and security features.
 - Broad interoperability with other DDS vendors at the topic level, and mostly working services with Connext.
 
-### Weak points
+### Fast DDS weak points
 
 - Configuration can be complex, especially around discovery, multicast, and fine-grained QoS in large heterogeneous networks.
 - Historically, some issues have appeared with reliability and discovery on Wi‑Fi or NATed networks, requiring tuning or XML profiles.
@@ -92,13 +92,13 @@ Use Fast DDS when you want a solid default, good tooling and community knowledge
 
 [Cyclone DDS](https://cyclonedds.io/) is a modern, open-source DDS implementation with a strong focus on determinism and resource efficiency. It's the default DDS middleware in Galactic.
 
-### Strengths
+### Cyclone DDS strengths
 
 - Designed for embedded and real-time systems, offering predictable latency and good memory behavior.
 - Can be easier to tune for deterministic behavior, and integrates well with mixed CPU/RTOS environments.
 - Fully open-source and actively developed under the Eclipse Foundation umbrella.
 
-### Weak points
+### Cyclone DDS weak points
 
 - While topics interoperate with other vendors, services and actions have known interoperability limitations with Fast DDS and Connext, especially in older distros.
 - Community documentation is still less extensive than Fast DDS in the ROS 2 ecosystem.
@@ -109,13 +109,13 @@ Cyclone DDS is a strong choice when you care about real-time performance and det
 
 [Connext DDS](https://www.rti.com/products) by RTI targets industrial and safety-critical domains, and ROS 2 supports it through a dedicated RMW.
 
-### Strengths
+### Connext DDS strengths
 
 - Rich set of enterprise tools: monitoring, recording, visualization, and debugging.
 - Proven track record in aerospace, defense, and medical fields, useful if your ROS 2 system must integrate with existing Connext deployments.
 - Good interoperability with Fast DDS at the topic and (tested) service level.
 
-### Weak points
+### Connext DDS weak points
 
 - Commercial licensing, which may not fit all open-source or academic projects.
 - Installation and integration with ROS 2 are more involved than the default open-source vendors.
@@ -126,12 +126,12 @@ Connext DDS fits best in projects that already use RTI tooling or require safety
 
 [GurumDDS](https://www.omg.org/dds-directory/vendor/GurumNetworks_Inc.html) is another DDS implementation supported in ROS 2, especially in some embedded and commercial contexts.
 
-### Strengths
+### GurumDDS strengths
 
 - Designed with embedded systems in mind, offering a small footprint and low latency.
 - Fully supports the DDS specification and QoS suite.
 
-### Weak points
+### GurumDDS weak points
 
 - Less visible in the open ROS 2 community; fewer public examples and benchmarks available.
 - Commercial licensing similar to Connext.
@@ -170,7 +170,7 @@ In a production system, try to standardize on a single DDS vendor whenever possi
 
 - Publishers and subscribers become Zenoh publishers/subscribers, with "liveliness tokens" to track presence and availability.
 - Services and actions are implemented using Zenoh queryables and queries, mapping request–response semantics to Zenoh's API.
-- The implementation was introduced alongside newer ROS 2 distributions (e.g., Humble) and is evolving as a first-class alternative to DDS-based RMWs.
+- The first binary release came in early 2025 for Rolling, Jazzy and Humble, and rmw_zenoh_cpp became a Tier 1 middleware starting with Kilted; it is evolving as a first-class alternative to DDS-based RMWs.
 
 The main design goal is to preserve ROS 2 semantics while leveraging Zenoh's capabilities to improve performance and operability across challenging networks.
 
@@ -378,7 +378,7 @@ In short, the daemon is there to **accelerate** and stabilize ROS 2 introspectio
 
 Choosing the right RMW implementation is crucial for the performance and compatibility of your ROS 2 applications. By understanding the strengths and weaknesses of each middleware option, you can make informed decisions that align with your project's requirements. Remember to test your setup thoroughly and consult the documentation for any specific configuration details.
 
-A final note: I cited QoS (Quality of Service) settings throughout this guide, but I consciously avoided deep diving into them. QoS settings are essential for fine-tuning the behavior of your ROS 2 nodes and ensuring reliable communication, especially in complex systems. I will dedicate a special section to QoS settings in a future tutorial.
+A final note: I mentioned QoS (Quality of Service) settings throughout this guide, but I deliberately avoided diving deep into them. QoS settings are essential for fine-tuning the behavior of your ROS 2 nodes and ensuring reliable communication, especially in complex systems. I will dedicate a special section to QoS settings in a future tutorial.
 
 ## Test your knowledge
 
@@ -446,7 +446,7 @@ The ROS 2 daemon is an optional background process that tracks the ROS graph (no
 
 ---
 
-**5. What should you do after switching the RMW implementation to avoid stale CLI behaviour?**
+**5. What should you do after switching the RMW implementation to avoid stale CLI behavior?**
 
 - a) Reboot the machine
 - b) Reinstall the ROS 2 packages
@@ -464,6 +464,6 @@ If you switch <code>RMW_IMPLEMENTATION</code> while the daemon is running, CLI t
 
 ## What's next
 
-The next tutorial of this series will explain how different ROS 2 nodes communicate: [Configuring a ROS 2 Node Using Parameters](/tutorials/ros2/configure-node-with-parameters/).
+The next tutorial of this series explains how to configure a node without touching its code: [Configuring a ROS 2 Node Using Parameters](/tutorials/ros2/configure-node-with-parameters/).
 
 **Happy robotics programming!** :robot:

@@ -1,8 +1,8 @@
 ---
-title: "Installing OpenCV 5 with CUDA and DNN Support on Ubuntu 24.04"
+title: "Install OpenCV 5 with CUDA and DNN on Ubuntu 24.04"
 short_title: "OpenCV 5 with CUDA"
 description: "Build OpenCV 5 from source on Ubuntu 24.04 with CUDA and the DNN backend: NVIDIA stack, key CMake flags, the NumPy 2 trap and how to verify the build."
-excerpt: "A complete, honest walkthrough of building OpenCV 5.0.0 from source on Ubuntu 24.04 with the CUDA DNN backend: the NVIDIA stack, every CMake flag that matters, the NumPy 2 trap, and a verification ladder that catches the failures OpenCV never tells you about."
+excerpt: "Build OpenCV 5.0.0 from source on Ubuntu 24.04 with the CUDA DNN backend: the NVIDIA stack, the CMake flags that matter, the NumPy 2 trap and GPU checks."
 author: "Walter Lucetti"
 index: 4005
 date: 2026-08-25 18:00:00 +01:00
@@ -35,6 +35,9 @@ tags:
 {: .notice--info}
 **Last update:** August 25, 2026. Written against **OpenCV 5.0.0** on **Ubuntu 24.04.4 LTS**, with CUDA™ 12.9 / 13.x and cuDNN 9. Every CMake option and every log message quoted here was checked against the 5.0.0 sources; every `apt` package name was checked against the live NVIDIA® and Ubuntu repositories on that date.
 
+{: .notice--warning}
+**OpenCV 5.1 update:** OpenCV 5.1.0, released on November 6, 2026, removed the classic DNN engine and brought CUDA and cuDNN improvements to the DNN module ([release](https://github.com/opencv/opencv/releases/tag/5.1.0){: target="_blank"}). This tutorial was written and tested with OpenCV 5.0.0, where GPU inference still runs on the classic engine (`ENGINE_CLASSIC`): with 5.1 the engine selection described below no longer applies. I will update the tutorial after testing 5.1; until then, use the 5.0.0 tag to follow it exactly.
+
 ## Introduction
 
 Installing OpenCV is a one-liner. Installing the OpenCV *you actually wanted* is an afternoon.
@@ -43,7 +46,7 @@ The one-liner, `pip install opencv-python`, gives you a perfectly good library t
 
 So if you want GPU-accelerated deep learning inference from OpenCV, you build from source. That has been true since the DNN CUDA backend appeared in 4.2, and it is still true today.
 
-What is *new* is that OpenCV 5 made the situation more confusing rather than less. The headline feature of the 5.0 release, which I wrote about in [OpenCV 5 is Finally Here!](/posts/opencv5-released/), is a completely rewritten DNN engine with ONNX operator coverage jumping from roughly 23% to over 80%. It is a genuinely excellent piece of engineering, and as of 5.0.x it is **CPU-only**. GPU inference in OpenCV 5 still goes through the old engine, which means a correct build has to enable the *legacy* path deliberately, and your application has to ask for it deliberately too.
+What is *new* is that OpenCV 5 made the situation more confusing rather than less. The headline feature of the 5.0 release, which I wrote about in [OpenCV 5 is Finally Here!](/posts/opencv5-released/), is a completely rewritten DNN engine with ONNX operator coverage jumping from roughly 22% to over 80%. It is a genuinely excellent piece of engineering, and as of 5.0.x it is **CPU-only**. GPU inference in OpenCV 5 still goes through the old engine, which means a correct build has to enable the *legacy* path deliberately, and your application has to ask for it deliberately too.
 
 This tutorial covers the whole chain, in order, with the failure mode of each step spelled out. The reason for that emphasis is simple: most layers in this stack fail loudly at configure time, but the two that matter most fail at run time, with at most a couple of warning lines during model loading that are trivially lost in an application log.
 
@@ -549,9 +552,10 @@ source /opt/opencv-5.0.0/bin/setup_vars_opencv5.sh
 python3 -c "import cv2; print(cv2.__version__)"
 ```
 
-For a permanent, per-user setup, a `.pth` file is tidier than `PYTHONPATH` because it survives subprocesses and virtual environments:
+For a permanent, per-user setup, a `.pth` file is tidier than `PYTHONPATH` because it survives new shells and subprocesses (virtual environments ignore user site-packages by default, so source the script there):
 
 ```bash
+mkdir -p ~/.local/lib/python3.12/site-packages
 echo "/opt/opencv-5.0.0/lib/python3.12/dist-packages" \
   > ~/.local/lib/python3.12/site-packages/opencv5.pth
 ```

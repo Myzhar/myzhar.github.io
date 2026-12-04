@@ -1,10 +1,10 @@
 ---
-title: "Exponential Weighted Average: a Better Moving Window Average"
+title: "Exponential Weighted Average vs Moving Average"
 last_modified_at: 2026-12-04 18:22:36 +01:00
 short_title: "Exponential Weighted Average"
 date: 2018-03-04 19:33:34 +01:00
 description: "Smooth noisy sensor data with one line of code: the exponential weighted average, its window length, bias correction and a fixed-point C version for MCUs."
-excerpt: "Replace the circular buffer of a moving average with one state variable: the exponential weighted average, its equivalent window, start-up bias correction, and C/C++ code for microcontrollers."
+excerpt: "Replace a moving average's circular buffer with one state variable: the exponential weighted average, start-up bias correction and C/C++ code for MCUs."
 author: "Walter Lucetti"
 index: 2030
 header:
@@ -27,7 +27,7 @@ tags:
 
 Very often we have a long sequence of data with a high variance caused by noise: an ADC reading a thermistor, the range returned by an ultrasonic sensor, the current drawn by a motor, the frame rate of a camera pipeline. Before using these values we want to smooth them, keeping the slow trend and rejecting the fast random fluctuations.
 
-The textbook answer is the **moving window average**: keep the last *N* values and use their mean. It works, but on a small microcontroller it has a cost that is easy to underestimate. In this tutorial I show the approach I have used many times since I discovered it following the [Deep Learning Specialization on Coursera](https://www.coursera.org/learn/deep-neural-network){: target="_blank"} by Andrew Ng: the **Exponential Weighted Average** (EWA, also known as Exponential Moving Average, EMA). It replaces the buffer with a single variable and the whole algorithm with one line of code.
+The textbook answer is the **moving window average**: keep the last *N* values and use their mean. It works, but on a small microcontroller it has a cost that is easy to underestimate. In this tutorial I show the approach I have used many times since I discovered it while taking the [Deep Learning Specialization on Coursera](https://www.coursera.org/learn/deep-neural-network){: target="_blank"} by Andrew Ng: the **Exponential Weighted Average** (EWA, also known as Exponential Moving Average, EMA). It replaces the buffer with a single variable and the whole algorithm with one line of code.
 
 ## The simple moving average and its cost
 
@@ -297,7 +297,7 @@ I did not want to publish untested code, so I verified both implementations agai
 
 ## Conclusions
 
-The Exponential Weighted Average is one of those small tools that once discovered you use everywhere: one variable, one line of code, and a single parameter that controls the trade-off between noise rejection and delay. Remember the three practical points:
+The Exponential Weighted Average is one of those small tools that, once discovered, you use everywhere: one variable, one line of code, and a single parameter that controls the trade-off between noise rejection and delay. Remember the three practical points:
 
 1. *α* close to 1 means more smoothing and more delay; *1/(1 - α)* gives the time constant, *(1 + α)/(1 - α)* the moving average with the same noise reduction.
 2. Correct the start-up bias, or at least seed the filter with the first sample.

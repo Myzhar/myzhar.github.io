@@ -38,7 +38,7 @@ On Saturday 12 and Sunday 13 April 2014, Rome hosted the first edition of **Offi
 
 ## A meeting made by amateurs
 
-The nice thing about this event was exactly that: it was not organised by professionals, but by amateurs, and it was a complete success in visitors.
+The nice thing about this event was exactly that: it was not organised by professionals, but by amateurs, and it was a complete success in terms of visitors.
 
 - **Saturday** was dedicated to workshops, starting from the history of amateur robotics in Italy and getting to computer vision, OpenCV and ROS.
 - **Sunday** was for the robots: they were on show for the visitors, and there were short mini-sumo competitions for children from 5 to 12 years old.
@@ -47,11 +47,11 @@ Many thanks to SPQwoRk and its FabLab for hosting us, and to ARRM for conceiving
 
 ## MyzharBot, just in time
 
-MyzharBot arrived at the event just in time. On 7 April, five days before, it had finally moved again with its new software: Qt 5 and OpenCV running on the Pandaboard ES, remote control over WiFi from a notebook or an Android phone, and the video of the front webcam streamed to the remote GUI. Not the final step of the project, but the first one towards full autonomy. The whole story is on the [MyzharBot v2 page](/projects/myzharbot/myzharbot-v2/).
+MyzharBot arrived at the event just in time. On 7 April, five days before, it had finally moved again with its new software: Qt 5 and OpenCV running on the PandaBoard ES, remote control over WiFi from a notebook or an Android phone, and the video of the front webcam streamed to the remote GUI. Not the final step of the project, but the first one towards full autonomy. The whole story is on the [MyzharBot v2 page](/projects/myzharbot/myzharbot-v2/).
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v2/20140412_105932.jpg" alt="MyzharBot v2 among the robots on show" caption="MyzharBot v2 among the robots of Officine Robotiche 2014" %}
 
-It was an honour to take part in this first edition. Officine Robotiche became a regular appointment: I was back in [2015](/events/2015/officine-robotiche-2015/) and [2016](/events/2016/officine-robotiche-2016/), each time with a new version of the robot and a talk.
+It was an honour to take part in this first edition. Officine Robotiche became a regular event for me: I was back in [2015](/events/2015/officine-robotiche-2015/) and [2016](/events/2016/officine-robotiche-2016/), each time with a new version of the robot and a talk.
 
 ## Photos
 

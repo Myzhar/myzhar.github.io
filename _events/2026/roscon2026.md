@@ -1,7 +1,7 @@
 ---
 title: "ROSCon Global 2026"
 description: "ROSCon Global 2026 in Toronto: my main-stage lightning talk on ROS 2 middleware and stereo point clouds, the conference numbers and ROSCon 2027 in Kraków."
-excerpt: "Three days in Toronto at ROSCon Global 2026 with Ouster and StereoLabs: my lightning talk on ROS 2 middleware and stereo point clouds, the numbers of the conference and the announcement of ROSCon Global 2027 in Kraków."
+excerpt: "Three days in Toronto with Ouster and StereoLabs: my lightning talk on ROS 2 middleware and stereo point clouds, and ROSCon Global 2027 in Kraków."
 author: "Walter Lucetti"
 date: 2026-09-12 00:00:00 +01:00
 last_modified_at: 2026-12-03 21:31:39 +01:00
@@ -85,7 +85,7 @@ In five minutes I presented two fixes and one principle:
 
 Everything in the talk is documented, with copy-and-paste commands, in two pages of the ZED ROS 2 documentation: [DDS and Network Tuning for ROS 2](https://docs.stereolabs.com/docs/integrations/ros-2/dds-and-network-tuning){: target="_blank"} and [Stereo Node Frequency Tuning](https://docs.stereolabs.com/docs/integrations/ros-2/node-frequency-tuning){: target="_blank"}. If you want the background on DDS, RMW implementations and QoS, my tutorials on [the ROS 2 communication middleware](/tutorials/ros2/understanding-ros2-middleware/) and [ROS 2 QoS](/tutorials/ros2/understanding-ros2-qos/) cover it step by step.
 
-The recording is now online: the talk starts at 13:25 of the first lightning talks session.
+The recording is now online: the talk starts 13:25 into the first lightning talks session.
 
 {% include video id="1233903312" provider="vimeo" start="805" title="ROSCon Global 2026, Lightning Talks 1: Where Did My Point Cloud Go?" %}
 

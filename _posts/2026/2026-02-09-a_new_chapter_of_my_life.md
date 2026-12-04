@@ -1,7 +1,7 @@
 ---
 title: "A New Chapter of My Life"
 description: "StereoLabs, my company since 2018, has been acquired by Ouster: a personal milestone that closes a circle started with my 3D LiDAR thesis back in 2003."
-excerpt: "My life has taken an exciting turn as the Company I work for, Stereolabs, has been acquired by Ouster."
+excerpt: "My life has taken an exciting turn as the company I work for, StereoLabs, has been acquired by Ouster."
 date: 2026-02-09 20:00:00 +01:00
 author: "Walter Lucetti"
 layout: single
@@ -24,7 +24,7 @@ tags:
   - "Career"
 ---
 
-My life has taken an incredibly exciting turn recently. The company I’ve called home since 2018, [Stereolabs](https://www.stereolabs.com/), has been acquired by [Ouster](https://ouster.com/), a global leader in high-resolution digital 3D LiDAR technology. For me, this acquisition isn't just a corporate milestone or a change in the email signature, it marks a profound moment in my professional journey that feels both transformative and deeply personal.
+My life has taken an incredibly exciting turn recently. The company I’ve called home since 2018, [StereoLabs](https://www.stereolabs.com/), has been acquired by [Ouster](https://ouster.com/), a global leader in high-resolution digital 3D LiDAR technology. For me, this acquisition isn't just a corporate milestone or a change in the email signature; it marks a profound moment in my professional journey that feels both transformative and deeply personal.
 
 ## A Circle Closing?
 
@@ -34,7 +34,7 @@ I remember the late nights in the lab, designing and building a mechanical tilti
 
 {% include figure popup=true max_width="600px" image_path="/assets/images/posts/20260209-ouster_x_stereolabs/thesis_robot_lidar.jpg" alt="The robot that I used for my experiments with 3D LiDAR scans" caption="The robot that I used for my experiments with 3D LiDAR scans" %}
 
-Today, that circle is finally closing in a way I never could have predicted. I’ve spent the last several years at Stereolabs perfecting passive stereo vision and Spatial AI, helping cameras "see" more like humans do. Now, joining forces with Ouster, a company that has revolutionized active sensing with their digital LiDAR silicon, feels like the ultimate convergence.
+Today, that circle is finally closing in a way I never could have predicted. I’ve spent the last several years at StereoLabs perfecting passive stereo vision and Spatial AI, helping cameras "see" more like humans do. Now, joining forces with Ouster, a company that has revolutionized active sensing with their digital LiDAR silicon, feels like the ultimate convergence.
 
 Stereo vision and 3D lasers have been the two defining passions of my technical life for decades. When I add Robotics and AI into that mix, I see a future where these technologies don't just coexist, but truly fuse together to create the next generation of autonomous machines. It genuinely feels like destiny. I’m still processing the sheer scale of the possibilities, but the excitement far outweighs the nerves.
 

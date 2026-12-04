@@ -1,7 +1,7 @@
 ---
-title: "YALIO: Yet Another Lidar ICP Odometry"
+title: "Announcing YALIO, Yet Another Lidar ICP Odometry"
 description: "YALIO, my new ROS 2 package, turns cheap 2D lidars like the LDRobot LD19 and LD06 into a reliable odometry source with Point-to-Line ICP matching."
-excerpt: "A new side project is born: YALIO, a ROS 2 package that turns cheap 2D lidars like the LDRobot LD19/LD06 into a reliable odometry source using Point-to-Line ICP scan matching."
+excerpt: "YALIO, a new ROS 2 package that turns cheap 2D lidars like the LDRobot LD19/LD06 into a reliable odometry source with Point-to-Line ICP scan matching."
 date: 2026-06-11 22:00:00 +01:00
 author: "Walter Lucetti"
 layout: single
@@ -29,13 +29,13 @@ tags:
   - "Odometry & SLAM"
 ---
 
-In the few spare hours I've managed to carve out lately, I started working on a nice little project that I'm quite excited about: using **cheap 2D lidars to calculate robot odometry**. It’s one of those technical challenges that seems straightforward on paper but gets surprisingly deep once I started looking at the noise profiles of budget sensors and the nuances of real-time scan matching.
+In the few spare hours I've managed to carve out lately, I started working on a nice little project that I'm quite excited about: using **cheap 2D lidars to calculate robot odometry**. It’s one of those technical challenges that seems straightforward on paper but gets surprisingly deep once you start looking at the noise profiles of budget sensors and the nuances of real-time scan matching.
 
 The project is called **YALIO**, which stands for *Yet Another Lidar ICP Odometry*, and I've made it available on GitHub at **[Myzhar/yalio-ros2](https://github.com/Myzhar/yalio-ros2){:target="_blank"}**.
 
 To be honest, this is a project that has been on my mind for a long time. I spent a significant amount of time searching, but I could never find anything simple online that performs only odometry estimation using 2D lidar information. Most existing solutions are either buried inside massive, complex SLAM suites or are too specialized for a specific research platform. I wanted something modular, lightweight, and easy to drop into any ROS 2 stack, something that does one thing and does it well.
 
-There's also a bit of personal history behind it. I first worked with **ICP (Iterative Closest Point) algorithms** back in **2005**, right after getting my laurea degree. Back then, I was working on my thesis, and the computational power I had available was a tiny fraction of what a modern NVIDIA Jetson offers. I’ve always wanted to go back and see how these algorithms have evolved over the 21 years since then. After digging back into the literature, I decided to go with **Point-to-Line ICP (PL-ICP)** because it seemed to be the most promising evolution of the original method for structured environments.
+There's also a bit of personal history behind it. I first worked with **ICP (Iterative Closest Point) algorithms** back in **2005**, from January to July, during a postgraduate research fellowship at the E. Piaggio Research Center in Pisa. Back then, the computational power I had available was a tiny fraction of what a modern NVIDIA Jetson offers. I’ve always wanted to go back and see how these algorithms have evolved over the 21 years since then. After digging back into the literature, I decided to go with **Point-to-Line ICP (PL-ICP)** because it seemed to be the most promising evolution of the original method for structured environments.
 
 The idea is simple: low-cost 2D lidars like the **LDRobot LD19 and LD06** are everywhere now. While they are often used just for basic obstacle avoidance, I believe the scan data they produce is more than good enough to estimate the motion of a robot by matching consecutive scans. YALIO does exactly that. I chose PL-ICP because, unlike standard point-to-point matching, it accounts for the surface geometry of walls and corners, which makes it much more robust in the indoor environments where these 2D lidars typically operate.
 

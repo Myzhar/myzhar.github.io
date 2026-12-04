@@ -39,6 +39,6 @@ I'm really proud of how this one turned out because it addresses the exact "grow
 
 Go check out the full tutorial here: [Starting ROS 2 Nodes](/tutorials/ros2/starting-ros2-nodes/).
 
-I'm really enjoying putting these together, and I hope you find them as useful as I found writing them. If you have any questions or want to share your own "terminal horror stories," I'd love to hear them! It's always great to know I'm not the only one who has struggled with these concepts.
+I'm really enjoying putting these together, and I hope you find them as useful to read as I find them fun to write. If you have any questions or want to share your own "terminal horror stories," I'd love to hear them! It's always great to know I'm not the only one who has struggled with these concepts.
 
 Happy robotics programming! 🤖

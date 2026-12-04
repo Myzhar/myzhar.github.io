@@ -39,7 +39,7 @@ In this new guide, I’ve tried to demystify this layer by explaining how it fit
 
 I’m particularly excited about **Zenoh**. I’ve been experimenting with it lately for remote teleoperation of MyzharBot over high-latency networks, and I think it has the potential to be a total game-changer compared to traditional DDS in those scenarios.
 
-Inside the tutorial, I don't just list dry technical features. I share the hands-on examples and the specific configuration tips I wish I had when I was first setting up my own development environment. I’ll show you how you can actually swap between these implementations with just a single environment variable; a feature that still feels like a bit of magic to me compared to the rigid structure of ROS 1.
+Inside the tutorial, I don't just list dry technical features. I share the hands-on examples and the specific configuration tips I wish I had had when I was first setting up my own development environment. I’ll show you how you can actually swap between these implementations with just a single environment variable, a feature that still feels like a bit of magic to me compared to the rigid structure of ROS 1.
 
 If you’ve ever wondered why your nodes aren't discovering each other or which vendor is "best" for your specific hardware platform, this guide is for you. I’ve put a lot of work into making these concepts accessible, as I truly believe that understanding the "wire" is just as important as writing the code.
 

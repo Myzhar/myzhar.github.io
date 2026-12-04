@@ -1,6 +1,7 @@
 ---
 title: "Two New OpenCV Tutorials: Building OpenCV 5 with CUDA, and Running YOLO with It"
-excerpt: "A new OpenCV Tutorials section is online, opening with two connected guides: building OpenCV 5.0.0 from source with the CUDA DNN backend on Ubuntu 24.04, and writing a real-time YOLO detector in Python and C++ using nothing but OpenCV and an NVIDIA GPU."
+excerpt: "Two new OpenCV tutorials: building OpenCV 5 from source with the CUDA DNN backend on Ubuntu 24.04, and a real-time YOLO detector in Python and C++."
+description: "A new OpenCV tutorials section opens with two guides: building OpenCV 5 with CUDA DNN support on Ubuntu 24.04, and real-time YOLO in Python and C++."
 date: 2026-08-25 21:00:00 +02:00
 author: "Walter Lucetti"
 layout: single

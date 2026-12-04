@@ -22,16 +22,16 @@ classes: single
 gallery_photos:
   - url: /assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/gallery-1.jpg
     image_path: /assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/gallery-1.jpg
-    alt: "Test and calibration for brass threaded inserts"
+    alt: "Green test piece with numbered holes and brass inserts resting on top"
   - url: /assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/gallery-2.jpg
     image_path: /assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/gallery-2.jpg
-    alt: "Test and calibration for brass threaded inserts"
+    alt: "Green test piece with brass inserts set in some of the holes"
   - url: /assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/gallery-3.jpg
     image_path: /assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/gallery-3.jpg
-    alt: "Test and calibration for brass threaded inserts"
+    alt: "Soldering station display set to 350 degrees"
   - url: /assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/gallery-4.jpg
     image_path: /assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/gallery-4.jpg
-    alt: "Test and calibration for brass threaded inserts"
+    alt: "Soldering iron tip pressing a brass insert into the green test piece"
 categories:
   - "Projects"
 tags:

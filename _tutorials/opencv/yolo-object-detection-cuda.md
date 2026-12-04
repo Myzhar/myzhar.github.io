@@ -1,8 +1,8 @@
 ---
-title: "Detecting Everyday Objects with YOLO, OpenCV DNN and CUDA"
+title: "Object Detection with YOLO, OpenCV DNN and CUDA"
 short_title: "YOLO with OpenCV and CUDA"
 description: "Run a COCO-trained YOLO model in real time with OpenCV DNN and CUDA: complete Python and C++ code, letterbox and output decoding, and OpenCV 5 pitfalls."
-excerpt: "Run a COCO-trained YOLO model in real time with nothing but OpenCV and an NVIDIA GPU. Complete Python and C++ code, the letterbox and output-tensor maths explained, CUDA build instructions, and the OpenCV 5 engine trap that sends your inference back to the CPU behind two warning lines."
+excerpt: "Run a COCO-trained YOLO model in real time with OpenCV DNN and CUDA: complete Python and C++ code, letterbox and output-tensor maths, and the OpenCV 5 trap."
 author: "Walter Lucetti"
 index: 4010
 date: 2026-08-25 12:00:00 +01:00
@@ -34,6 +34,9 @@ tags:
 
 {: .notice--info}
 **Last update:** August 25, 2026; verified against OpenCV 4.12+ and OpenCV 5.0.0.
+
+{: .notice--warning}
+**OpenCV 5.1 update:** OpenCV 5.1.0, released on November 6, 2026, removed the classic DNN engine and brought CUDA and cuDNN improvements to the DNN module ([release](https://github.com/opencv/opencv/releases/tag/5.1.0){: target="_blank"}). This tutorial was written and tested with OpenCV 5.0.0, where GPU inference still runs on the classic engine (`ENGINE_CLASSIC`): with 5.1 the engine selection described below no longer applies. I will update the tutorial after testing 5.1; until then, use the 5.0.0 tag to follow it exactly.
 
 ## Introduction
 

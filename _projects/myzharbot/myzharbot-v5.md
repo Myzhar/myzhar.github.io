@@ -2,7 +2,7 @@
 title: "MyzharBot v5: A Completely New Project"
 last_modified_at: 2026-12-04 19:17:09 +01:00
 description: "MyzharBot v5, my current tracked robot: a new 3D printed design with big sprockets, built on the lessons of v4. Plans, parts and progress."
-excerpt: "A completely new project"
+excerpt: "A completely new, 3D printed MyzharBot built on the lessons of v4: printed tracks, a power control panel and Maker Faire demos."
 author: "Walter Lucetti"
 date: 2021-04-01 12:00:00 +02:00
 index: 500
@@ -17,8 +17,8 @@ classes: single
 gallery_first:
     - url: /assets/images/projects/myzharbot/v5/first-tracks-cad-2019.jpg
       image_path: /assets/images/projects/myzharbot/v5/first-tracks-cad-2019.jpg
-      alt: "OnShape model of the first v5 track, with the drive sprocket raised above two lower wheels"
-      title: "The first track design in OnShape, October 2019"
+      alt: "Onshape model of the first v5 track, with the drive sprocket raised above two lower wheels"
+      title: "The first track design in Onshape, October 2019"
     - url: /assets/images/projects/myzharbot/v5/first-tracks-tensioner.jpg
       image_path: /assets/images/projects/myzharbot/v5/first-tracks-tensioner.jpg
       alt: "Yellow and blue printed track tensioner with green printed springs and a metal hub"
@@ -35,8 +35,8 @@ gallery_first:
 gallery_linear:
     - url: /assets/images/projects/myzharbot/v5/linear-tracks-cad-2021.jpg
       image_path: /assets/images/projects/myzharbot/v5/linear-tracks-cad-2021.jpg
-      alt: "OnShape model of the linear track layout with two big sprockets on each side"
-      title: "The linear layout in OnShape, July 2021"
+      alt: "Onshape model of the linear track layout with two big sprockets on each side"
+      title: "The linear layout in Onshape, July 2021"
     - url: /assets/images/projects/myzharbot/v5/red-track-module.jpg
       image_path: /assets/images/projects/myzharbot/v5/red-track-module.jpg
       alt: "Red printed track frame with a W shape, between two big black sprockets and a rubber track"
@@ -73,8 +73,8 @@ gallery_mf2023:
       title: "At the Pizza Robotics stand, Maker Faire Rome 2023"
     - url: /assets/images/projects/myzharbot/v5/red-version-cad-2024.jpg
       image_path: /assets/images/projects/myzharbot/v5/red-version-cad-2024.jpg
-      alt: "OnShape model of the red version of MyzharBot v5 with the camera mast"
-      title: "The red version in OnShape, March 2024"
+      alt: "Onshape model of the red version of MyzharBot v5 with the camera mast"
+      title: "The red version in Onshape, March 2024"
 
 gallery_mf2024:
     - url: /assets/images/projects/myzharbot/v5/makerfaire-2024-robot-front.jpg
@@ -140,7 +140,7 @@ tags:
 
 MyzharBot v5 is not an evolution of [MyzharBot v4](/projects/myzharbot/myzharbot-v4/): it is a completely new project. v4 had serious traction problems: I had badly underestimated the power needed to move its rubber tracks, and the motors and the motor driver suffered for it. With v5 I started again from a blank page, keeping only what worked.
 
-The project is still in progress, so some of the choices below may change. The whole robot is 3D printed, and the tracks went through three generations so far: a first yellow and blue test, the red tracks shown at Maker Faire Rome, and the new black tracks I'm testing now.
+The project is still in progress, so some of the choices below may change. The whole robot is 3D printed, and the tracks have gone through three generations so far: a first yellow and blue test, the red tracks shown at Maker Faire Rome, and the new black tracks I'm testing now.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/makerfaire-2024-robot.jpg" alt="MyzharBot v5 with the yellow and black body, the red track modules and the stereo camera" caption="MyzharBot v5 in October 2024" %}
 
@@ -191,13 +191,13 @@ After the motor driver problems of v4, the Sabertooth offers plenty of current h
 
 The main processor changed while the robot grew: I started with the Jetson Xavier NX, then moved to the Jetson AGX Xavier, and finally to the [NVIDIA® Jetson™ AGX Orin](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/){:target="_blank"}, the board that powers MyzharBot v5 today.
 
-The mechanics are designed in OnShape, and the CAD project is [public](https://cad.onshape.com/documents/50acc1b7a8077e4c66d50557/w/84be38947baf954e1690c6ee/e/338f26cf9fb7ff02372a65f8){:target="_blank"}.
+The mechanics are designed in Onshape, and the CAD project is [public](https://cad.onshape.com/documents/50acc1b7a8077e4c66d50557/w/84be38947baf954e1690c6ee/e/338f26cf9fb7ff02372a65f8){:target="_blank"}.
 
 ## Maker Faire Rome 2023
 
 In October 2023 MyzharBot v5 made its debut at [Maker Faire Rome](https://makerfairerome.eu/edizioni/edizione-2023/espositori/?bb=140){:target="_blank"}: a fully 3D printed robot, with an NVIDIA® Jetson™ and a StereoLabs stereo camera. It used the 3D data from the camera to plan its route, set its speed to stay safe around people, and adjust its trajectory according to the kind of obstacles it detected.
 
-As in every edition, I was at the stand of **Pizza Robotics**, the group I share with my friends [Giovanni Bernardo (CyB3rn0id)](https://www.settorezero.com/){:target="_blank"}, Giovanni Di Dio Bruno, [Raffaello Bonghi](https://rnext.it/){:target="_blank"}, Alessio Morale and Simone Tolomei.
+As in every edition since 2023, I was at the stand of **Pizza Robotics**, the group I share with my friends [Giovanni Bernardo (CyB3rn0id)](https://www.settorezero.com/){:target="_blank"}, Giovanni Di Dio Bruno, [Raffaello Bonghi](https://rnext.it/){:target="_blank"}, Alessio Morale and Simone Tolomei.
 
 {% include gallery id="gallery_mf2023" %}
 
@@ -245,7 +245,7 @@ In 2025 I worked on new mounts for the stereo camera.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/camera-mount-2025.jpg" alt="The printed yellow and black stereo camera mount on the workbench" caption="The printed camera mount, February 2025" %}
 
-{% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/camera-mount-cad-2025.jpg" alt="OnShape model of the new stereo camera mount" caption="The new camera mount in OnShape, October 2025" %}
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/camera-mount-cad-2025.jpg" alt="Onshape model of the new stereo camera mount" caption="The new camera mount in Onshape, October 2025" %}
 
 ## The next tracks: Maytronics Dolphin (2026)
 

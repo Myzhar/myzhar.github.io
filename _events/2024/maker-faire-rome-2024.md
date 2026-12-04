@@ -51,7 +51,7 @@ The details of the new body, of the power control panel and of the ultrasonic se
 
 ## Pizza Robotics
 
-As in every edition, I was at the stand with my friends of **Pizza Robotics**: [Giovanni Bernardo (CyB3rn0id)](https://www.settorezero.com/){:target="_blank"}, Giovanni Di Dio Bruno, [Raffaello Bonghi](https://rnext.it/){:target="_blank"}, Alessio Morale and Simone Tolomei. Our [exhibitor page](https://makerfairerome.eu/edizioni/edizione-2024/espositori/?bb=434){:target="_blank"} is on the Maker Faire Rome website.
+As in 2023, I was at the stand with my friends of **Pizza Robotics**: [Giovanni Bernardo (CyB3rn0id)](https://www.settorezero.com/){:target="_blank"}, Giovanni Di Dio Bruno, [Raffaello Bonghi](https://rnext.it/){:target="_blank"}, Alessio Morale and Simone Tolomei. Our [exhibitor page](https://makerfairerome.eu/edizioni/edizione-2024/espositori/?bb=434){:target="_blank"} is on the Maker Faire Rome website.
 
 ## Photos
 

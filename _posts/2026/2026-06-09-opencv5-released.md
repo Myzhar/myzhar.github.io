@@ -1,7 +1,7 @@
 ---
 title: "OpenCV 5 is Finally Here!"
 description: "OpenCV 5 launched at CVPR 2026: a rewritten DNN engine, native LLM and VLM support, FP16 and BF16 types, HAL acceleration and a reorganized 3D module."
-excerpt: "After years of development, OpenCV 5 officially launched at CVPR 2026. A complete DNN engine rewrite, native LLM/VLM support, FP16/BF16 types, HAL hardware acceleration, and a major 3D vision reorganization make this the biggest OpenCV release in years."
+excerpt: "OpenCV 5 launched at CVPR 2026: a rewritten DNN engine, native LLM/VLM support, FP16/BF16 types, HAL acceleration and a reorganized 3D vision module."
 date: 2026-06-08 22:00:00 +01:00
 author: "Walter Lucetti"
 layout: single
@@ -36,7 +36,7 @@ It's out! **OpenCV 5** has officially been released, and honestly, this one feel
 {: .notice--info}
 **Want to try it yourself?** I wrote a full step-by-step guide to building it from source with GPU support: [**Installing OpenCV 5 with CUDA and DNN Support on Ubuntu 24.04**](/tutorials/opencv/installing-opencv5-cuda-ubuntu/).
 
-{% include figure popup=true image_path="/assets/images/opencv5/opencv5-release.jpg" alt="OpenCV 5 Release" max_width="400px" %}
+{% include figure popup=true image_path="/assets/images/opencv5/opencv5-release.jpg" alt="OpenCV logo above the text OpenCV 5 and the tagline My code. My commit." max_width="400px" %}
 
 I have a special relationship with this library. I started using OpenCV back in the early 2000s, during its **beta versions**, when the API was pure C and the documentation was sparse. I picked it up while writing my [**laurea degree thesis**](https://etd.adm.unipi.it/t/etd-11152004-085347/){: target="_blank"}, and it immediately became the tool I relied on for everything vision-related. Over the following years, I watched it evolve from that original C interface, through the C++ rewrite that made it actually pleasant to use, through the Python bindings that brought it to an entirely new audience, and through the deep learning integration in the 4.x era. It's a library I've grown up with professionally, and every major release carries a bit of that history.
 
@@ -95,11 +95,11 @@ For robotics and edge deployments, this is a big deal. You write once and the li
 
 ## 3D vision: a long-overdue reorganization
 
-This section is personally very relevant to my work. The `calib3d` module, which had grown into a bloated catch-all over the years, has been split into three focused modules:
+This section is personally very relevant to my work. The `calib3d` module, which had grown into a bloated catch-all over the years, has been split into four focused modules:
 
-**`3d`** covers geometry, I/O, ICP, and SLAM components. **`calib`** handles single and multi-camera calibration, including hand-eye and robot-world calibration. **`stereo`** covers depth estimation from stereo pairs.
+**`geometry`** covers 3D geometry and pose estimation, and **`ptcloud`** covers point clouds and meshes, their I/O, ICP and SLAM components. **`calib`** handles single and multi-camera calibration, including hand-eye and robot-world calibration. **`stereo`** covers depth estimation from stereo pairs.
 
-The new `calibrateMultiview` API for multi-camera setups, point cloud and mesh I/O for OBJ and PLY formats, dense RGB-D fusion with TSDF, HashTSDF, and ColorTSDF, and the USAC framework with MAGSAC robust estimation are all welcome additions. At Stereolabs, we deal with 3D reconstruction and depth pipelines every day; a well-structured API for these building blocks makes a real difference.
+The new `calibrateMultiview` API for multi-camera setups, point cloud and mesh I/O for OBJ and PLY formats, dense RGB-D fusion with TSDF, HashTSDF, and ColorTSDF, and the USAC framework with MAGSAC robust estimation are all welcome additions. At StereoLabs, we deal with 3D reconstruction and depth pipelines every day; a well-structured API for these building blocks makes a real difference.
 
 ## Features module: deep learning meets classic detectors
 
@@ -121,7 +121,7 @@ I wouldn't have predicted this one a couple of years ago. OpenCV 5 ships with **
 
 On the Python side: **[NumPy 2.x](https://numpy.org/doc/stable/release/2.0.0-notes.html){:target="_blank"} support** is here at last, named (keyword) arguments work properly for algorithm classes, and the bindings have been modernized throughout. If you've spent time fighting NumPy deprecation warnings in OpenCV, this update is for you.
 
-On the C++ side: **[C++17](https://en.cppreference.com/cpp/17){:target="_blank"} is now the minimum recommended standard**, with [C++20](https://en.cppreference.com/cpp/20){:target="_blank"} modules planned for later 5.x releases. The legacy C API (the old `cvXxx` function style) is officially deprecated in this release. It's been a long time coming; the C API has been a maintenance burden and a source of confusion for newcomers for years.
+On the C++ side: **[C++17](https://en.cppreference.com/cpp/17){:target="_blank"} is now the minimum recommended standard**, with [C++20](https://en.cppreference.com/cpp/20){:target="_blank"} modules planned for later 5.x releases. The legacy C API (the old `cvXxx` function style) has been removed in this release. It's been a long time coming; the C API has been a maintenance burden and a source of confusion for newcomers for years.
 
 The documentation has also been migrated from [Doxygen](https://www.doxygen.nl){:target="_blank"} to [Sphinx](https://www.sphinx-doc.org){:target="_blank"} + Doxygen, with persistent navigation, hand-written tutorials alongside the API reference, and Python and C++ signatures shown together. A small change in appearance, but a big improvement in day-to-day usability.
 

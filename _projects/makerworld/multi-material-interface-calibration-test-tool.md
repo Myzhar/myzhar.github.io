@@ -22,16 +22,16 @@ classes: single
 gallery_photos:
   - url: /assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/gallery-1.jpg
     image_path: /assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/gallery-1.jpg
-    alt: "Multi‑Material Interface Calibration & Test Tool"
+    alt: "Test print with a red PETG grid interface on top of the white PLA support"
   - url: /assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/gallery-2.jpg
     image_path: /assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/gallery-2.jpg
-    alt: "Multi‑Material Interface Calibration & Test Tool"
+    alt: "Front of the test print: white PLA supports with a thin red PETG interface line under each overhang"
   - url: /assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/gallery-3.jpg
     image_path: /assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/gallery-3.jpg
-    alt: "Multi‑Material Interface Calibration & Test Tool"
+    alt: "White PLA test part after support removal, with clean surfaces under the overhang"
   - url: /assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/gallery-4.jpg
     image_path: /assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/gallery-4.jpg
-    alt: "Multi‑Material Interface Calibration & Test Tool"
+    alt: "Close-up of the smooth underside of the PLA overhang after removing the PETG interface"
 categories:
   - "Projects"
 tags:
@@ -61,7 +61,7 @@ These are the best settings I found with **PLA** as the main material and **PETG
 - **Type:** normal (auto)
 - **Style:** Snug, for a clean contact surface
 
-{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-3.jpg" alt="Support type and style" %}
+{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-3.jpg" alt="Slicer support settings: support enabled, type normal (auto), style Snug, threshold angle 30 degrees" %}
 
 ### Filament
 
@@ -88,11 +88,11 @@ These are the best settings I found with **PLA** as the main material and **PETG
 | Support/object XY distance | 0.3 mm | Clear gap between object and support |
 | Support/object first layer gap | 0.3 mm | Lower it to 0.1 mm to use the first support layer as a brim if you have first-layer adhesion issues |
 
-{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-5.jpg" alt="Top Z distance" %}
+{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-5.jpg" alt="Smooth underside of the PLA overhang after removing the interface, printed with a 0.1 mm top Z distance" %}
 
-{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-6.jpg" alt="Bottom Z distance" %}
+{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-6.jpg" alt="Support printed directly on the lower step of the white PLA test part, with 0 mm bottom Z distance" %}
 
-{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-7.jpg" alt="Grid interface pattern" %}
+{% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-7.jpg" alt="Red PETG grid interface printed on top of the white PLA support" %}
 
 ## Flushing volumes
 

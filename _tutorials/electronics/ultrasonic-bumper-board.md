@@ -1,5 +1,5 @@
 ---
-title: "Ultrasonic Bumper Board: HC-SR04 Sensors on an STM32 Nucleo32"
+title: "Ultrasonic Bumper Board with HC-SR04 and STM32"
 last_modified_at: 2026-12-04 19:17:09 +01:00
 short_title: "Ultrasonic Bumper Board"
 description: "Four HC-SR04 ultrasonic sensors on an ST Nucleo32 (STM32F303K8): firmware, USART binary protocol and ROS driver for a robot safety bumper."
@@ -119,7 +119,7 @@ The main loop is a fixed sequence:
 1. trigger sensors #0 and #2, then wait 49 ms;
 2. trigger sensors #1 and #3, then wait 49 ms;
 3. convert the valid echo durations to distances in meters (*D* = *T* &middot; *v<sub>s</sub>* / 2, with *v<sub>s</sub>* of about 343 m/s), using a special "not valid" value for the others;
-4. send the data frame on USART1 and invalidate all the measures for the next cycle.
+4. send the data frame on USART1 and invalidate all the measurements for the next cycle.
 
 The result is a new frame about every 100 ms, so the board emits data at **10 Hz**.
 
@@ -234,7 +234,7 @@ The [ros_ultrasonic_bumper](https://github.com/Myzhar/ros_ultrasonic_bumper){:ta
 
 Each `Range` message is filled with radiation type `ULTRASOUND`, a field of view of 30&deg;, and a range from 0 to 4 m.
 
-Not valid measures are remapped to the maximum range (4 m), and the same happens when the serial port times out or the board is not connected. This choice is deliberate: the bumper feeds a speed filter on the robot velocity commands, and a missing board must not block the robot forever.
+Invalid measurements are remapped to the maximum range (4 m), and the same happens when the serial port times out or the board is not connected. This choice is deliberate: the bumper feeds a speed filter on the robot velocity commands, and a missing board must not block the robot forever.
 
 The node parameters are:
 
@@ -251,6 +251,6 @@ In this video, one of the first integration tests on MyzharBot v4: two sensors m
 
 ## Still on board: MyzharBot v5
 
-Ten years later the Ultrasonic Bumper Board is still on duty. On [MyzharBot v5](/projects/myzharbot/myzharbot-v5/) the ultrasonic sensors sit below the power control panel and are always on. The robot now relies on stereo cameras and lidars, but the physics has not changed: mirrors, glass doors and glass walls reflect light or let it through, while sound bounces back from all of them. The ultrasonic sensors are the last safety net before the robot hits something the other sensors missed.
+Ten years later the Ultrasonic Bumper Board is still on duty. On [MyzharBot v5](/projects/myzharbot/myzharbot-v5/) the ultrasonic sensors sit below the power control panel and are always on. The robot now relies on stereo cameras and lidars, but the transparent obstacles described in [Why ultrasonic sensors](#why-ultrasonic-sensors) are still invisible to them. The ultrasonic sensors are the last safety net before the robot hits something the other sensors missed.
 
 The ROS driver described above is for ROS 1. MyzharBot v5 runs ROS 2, and a ROS 2 driver for the board is in progress.

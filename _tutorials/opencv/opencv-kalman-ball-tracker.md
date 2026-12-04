@@ -1,9 +1,9 @@
 ---
-title: "Tracking a Colored Ball with OpenCV and a Kalman Filter"
+title: "Ball Tracking with OpenCV and a Kalman Filter"
 last_modified_at: 2026-12-04 18:18:04 +01:00
 short_title: "Kalman Ball Tracker"
 description: "Track a colored ball through occlusions with OpenCV: HSV color segmentation, contour filtering and a Kalman filter. Modern C++ and Python code."
-excerpt: "A small OpenCV program that finds a blue ball by its color and keeps tracking it when it disappears behind an obstacle. HSV segmentation, contour filtering and the Kalman filter model explained, with modernized C++ and Python code."
+excerpt: "Track a blue ball with OpenCV, even behind obstacles: HSV segmentation, contour filtering and a Kalman filter explained, with modern C++ and Python code."
 author: "Walter Lucetti"
 index: 4020
 date: 2018-01-29 08:22:01 +00:00
@@ -39,7 +39,7 @@ Here is the original demo:
 
 {% include video id="sG-h5ONsj9s" provider="youtube" %}
 
-Moving the tutorial to this site was a good occasion to look at that code again with fresh eyes. The idea still holds, but the code was written for the OpenCV 2 API, it used the old C constants (`CV_RETR_EXTERNAL`, `CV_BGR2HSV`, `CV_CAP_PROP_FRAME_WIDTH`, ...) that are gone from OpenCV 4 and 5, and it contained a few bugs that I explain below. So this is not a copy of the old post: the theory part is rewritten and much more detailed, and the code is modernized, fixed, and tested.
+Moving the tutorial to this site was a good opportunity to look at that code again with fresh eyes. The idea still holds, but the code was written for the OpenCV 2 API, it used the old C constants (`CV_RETR_EXTERNAL`, `CV_BGR2HSV`, `CV_CAP_PROP_FRAME_WIDTH`, ...) that are gone from OpenCV 4 and 5, and it contained a few bugs that I explain below. So this is not a copy of the old post: the theory part is rewritten and much more detailed, and the code is modernized, fixed, and tested.
 
 By the end of this tutorial you will know:
 
@@ -267,6 +267,9 @@ Compared to the original program, besides the modern API and the fixes already d
 #include <opencv2/core.hpp>
 #include <opencv2/highgui.hpp>
 #include <opencv2/imgproc.hpp>
+#if CV_VERSION_MAJOR >= 5
+#include <opencv2/geometry.hpp>  // cv::boundingRect moved here in OpenCV 5
+#endif
 #include <opencv2/video/tracking.hpp>
 #include <opencv2/videoio.hpp>
 
@@ -621,7 +624,7 @@ if __name__ == '__main__':
 
 ## What I tested
 
-I did not have the original table, ball and bottle anymore, so I tested the code on a **synthetic video** generated with OpenCV: a 640×480, 30 FPS, 7 seconds clip with a blue ball moving at constant velocity (240 px/s horizontally, 60 px/s vertically), bouncing on the image borders, a brown vertical bar acting as the "bottle", a green square as a distractor, and some Gaussian noise added to every frame. Since the video is synthetic, the true position of the ball is known at every frame, and the estimate can be compared to it.
+I did not have the original table, ball and bottle anymore, so I tested the code on a **synthetic video** generated with OpenCV: a 640×480, 30 FPS, 7-second clip with a blue ball moving at constant velocity (240 px/s horizontally, 60 px/s vertically), bouncing on the image borders, a brown vertical bar acting as the "bottle", a green square as a distractor, and some Gaussian noise added to every frame. Since the video is synthetic, the true position of the ball is known at every frame, and the estimate can be compared to it.
 
 - The **C++ program** was compiled with GCC and CMake against **OpenCV 4.6.0** (the Ubuntu package) and run on the synthetic video under a virtual X display, so the `imshow` windows were really created.
 - The **Python program** was run with **OpenCV 5.0.0** on the same video, both with and without GUI.
@@ -679,6 +682,6 @@ Tracking **many objects** at the same time is the natural next step: one Kalman 
 
 ## Conclusions
 
-The detection part of this tracker is deliberately basic, and today you would probably replace it with a neural network detector, as explained [above](#replacing-the-color-detector-with-an-ai-detector). The Kalman filter part, instead, has not aged at all: the same predict / correct cycle, with a constant velocity model, is still at the core of many multi-object trackers used on top of modern detectors. Understanding it on a single blue ball is the easiest way to understand it everywhere.
+The detection part of this tracker is deliberately basic, and today you would probably replace it with a neural network detector, as explained [above](#replacing-the-color-detector-with-an-ai-detector). The Kalman filter part, on the other hand, has not aged at all: the same predict / correct cycle, with a constant velocity model, is still at the core of many multi-object trackers used on top of modern detectors. Understanding it on a single blue ball is the easiest way to understand it everywhere.
 
 If you have questions or suggestions, feel free to [contact me](mailto:info@myzhar.com).

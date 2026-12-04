@@ -1,5 +1,5 @@
 ---
-title: Walter Lucetti
+title: "Walter Lucetti, Robotics and Vision Engineer"
 description: "Walter Lucetti (Myzhar), Italian computer engineer at StereoLabs, working on robotics, computer vision, AI and autonomous systems with ROS and Jetson."
 author: "Walter Lucetti"
 layout: collection
@@ -19,7 +19,7 @@ This site brings together years of my work on autonomous systems, stereo vision,
 
 Known online as *Myzhar*, I work at the intersection of software engineering and robotics, designing systems that can see, understand, and move through the world. My expertise spans stereo vision, 3D perception, embedded systems, and AI-driven autonomy, with a strong focus on NVIDIA® Jetson™ platforms, CUDA™, and ROS/ROS 2.
 
-I currently serve as a **Senior Software Engineer at [Stereolabs](http://www.stereolabs.com)**, where I contribute to stereo vision and 3D perception products, support developers integrating depth cameras into robots, and help define best practices for spatial AI applications.
+I currently serve as **Head of Customer Support and Senior Software Engineer at [StereoLabs](http://www.stereolabs.com)**, now part of [Ouster](https://ouster.com/){:target="_blank"}, where I contribute to stereo vision and 3D perception products, support developers integrating depth cameras into robots, and help define best practices for spatial AI applications.
 
 ## My Robotics Projects
 

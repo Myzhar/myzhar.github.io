@@ -1,5 +1,5 @@
 ---
-title: "CUDA Tutorials"
+title: "CUDA GPU Programming Tutorials"
 description: "Tutorials on NVIDIA CUDA programming and GPU computing, from fundamental concepts such as compute capability to practical applications on Jetson and PC."
 excerpt: "Tutorials on NVIDIA CUDA programming and GPU computing, from fundamental concepts to practical applications."
 author: "Walter Lucetti"
@@ -22,15 +22,15 @@ Welcome to the **CUDA Tutorials** series! NVIDIA® CUDA™ is the platform that 
 
 ## Who this series is for
 
-These tutorials are aimed at developers who want to understand what their GPU is actually capable of and how to put that capability to work, rather than treating CUDA as a black box that "makes things fast." Some familiarity with C++ or Python is assumed, and prior GPU programming experience is not required for the conceptual tutorials, though the applied tutorials expect a working NVIDIA driver and CUDA toolkit installation.
+These tutorials are aimed at developers who want to understand what their GPU is actually capable of and how to put that capability to work, rather than treating CUDA as a black box that "makes things fast." Some familiarity with C++ or Python is assumed.
 
 ## A structured learning path
 
 **1. Understanding your hardware.** Start with [NVIDIA CUDA Compute Capability](/tutorials/cuda/cuda-compute-capability/), which explains what Compute Capability actually measures, why it determines which CUDA features, data types, and tensor core operations are available on your specific GPU, and how to look it up before you build anything that depends on it.
 
-**2. Applying it to a real pipeline.** [Detecting Everyday Objects with YOLO, OpenCV DNN and CUDA](/tutorials/opencv/yolo-object-detection-cuda/) puts that hardware knowledge to work, building OpenCV with the CUDA DNN backend, verifying the GPU path is actually being used instead of silently falling back to the CPU, and running a COCO-trained YOLO model in real time from Python or C++.
+**2. Applying it to a real pipeline.** [Detecting Everyday Objects with YOLO, OpenCV DNN and CUDA](/tutorials/opencv/yolo-object-detection-cuda/) puts that hardware knowledge to work: it covers building OpenCV with the CUDA DNN backend, verifying that the GPU path is actually used instead of silently falling back to the CPU, and running a COCO-trained YOLO model in real time from Python or C++.
 
-**3. What's next.** Future additions will dig deeper into CUDA programming itself, kernels, memory hierarchies, and streams, so bookmark this page and check back as the series grows.
+**3. What's next.** Future additions will dig deeper into CUDA programming itself (kernels, memory hierarchies, and streams), so bookmark this page and check back as the series grows.
 
 ## Technical prerequisites
 

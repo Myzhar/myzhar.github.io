@@ -22,16 +22,16 @@ classes: single
 gallery_photos:
   - url: /assets/images/projects/makerworld/dual-suction-phone-holder-for-padel-recording/gallery-1.jpg
     image_path: /assets/images/projects/makerworld/dual-suction-phone-holder-for-padel-recording/gallery-1.jpg
-    alt: "Dual-Suction Phone Holder for Padel Recording"
+    alt: "Smartphone held horizontally by a black printed holder with two suction cups"
   - url: /assets/images/projects/makerworld/dual-suction-phone-holder-for-padel-recording/gallery-2.jpg
     image_path: /assets/images/projects/makerworld/dual-suction-phone-holder-for-padel-recording/gallery-2.jpg
-    alt: "Dual-Suction Phone Holder for Padel Recording"
+    alt: "Smartphone in the red printed holder, attached by suction cups to the court glass and recording the court"
   - url: /assets/images/projects/makerworld/dual-suction-phone-holder-for-padel-recording/gallery-3.jpg
     image_path: /assets/images/projects/makerworld/dual-suction-phone-holder-for-padel-recording/gallery-3.jpg
-    alt: "Dual-Suction Phone Holder for Padel Recording"
+    alt: "The red holder on the court glass seen from a little further back, with the camera app open"
   - url: /assets/images/projects/makerworld/dual-suction-phone-holder-for-padel-recording/gallery-4.jpg
     image_path: /assets/images/projects/makerworld/dual-suction-phone-holder-for-padel-recording/gallery-4.jpg
-    alt: "Dual-Suction Phone Holder for Padel Recording"
+    alt: "Back of the red printed holder clamped on a smartphone, with a suction cup on each side"
 categories:
   - "Projects"
 tags:

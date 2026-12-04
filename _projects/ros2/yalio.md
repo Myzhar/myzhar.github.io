@@ -148,10 +148,10 @@ ros2 topic pub --once /yalio/set_pose \
 
 Both reset methods drop the current reference cloud so that the next scan starts the matching process from a clean state.
 
-## Notes
+## Mounting and Usage Notes
 
 - Mount the lidar on a planar surface and configure `frames.laser_x`, `frames.laser_y`, and `frames.laser_yaw` to match its position on the robot.
-- Feature-poor or degenerate scenes, such as a single straight corridor, cannot fully constrain every motion direction. YALIO exposes that uncertainty through the estimated covariance.
+- In long featureless corridors, expect a larger covariance along the corridor axis; see [How Point-to-Line ICP Works](#how-point-to-line-icp-works).
 - For an end-to-end example with the LD19/LD06 driver, see the [`add_yalio_odometry` branch](https://github.com/Myzhar/ldrobot-lidar-ros2/tree/add_yalio_odometry){: target="_blank"} of the [LD Lidar ROS 2 Driver](https://github.com/Myzhar/ldrobot-lidar-ros2){: target="_blank"} repository.
 
 ## Tests
@@ -163,6 +163,6 @@ colcon test --packages-select yalio_lib
 colcon test-result --verbose
 ```
 
-## Call to Action
+## Field Testing and Contributions
 
 > :warning: **Work in progress; field testing and contributions welcome**: YALIO is actively being refined, particularly around error handling and parameter tuning at higher robot speeds. I would greatly appreciate tests with different robots, lidars, environments, and motion profiles. If you find an issue, have a tuning suggestion, or would like to improve the code, please [open an issue or pull request on GitHub](https://github.com/Myzhar/yalio-ros2){: target="_blank"}.
