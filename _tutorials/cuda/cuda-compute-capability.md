@@ -24,7 +24,7 @@ tags:
 ---
 
 {: .notice--info}
-**Last update:** August 26, 2026, synced with the [official NVIDIA® CUDA™ GPUs list](https://developer.nvidia.com/cuda/gpus){: target="_blank"}.
+**Last update:** December 4, 2026, synced with the [official NVIDIA® CUDA™ GPUs list](https://developer.nvidia.com/cuda/gpus){: target="_blank"} and its [legacy GPUs list](https://developer.nvidia.com/cuda/gpus/legacy){: target="_blank"}.
 
 ## Understanding CUDA™ Compute Capability
 
@@ -102,7 +102,7 @@ You can also build and run the `deviceQuery` program from the [CUDA™ samples](
 
 #### Online Reference
 
-NVIDIA® maintains an official list of all GPU compute capabilities on their [CUDA™ GPUs webpage](https://developer.nvidia.com/cuda/gpus){: target="_blank"}.
+NVIDIA® maintains an official list of the compute capabilities of current GPUs on their [CUDA™ GPUs webpage](https://developer.nvidia.com/cuda/gpus){: target="_blank"}; GPUs up to compute capability 7.2 are now on a separate [legacy GPUs page](https://developer.nvidia.com/cuda/gpus/legacy){: target="_blank"}. The features of each compute capability are described in the [CUDA™ Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html){: target="_blank"}.
 
 ### Example: Desktop GPU
 
@@ -133,15 +133,15 @@ If you're working with an **NVIDIA® Jetson™ AGX Thor**:
 For applications that need to run on various systems with different GPUs, you can compile for multiple compute capabilities:
 
 ```bash
-ARCH="-gencode arch=compute_60,code=sm_60 \
--gencode arch=compute_70,code=sm_70 \
--gencode arch=compute_75,code=sm_75 \
+ARCH="-gencode arch=compute_75,code=sm_75 \
 -gencode arch=compute_80,code=sm_80 \
--gencode arch=compute_89,code=sm_89" \
+-gencode arch=compute_86,code=sm_86 \
+-gencode arch=compute_89,code=sm_89 \
+-gencode arch=compute_120,code=[sm_120,compute_120]" \
 nvcc ${ARCH} [other nvcc options] <input_file> -o <output_file>
 ```
 
-This approach ensures your application is compatible across different GPU architectures, though it will increase compilation time and binary size.
+This approach ensures your application is compatible across different GPU architectures, though it will increase compilation time and binary size. Keeping the PTX of the newest architecture (`compute_120` in the example) lets the binary run on future GPUs too. With CUDA™ 13.0 and newer, targets below `compute_75` are no longer accepted; check the list supported by your toolkit with `nvcc --list-gpu-arch`.
 
 ## Compute Capability Overview
 
@@ -151,8 +151,8 @@ Here's a summary of NVIDIA® GPU architectures and their compute capabilities
 
 | Compute Capability | Data Center | Workstation/Consumer | Jetson™ |
 | ------------------ | ----------- | -------------------- | ------ |
-| 12.1 | | NVIDIA® GB10 (DGX Spark) | |
-| 12.0 | NVIDIA® RTX PRO 6000 Blackwell Server Edition<br/>NVIDIA® RTX PRO 4500 Blackwell Server Edition | NVIDIA® RTX PRO 6000 Blackwell Workstation Edition<br/>NVIDIA® RTX PRO 6000 Blackwell Max-Q Workstation Edition<br/>NVIDIA® RTX PRO 5000 Blackwell<br/>NVIDIA® RTX PRO 4500 Blackwell<br/>NVIDIA® RTX PRO 4000 Blackwell<br/>NVIDIA® RTX PRO 4000 Blackwell SFF Edition<br/>NVIDIA® RTX PRO 2000 Blackwell<br/>GeForce RTX 5090<br/>GeForce RTX 5080<br/>GeForce RTX 5070 Ti<br/>GeForce RTX 5070<br/>GeForce RTX 5060 Ti<br/>GeForce RTX 5060<br/>GeForce RTX 5050 | |
+| 12.1 | | NVIDIA® GB10 (DGX Spark)<br/>NVIDIA® RTX Spark N1X | |
+| 12.0 | NVIDIA® RTX PRO 6000 Blackwell Server Edition<br/>NVIDIA® RTX PRO 4500 Blackwell Server Edition | NVIDIA® RTX PRO 6000 Blackwell Workstation Edition<br/>NVIDIA® RTX PRO 6000 Blackwell Max-Q Workstation Edition<br/>NVIDIA® RTX PRO 5500 Blackwell Workstation Edition<br/>NVIDIA® RTX PRO 5000 Blackwell<br/>NVIDIA® RTX PRO 4500 Blackwell Workstation Edition<br/>NVIDIA® RTX PRO 4000 Blackwell<br/>NVIDIA® RTX PRO 4000 Blackwell SFF Edition<br/>NVIDIA® RTX PRO 2000 Blackwell<br/>GeForce RTX 5090<br/>GeForce RTX 5080<br/>GeForce RTX 5070 Ti<br/>GeForce RTX 5070<br/>GeForce RTX 5060 Ti<br/>GeForce RTX 5060<br/>GeForce RTX 5050 | |
 | 11.0 | | | Jetson™ T5000 (AGX Thor)<br/>Jetson™ T4000 (Thor) |
 | 10.3 | NVIDIA® GB300<br/>NVIDIA® B300 | NVIDIA® GB300 (DGX Station) | |
 | 10.0 | NVIDIA® GB200<br/>NVIDIA® B200 | | |
@@ -164,6 +164,8 @@ Here's a summary of NVIDIA® GPU architectures and their compute capabilities
 | 7.5 | NVIDIA® T4 | QUADRO RTX 8000<br/>QUADRO RTX 6000<br/>QUADRO RTX 5000<br/>QUADRO RTX 4000<br/>QUADRO RTX 3000<br/>QUADRO T2000<br/>NVIDIA® T1200<br/>NVIDIA® T1000<br/>NVIDIA® T600<br/>NVIDIA® T500<br/>NVIDIA® T400<br/>GeForce GTX 1650 Ti<br/>NVIDIA® TITAN RTX<br/>GeForce RTX 2080 Ti<br/>GeForce RTX 2080<br/>GeForce RTX 2070<br/>GeForce RTX 2060 | |
 
 ### Older Architectures
+
+NVIDIA® lists these GPUs on its [legacy CUDA™ GPUs page](https://developer.nvidia.com/cuda/gpus/legacy){: target="_blank"}. Starting with CUDA™ 13.0, offline compilation and library support for compute capabilities below 7.5 has been removed: to build for these GPUs, use a CUDA™ 12.x toolkit.
 
 | Compute Capability | Data Center | Workstation/Consumer | Jetson™ |
 | ------------------ | ----------- | -------------------- | ------ |
