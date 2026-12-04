@@ -101,12 +101,12 @@ gallery_dolphin:
       title: "A new ABS-GF sprocket with the Dolphin track"
     - url: /assets/images/projects/myzharbot/v5/dolphin-printed-parts.jpg
       image_path: /assets/images/projects/myzharbot/v5/dolphin-printed-parts.jpg
-      alt: "Black ABS-GF printed segments and tools on a cutting mat"
-      title: "The printed parts"
+      alt: "Black ABS-GF printed test segments and tools on a cutting mat"
+      title: "Test segments to find the right pitch"
     - url: /assets/images/projects/myzharbot/v5/dolphin-sprocket-segments.jpg
       image_path: /assets/images/projects/myzharbot/v5/dolphin-sprocket-segments.jpg
-      alt: "Two arcs of printed sprocket teeth, one black and one dark gray"
-      title: "Sprocket segments"
+      alt: "Two printed test arcs of sprocket teeth, one black and one dark gray"
+      title: "Test arcs to find the right sprocket radius"
     - url: /assets/images/projects/myzharbot/v5/dolphin-track-on-sprocket.jpg
       image_path: /assets/images/projects/myzharbot/v5/dolphin-track-on-sprocket.jpg
       alt: "The light gray Dolphin rubber track mounted on a black printed sprocket"
@@ -206,7 +206,7 @@ In 2025 I worked on new mounts for the stereo camera.
 
 ## The next tracks: Maytronics Dolphin (2026)
 
-The next version of MyzharBot v5 will be black, printed in **ABS-GF** (glass fiber reinforced ABS), with new rubber tracks: the tracks of a **Maytronics Dolphin** pool cleaner. They should give smoother movements than the red tracks and require less effort from the motors. The sprockets are designed around the track and printed in segments.
+The next version of MyzharBot v5 will be black, printed in **ABS-GF** (glass fiber reinforced ABS), with new rubber tracks: the tracks of a **Maytronics Dolphin** pool cleaner. They should give smoother movements than the red tracks and require less effort from the motors. There is no technical information available online about these tracks, so I am printing test segments to find the right pitch and sprocket radius.
 
 This is work in progress: these are the first fitting tests, from November 2026.
 
