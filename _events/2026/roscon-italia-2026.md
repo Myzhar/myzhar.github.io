@@ -58,7 +58,7 @@ On November 3, 2026, I was in Bologna for [ROSCon Italia 2026](https://roscon.ro
 
 ## Why I was there
 
-I attended as a visitor for [StereoLabs](https://www.stereolabs.com), but for me this event was also a reunion. **Raffaello Bonghi**, one of the organisers, is an old friend: we share a passion for robotics and are both part of **Pizza Robotics**, a group of Italian robotics enthusiasts. **Giovanni Di Dio Bruno**, another member of the group, was there too, as a speaker for Arduino.
+I attended as a visitor for [StereoLabs](https://www.stereolabs.com), but for me this event was also a reunion. **[Raffaello Bonghi](https://rnext.it/){:target="_blank"}**, one of the organisers, is an old friend: we share a passion for robotics and are both part of **Pizza Robotics**, a group of Italian robotics enthusiasts. **Giovanni Di Dio Bruno**, another member of the group, was there too, as a speaker for Arduino.
 
 And there was a nice jump back in time: **Mirko Ferrati**, one of the main organisers, worked on his bachelor thesis back in 2011, when I was working for Rekno and the Centro Gustavo Stefanini. Fifteen years later, we met again at the first Italian ROSCon, both still working with robots.
 

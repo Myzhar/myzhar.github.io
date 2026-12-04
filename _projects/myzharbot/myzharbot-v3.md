@@ -374,7 +374,7 @@ Weeks later, NVIDIA® invited me to showcase MyzharBot at their GTC 2015 booth i
 
 A new chapter was unfolding, a new robot, a powerful brain, and an exciting adventure ahead.
 
-I was not alone on this journey; my old friend [Raffaello Bonghi](https://www.linkedin.com/in/raffaello-bonghi/) collaborated with me on the firmware for the motor driver board, ensuring seamless integration with the new system. For this reason, I asked NVIDIA® to invite him to GTC 2015 as well, and they gladly accepted. This was a great opportunity for Raffaello too, as he is now a Technical Marketing Engineer at NVIDIA®.
+I was not alone on this journey; my old friend [Raffaello Bonghi](https://rnext.it/){:target="_blank"} collaborated with me on the firmware for the motor driver board, ensuring seamless integration with the new system. For this reason, I asked NVIDIA® to invite him to GTC 2015 as well, and they gladly accepted. This was a great opportunity for Raffaello too, as he is now a Technical Marketing Engineer at NVIDIA®.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/20150315_175912.jpg " alt="Raffaello, doing Raffaello things" caption="Raffaello, doing Raffaello things" %}
 

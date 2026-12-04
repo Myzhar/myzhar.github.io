@@ -58,7 +58,7 @@ The details, with the slides, are in my [ROSCon Global 2026 event page](/events/
 
 ## Also in the same session: Isaac ROS 5
 
-A few minutes later in the same session, at **22:50**, my friend **Raffaello Bonghi**, who works at NVIDIA and is a fellow member of Pizza Robotics and one of the organisers of [ROSCon Italia 2026](/events/2026/roscon-italia-2026/), gave a lightning talk about **NVIDIA Isaac ROS 5**. If you run ROS 2 on NVIDIA Jetson, it's worth the five minutes: [watch Raffaello's talk on Vimeo](https://vimeo.com/1233903312#t=1370s){:target="_blank"}.
+A few minutes later in the same session, at **22:50**, my friend **[Raffaello Bonghi](https://rnext.it/){:target="_blank"}**, who works at NVIDIA and is a fellow member of Pizza Robotics and one of the organisers of [ROSCon Italia 2026](/events/2026/roscon-italia-2026/), gave a lightning talk about **NVIDIA Isaac ROS 5**. If you run ROS 2 on NVIDIA Jetson, it's worth the five minutes: [watch Raffaello's talk on Vimeo](https://vimeo.com/1233903312#t=1370s){:target="_blank"}.
 
 ## Going deeper
 
