@@ -1,0 +1,165 @@
+---
+title: "MyzharBot v4: A Hard Lesson to Learn"
+description: "MyzharBot v4, the outdoor tracked robot with ZED stereo vision, Jetson TX1 and ultrasonic bumpers that taught me to never underestimate track friction."
+excerpt: "A hard lesson to learn"
+author: "Walter Lucetti"
+date: 2015-06-16 12:00:00 +02:00
+index: 400
+header:
+  overlay_color: "#000"
+  overlay_filter: "0.5"
+  overlay_image: /assets/images/projects/myzharbot/v4/MyzharBot-v4.1.jpg
+  teaser: /assets/images/projects/myzharbot/v4/MyzharBot-v4.1.jpg
+layout: single
+classes: single
+
+gallery_design:
+    - url: /assets/images/projects/myzharbot/v4/myzharbot-v4-first-rendering.jpg
+      image_path: /assets/images/projects/myzharbot/v4/myzharbot-v4-first-rendering.jpg
+      alt: "First 3D rendering of MyzharBot v4 with a closed green chassis and the old tracks"
+      title: "The first rendering, May 2015"
+    - url: /assets/images/projects/myzharbot/v4/myzharbot-v4-rendering-xtion-sonars.jpg
+      image_path: /assets/images/projects/myzharbot/v4/myzharbot-v4-rendering-xtion-sonars.jpg
+      alt: "3D rendering of MyzharBot v4 with the Asus Xtion on top and the sonars on the front"
+      title: "With the Asus Xtion and the sonars, May 2015"
+    - url: /assets/images/projects/myzharbot/v4/myzharbot-v4-rendering-new-tracks.jpg
+      image_path: /assets/images/projects/myzharbot/v4/myzharbot-v4-rendering-new-tracks.jpg
+      alt: "3D rendering of MyzharBot v4 with the new rubber tracks"
+      title: "The rendering with the new rubber tracks, June 2015"
+    - url: /assets/images/projects/myzharbot/v4/myzharbot-v4-main-structure.jpg
+      image_path: /assets/images/projects/myzharbot/v4/myzharbot-v4-main-structure.jpg
+      alt: "3D rendering of the main structure of MyzharBot v4 with the motors"
+      title: "The main structure, July 2015"
+
+gallery_tracks:
+    - url: /assets/images/projects/myzharbot/v4/rubber-tracks.jpg
+      image_path: /assets/images/projects/myzharbot/v4/rubber-tracks.jpg
+      alt: "Two black rubber tracks just unboxed"
+      title: "The new rubber tracks"
+    - url: /assets/images/projects/myzharbot/v4/rubber-track-outer-teeth.jpg
+      image_path: /assets/images/projects/myzharbot/v4/rubber-track-outer-teeth.jpg
+      alt: "Close-up of the outer teeth of the rubber track"
+      title: "The outer teeth"
+
+gallery_makerfaire:
+    - url: /assets/images/projects/myzharbot/v4/makerfaire-2015-myzharbot-v4.jpg
+      image_path: /assets/images/projects/myzharbot/v4/makerfaire-2015-myzharbot-v4.jpg
+      alt: "MyzharBot v4 with a transparent chassis and red sunglasses on the ZED camera at Maker Faire Rome 2015"
+      title: "MyzharBot v4 is cool!"
+    - url: /assets/images/projects/myzharbot/v4/makerfaire-2015-myzharbot-4ude.jpg
+      image_path: /assets/images/projects/myzharbot/v4/makerfaire-2015-myzharbot-4ude.jpg
+      alt: "Raffaello's robot 4UDE standing on top of MyzharBot v4, looking like Wall-E"
+      title: "MyzharBot + 4UDE = Wall-E"
+    - url: /assets/images/projects/myzharbot/v4/makerfaire-2015-settorezero.jpg
+      image_path: /assets/images/projects/myzharbot/v4/makerfaire-2015-settorezero.jpg
+      alt: "MyzharBot v4 at the Officine Robotiche stand at Maker Faire Rome 2015"
+      title: "MyzharBot v4 at the Officine Robotiche stand (photo by Settorezero)"
+
+gallery_sprockets:
+    - url: /assets/images/projects/myzharbot/v4/old-track-sprocket.jpg
+      image_path: /assets/images/projects/myzharbot/v4/old-track-sprocket.jpg
+      alt: "Side view of the transparent laser-cut track frame with the original sprockets"
+      title: "The track with the original sprockets, at GTC 2016"
+    - url: /assets/images/projects/myzharbot/v4/new-track-structure.jpg
+      image_path: /assets/images/projects/myzharbot/v4/new-track-structure.jpg
+      alt: "3D rendering of the redesigned track with new sprockets and more bearings"
+      title: "The new track structure"
+    - url: /assets/images/projects/myzharbot/v4/new-and-old-sprockets.jpg
+      image_path: /assets/images/projects/myzharbot/v4/new-and-old-sprockets.jpg
+      alt: "New black 3D printed active sprocket next to the old transparent laser-cut sprocket"
+      title: "New 3D printed and old laser-cut active sprockets"
+    - url: /assets/images/projects/myzharbot/v4/new-passive-sprocket.jpg
+      image_path: /assets/images/projects/myzharbot/v4/new-passive-sprocket.jpg
+      alt: "New 3D printed passive sprocket with a bearing"
+      title: "A new passive sprocket"
+
+categories:
+  - "Projects"
+tags:
+  - "NVIDIA Jetson"
+  - "Mobile Robots"
+  - "Computer Vision"
+---
+
+## MyzharBot v4
+
+MyzharBot v4 should have been a big step forward from [MyzharBot v3](/projects/myzharbot/myzharbot-v3/): an outdoor robot, able to see in 3D under the sun, with a closed chassis to protect its electronics. It turned out to be the hardest lesson of the whole project.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/MyzharBot-v4.1.jpg" alt="MyzharBot v4 with its transparent laser-cut chassis and rubber tracks" caption="MyzharBot v4" %}
+
+## What was missing for the outdoors
+
+In May 2015, after GTC 2015, I asked myself what MyzharBot was missing to become a real outdoor robot. The answer was two things:
+
+- **sensors able to see in 3D under full sunlight**: the Asus Xtion Pro Live projects infrared light, and the sun blinds it;
+- **a closed chassis** to protect the electronics and the motors.
+
+There was also a third problem. The tracks of v3 were really noisy, and at full speed their vibrations could cause failures in the electronics. So the new chassis had to keep the tracks separated from the main bases, and the electronics had to sit on anti-vibration dampers.
+
+The plan for v4 was ambitious:
+
+- a fully closed plastic chassis;
+- stereo vision for outdoor navigation, with the brand new [ZED stereo camera](https://www.stereolabs.com/){:target="_blank"} by StereoLabs;
+- an NVIDIA® Jetson™ TX1 as the brain, once it came out;
+- ultrasonic sensors to "see" the obstacles that are invisible to computer vision;
+- new, aggressive rubber tracks.
+
+{% include gallery id="gallery_design" caption="MyzharBot v4 from the first renderings to the main structure" %}
+
+## New rubber tracks
+
+In June 2015 the new rubber tracks arrived from China, and they looked really good. In July I sent the first drawings of the new track frames to the laser cutting service, and the robot started to take shape for Maker Faire Rome 2015.
+
+{% include gallery id="gallery_tracks" %}
+
+## The first ZED driver for ROS
+
+While v4 was taking shape, I started writing a ROS driver for the ZED camera on the Jetson TK1, in August 2015. It was a small CUDA-based driver, developed side by side with the one for the SoftKinetic DepthSense DS325: the DS325 works well below 1 meter, the ZED above 1 meter, so the two sensors together covered the whole range. The code is still on [GitHub](https://github.com/Myzhar/ros_simple_zed_cuda_driver){:target="_blank"}. A few years later, at StereoLabs, I would become the maintainer of the official [ZED ROS 2 Wrapper](https://github.com/stereolabs/zed-ros2-wrapper){:target="_blank"}.
+
+## Maker Faire Rome 2015
+
+In October 2015 MyzharBot v4 was at Maker Faire Rome, at the Officine Robotiche stand, to demonstrate the uNav motor control board. With Raffaello's robot 4UDE on top of it, it looked a lot like Wall-E.
+
+{% include gallery id="gallery_makerfaire" %}
+
+## Ultrasonic bumpers
+
+Optical 3D sensors have a blind zone in front of the robot: the Asus Xtion Pro Live could not see obstacles closer than 50 cm, and the ZED of those years not closer than 1 meter. This is not a problem in a static environment, but it is dangerous where people, children or other robots can suddenly appear in front of the robot. Optical sensors also cannot see glass.
+
+For this reason I designed an **ultrasonic bumper board** with four HC-SR04 sensors, controlled by an ST Nucleo32 board with an STM32F303K8 microcontroller. Ultrasound is reflected by glass too, so the robot could also sense the obstacles invisible to the cameras. The firmware ([UltrasonicBumperBoard](https://github.com/Myzhar/UltrasonicBumperBoard){:target="_blank"}) and the ROS driver ([ros_ultrasonic_bumper](https://github.com/Myzhar/ros_ultrasonic_bumper){:target="_blank"}) are on GitHub.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/ultrasonic-board-prototype.jpg" alt="Prototype of the ultrasonic bumper board with the ST Nucleo32 board" caption="The ultrasonic bumper board prototype, February 2016" %}
+
+{% include video id="uFcyyHFn-L8" provider="youtube" %}
+
+## More power for the motors: uNavSB
+
+The motors of MyzharBot were far too powerful for the small drivers on the original uBridge shield of the uNav board. So Mauro Soligo designed the **uNavSB** carrier board, with an ST L6205 dual H-bridge, an FTDI USB-to-serial converter and a switching regulator to power the uNav from the motor battery.
+
+{% include video id="FwFtRnjnHW8" provider="youtube" %}
+
+## GTC 2016 and the hard lesson
+
+In April 2016 MyzharBot v4 was again in the NVIDIA® booth at GTC in San Jose, this time to show what the new Jetson™ TX1 could do on a mobile robot.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/gtc2016-myzharbot-v4.jpg" alt="MyzharBot v4 with its transparent chassis and two WiFi antennas, in front of a window at GTC 2016" caption="MyzharBot v4 ready for GTC 2016" %}
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/gtc2016-nvidia-booth.jpg" alt="MyzharBot v4 on a table at the NVIDIA booth at GTC 2016, with a laptop showing ROS" caption="MyzharBot v4 at the NVIDIA booth, GTC 2016" %}
+
+{% include video id="l-QgmNeOQi4" provider="youtube" %}
+
+{% include video id="tF3aucP3fVc" provider="youtube" %}
+
+GTC also showed all the limits of the tracks. The toothed sprockets that transmitted the motor power to the rubber tracks were badly designed: the friction between the teeth of the sprockets and the teeth of the tracks wasted a lot of power, and on some surfaces the robot could hardly turn on the spot. After GTC I redesigned the sprockets, 3D printed them, and added more bearings to remove every other source of friction.
+
+{% include gallery id="gallery_sprockets" caption="From the laser-cut sprockets to the new 3D printed ones, May 2016" %}
+
+It was not enough. The real problem was the **power** needed to move the new rubber tracks: I had badly underestimated it. The robot struggled to move and to rotate, the motor driver overheated and stopped after a few minutes of operation. Many small changes to reduce friction and improve the transmission increased the operating time little by little, but the problem was in the basic design, and in the end I abandoned the project out of frustration.
+
+{% include video id="fjsk-5f837k" provider="youtube" %}
+
+Despite all of this, MyzharBot v4 had a good life on stage. Since 2016 it was part of the robot patrol of the RoboSec team, which developed robots for autonomous surveillance indoors and outdoors, and it was shown at Maker Faire Rome in 2016 and 2017.
+
+## Lessons for MyzharBot v5
+
+The main lesson of v4 is simple: **size the drive train for the tracks you are going to use**. Rubber tracks with deep teeth need far more torque than the light plastic tracks of v3, and sprockets, bearings, motors and motor drivers must all be designed around that. [MyzharBot v5](/projects/myzharbot/myzharbot-v5/) is a completely new project built on this lesson.

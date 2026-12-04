@@ -26,6 +26,10 @@ The first version of MyzharBot was built in 2012, using a simple chassis made of
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v1/MyzharBot-v1.0.jpg" alt="MyzharBot v1, a tracked robot with a laser-cut plastic chassis" caption="MyzharBot v1" %}
 
+## How it started
+
+I started working on MyzharBot after leaving the "E. Piaggio" Research Center of the University of Pisa, where I had worked for six months as a researcher after my degree thesis. My job then took me to other fields, and MyzharBot became my way to keep working on robotics and artificial intelligence: a tracked platform able to perform any task that came to my mind, with a strong focus on computer vision.
+
 ## Why a tracked robot
 
 I wanted a robot that could run on every type of floor, and tracks looked like the answer. To be honest, I can't explain why tracks have always attracted me so much. They are my joy and my pain: I'm not a mechanical engineer, and making tracks work reliably is really hard. Tension, alignment, slipping on turns... every version of MyzharBot taught me something new about them. But when everything finally works as expected, the satisfaction is huge.

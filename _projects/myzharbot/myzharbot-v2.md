@@ -729,9 +729,49 @@ My initial plan involved implementing stereo vision using two standard webcams. 
 
 I redesigned the chassis to accommodate the Pandaboard ES and two USB webcams. The new design featured an additional top plate for mounting the board and cameras, with reorganized components to optimize space utilization and weight distribution.
 
-The initial prototype utilized laser-cut wood, which I later replaced with a refined 3D-printed plastic version.
+The initial prototype utilized laser-cut wood, which I later replaced with a refined laser-cut plastic version (see [A new chassis](#a-new-chassis-from-wood-to-black-plastic) below).
 
 {% include video id="bWky0T8JxCY" provider="youtube" %}
+
+## Crowdfunding the upgrade
+
+In August 2013 I opened the first website dedicated to MyzharBot, and the project was accepted on **Technofunding**, a new European crowdfunding platform dedicated to technology projects. Backers could get a Base Kit or a Full Kit of the robot and join the development.
+
+MyzharBot was the first project to reach 100% of its funding on the platform. When the campaign closed at the end of October 2013, it had collected €650 against a goal of €500. After paying for the rewards, the rest of the money went into new sensors, new electronics and the changes to the chassis described below. In 2014 a second campaign on **TakeOff Crowdfunding** helped me build the new power distribution board, and a few more backers supported the project on Indiegogo. Thank you all again!
+
+## A new chassis: from wood to black plastic
+
+The old website called this chassis **MyzharBot v3.1**: in those years I counted the chassis revisions, not the robot generations, so it belongs to the second version of the robot described on this page.
+
+The chassis is made of laser-cut sheets, cut by the [Vectorealism](https://www.vectorealism.com/){:target="_blank"} service. The first chassis was 3 mm thick, then 4 mm, and this one 5 mm: the thicker the sheets, the more robust the structure. Finding 2.5" M3 tapped spacers to keep the track bases at the right distance turned out to be very hard, so I replaced them with three spacers designed to be laser cut together with the other parts. In December 2013 I received the pieces in wood to check every measure, and in March 2014 the final chassis was ready in black plastic.
+
+{% include video id="Kv3baPGNWyo" provider="youtube" %}
+
+{% include video id="xIRTPj3u1bc" provider="youtube" %}
+
+## The electronics: RoboController v2
+
+The low-level electronics were designed by my friend Mauro Soligo of Katodo:
+
+- **RoboController v2**: the motor control board, based on a dsPIC33FJ128MC804, a dsPIC designed for motor control. It drives two DC motors in real time with encoder feedback, and it can save the mechanical parameters of the robot (wheel radius, wheelbase, gear ratio, encoder resolution) in its EEPROM, to compute the linear speed of the robot. In February 2014 its firmware ran for more than one hour continuously without a single reset, also thanks to the tests Mauro made on his own robot, WoodyBot. In January 2014 the board also had its own campaign on Technofunding.
+- **Roboponte-MD v2**: the power stage that receives the control signals from the RoboController and drives the motors.
+- **DCDC-USB**: an intelligent DC-DC converter designed for Mini-ITX systems and programmable over USB, which powers the Pandaboard ES with a stable voltage.
+
+{% include video id="MauO5nkVhjk" provider="youtube" %}
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v2/robot-parameters-android.png" alt="Android app screen to configure the robot parameters: weight, size, wheelbase, wheel radius and encoder resolution" caption="The robot parameters sent to the RoboController from the Android app" %}
+
+### More brains
+
+The Pandaboard ES was not alone. A **Cubieboard2** was meant to run the navigation algorithms, and a **BeagleBone Black** the speech module, based on the Sphinx toolkit by Carnegie Mellon University. The BeagleBone Black has a small story: in February 2014 MyzharBot was one of the 10 winners of the first BeagleBone Black case contest by Adafruit, and in April 2014 the board finally arrived.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v2/beaglebone-black.jpg" alt="BeagleBone Black board with its box, WiFi dongle and cables" caption="The BeagleBone Black for the speech module, April 2014" %}
+
+### RoboDiscovery-F4: the ears
+
+After the eyes, MyzharBot needed ears. With Mauro I designed **RoboDiscovery-F4**, a carrier board for the STM32F4-Discovery to handle up to 16 HC-SR04 ultrasonic sensors, each with an RGB LED to show its status. It also had a BMP085 barometric pressure and temperature sensor, RS232 and RS485 serial ports, a ZigBee socket, and two encoder inputs and two PWM outputs for motor control. MyzharBot only needed 4 sonars, but bigger robots could use all 16. The firmware was based on the then new STM32CubeMX tool, and the schematics, the firmware and the Gerber files are on [GitHub](https://github.com/Myzhar/RoboDiscovery-F4){:target="_blank"}.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v2/robodiscovery-f4-pcb.jpg" alt="PCB layout of the RoboDiscovery-F4 sonar carrier board for the STM32F4-Discovery" caption="The RoboDiscovery-F4 PCB, May 2014" %}
 
 ## Software Development
 
@@ -754,6 +794,23 @@ To drive the robot and watch what it saw, I evolved the Qt application of the fi
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v2/simple-robot-gui.jpg" alt="Simple Robot GUI: live webcam view, speed displays, motor controller status, virtual joypad and battery level" caption="The Simple Robot GUI connected to MyzharBot v2 over WiFi" %}
 
 {% include video id="Rzh8ulo-hr4" provider="youtube" %}
+
+In early 2014 I moved everything to **Qt5**, which let me run the same code on Windows, Linux and Android. The SDK talked to the robot over four sockets:
+
+- one TCP socket for the configuration messages, slower but reliable;
+- three UDP sockets, one for the control commands, one for the status messages and one for the video, with minimal latency. Losing one of these frequent messages is not a problem, except for emergency messages, which needed a software handshake.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v2/sdk-communication-scheme.png" alt="Block diagram of the SDK communication: Robot Server, Robot AI, Video Server and Remote Client connected through TCP and UDP channels, RoboController connected over RS232 Modbus" caption="The communication infrastructure of the Qt5 SDK, February 2014" %}
+
+Cross-compiling Qt 5.2.1 for the Pandaboard ES took a long fight. Then, to see the robot move as soon as possible, I compiled Qt and OpenCV 2.4.8 directly on the board. On 7 April 2014 MyzharBot moved again, controlled over WiFi from my notebook and from an Android phone, with the video from its webcam on the remote GUI. Just in time for the first edition of **Officine Robotiche** in Rome, on 12 and 13 April 2014, a meeting of robotics amateurs and professionals with workshops, robots on show and mini-sumo competitions for kids.
+
+{% include video id="Gt4eZa9lod8" provider="youtube" %}
+
+In July 2014 the video server switched to **UDP multicast**: each frame was encoded in JPEG with OpenCV, sent with Qt's QUdpSocket, and any number of clients could join the multicast group to receive it.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v2/multicast-video-test.jpg" alt="Ten video client windows on a laptop, all receiving the same webcam stream from one multicast server" caption="Testing the multicast video server: one server and 10 clients on the same laptop" %}
+
+The code of this SDK is still on [GitHub](https://github.com/Myzhar/RoboController){:target="_blank"}, archived as obsolete.
 
 Development continued for nearly two years until mid-2014, when I transitioned to the third version of MyzharBot, upgrading to the NVIDIA® Jetson™ TK1 as the primary computing platform.
 

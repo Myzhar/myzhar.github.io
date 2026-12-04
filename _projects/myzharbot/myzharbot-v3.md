@@ -363,7 +363,7 @@ In mid 2014, I embarked on developing MyzharBot's third version, upgrading from 
 
 {% include video id="8iJ-h96syKE" provider="youtube" %}
 
-In September 2014, MyzharBot-v3.0 was operational, even if not yet fully autonomous. I exposed it at Maker Faire Rome. It was my first public appearance with the robot, and I was thrilled to showcase its new capabilities.
+In September 2014, MyzharBot-v3.0 was operational, even if not yet fully autonomous, and from 3 to 5 October I exposed it at Maker Faire Rome, together with the other robots of Officine Robotiche. It was my first public appearance with the robot, and I was thrilled to showcase its new capabilities.
 
 In December 2014, I received an unexpected Facebook message from an NVIDIA® representative. They were recruiting Jetson™ TK1 enthusiasts for a new program called [Jetson™ Champions](https://developer.nvidia.com/embedded/community/jetson-champions). Initially skeptical, it seemed too good to be true, I soon realized the opportunity was genuine. They had discovered my blog and wanted me to continue **sharing my knowledge and experience with the community** while developing projects using NVIDIA® Jetson™ platforms. **Nothing easier than that!**
 
@@ -376,6 +376,8 @@ A new chapter was unfolding, a new robot, a powerful brain, and an exciting adve
 I was not alone on this journey; my old friend [Raffaello Bonghi](https://www.linkedin.com/in/raffaello-bonghi/) collaborated with me on the firmware for the motor driver board, ensuring seamless integration with the new system. For this reason, I asked NVIDIA® to invite him to GTC 2015 as well, and they gladly accepted. This was a great opportunity for Raffaello too, as he is now a Technical Marketing Engineer at NVIDIA®.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/20150315_175912.jpg " alt="Raffaello, doing Raffaello things" caption="Raffaello, doing Raffaello things" %}
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/gtc2015-myzharbot-4ude-wandering.jpg" alt="MyzharBot and 4UDE driving around on the gray carpet of the NVIDIA booth" caption="MyzharBot and Raffaello's 4UDE wandering in the NVIDIA booth at GTC 2015" %}
 
 It was an unforgettable experience because we also had the chance to visit San Francisco for two full days after GTC, exploring the city and its iconic landmarks.
 
@@ -395,6 +397,42 @@ The hardware received significant upgrades. I redesigned the laser-cut plastic c
 
 {% include video id="Ks3mqgFWzCo" provider="youtube" %}
 
+### A sandwich for the Jetson TK1
+
+The Jetson TK1 arrived in June 2014. To protect it, I designed a laser-cut transparent "sandwich", mounted on the upper base of the chassis. The board was powered with 12 V from the programmable DCDC-USB converter.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/jetson-tk1-inside-sandwich.jpg" alt="The NVIDIA Jetson TK1 board inside its transparent laser-cut protection" caption="The Jetson TK1 inside its sandwich, June 2014" %}
+
+In August 2014 the two perfboard prototypes for power distribution and filtering were replaced by a single PCB, the Power Distribution v1.0. Its story, and the analysis of its filter, is on the [MyzharBot v1 page](/projects/myzharbot/myzharbot-v1/).
+
+### Seeing in 3D
+
+The Asus Xtion Pro Live arrived on 4 August 2014. It is an RGB-D sensor based on the PrimeSense technology of the first Microsoft Kinect: an infrared emitter projects a pattern of dots, an infrared camera acquires it, and the depth of each pixel is computed by triangulation. I first tested it with a Qt5 application based on OpenNI2, then I compiled OpenNI2 for the Jetson TK1 and added the sensor to ROS. To fix it on the robot I used a support designed by a Thingiverse user, 3D printed by Katodo (you can see it in the photos at the end of the page).
+
+With the [depthimage_to_laserscan](https://wiki.ros.org/depthimage_to_laserscan){:target="_blank"} package I also extracted a 2D laser scan from the depth image, to use the standard 2D navigation tools of ROS without a real laser scanner.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/xtion-pointcloud-laserscan.png" alt="RViz showing the colored point cloud of a room with the simulated 2D laser scan in the middle" caption="RGB point cloud and the 2D laser scan extracted from the depth image" %}
+
+In February 2015 I also started a ROS driver for the SoftKinetic DepthSense DS325, a time-of-flight RGB-D camera that works well below 1 meter, with the heavy processing on the 192 CUDA cores of the Jetson.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/depthsense-ds325-rviz.png" alt="RViz showing the colored point cloud of a vase and a toy car acquired by the DepthSense DS325" caption="A vase and a car model seen by the DepthSense DS325, February 2015" %}
+
+### The IMU: iNemo challenge
+
+In September 2014 MyzharBot was chosen for the Italian edition of the ST iNemo challenge. I received an iNemo-M1 Discovery board: a 10-DoF platform with a 9-axis inertial module, a pressure sensor and an ARM Cortex-M3 that also runs an AHRS algorithm, giving roll, pitch and yaw directly. In December 2014 my ROS node for the board was working, written as a multi-threaded node with Qt5. The code is on [GitHub](https://github.com/Myzhar/ros_inemo_m1_imu){:target="_blank"}.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/inemo-m1-discovery.jpg" alt="ST iNemo-M1 Discovery board next to its box" caption="The iNemo-M1 Discovery board" %}
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/inemo-m1-rviz.png" alt="RViz showing the orientation of the iNemo-M1 IMU as axes inside a sphere" caption="The orientation from the iNemo-M1 in RViz, December 2014" %}
+
+### uNav: one firmware for the robots of Officine Robotiche
+
+At the end of 2014 the robots of Officine Robotiche moved to a common motor control board, **uNav**, a 4×4 cm navigation board with motor control and odometry, designed by Raffaello Bonghi and Mauro Soligo. The RoboController was hardware compatible with uNav, so Raffaello and Mauro ported the uNav firmware to it in a few days, and by the end of December MyzharBot ran the same firmware and ROS nodes as the other robots of the group. In January 2015 I also released a PID tuner for the two speed controllers of the board, available on [GitHub](https://github.com/officinerobotiche/uNav_PID_Tuner){:target="_blank"}.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/unav-board-rendering.jpg" alt="3D rendering of the uNav motor control board" caption="The uNav board" %}
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/rviz-urdf-model-xtion.png" alt="RViz showing the URDF model of MyzharBot with the point cloud from the Asus Xtion Pro Live" caption="The virtual model of MyzharBot with the RGB-D data in RViz, February 2015" %}
+
 ## An Encounter That Changed My Life
 
 At GTC 2015, during a lunch break while manning the NVIDIA® booth alone, a girl approached holding a silver device with two camera eyes. [Cecile Schmollgruber](https://www.linkedin.com/in/cecile-schmollgruber-63563126/), co-founder and CEO of Stereolabs, introduced herself and her revolutionary product: the first [ZED Stereo Camera](https://www.stereolabs.com/). This high-resolution passive stereo camera featured perfect CMOS sensor synchronization and a powerful CUDA™-accelerated SDK: a computer vision enthusiast's dream, my eyes sparkled with excitement.
@@ -409,9 +447,25 @@ Below are two of the first ZED cameras released that Stereolabs donated to me af
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/zed-jetson-champ.jpg" alt="My two ZED cameras and my Jetson™ Champion mug" caption="My two ZED cameras and my Jetson™ Champion mug" %}
 
+## RoboBusiness 2015 and Officine Robotiche 2015
+
+On 30 April 2015 I gave a talk at **RoboBusiness 2015** in Milan, titled "MyzharBot, ROS powered maker robotic platform": the origins of the project, its evolution, and how ROS boosted its development in a few months. MyzharBot was on show at the Officine Robotiche stand, with Raffaello's robot 4UDE. In May 2015 it was in Rome for the second edition of **Officine Robotiche**, where I gave a simple talk about SLAM.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/robobusiness-2015.jpg" alt="MyzharBot v3 on a red table at the RoboBusiness 2015 exhibition" caption="MyzharBot at RoboBusiness 2015 in Milan" %}
+
+In December 2014 MyzharBot was also one of the three finalists of the 6th Kublai Award, promoted by the Italian Department for Development and Economic Cohesion.
+
+## A trip to California
+
+In August 2015 MyzharBot v3 was packed in a box and shipped to California, where Raffaello was going to reassemble it in a workshop. Meanwhile, its place on my desk was taken by [MyzharBot v4](/projects/myzharbot/myzharbot-v4/).
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/myzharbot-v3-disassembled-california.jpg" alt="The parts of MyzharBot v3 spread on a workshop table: tracks, chassis plates and electronics" caption="MyzharBot v3 fully disassembled in a California workshop, August 2015" %}
+
 ## Videos
 
 A couple of videos from MyzharBot-v3 era:
+
+{% include video id="jOqYklaJp5s" provider="youtube" %}
 
 {% include video id="hLHFP6P9CIY" provider="youtube" %}
 {% include video id="md1oSbEHiuI" provider="youtube" %}
