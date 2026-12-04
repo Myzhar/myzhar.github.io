@@ -19,10 +19,6 @@ classes: single
 breadcrumbs: false
 
 gallery:
-    - url: /assets/images/events/ROSCon2026/roscon2026-welcome-banner.jpg
-      image_path: /assets/images/events/ROSCon2026/roscon2026-welcome-banner.jpg
-      alt: "ROSCon Global 2026 banners along the streets of downtown Toronto"
-      title: "ROSCon Global 2026 banners along the streets of downtown Toronto"
     - url: /assets/images/events/ROSCon2026/roscon2026-toronto-sign.jpg
       image_path: /assets/images/events/ROSCon2026/roscon2026-toronto-sign.jpg
       alt: "The Toronto sign at Nathan Phillips Square"
@@ -31,14 +27,6 @@ gallery:
       image_path: /assets/images/events/ROSCon2026/roscon2026-photo-wall.jpg
       alt: "At the ROSCon Global 2026 photo wall"
       title: "At the ROSCon Global 2026 photo wall"
-    - url: /assets/images/events/ROSCon2026/roscon2026-numbers.jpg
-      image_path: /assets/images/events/ROSCon2026/roscon2026-numbers.jpg
-      alt: "ROSCon Global 2026 in numbers: 1000+ attendees, 40+ countries, 325+ companies"
-      title: "ROSCon Global 2026 in numbers: 1000+ attendees, 40+ countries, 325+ companies"
-    - url: /assets/images/events/ROSCon2026/roscon2026-krakow-2027.jpg
-      image_path: /assets/images/events/ROSCon2026/roscon2026-krakow-2027.jpg
-      alt: "Next stop announced at the closing: ROSCon Global 2027 in Kraków"
-      title: "Next stop announced at the closing: ROSCon Global 2027 in Kraków"
     - url: /assets/images/events/ROSCon2026/roscon2026-toronto-skyline.jpg
       image_path: /assets/images/events/ROSCon2026/roscon2026-toronto-skyline.jpg
       alt: "The Toronto skyline at night, after the last day of the conference"

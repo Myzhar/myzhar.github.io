@@ -23,30 +23,14 @@ gallery:
       image_path: /assets/images/events/ROSConItalia2026/roscon-italia-2026-banner.jpg
       alt: "The ROSCon Italia 2026 roll-up banner at the entrance"
       title: "The ROSCon Italia 2026 roll-up banner at the entrance"
-    - url: /assets/images/events/ROSConItalia2026/roscon-italia-2026-numbers.jpg
-      image_path: /assets/images/events/ROSConItalia2026/roscon-italia-2026-numbers.jpg
-      alt: "ROSCon Italia 2026 in numbers: 150+ participants, 60+ companies, 16 universities and institutions, 6 countries"
-      title: "ROSCon Italia 2026 in numbers: 150+ participants, 60+ companies, 16 universities and institutions, 6 countries"
-    - url: /assets/images/events/ROSConItalia2026/roscon-italia-2026-pacman-rule.jpg
-      image_path: /assets/images/events/ROSConItalia2026/roscon-italia-2026-pacman-rule.jpg
-      alt: "The Pac-Man Rule: always leave a gap in the circle so newcomers can join the conversation"
-      title: "The Pac-Man Rule: always leave a gap in the circle so newcomers can join the conversation"
     - url: /assets/images/events/ROSConItalia2026/roscon-italia-2026-agricultural-robotics.jpg
       image_path: /assets/images/events/ROSConItalia2026/roscon-italia-2026-agricultural-robotics.jpg
       alt: "Talk on agricultural robotics in the field and the Field Robot Event 2026"
       title: "Talk on agricultural robotics in the field and the Field Robot Event 2026"
-    - url: /assets/images/events/ROSConItalia2026/roscon-italia-2026-mobile-manipulator-architecture.jpg
-      image_path: /assets/images/events/ROSConItalia2026/roscon-italia-2026-mobile-manipulator-architecture.jpg
-      alt: "Hardware and software architecture of an outdoor mobile manipulator"
-      title: "Hardware and software architecture of an outdoor mobile manipulator"
     - url: /assets/images/events/ROSConItalia2026/roscon-italia-2026-mobile-manipulator.jpg
       image_path: /assets/images/events/ROSConItalia2026/roscon-italia-2026-mobile-manipulator.jpg
       alt: "A mobile manipulator in the exhibition area"
       title: "A mobile manipulator in the exhibition area"
-    - url: /assets/images/events/ROSConItalia2026/roscon-italia-2026-rover.jpg
-      image_path: /assets/images/events/ROSConItalia2026/roscon-italia-2026-rover.jpg
-      alt: "A compact wheeled rover in the exhibition area"
-      title: "A compact wheeled rover in the exhibition area"
 categories:
   - "Events"
 tags:

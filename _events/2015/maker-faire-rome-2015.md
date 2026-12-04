@@ -27,14 +27,6 @@ gallery:
       image_path: /assets/images/events/MakerFaireRome2015/makerfaire-2015-myzharbot-v4-poster.jpg
       alt: "MyzharBot v4 with its transparent chassis in front of the Maker Faire European Edition poster with a red rocket"
       title: "MyzharBot v4 at Maker Faire Rome 2015"
-    - url: /assets/images/projects/myzharbot/v4/makerfaire-2015-myzharbot-v4.jpg
-      image_path: /assets/images/projects/myzharbot/v4/makerfaire-2015-myzharbot-v4.jpg
-      alt: "MyzharBot v4 with a transparent chassis and red sunglasses on the ZED camera"
-      title: "MyzharBot v4 is cool!"
-    - url: /assets/images/projects/myzharbot/v4/makerfaire-2015-myzharbot-4ude.jpg
-      image_path: /assets/images/projects/myzharbot/v4/makerfaire-2015-myzharbot-4ude.jpg
-      alt: "Raffaello's robot 4UDE standing on top of MyzharBot v4, looking like Wall-E"
-      title: "MyzharBot + 4UDE = Wall-E"
     - url: /assets/images/projects/myzharbot/v4/makerfaire-2015-settorezero.jpg
       image_path: /assets/images/projects/myzharbot/v4/makerfaire-2015-settorezero.jpg
       alt: "MyzharBot v4 on the table of the Officine Robotiche stand, next to the group posters"

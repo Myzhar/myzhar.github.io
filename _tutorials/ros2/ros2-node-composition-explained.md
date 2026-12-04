@@ -587,6 +587,69 @@ private:
 }  // namespace composition_demo
 ```
 
+Now update the two component sources so they include these headers and only implement the constructors. Otherwise each class would be defined twice, once in the header and once in the `.cpp` file. `src/talker_component.cpp` becomes:
+
+```cpp
+#include <chrono>
+#include <string>
+
+#include "composition_demo/talker_component.hpp"
+#include "rclcpp_components/register_node_macro.hpp"
+
+using namespace std::chrono_literals;
+
+namespace composition_demo
+{
+
+TalkerComponent::TalkerComponent(const rclcpp::NodeOptions & options)
+: Node("talker", options), count_(0)
+{
+  // Declare parameter with default value of 2.0 Hz
+  this->declare_parameter<double>("publish_rate", 2.0);
+  const double rate_hz = this->get_parameter("publish_rate").as_double();
+  const auto period = std::chrono::duration<double>(1.0 / rate_hz);
+
+  pub_ = create_publisher<std_msgs::msg::String>("chatter", 10);
+  timer_ = create_wall_timer(
+    period, [this]() {
+      auto msg = std_msgs::msg::String();
+      msg.data = "Hello World: " + std::to_string(count_++);
+      RCLCPP_INFO(get_logger(), "Publishing: '%s'", msg.data.c_str());
+      pub_->publish(std::move(msg));
+    });
+}
+
+}  // namespace composition_demo
+
+RCLCPP_COMPONENTS_REGISTER_NODE(composition_demo::TalkerComponent)
+```
+
+And `src/listener_component.cpp`:
+
+```cpp
+#include "composition_demo/listener_component.hpp"
+#include "rclcpp_components/register_node_macro.hpp"
+
+namespace composition_demo
+{
+
+ListenerComponent::ListenerComponent(const rclcpp::NodeOptions & options)
+: Node("listener", options)
+{
+  sub_ = create_subscription<std_msgs::msg::String>(
+    "chatter", 10,
+    [this](const std_msgs::msg::String::SharedPtr msg) {
+      RCLCPP_INFO(get_logger(), "I heard: '%s'", msg->data.c_str());
+    });
+}
+
+}  // namespace composition_demo
+
+RCLCPP_COMPONENTS_REGISTER_NODE(composition_demo::ListenerComponent)
+```
+
+The behavior is exactly the same as before: the dynamic composition examples above keep working, and the class declarations can now be shared with the static executable.
+
 ### Writing the main file
 
 Create `src/static_composition_main.cpp`:
@@ -628,6 +691,10 @@ For a multi-threaded executor swap `SingleThreadedExecutor` for `MultiThreadedEx
 Add the executable and link it against the component libraries (already built as shared libraries earlier in this tutorial):
 
 ```cmake
+# The component libraries now include the new headers too
+target_include_directories(talker_component PUBLIC include)
+target_include_directories(listener_component PUBLIC include)
+
 add_executable(static_composition src/static_composition_main.cpp)
 target_include_directories(static_composition PUBLIC include)
 ament_target_dependencies(static_composition rclcpp rclcpp_components std_msgs)
