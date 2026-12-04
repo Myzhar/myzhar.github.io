@@ -1,6 +1,6 @@
 ---
 title: "Electronics Tutorials"
-last_modified_at: 2026-12-04 18:19:33 +01:00
+last_modified_at: 2026-12-04 18:22:36 +01:00
 excerpt: "Hands-on electronics tutorials covering embedded systems, sensors, and hardware integration with NVIDIA Jetson and other platforms."
 author: "Walter Lucetti"
 index: 2000
