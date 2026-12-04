@@ -1,16 +1,13 @@
 name: Check external links
 
 # Finds broken external links (4xx, 5xx, unreachable) in the site sources with lychee.
-# Runs every Monday, on demand, and on pushes to link-check branches.
+# Runs every Monday and on demand (Actions > Check external links > Run workflow).
 # Report: the job summary and the "link-report" artifact. It never fails the build:
 # some sites refuse automated checks, so every report needs a human look.
 on:
   schedule:
     - cron: "17 5 * * 1"
   workflow_dispatch:
-  push:
-    branches:
-      - "site/broken-external-links"
 
 permissions:
   contents: read
@@ -27,9 +24,11 @@ jobs:
           args: >-
             --no-progress
             --scheme https --scheme http
+            --base-url https://myzhar.tech
             --exclude '^https?://(www\.)?myzhar\.tech'
-            --exclude '\{\{'
+            --exclude '\{\{' --exclude '%7B%7B'
             --exclude '^https?://(www\.)?(linkedin\.com|x\.com|twitter\.com|instagram\.com|tiktok\.com|threads\.com|facebook\.com)'
+            --exclude '^https?://([a-z0-9-]+\.)?(makerworld\.com|flir\.com|coilcraft\.com|intel\.com|aaeon\.com|kickstarter\.com|waveshare\.com)'
             --max-concurrency 8
             --timeout 30
             --max-retries 2

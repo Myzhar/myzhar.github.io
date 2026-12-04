@@ -122,7 +122,7 @@ I wouldn't have predicted this one a couple of years ago. OpenCV 5 ships with **
 
 On the Python side: **[NumPy 2.x](https://numpy.org/doc/stable/release/2.0.0-notes.html){:target="_blank"} support** is here at last, named (keyword) arguments work properly for algorithm classes, and the bindings have been modernized throughout. If you've spent time fighting NumPy deprecation warnings in OpenCV, this update is for you.
 
-On the C++ side: **[C++17](https://en.cppreference.com/cpp/17){:target="_blank"} is now the minimum recommended standard**, with [C++20](https://en.cppreference.com/cpp/20){:target="_blank"} modules planned for later 5.x releases. The legacy C API (the old `cvXxx` function style) has been removed in this release. It's been a long time coming; the C API has been a maintenance burden and a source of confusion for newcomers for years.
+On the C++ side: **[C++17](https://en.cppreference.com/w/cpp/17){:target="_blank"} is now the minimum recommended standard**, with [C++20](https://en.cppreference.com/w/cpp/20){:target="_blank"} modules planned for later 5.x releases. The legacy C API (the old `cvXxx` function style) has been removed in this release. It's been a long time coming; the C API has been a maintenance burden and a source of confusion for newcomers for years.
 
 The documentation has also been migrated from [Doxygen](https://www.doxygen.nl){:target="_blank"} to [Sphinx](https://www.sphinx-doc.org){:target="_blank"} + Doxygen, with persistent navigation, hand-written tutorials alongside the API reference, and Python and C++ signatures shown together. A small change in appearance, but a big improvement in day-to-day usability.
 
