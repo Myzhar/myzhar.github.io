@@ -16,9 +16,8 @@ classes: single
 categories:
   - "Projects"
 tags:
-  - "Mobile Robots"
-  - "3D Printing"
   - "NVIDIA Jetson"
+  - "Mobile Robots"
 ---
 
 ## MyzharBot v5

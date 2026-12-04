@@ -79,7 +79,6 @@ categories:
 tags:
   - "NVIDIA Jetson"
   - "Mobile Robots"
-  - "Computer Vision"
 ---
 
 ## MyzharBot v4
