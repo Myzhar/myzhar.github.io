@@ -1,0 +1,50 @@
+name: Check external links
+
+# Finds broken external links (4xx, 5xx, unreachable) in the site sources with lychee.
+# Runs every Monday, on demand, and on pushes to link-check branches.
+# Report: the job summary and the "link-report" artifact. It never fails the build:
+# some sites refuse automated checks, so every report needs a human look.
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+  push:
+    branches:
+      - "site/broken-external-links"
+
+permissions:
+  contents: read
+
+jobs:
+  lychee:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --scheme https --scheme http
+            --exclude '^https?://(www\.)?myzhar\.tech'
+            --exclude '\{\{'
+            --exclude '^https?://(www\.)?(linkedin\.com|x\.com|twitter\.com|instagram\.com|tiktok\.com|threads\.com|facebook\.com)'
+            --max-concurrency 8
+            --timeout 30
+            --max-retries 2
+            --accept '100..=103,200..=299,429'
+            --user-agent 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
+            './_posts/**/*.md' './_tutorials/**/*.md' './_projects/**/*.md' './_events/**/*.md'
+            './_pages/**/*.md' './index.md' './_includes/**/*.html' './_data/**/*.yml'
+          output: link-report.md
+          format: markdown
+          fail: false
+
+      - name: Show the report
+        run: cat link-report.md
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: link-report
+          path: link-report.md
