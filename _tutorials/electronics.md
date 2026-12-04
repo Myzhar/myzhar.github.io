@@ -14,7 +14,7 @@ classes: wide
 toc: false
 ---
 
-Welcome to the **Electronics Tutorials** series! This collection focuses on the practical side of hardware integration: wiring up sensors, talking to them over the interfaces embedded systems actually expose (SPI, I2C, GPIO), and getting the data into a form your software stack can use. The current focus is NVIDIA® Jetson™ platforms, since they sit at the intersection of embedded hardware and the kind of camera and sensor work covered in the rest of this site, but the underlying interfacing concepts apply to any single-board computer.
+Welcome to the **Electronics Tutorials** series! This collection focuses on the practical side of hardware integration: wiring up sensors, talking to them over the interfaces embedded systems actually expose (SPI, I2C, UART, GPIO), and getting the data into a form your software stack can use. The tutorials cover both NVIDIA® Jetson™ platforms, which sit at the intersection of embedded hardware and the camera and sensor work covered in the rest of this site, and STM32 microcontrollers, which do the low-level work close to the sensors; the underlying concepts apply to any single-board computer or microcontroller.
 
 ## Who this series is for
 
@@ -24,11 +24,15 @@ These tutorials are written for developers and makers who are comfortable with a
 
 **1. Sensor interfacing.** [Using a FLIR Lepton3 Thermal Camera with NVIDIA Jetson](/tutorials/electronics/flir-lepton-on-jetson/) is a complete, step-by-step walkthrough of wiring a FLIR® Lepton3 thermal sensor to a Jetson board over SPI and I2C, covering the breakout board, the Jetson pinout, and the driver setup needed to pull frames off the sensor and into your own code.
 
-**2. What's next.** This series is intentionally narrow today but will grow as new sensors and boards are integrated on the bench; each new tutorial follows the same format: schematic, wiring, driver setup, and a working example you can build on. Bookmark this page and check back for additions.
+**2. Microcontrollers and custom boards.** [Ultrasonic Bumper Board](/tutorials/electronics/ultrasonic-bumper-board/) moves the sensor work onto an STM32 microcontroller: four HC-SR04 ultrasonic sensors driven by an ST Nucleo32 board, a firmware built on timers in One Pulse and Input Capture mode, a USART binary protocol, and a ROS driver. It is the safety bumper of MyzharBot, the layer that sees the mirrors, glass doors and glass walls that cameras and lidars miss.
+
+**3. Processing the data.** Raw sensor readings are noisy. [Exponential Weighted Average: a Better Moving Window Average](/tutorials/electronics/exponential-weighted-average/) shows how to smooth them with a single state variable instead of a circular buffer: the derivation from the incremental mean, the equivalent window length, the start-up bias and its correction, and tested C++ and integer-only C code ready for a microcontroller.
+
+**4. What's next.** This series is intentionally narrow today but will grow as new sensors and boards are integrated on the bench; each new tutorial follows the same format: schematic, wiring, driver setup, and a working example you can build on. Bookmark this page and check back for additions.
 
 ## Technical prerequisites
 
-Tutorials in this series assume basic soldering and breadboarding skills, a multimeter for sanity-checking wiring before powering anything on, and a Linux-based single-board computer (NVIDIA Jetson, in the current tutorial) with a fresh OS image flashed and network access configured. Where a vendor SDK or kernel driver is required, the tutorial walks through installing it rather than assuming it is already present. Some comfort with C++ or Python is useful for adapting the example code to your own project, though each tutorial's example code runs as-is on the hardware it targets.
+Tutorials in this series assume basic soldering and breadboarding skills, a multimeter for sanity-checking wiring before powering anything on, and, depending on the tutorial, a Linux-based single-board computer (NVIDIA Jetson) with a fresh OS image flashed and network access configured, or an STM32 board with its free development tools. Where a vendor SDK or kernel driver is required, the tutorial walks through installing it rather than assuming it is already present. Some comfort with C++ or Python is useful for adapting the example code to your own project, though each tutorial's example code runs as-is on the hardware it targets.
 
 ## Why this series exists
 
