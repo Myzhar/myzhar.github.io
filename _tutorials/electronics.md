@@ -36,6 +36,7 @@ Sensor datasheets and vendor SDKs tell you what a chip can do, but rarely how to
 |  | Tutorial | Description |
 | :----: | :------: | :---------- |
 | [![Using a FLIR Lepton3 Thermal Camera with NVIDIA Jetson](/assets/images/tutorials/flir_jetson/breadboard.jpg)](/tutorials/electronics/flir-lepton-on-jetson/) | [**Using a FLIR Lepton3 Thermal Camera with NVIDIA® Jetson**](/tutorials/electronics/flir-lepton-on-jetson/) | A comprehensive step-by-step guide to interfacing a FLIR® Lepton3 thermal camera with NVIDIA® Jetson™ platforms. |
+| [![Ultrasonic Bumper Board](/assets/images/projects/myzharbot/v4/ultrasonic-board-prototype.jpg)](/tutorials/electronics/ultrasonic-bumper-board/) | [**Ultrasonic Bumper Board**](/tutorials/electronics/ultrasonic-bumper-board/) | Four HC-SR04 ultrasonic sensors driven by an ST Nucleo32 (STM32F303K8) board, with a USART binary protocol and a ROS driver: the safety bumper of MyzharBot. |
 {: style="table-layout: fixed;" }
 
 <style>
