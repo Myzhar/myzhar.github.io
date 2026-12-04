@@ -51,9 +51,19 @@ After the motor driver problems of v4, the Sabertooth offers plenty of current h
 
 The mechanics are designed in OnShape, and the CAD project is [public](https://cad.onshape.com/documents/913659ccf77ccc023b906686/w/7f6f4f1a511c01ef2a911d06/e/ac4eea6b6d28f57934359ca2){:target="_blank"}.
 
-## Motors: no brushless after all
+## Abandoned experiments
 
-For a while I considered brushless motors: two Keda KD 53-30 190 KV outrunners driven by an ODrive v3.4 controller, powered by a 6S LiPo battery. I abandoned that idea. MyzharBot v5 stays with the [Micromotors e192-12-18](https://www.micromotors.eu/motoriduttori/serie-e192/){:target="_blank"} gearmotors, the same family used since [MyzharBot v1](/projects/myzharbot/myzharbot-v1/), and I will probably test the e192-12-25 version in the near future.
+Before settling on the current choices, I tried a different configuration. These experiments did not make it into the robot:
+
+| Part | Experiment |
+| --- | --- |
+| Main processor | NVIDIA® Jetson™ TX2 on an Auvidea J120 carrier board |
+| Main sensor | First-generation ZED stereo camera |
+| Motors | Two Keda KD 53-30 190 KV brushless outrunners |
+| Motor controller | ODrive v3.4 48 V |
+| Battery | 6S 5000 mAh LiPo |
+
+The brushless motors were the biggest change, and I abandoned them. MyzharBot v5 stays with the [Micromotors e192-12-18](https://www.micromotors.eu/motoriduttori/serie-e192/){:target="_blank"} gearmotors, the same family used since [MyzharBot v1](/projects/myzharbot/myzharbot-v1/), and I will probably test the e192-12-25 version in the near future.
 
 ## Follow the progress
 
