@@ -45,7 +45,18 @@ The talk started from a simple question:
 
 MyzharBot is a robotic project born to study algorithms for autonomous navigation based on computer vision and 3D perception. In the talk I covered the origins and the motivation of the project, its evolution over the years, and how the ROS framework had boosted its development in the previous months. The story ended with NVIDIA® inviting me, just a few weeks earlier, to [GTC 2015](/events/2015/gtc-2015/) to demonstrate the NVIDIA® Jetson™ TK1 applied to autonomous mobile robotics.
 
-The slides of the talk are still available on [Dropbox](https://www.dropbox.com/s/7doecji3mqx8kml/RoboBusiness2015-MyzharBot-Walter_Lucetti.pdf?dl=0){:target="_blank"}.
+### What the talk covered
+
+The 31 slides followed the project from the very beginning:
+
+- **History**: from my six months of post-degree research on SLAM in 2005, to the first contacts with Mauro Soligo of Katodo in 2010, through the wooden prototype of 2013, the first public appearance at [Officine Robotiche 2014](/events/2014/officine-robotiche-2014/), the arrival of the NVIDIA® Jetson™ TK1 and the invitation to [GTC 2015](/events/2015/gtc-2015/).
+- **Mechanics**: the laser-cut bases, the track frames and the assembled chassis.
+- **Electronics**: two levels. The low level controls power distribution, motors and simple sensors: the "Mickey Mouse" power filter, the RoboController v2 board by Mauro Soligo, the RoboPonte-MD dual motor driver and a DCDC-USB converter that gives the Jetson™ a clean 12 V supply. The high level is the Jetson™ TK1, "the most powerful brain for a mobile robot", which made real-time computer vision on an embedded board possible.
+- **Software**: why I moved to ROS, the nodes running on the robot and the sensors they read.
+
+The answer to "Why ROS?" was another question: *"Why reinvent the wheel?"* I could keep developing my own framework and solving computer science problems, or migrate to ROS and finally write the algorithms that make a robot autonomous.
+
+[Download the slides (PDF)](/assets/docs/events/RoboBusiness2015-MyzharBot-Walter_Lucetti.pdf){: .btn .btn--info target="_blank"}
 
 The same day Raffaello gave his own talk, "Smart robotics: easy way to build a new robot for all kind of applications", so Officine Robotiche had two voices on the RoboBusiness stage.
 

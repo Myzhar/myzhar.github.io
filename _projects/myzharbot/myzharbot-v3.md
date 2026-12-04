@@ -430,6 +430,15 @@ At the end of 2014 the robots of Officine Robotiche moved to a common motor cont
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/rviz-urdf-model-xtion.png" alt="RViz showing the URDF model of MyzharBot with the point cloud from the Asus Xtion Pro Live" caption="The virtual model of MyzharBot with the RGB-D data in RViz, February 2015" %}
 
+### MyzharBot v3 in spring 2015
+
+By the spring of 2015, as presented at [RoboBusiness 2015](/events/2015/robobusiness-2015/), MyzharBot v3 had two levels of electronics:
+
+- **Low level**, for power distribution, motors and simple sensors: the power distribution board with the "Mickey Mouse" filter, the RoboController v2 by Mauro Soligo (by then sharing its firmware with the uNav board of Officine Robotiche), the RoboPonte-MD dual motor driver based on the L6205 full bridge (8 to 52 V, 2.8 A continuous, 5.6 A peak) and a DCDC-USB converter that gave the Jetson™ a stable 12 V supply, free from the residual noise of the motors.
+- **High level**: the NVIDIA® Jetson™ TK1, with four Cortex-A15 cores at 2.3 GHz, a 192-core CUDA™ GPU, 2 GB of DDR3 RAM and Linux4Tegra, derived from Ubuntu 14.04.
+
+Three kinds of sensors told the robot about itself and the world around it: two quadrature encoders for speed and odometry, the ST iNemo-M1 9-DOF IMU for acceleration and attitude, and the Asus Xtion Pro Live for 3D sensing, all processed in real time on the Jetson™. On the software side, a ROS bridge node for the motor board, the OpenNI2 RGB-D node, the iNemo-M1 IMU node and a keyboard teleoperation node, with RViz on a remote PC, were enough to let MyzharBot wander safely in an unknown environment, avoiding obstacles.
+
 ## An Encounter That Changed My Life
 
 At GTC 2015, during a lunch break while manning the NVIDIA® booth alone, a girl approached holding a silver device with two camera eyes. [Cecile Schmollgruber](https://www.linkedin.com/in/cecile-schmollgruber-63563126/), co-founder and CEO of StereoLabs, introduced herself and her revolutionary product: the first [ZED Stereo Camera](https://www.stereolabs.com/). This high-resolution passive stereo camera featured perfect CMOS sensor synchronization and a powerful CUDA™-accelerated SDK: a computer vision enthusiast's dream. My eyes sparkled with excitement.

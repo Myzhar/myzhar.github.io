@@ -30,6 +30,13 @@ The first version of MyzharBot was built in 2012, using a simple chassis made of
 
 I started working on MyzharBot after leaving the "E. Piaggio" Research Center of the University of Pisa, where I had worked for six months as a researcher after my degree thesis. My job then took me to other fields, and MyzharBot became my way to keep working on robotics and artificial intelligence: a tracked platform able to perform any task that came to my mind, with a strong focus on computer vision.
 
+The road to the first robot was long:
+
+- **2005**: after my Computer Engineering degree in December 2004, I spent six months on post-degree research on SLAM. In July I had to make a hard decision, and I left research with an idea: building my own robot, to keep working on SLAM.
+- **2006**: I registered the domain robot-home.it, to collect information about my robotic project and share what I learned with other robotics lovers, and I started to meet the Italian robotics community on the Roboteck mailing list and on the roboitalia.com and robot-italy.net forums. A lot of ideas, and a lot of confusion.
+- **2006 to 2010**: I changed job twice and went deep into computer vision, machine learning and the Qt framework. Plenty of software knowledge, but no time to build my own electronics and mechanics.
+- **2010**: thanks to the internet I met Mauro Soligo of Katodo. He had designed good motor control electronics, but needed someone to write the high-level software. The symbiosis started, and MyzharBot was born.
+
 ## Why a tracked robot
 
 I wanted a robot that could run on every type of floor, and tracks looked like the answer. To be honest, I can't explain why tracks have always attracted me so much. They are my joy and my pain: I'm not a mechanical engineer, and making tracks work reliably is really hard. Tension, alignment, slipping on turns... every version of MyzharBot taught me something new about them. But when everything finally works as expected, the satisfaction is huge.
@@ -49,6 +56,8 @@ The tracks were driven by the same Micromotors gearmotors that I still use today
 ## The "Mickey-Mouse" power filter
 
 Brushed motors are electrically noisy: every start, stop and change of direction sends spikes back into the power line. To protect the electronics I designed my own power filter, which I nicknamed the **"Mickey-Mouse" filter**. The name comes from its look: seen from above, the two big electrolytic capacitors and the round inductor between them look like the ears and the face of Mickey Mouse. You can spot it on the bottom right of the chassis in the photo above.
+
+The filter was born to solve a real problem. The first high-level brain of the robot was an Intel Atom dual-core Mini-ITX board, and the motor noise on the power line made it reset continuously. Besides filtering that noise, the final board also included the main power switch and protection against reversed polarity, so that the whole robot could run from a single LiPo battery. The Mini-ITX board was soon replaced by the PandaBoard ES, a dual-core ARM board much better suited to a small robot.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v1/mickey-mouse-filter-prototype.jpg" alt="The Mickey-Mouse power filter prototype on perfboard: two blue 1000 uF electrolytic capacitors with a round black Coilcraft inductor between them" caption='The "Mickey-Mouse" filter prototype: two 1000 µF capacitors as the ears and the Coilcraft PCV-2-473-10L inductor as the face' %}
 
