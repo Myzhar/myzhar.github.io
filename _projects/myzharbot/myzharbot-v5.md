@@ -219,7 +219,7 @@ Every part of MyzharBot v5 is 3D printed, and the printers grew together with th
 | Period | Printer |
 | --- | --- |
 | Until 2023 | [Creality Ender 3](https://www.creality.com/products/ender-3-3d-printer){:target="_blank"}, strongly modified |
-| From 2023, just before Maker Faire Rome 2023 | Bambu Lab P1S |
+| From 2023, just before Maker Faire Rome 2023 | [Bambu Lab P1S](https://eu.store.bambulab.com/products/p1s){:target="_blank"} |
 | Since March 2026 | [Bambu Lab P2S](https://bambulab.com/en/p2s){:target="_blank"} |
 | Probably in 2027 | [Bambu Lab X2D](https://bambulab.com/en/x2d){:target="_blank"} |
 
