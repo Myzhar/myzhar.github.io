@@ -1,8 +1,8 @@
 ---
 title: "MyzharBot v1: My First Tracked Robot, Built in 2012"
 last_modified_at: 2026-12-04 20:36:02 +01:00
-description: "MyzharBot v1, my first tracked robot (2012): STM32 motor driver over Modbus, 4S LiPo, Qt control app with a virtual joypad, and why I later needed ROS."
-excerpt: "My first tracked robot, built in 2012: STM32 motor driver, Modbus, a 4S LiPo and a Qt control app."
+description: "MyzharBot v1, my first tracked robot (2012): RoboController v2 over Modbus, 4S LiPo, Qt control app with a virtual joypad, and why I later needed ROS."
+excerpt: "My first tracked robot, built in 2012: RoboController v2, Modbus, a 4S LiPo and a Qt control app."
 author: "Walter Lucetti"
 date: 2012-01-01 12:00:00 +01:00
 index: 100
@@ -121,9 +121,15 @@ The perfboard prototype, together with a second one for power distribution and t
 
 ## Electronics
 
-The electronics were simple: they could only control the movement of the robot, with no automation capabilities.
+The electronics were already split in two levels, a scheme I kept in all the following versions.
 
-The heart of the robot was a custom motor driver board based on an **STM32 microcontroller**, designed by my friend Mauro Soligo. The robot was controlled with simple serial commands using the **Modbus** protocol: Mauro chose it for the board, and it turned out to be a robust and well-documented way to read and write the motor registers.
+The **low level** controlled the movement of the robot:
+
+- **RoboController v2**, the motor control board designed by my friend Mauro Soligo of Katodo, based on a dsPIC33 microcontroller made for motor control. It was driven with simple serial commands using the **Modbus** protocol: Mauro chose it for the board, and it turned out to be a robust and well-documented way to read and write the motor registers.
+- **RoboBridge v3**, the power stage that drove the two DC motors.
+- The **"Mickey Mouse" filter**, described above, and a **DC-DC USB** switching regulator to give a stable supply to the high-level board.
+
+The **high level** was the computer on board: first the Intel Atom Mini-ITX board, then the PandaBoard ES. There was no automation yet: it ran the control software and talked to the RoboController.
 
 ## Software
 
@@ -133,8 +139,8 @@ To control the robot I wrote a **Qt-based control application**. It showed the o
 
 In 2012 the robot made its first movements, and the software grew around them:
 
-- the development of the **RoboController-SDK** started, the C++ library to talk to the motor board over Modbus;
-- a **PID speed controller for each motor** ran on the motor board, so the PC only had to send speed setpoints;
+- the development of the **RoboController-SDK** started, the C++ library to talk to the RoboController v2 over Modbus;
+- a **PID speed controller for each motor** ran on the RoboController v2, so the PC only had to send speed setpoints;
 - the first GUI let me drive the motors manually with a real **joypad** or with the **virtual joypad** on screen, while showing the encoder counts, the PWM values and the battery level;
 - I started to write the **TCP/UDP communication infrastructure** for data and video streaming, the piece that would cost me so much time with [MyzharBot v2](/projects/myzharbot/myzharbot-v2/).
 
