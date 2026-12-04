@@ -21,7 +21,7 @@ tags:
   - "Conferences"
 ---
 
-On 21 and 22 May 2016, Rome hosted the yearly robotics event organised by **Officine Robotiche**, the non-profit association I was a member of, as in [2014](/events/2014/officine-robotiche-2014/) and [2015](/events/2015/officine-robotiche-2015/). I gave a simple talk about artificial vision applied to robotics: a subject too often taken for granted, and much more complicated than it may seem.
+On 21 and 22 May 2016, Rome hosted the yearly robotics event organised by **Officine Robotiche**, the non-profit association I was one of the founders of, as in [2014](/events/2014/officine-robotiche-2014/) and [2015](/events/2015/officine-robotiche-2015/). I gave a simple talk about artificial vision applied to robotics: a subject too often taken for granted, and much more complicated than it may seem.
 
 ## Robots that see like humans
 
@@ -34,6 +34,14 @@ This year the topic was **stereo vision**, and in particular real-time stereo vi
 The slides, "Robots that see like humans: real time stereo vision with ZED camera on NVIDIA Jetson", are still on [SlideShare](https://www.slideshare.net/WalterLucetti/robots-that-see-like-humans-62332293){:target="_blank"}, with a few examples of code based on the ZED SDK.
 
 {% include figure popup=true image_path="/assets/images/events/OfficineRobotiche2016/robots-that-see-like-humans-title.png" alt="Title slide of the talk Robots that see like humans, with the Officine Robotiche logo" caption="The title slide of my talk at Officine Robotiche 2016" %}
+
+## Stereo vision in a nutshell
+
+The idea behind stereo vision is the same one our eyes use. Two cameras, mounted side by side at a known distance called the **baseline**, look at the same scene from slightly different points of view. A point close to the cameras appears in very different positions in the left and right images; a far point appears almost in the same position. This difference, called **disparity**, is all we need: for rectified images, the depth of a point is
+
+*Z = f · B / d*
+
+where *f* is the focal length in pixels, *B* the baseline and *d* the disparity. The hard part is finding, for every pixel of the left image, the matching pixel in the right image, and doing it fast enough for a moving robot. That is why the GPU matters: the ZED SDK computes the disparity of every pixel with CUDA™, and on the Jetson™ TX1, with its 256-core Maxwell GPU, a robot could finally have a dense depth map in real time, outdoors too, because a passive stereo camera is not blinded by the sun like an infrared depth sensor.
 
 ## MyzharBot v4
 

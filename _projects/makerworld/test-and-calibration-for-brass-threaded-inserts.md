@@ -79,6 +79,14 @@ Each test has eight labeled holes of increasing diameter. Versions are available
 
     {% include figure popup=true image_path="/assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/inline-6.jpg" alt="Best result with M3 inserts in PLA: 4.1 mm" %}
 
+## Tips for clean inserts
+
+- **Let the heat do the work.** Rest the insert on the hole and press very lightly: the hot brass melts its way in. Pushing hard tilts the insert and pushes molten plastic out of the hole.
+- **Keep it straight.** A dedicated insert tip for the soldering iron centers the insert and keeps it vertical much better than a standard conical tip.
+- **Leave room for the plastic.** Design the hole a little deeper than the insert: the plastic displaced by the knurls needs somewhere to go, otherwise it piles up under the insert and lifts it.
+- **Fix a tilted insert while it's hot.** If it goes in crooked, press it flush with a flat metal plate before the plastic cools.
+- **Mind the plastic you use.** The softer and lower-melting the filament, the easier it is to overheat the hole; reduce the iron temperature or the dwell time if the plastic around the insert turns glossy and deformed.
+
 ## Print settings
 
 - **Walls:** at least **three** around each insert, so it stays locked in place under load.

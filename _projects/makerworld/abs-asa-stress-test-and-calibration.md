@@ -111,6 +111,14 @@ If the outer walls show wobbles, [check and fix the belt tension of your printer
 
 Try to break the square column by hand. If you can't, temperature, infill and flow are well tuned.
 
+## Why ABS and ASA need extra care
+
+ABS and ASA are great materials for functional parts: tougher than PLA, and stable at much higher temperatures. ASA adds UV resistance, so it's the right choice for parts that live outdoors. Both, though, shrink a lot as they cool, and that is the root of most of their problems:
+
+- **Warping**: the first layers cool and shrink while the upper ones are still hot, and the corners lift from the bed. A heated bed at the right temperature, a clean plate and, if needed, glue are the first defense; the square corners of the base are there exactly to show it.
+- **Layer cracks**: if the air around the part is too cold, the upper layers shrink on top of the lower ones and split apart. An enclosed printer, with the chamber warmed up and little or no part cooling, solves most cases; the layer adhesion test of the square column checks it.
+- **Fumes**: ABS and ASA release styrene and fine particles while printing. Print in a ventilated room or with a filtered enclosure, never in a closed bedroom.
+
 ## How to use it
 
 1. Print the test with the profile for your material (see [Print profiles](#print-profiles)).

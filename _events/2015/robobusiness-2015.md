@@ -33,6 +33,10 @@ tags:
 
 On 30 April 2015 I was in Milan for **RoboBusiness 2015**, with a talk about MyzharBot in the session "Robotics enabling technology, platforms and standards". [MyzharBot v3](/projects/myzharbot/myzharbot-v3/) was on show in the exhibition area, at the **Officine Robotiche** stand, together with 4UDE, the robot of my friend [Raffaello Bonghi](https://rnext.it/){:target="_blank"}.
 
+## RoboBusiness Europe in Milan
+
+RoboBusiness Europe is a conference and networking event that connects robotics developers with investors and end users, with a focus on service robotics. The 2015 edition, the third one, took place on 29 and 30 April at the Atahotel Expo Fiera in Milan, as part of the first Milan Disruptive Week, together with events on the Internet of Things, wearable technologies and smart cities. The ROS-Industrial Consortium Europe held its annual meeting in the same venue the day before, and Expo Milano 2015 opened just one day after the end of the conference.
+
 ## My talk: "MyzharBot, ROS powered maker robotic platform"
 
 The talk started from a simple question:

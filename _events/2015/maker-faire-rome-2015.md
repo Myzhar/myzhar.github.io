@@ -34,16 +34,30 @@ gallery:
 categories:
   - "Events"
 tags:
+  - "Computer Vision"
   - "Mobile Robots"
 ---
 
 From 16 to 18 October 2015, [MyzharBot v4](/projects/myzharbot/myzharbot-v4/) made its public debut at [Maker Faire Rome, The European Edition](https://makerfairerome.eu/edizioni/edizione-2015/){:target="_blank"}, which that year moved inside the Sapienza University campus in Rome. As in [2014](/events/2014/maker-faire-rome-2014/), I was at the stand of **Officine Robotiche**.
+
+## A faire inside the university
+
+2015 was the third edition of Maker Faire Rome, and the first one inside the historic campus of Sapienza University, after the Palazzo dei Congressi in 2013 and the Auditorium Parco della Musica in 2014. More than 600 exhibitors from all over the world filled the university buildings and avenues, and the organisers aimed to beat the 90,000 visitors of the previous year. Hosting the faire in a university was a strong message: the projects of makers, students and researchers side by side, from the first prototype to the finished product.
 
 ## Demonstrating uNav
 
 MyzharBot v4 was there to demonstrate an application of **uNav**, the motor control board made by Officine Robotiche. The new robot had a transparent laser-cut chassis, new rubber tracks, and a [StereoLabs](http://www.stereolabs.com){:target="_blank"} ZED stereo camera on top, which, for the occasion, wore a pair of red sunglasses.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/makerfaire-2015-myzharbot-v4.jpg" alt="MyzharBot v4 with red sunglasses on the ZED camera" caption="MyzharBot v4 is cool!" %}
+
+## What was new in v4
+
+MyzharBot v4 was designed to become an outdoor robot, and its debut at the faire showed the first results of that work:
+
+- **A closed chassis**: the transparent laser-cut plastic frame protected the electronics and kept the tracks separated from the main bases, because the vibrations of the v3 tracks could cause failures in the electronics.
+- **Stereo vision**: the Asus Xtion Pro Live of v3 projects infrared light, and the sun blinds it. The ZED stereo camera is passive, so it can see in 3D outdoors, under full sunlight.
+- **New rubber tracks**: more aggressive than the old ones, they arrived in June 2015, and the new track frames followed in July.
+- **A ROS driver for the ZED**: in August 2015 I started a small CUDA™-based ROS driver for the ZED camera on the Jetson™ TK1, still available on [GitHub](https://github.com/Myzhar/ros_simple_zed_cuda_driver){:target="_blank"}.
 
 ## MyzharBot + 4UDE = Wall-E
 

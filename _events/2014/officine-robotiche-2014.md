@@ -41,6 +41,14 @@ The nice thing about this event was exactly that: it was not organised by profes
 
 Many thanks to SPQwoRk and its FabLab for hosting us, and to ARRM for conceiving the event and getting it started.
 
+## MyzharBot v2 at the time
+
+The robot I brought to Rome was the result of more than a year of work on [MyzharBot v2](/projects/myzharbot/myzharbot-v2/):
+
+- **Chassis**: laser-cut by the Vectorealism service, after a 3 mm and a 4 mm version; the final 5 mm black plastic chassis was ready in March 2014, one month before the event.
+- **Brain**: a PandaBoard ES, a compact ARM-based Linux board, running Qt 5.2.1 and OpenCV 2.4.8 compiled directly on the board, after a long fight with cross-compilation.
+- **Motor control**: the RoboController v2 board, based on a dsPIC33FJ128MC804, driving the two DC motors in real time with encoder feedback. Its firmware had run for more than one hour without a single reset, thanks in part to the tests Mauro Soligo ran on his own robot, WoodyBot.
+
 ## MyzharBot, just in time
 
 MyzharBot arrived at the event just in time. On 7 April, five days before, it had finally moved again with its new software: Qt 5 and OpenCV running on the PandaBoard ES, remote control over WiFi from a notebook or an Android phone, and the video of the front webcam streamed to the remote GUI. Not the final step of the project, but the first one towards full autonomy. The whole story is on the [MyzharBot v2 page](/projects/myzharbot/myzharbot-v2/).
