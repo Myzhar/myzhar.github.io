@@ -212,6 +212,19 @@ For [Maker Faire Rome 2024](https://makerfairerome.eu/edizioni/edizione-2024/esp
 
 {% include gallery id="gallery_mf2024" %}
 
+### The power control panel
+
+The front of the yellow body hosts the power control panel:
+
+- **fuses** that protect the power lines against short circuits;
+- a **switch to recharge the battery** without removing it from the robot, through the recharge connector on the panel;
+- an **LCD display** that shows the charge status of the battery;
+- a **protected trigger switch**, with a red safety cover, that gives power to the motors.
+
+The motors have their own switch, so I can turn on the control electronics and the NVIDIA® Jetson™ AGX Orin while the motors stay off. This way I can test new software safely, without the risk of the robot driving off the table.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/power-control-panel.jpg" alt="Black power control panel on the front of MyzharBot v5: red covered toggle switch for motor power, battery LCD showing 100 percent, power and recharge fuses, run and charge switch, and the yellow-capped recharge connector" caption="The power control panel: motor power switch, battery monitor, fuses, recharge switch and recharge connector" %}
+
 ### A bad test, an easy fix
 
 Testing a robot means breaking it, sooner or later. In February 2025 a test went badly and the front panel of the yellow body cracked into pieces. This is one of the advantages of a fully 3D printed robot: I printed a new panel, and two days later the robot was ready again.
