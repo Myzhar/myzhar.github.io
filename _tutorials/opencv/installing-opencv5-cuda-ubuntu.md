@@ -35,6 +35,9 @@ tags:
 {: .notice--info}
 **Last update:** August 25, 2026. Written against **OpenCV 5.0.0** on **Ubuntu 24.04.4 LTS**, with CUDA™ 12.9 / 13.x and cuDNN 9. Every CMake option and every log message quoted here was checked against the 5.0.0 sources; every `apt` package name was checked against the live NVIDIA® and Ubuntu repositories on that date.
 
+{: .notice--warning}
+**OpenCV 5.1 update:** OpenCV 5.1.0, released on November 6, 2026, removed the classic DNN engine and brought CUDA and cuDNN improvements to the DNN module ([release](https://github.com/opencv/opencv/releases/tag/5.1.0){: target="_blank"}). This tutorial was written and tested with OpenCV 5.0.0, where GPU inference still runs on the classic engine (`ENGINE_CLASSIC`): with 5.1 the engine selection described below no longer applies. I will update the tutorial after testing 5.1; until then, use the 5.0.0 tag to follow it exactly.
+
 ## Introduction
 
 Installing OpenCV is a one-liner. Installing the OpenCV *you actually wanted* is an afternoon.

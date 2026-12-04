@@ -35,6 +35,9 @@ tags:
 {: .notice--info}
 **Last update:** August 25, 2026; verified against OpenCV 4.12+ and OpenCV 5.0.0.
 
+{: .notice--warning}
+**OpenCV 5.1 update:** OpenCV 5.1.0, released on November 6, 2026, removed the classic DNN engine and brought CUDA and cuDNN improvements to the DNN module ([release](https://github.com/opencv/opencv/releases/tag/5.1.0){: target="_blank"}). This tutorial was written and tested with OpenCV 5.0.0, where GPU inference still runs on the classic engine (`ENGINE_CLASSIC`): with 5.1 the engine selection described below no longer applies. I will update the tutorial after testing 5.1; until then, use the 5.0.0 tag to follow it exactly.
+
 ## Introduction
 
 There is a particular kind of frustration that comes with wanting object detection in a project. You install PyTorch. Then CUDA-enabled PyTorch. Then a specific `torchvision`. Then a package that pins `numpy<2`. Two gigabytes of wheels later, your robot's Jetson has no disk space left, and all you actually wanted was to know whether there is a **person** in front of the camera.

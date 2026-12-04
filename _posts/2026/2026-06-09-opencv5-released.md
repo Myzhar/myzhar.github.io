@@ -95,9 +95,9 @@ For robotics and edge deployments, this is a big deal. You write once and the li
 
 ## 3D vision: a long-overdue reorganization
 
-This section is personally very relevant to my work. The `calib3d` module, which had grown into a bloated catch-all over the years, has been split into three focused modules:
+This section is personally very relevant to my work. The `calib3d` module, which had grown into a bloated catch-all over the years, has been split into four focused modules:
 
-**`3d`** covers geometry, I/O, ICP, and SLAM components. **`calib`** handles single and multi-camera calibration, including hand-eye and robot-world calibration. **`stereo`** covers depth estimation from stereo pairs.
+**`geometry`** covers 3D geometry and pose estimation, and **`ptcloud`** covers point clouds and meshes, their I/O, ICP and SLAM components. **`calib`** handles single and multi-camera calibration, including hand-eye and robot-world calibration. **`stereo`** covers depth estimation from stereo pairs.
 
 The new `calibrateMultiview` API for multi-camera setups, point cloud and mesh I/O for OBJ and PLY formats, dense RGB-D fusion with TSDF, HashTSDF, and ColorTSDF, and the USAC framework with MAGSAC robust estimation are all welcome additions. At StereoLabs, we deal with 3D reconstruction and depth pipelines every day; a well-structured API for these building blocks makes a real difference.
 
