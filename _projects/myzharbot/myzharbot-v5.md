@@ -98,15 +98,15 @@ gallery_repair:
     - url: /assets/images/projects/myzharbot/v5/damage-after-test.jpg
       image_path: /assets/images/projects/myzharbot/v5/damage-after-test.jpg
       alt: "The yellow MyzharBot v5 after a failed test, with pieces of the front panel on the ground"
-      title: "After a bad test, February 2025"
+      title: "After a bad test, 23 February 2025"
     - url: /assets/images/projects/myzharbot/v5/damaged-front-panel.jpg
       image_path: /assets/images/projects/myzharbot/v5/damaged-front-panel.jpg
       alt: "Close-up of the cracked yellow front panel with the broken MyzharBot lettering"
-      title: "The broken front panel"
+      title: "The broken front panel, before the repair"
     - url: /assets/images/projects/myzharbot/v5/reprinted-front-panel.jpg
       image_path: /assets/images/projects/myzharbot/v5/reprinted-front-panel.jpg
       alt: "The yellow MyzharBot v5 with a new, intact MyzharBot front panel"
-      title: "The reprinted panel, the same day"
+      title: "The reprinted panel, 25 February 2025"
 
 gallery_dolphin:
     - url: /assets/images/projects/myzharbot/v5/dolphin-sprocket-abs-gf.jpg
@@ -214,7 +214,7 @@ For [Maker Faire Rome 2024](https://makerfairerome.eu/edizioni/edizione-2024/esp
 
 ### A bad test, an easy fix
 
-Testing a robot means breaking it, sooner or later. In February 2025 a test went badly and the front panel of the yellow body cracked into pieces. This is one of the advantages of a fully 3D printed robot: I printed a new panel and the robot was ready again the same day.
+Testing a robot means breaking it, sooner or later. In February 2025 a test went badly and the front panel of the yellow body cracked into pieces. This is one of the advantages of a fully 3D printed robot: I printed a new panel, and two days later the robot was ready again.
 
 {% include gallery id="gallery_repair" %}
 
