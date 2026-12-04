@@ -25,7 +25,7 @@ I currently serve as a **Senior Software Engineer at [Stereolabs](http://www.ste
 
 At the heart of my work is **MyzharBot**, my intelligent tracked mobile robot used as a development and experimentation platform for autonomous navigation, computer vision, and AI-based obstacle avoidance. Largely **3D-printed** and powered by embedded GPU hardware, MyzharBot embodies my approach: hands-on, open, and focused on turning advanced algorithms into working robots.
 
-Other work includes humanoid and mobile robots, thermal-imaging systems such as **SmarTC – Smart Thermal Camera**, and practical tools for depth and stereo sensors. Explore the full collection in the [Projects section](/projects/).
+Other work includes humanoid and mobile robots, thermal-imaging systems such as **[SmarTC – Smart Thermal Camera](/projects/smartc/)**, and practical tools for depth and stereo sensors. Explore the full collection in the [Projects section](/projects/).
 
 ## Open Source
 
