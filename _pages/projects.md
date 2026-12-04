@@ -1,5 +1,6 @@
 ---
 title: Projects
+last_modified_at: 2026-12-04 16:03:37 +01:00
 description: "Robotics and computer vision projects by Walter Lucetti: MyzharBot, open source ROS 2 packages and 3D printing designs, with NVIDIA Jetson and ZED."
 layout: collection
 author: "Walter Lucetti"
