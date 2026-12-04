@@ -124,7 +124,7 @@ Clarity may record:
 - Device, browser and screen information
 - Your IP address (used by Microsoft for approximate location and fraud prevention)
 
-Clarity masks the text you type, and we do not use it to identify individual visitors. In the EEA, the UK and Switzerland, Clarity is only loaded after you consent. Microsoft may use the data it collects in accordance with its own [privacy statement](https://privacy.microsoft.com/privacystatement).
+Clarity masks the text you type, and we do not use it to identify individual visitors. In the EEA, the UK and Switzerland, Clarity is only loaded after you consent. Microsoft may use the data it collects in accordance with its own [privacy statement](https://www.microsoft.com/privacy/privacystatement).
 
 You can opt out through the “Privacy and cookie settings” link at the bottom of every page (EEA, UK and Switzerland) or by adjusting your browser’s privacy settings.
 
@@ -139,7 +139,7 @@ We use **Google AdSense** to display ads on the Website.
 You may opt out of personalized advertising by visiting:
 
 - [Google My Ad Center](https://myadcenter.google.com/)
-- [www.aboutads.info](https://www.aboutads.info/choices/) (opt-out from other vendors that use cookies for personalized advertising)
+- [www.aboutads.info](https://optout.aboutads.info/) (opt-out from other vendors that use cookies for personalized advertising)
 
 For more information about how Google uses data in ads, see [Google’s advertising technologies](https://policies.google.com/technologies/ads).
 

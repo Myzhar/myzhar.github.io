@@ -9,7 +9,8 @@ name: Update front matter dates
 #      wrong or unknown ones), see .github/scripts/update_tags.py;
 #    - shrinks oversized images (longest side over 1600 px, heavy JPEGs);
 #    - downloads thumbnails and titles of new embedded YouTube videos;
-#    - regenerates _data/related.yml (the "Related" block), based on those tags.
+#    - regenerates _data/related.yml (the "Related" block), based on those tags;
+#    - rebuilds assets/css/fa-subset.min.css with only the Font Awesome icons in use.
 on:
   workflow_dispatch:
   push:
@@ -28,6 +29,11 @@ on:
       - ".github/scripts/update_video_thumbnails.py"
       - ".github/scripts/optimize_images.py"
       - "assets/images/**"
+      - "_includes/**"
+      - "_layouts/**"
+      - "_data/**"
+      - "assets/js/**"
+      - ".github/scripts/build_fa_subset.py"
 
 permissions:
   contents: write   # commit the updated front matter
@@ -102,17 +108,26 @@ jobs:
       - name: Regenerate related pages
         run: python3 .github/scripts/update_related_pages.py
 
+      # Font Awesome subset: keep FA_VERSION in step with the fonts the CSS points to
+      - name: Rebuild the Font Awesome subset
+        env:
+          FA_VERSION: "7.3.1"
+        run: |
+          mkdir -p /tmp/fa
+          (cd /tmp/fa && npm pack --silent "@fortawesome/fontawesome-free@${FA_VERSION}" && tar xzf "fortawesome-fontawesome-free-${FA_VERSION}.tgz")
+          python3 .github/scripts/build_fa_subset.py /tmp/fa/package assets/css/fa-subset.min.css
+
       - name: Commit and push the changes
         id: commit
         run: |
-          git add -A _posts _tutorials _projects _events _data assets/images
+          git add -A _posts _tutorials _projects _events _data assets/images assets/css/fa-subset.min.css
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update tags, related pages, video thumbnails and images [skip dates]"
+          git commit -m "Update tags, related pages, video thumbnails, images and icons [skip dates]"
           git pull --rebase origin gh-pages
           git push origin HEAD:gh-pages
           echo "changed=true" >> "$GITHUB_OUTPUT"

@@ -50,7 +50,7 @@ The eleventh edition of Maker Faire Rome went back to the Fiera di Roma, its his
 
 ## MyzharBot v5
 
-MyzharBot v5 is fully 3D printed, with an NVIDIA® Jetson™ as its brain and a [StereoLabs](http://www.stereolabs.com){:target="_blank"} stereo camera as its main sensor. At the faire it used the 3D data from the camera to plan its route, set its speed to stay safe around people, and adjust its trajectory according to the kind of obstacles it detected.
+MyzharBot v5 is fully 3D printed, with an NVIDIA® Jetson™ as its brain and a [StereoLabs](https://www.stereolabs.com/){:target="_blank"} stereo camera as its main sensor. At the faire it used the 3D data from the camera to plan its route, set its speed to stay safe around people, and adjust its trajectory according to the kind of obstacles it detected.
 
 <figure class="video-local">
   <video controls muted playsinline preload="none" poster="/assets/videos/projects/myzharbot/v5/makerfaire-2023-driving.jpg" style="width: 100%; max-height: 640px; background: #000;">
@@ -68,7 +68,7 @@ Every choice in v5 comes from a lesson of the previous versions, in particular f
 | Part | Choice |
 | --- | --- |
 | Chassis | Fully 3D printed, with metal inserts for robustness and TPU dampers |
-| Main sensor | [StereoLabs](http://www.stereolabs.com){:target="_blank"} ZED 2 stereo camera, for 2D and 3D vision |
+| Main sensor | [StereoLabs](https://www.stereolabs.com/){:target="_blank"} ZED 2 stereo camera, for 2D and 3D vision |
 | Motors | Two Micromotors e192-12-18 gearmotors |
 | Motor driver | Sabertooth 2x32 dual 32 A driver, with a Kangaroo x2 motion controller |
 | Encoders | Two AMT102-V quadrature encoders, for velocity control and wheel odometry |

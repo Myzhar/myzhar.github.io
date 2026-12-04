@@ -29,9 +29,9 @@ This year the topic was **stereo vision**, and in particular real-time stereo vi
 
 - how stereo vision works;
 - the simplified mathematical models behind it;
-- what was, for me, the best hardware to achieve real-time stereo vision on a robot: the ZED stereo camera by [StereoLabs](http://www.stereolabs.com){:target="_blank"}, used with the NVIDIA® Jetson™ TX1.
+- what was, for me, the best hardware to achieve real-time stereo vision on a robot: the ZED stereo camera by [StereoLabs](https://www.stereolabs.com/){:target="_blank"}, used with the NVIDIA® Jetson™ TX1.
 
-The slides, "Robots that see like humans: real time stereo vision with ZED camera on NVIDIA Jetson", are still on [SlideShare](https://www.slideshare.net/WalterLucetti/robots-that-see-like-humans-62332293){:target="_blank"}, with a few examples of code based on the ZED SDK.
+The slides, "Robots that see like humans: real time stereo vision with ZED camera on NVIDIA Jetson", are still on [SlideShare](https://www.slideshare.net/slideshow/robots-that-see-like-humans-62332293/62332293){:target="_blank"}, with a few examples of code based on the ZED SDK.
 
 {% include figure popup=true image_path="/assets/images/events/OfficineRobotiche2016/robots-that-see-like-humans-title.png" alt="Title slide of the talk Robots that see like humans, with the Officine Robotiche logo" caption="The title slide of my talk at Officine Robotiche 2016" %}
 

@@ -49,7 +49,7 @@ On the software side, it runs on NVIDIA®'s open [Jetson™ software stack](http
 
 NVIDIA® says more than **3 million developers** are already building on its robotics stack. Among the first to explore the Orin Nano 2 are:
 
-- **[Cognex](https://www.cognex.com/en/){:target="_blank"}**
+- **[Cognex](https://www.cognex.com/en){:target="_blank"}**
 - **[Doosan Bobcat](https://www.doosanbobcat.com/en/){:target="_blank"}**
 - **[Matic Robots](https://maticrobots.com/){:target="_blank"}**, which is adopting it for its home cleaning robots (conversational AI, gesture detection, precision mapping)
 - **[Wing](https://wing.com/){:target="_blank"}** (Alphabet's drone delivery subsidiary), which currently runs Orin Nano Super and is evaluating the Orin Nano 2 for real-time perception and reasoning in its delivery drones
