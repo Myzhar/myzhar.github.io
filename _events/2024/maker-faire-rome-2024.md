@@ -1,6 +1,6 @@
 ---
 title: "Maker Faire Rome 2024"
-last_modified_at: 2026-12-04 20:05:07 +01:00
+last_modified_at: 2026-12-04 20:22:08 +01:00
 description: "Maker Faire Rome 2024: MyzharBot v5.1 at the Pizza Robotics stand, with a new yellow and black body and AI fusion of 2D laser and 3D camera data."
 excerpt: "MyzharBot v5.1 at the Pizza Robotics stand: a new yellow and black body, and AI to fuse laser scanner and 3D camera data for safe navigation."
 author: "Walter Lucetti"

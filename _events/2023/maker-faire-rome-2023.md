@@ -1,6 +1,6 @@
 ---
 title: "Maker Faire Rome 2023"
-last_modified_at: 2026-12-04 18:21:46 +01:00
+last_modified_at: 2026-12-04 20:22:08 +01:00
 description: "Maker Faire Rome 2023: the debut of MyzharBot v5, a fully 3D printed robot with an NVIDIA Jetson and a StereoLabs stereo camera, at the Pizza Robotics stand."
 excerpt: "The debut of MyzharBot v5, fully 3D printed, with an NVIDIA Jetson and a StereoLabs stereo camera, at the Pizza Robotics stand."
 author: "Walter Lucetti"

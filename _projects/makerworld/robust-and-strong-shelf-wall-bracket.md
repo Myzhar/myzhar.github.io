@@ -2,7 +2,7 @@
 makerworld_key: model_167734
 makerworld_id: 167734
 title: "Robust and Strong Shelf Wall Bracket"
-last_modified_at: 2026-12-04 19:59:46 +01:00
+last_modified_at: 2026-12-04 20:22:08 +01:00
 description: "A parametric, load-bearing shelf bracket designed in Onshape, to print in PETG or ABS: design choices, recommended print settings and orientation."
 excerpt: "A parametric, load-bearing shelf bracket designed in Onshape, to print in PETG or ABS."
 author: "Walter Lucetti"
