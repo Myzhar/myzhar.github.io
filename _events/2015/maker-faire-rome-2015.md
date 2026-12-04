@@ -1,0 +1,66 @@
+---
+title: "Maker Faire Rome 2015"
+description: "Maker Faire Rome 2015, the European Edition: the debut of MyzharBot v4, demonstrating the uNav motor control board at the Officine Robotiche stand."
+excerpt: "The debut of MyzharBot v4 at the Officine Robotiche stand, demonstrating the uNav motor control board. With 4UDE on top, it looked like Wall-E."
+author: "Walter Lucetti"
+date: 2015-10-16 00:00:00 +02:00
+header:
+  overlay_color: "#000"
+  overlay_filter: "0.5"
+  overlay_image: /assets/images/projects/myzharbot/v4/makerfaire-2015-settorezero.jpg
+  teaser: /assets/images/projects/myzharbot/v4/makerfaire-2015-myzharbot-v4.jpg
+  actions:
+    - label: "Maker Faire Rome 2015"
+      url: "https://makerfairerome.eu/edizioni/edizione-2015/"
+      target: _blank
+layout: single
+classes: single
+breadcrumbs: false
+
+gallery:
+    - url: /assets/images/events/MakerFaireRome2015/makerfaire-2015-myzharbot-v4-packed.jpg
+      image_path: /assets/images/events/MakerFaireRome2015/makerfaire-2015-myzharbot-v4-packed.jpg
+      alt: "MyzharBot v4 packed in an open suitcase with a keyboard and the accessories"
+      title: "Packed and ready to go, 16 October 2015"
+    - url: /assets/images/events/MakerFaireRome2015/makerfaire-2015-myzharbot-v4-poster.jpg
+      image_path: /assets/images/events/MakerFaireRome2015/makerfaire-2015-myzharbot-v4-poster.jpg
+      alt: "MyzharBot v4 with its transparent chassis in front of the Maker Faire European Edition poster with a red rocket"
+      title: "MyzharBot v4 at Maker Faire Rome 2015"
+    - url: /assets/images/projects/myzharbot/v4/makerfaire-2015-myzharbot-v4.jpg
+      image_path: /assets/images/projects/myzharbot/v4/makerfaire-2015-myzharbot-v4.jpg
+      alt: "MyzharBot v4 with a transparent chassis and red sunglasses on the ZED camera"
+      title: "MyzharBot v4 is cool!"
+    - url: /assets/images/projects/myzharbot/v4/makerfaire-2015-myzharbot-4ude.jpg
+      image_path: /assets/images/projects/myzharbot/v4/makerfaire-2015-myzharbot-4ude.jpg
+      alt: "Raffaello's robot 4UDE standing on top of MyzharBot v4, looking like Wall-E"
+      title: "MyzharBot + 4UDE = Wall-E"
+    - url: /assets/images/projects/myzharbot/v4/makerfaire-2015-settorezero.jpg
+      image_path: /assets/images/projects/myzharbot/v4/makerfaire-2015-settorezero.jpg
+      alt: "MyzharBot v4 on the table of the Officine Robotiche stand, next to the group posters"
+      title: "MyzharBot v4 at the Officine Robotiche stand (photo by Giovanni Bernardo, Settorezero)"
+categories:
+  - "Events"
+tags:
+  - "Conferences"
+  - "Mobile Robots"
+---
+
+From 16 to 18 October 2015, [MyzharBot v4](/projects/myzharbot/myzharbot-v4/) made its public debut at [Maker Faire Rome, The European Edition](https://makerfairerome.eu/edizioni/edizione-2015/){:target="_blank"}, which that year moved inside the Sapienza University campus in Rome. As in [2014](/events/2014/maker-faire-rome-2014/), I was at the stand of **Officine Robotiche**.
+
+## Demonstrating uNav
+
+MyzharBot v4 was there to demonstrate an application of **uNav**, the motor control board made by Officine Robotiche. The new robot had a transparent laser-cut chassis, new rubber tracks, and a [StereoLabs](http://www.stereolabs.com){:target="_blank"} ZED stereo camera on top, which, for the occasion, wore a pair of red sunglasses.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/makerfaire-2015-myzharbot-v4.jpg" alt="MyzharBot v4 with red sunglasses on the ZED camera" caption="MyzharBot v4 is cool!" %}
+
+## MyzharBot + 4UDE = Wall-E
+
+4UDE, the robot of my friend [Raffaello Bonghi](https://rnext.it/){:target="_blank"}, was at the stand too. Put it on top of MyzharBot v4, and the two robots together look a lot like Wall-E.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/makerfaire-2015-myzharbot-4ude.jpg" alt="4UDE standing on top of MyzharBot v4, looking like Wall-E" caption="MyzharBot + 4UDE = Wall-E" %}
+
+The design story of v4, from the first renderings to the lessons learned, is on the [MyzharBot v4 page](/projects/myzharbot/myzharbot-v4/).
+
+## Photos
+
+{% include gallery caption="The last photo is by my friend [Giovanni Bernardo (CyB3rn0id)](https://www.settorezero.com/){:target='_blank'} of Settorezero." %}
