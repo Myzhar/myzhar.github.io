@@ -53,7 +53,7 @@ The sensor has two signal pins:
 - **Trig**: a pulse of at least 10 &micro;s starts a measurement; the sensor then emits the 40 kHz burst;
 - **Echo**: the sensor answers with a pulse whose width is the duration *T* of the round trip, so the microcontroller has to measure the width of this pulse.
 
-According to the user guide, the echo pulse should be between 150 &micro;s and 25 ms, and 38 ms if no obstacle is detected. In practice, when there is no obstacle or when the sensor is obstructed, the echo duration is quite random, and sometimes longer than 200 ms. This behavior is well described in the analysis [Making a better HC-SR04 Echo Locator](http://uglyduck.ath.cx/ep/archive/2014/01/Making_a_better_HC_SR04_Echo_Locator.html){:target="_blank"}. The firmware must therefore never trust a single echo blindly: it discards any echo longer than 25 ms, which corresponds to about 4 m.
+According to the user guide, the echo pulse should be between 150 &micro;s and 25 ms, and 38 ms if no obstacle is detected. In practice, when there is no obstacle or when the sensor is obstructed, the echo duration is quite random, and sometimes longer than 200 ms. This behavior is well described in the analysis [Making a better HC-SR04 Echo Locator](https://web.archive.org/web/20170101113205/http://uglyduck.ath.cx/ep/archive/2014/01/Making_a_better_HC_SR04_Echo_Locator.html){:target="_blank"} (archived copy, the original site is offline). The firmware must therefore never trust a single echo blindly: it discards any echo longer than 25 ms, which corresponds to about 4 m.
 
 ## The board
 
