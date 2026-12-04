@@ -36,7 +36,7 @@ For every version I document the mechanical design, the electronics and sensors 
 | [![MyzharBot v2](/assets/images/projects/myzharbot/v2/MyzharBot-v2.0.jpg)](/projects/myzharbot/myzharbot-v2/) | [**MyzharBot v2**](/projects/myzharbot/myzharbot-v2/) | First steps toward autonomous navigation, with improved hardware and early autonomous capabilities. |
 | [![MyzharBot v3](/assets/images/projects/myzharbot/v3/MyzharBot-v3.1.jpg)](/projects/myzharbot/myzharbot-v3/) | [**MyzharBot v3**](/projects/myzharbot/myzharbot-v3/) | The robot that made me a Jetson™ Champion, powered by NVIDIA Jetson and advanced AI-driven navigation. |
 | [![MyzharBot v4](/assets/images/projects/myzharbot/v4/MyzharBot-v4.1.jpg)](/projects/myzharbot/myzharbot-v4/) | [**MyzharBot v4**](/projects/myzharbot/myzharbot-v4/) | The version with too many mechanical problems to be really usable. The lessons learned went straight into v5. |
-| [![MyzharBot v5 tracks](/assets/images/projects/makerworld/myzharbot-v5-tracks/teaser.jpg)](/projects/myzharbot/myzharbot-v5/) | [**MyzharBot v5**](/projects/myzharbot/myzharbot-v5/) | The current version, in development. The 3D printable parts of the two tracks are already [on MakerWorld](https://makerworld.com/en/models/44175-myzharbot-v5-tracks){: target="_blank"}. |
+| [![MyzharBot v5](/assets/images/projects/myzharbot/v5/makerfaire-2024-robot.jpg)](/projects/myzharbot/myzharbot-v5/) | [**MyzharBot v5**](/projects/myzharbot/myzharbot-v5/) | The current version, in development. The 3D printable parts of the two tracks are already [on MakerWorld](https://makerworld.com/en/models/44175-myzharbot-v5-tracks){: target="_blank"}. |
 {: style="table-layout: fixed;" }
 
 <style>
