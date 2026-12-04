@@ -16,7 +16,7 @@ classes: single
 categories:
   - "Projects"
 tags:
-  - "Electronics"
+  - "ROS 1"
   - "Mobile Robots"
 ---
 
