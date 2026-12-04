@@ -54,6 +54,18 @@ My daily toolbox includes:
 
 These technologies come together in projects that mix research ideas with practical engineering, aiming for systems that are not only clever in theory but also reliable in real-world scenarios.
 
+## Press and Mentions
+
+A few places where MyzharBot and my work have been featured over the years:
+
+- **2024**: MyzharBot v5.1 at [Maker Faire Rome 2024](https://makerfairerome.eu/edizioni/edizione-2024/espositori/?bb=434){:target="_blank"} with [Pizza Robotics](https://pizzarobotics.org){:target="_blank"}.
+- **2023**: MyzharBot v5 at Maker Faire Rome 2023, see the [exhibitor page](https://makerfairerome.eu/edizioni/edizione-2023/espositori/?bb=140){:target="_blank"} and the [Maker Faire yearbook entry](https://makerfaire.com/yearbook/projects/myzharbot-v5-a-fully-3d-printed-intelligent-ground-robot-2023/){:target="_blank"}.
+- **April 2015**: a talk about MyzharBot and a live demo at RoboBusiness 2015 in Milan.
+- **March 2015**: [Jetson TK1 Based Robots - GTC 2015](https://www.youtube.com/watch?v=lyHADs-qIxk){:target="_blank"}, a video by JetsonHacks featuring MyzharBot at the NVIDIA GPU Technology Conference.
+- **March 2015**: [MyzharBot on Taiwanese TV news](https://www.youtube.com/watch?v=g4OY0clOLWE){:target="_blank"}, a report filmed at GTC 2015 (Mandarin).
+- **March 2015**: [Al GTC un robot capace di esplorare ambienti sconosciuti](https://www.hwupgrade.it/news/skvideo/al-gtc-un-robot-capace-di-esplorare-ambienti-sconosciuti_56500.html){:target="_blank"}, Hardware Upgrade interview with [Raffaello Bonghi](https://rnext.it/){:target="_blank"} and me about MyzharBot and 4UDE at GTC 2015 (Italian).
+- **May 2014**: [interview about MyzharBot](https://www.mixcloud.com/radiostonata/radiostonatacrowdfunding14052014myzhartbottakeoffcrowdfundingsilosproductionpdb/){:target="_blank"} and its TakeOff Crowdfunding campaign on the web radio Radio Stonata (Italian).
+
 ## My Philosophy
 
 Behind every project on this site is a simple idea: **robots should help people, and knowledge should be shared**. I enjoy mentoring, writing documentation, and helping others debug, learn, and build, both through my blog and through my presence in robotics communities such as [Pizza Robotics](https://pizzarobotics.org) and various online forums.
