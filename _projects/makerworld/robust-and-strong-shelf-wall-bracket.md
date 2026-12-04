@@ -2,8 +2,8 @@
 makerworld_key: model_167734
 makerworld_id: 167734
 title: "Robust and Strong Shelf Wall Bracket"
-description: "A parametric, load-bearing shelf bracket designed in OnShape, to print in PETG or ABS: design choices, recommended print settings and orientation."
-excerpt: "A parametric, load-bearing shelf bracket designed in OnShape, to print in PETG or ABS."
+description: "A parametric, load-bearing shelf bracket designed in Onshape, to print in PETG or ABS: design choices, recommended print settings and orientation."
+excerpt: "A parametric, load-bearing shelf bracket designed in Onshape, to print in PETG or ABS."
 author: "Walter Lucetti"
 date: 2024-02-02 13:59:26 +01:00
 index: 3410
@@ -16,7 +16,7 @@ header:
     - label: "<i class='fas fa-cube'></i> Download on MakerWorld"
       url: "https://makerworld.com/en/models/167734-robust-and-strong-shelf-wall-bracket"
       target: _blank
-    - label: "<i class='fas fa-cube'></i> 3D Model on OnShape"
+    - label: "<i class='fas fa-cube'></i> 3D Model on Onshape"
       url: "https://cad.onshape.com/documents/bb0ec6026aa3283789579720/w/3b839cfabf4cc2a9bb6891a5/e/0c4c269deac7ad7ca3b61af6"
       target: _blank
 layout: single
@@ -25,16 +25,16 @@ classes: single
 gallery_photos:
   - url: /assets/images/projects/makerworld/robust-and-strong-shelf-wall-bracket/gallery-1.jpg
     image_path: /assets/images/projects/makerworld/robust-and-strong-shelf-wall-bracket/gallery-1.jpg
-    alt: "Robust and Strong Shelf Wall Bracket"
+    alt: "Black printed triangular shelf bracket standing on the printer build plate"
   - url: /assets/images/projects/makerworld/robust-and-strong-shelf-wall-bracket/gallery-2.jpg
     image_path: /assets/images/projects/makerworld/robust-and-strong-shelf-wall-bracket/gallery-2.jpg
-    alt: "Robust and Strong Shelf Wall Bracket"
+    alt: "Onshape CAD model of the triangular shelf bracket with its screw holes"
   - url: /assets/images/projects/makerworld/robust-and-strong-shelf-wall-bracket/gallery-3.jpg
     image_path: /assets/images/projects/makerworld/robust-and-strong-shelf-wall-bracket/gallery-3.jpg
-    alt: "Robust and Strong Shelf Wall Bracket"
+    alt: "The bracket lying on its side on the build plate in the slicer"
   - url: /assets/images/projects/makerworld/robust-and-strong-shelf-wall-bracket/gallery-4.jpg
     image_path: /assets/images/projects/makerworld/robust-and-strong-shelf-wall-bracket/gallery-4.jpg
-    alt: "Robust and Strong Shelf Wall Bracket"
+    alt: "Two black brackets holding a green shelf with printed models on the wall"
 categories:
   - "Projects"
 tags:
@@ -42,13 +42,13 @@ tags:
 ---
 ## Overview
 
-A load-bearing shelf bracket designed in [OnShape](https://www.onshape.com/en/){: target="_blank"}, strong enough for books, tools or monitor arms.
+A load-bearing shelf bracket designed in [Onshape](https://www.onshape.com/en/){: target="_blank"}, strong enough for books, tools or monitor arms.
 
 Most brackets you can buy are either thin stamped metal that bends under a real load, or bulky decorative pieces that were never meant to carry much weight. I wanted something in between: a bracket shaped for the actual load path, solid enough to trust, without looking like an industrial part bolted to a living room wall.
 
 ## Design
 
-The model is parametric: variables in the OnShape project set the main dimensions, so you can size the bracket for your own shelf depth and wall before printing it. This matters for a load-bearing part, because a bracket with the wrong depth or angle will not hold up whatever material you use.
+The model is parametric: variables in the Onshape project set the main dimensions, so you can size the bracket for your own shelf depth and wall before printing it. This matters for a load-bearing part, because a bracket with the wrong depth or angle will not hold up whatever material you use.
 
 ## Print settings
 
@@ -66,7 +66,7 @@ This is a 3D-printed part: its strength depends on print settings, material and 
 
 ## Remix it
 
-The model is parametric and public on [OnShape](https://cad.onshape.com/documents/bb0ec6026aa3283789579720/w/3b839cfabf4cc2a9bb6891a5/e/0c4c269deac7ad7ca3b61af6){: target="_blank"}: open it there to change the dimensions for your own use case instead of working from the mesh.
+The model is parametric and public on [Onshape](https://cad.onshape.com/documents/bb0ec6026aa3283789579720/w/3b839cfabf4cc2a9bb6891a5/e/0c4c269deac7ad7ca3b61af6){: target="_blank"}: open it there to change the dimensions for your own use case instead of working from the mesh.
 
 ## Photos
 

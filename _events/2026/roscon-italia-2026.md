@@ -1,7 +1,7 @@
 ---
 title: "ROSCon Italia 2026"
 description: "The first Italian ROSCon, in Bologna, was an unexpected success: sold out, 150+ participants, 60+ companies. Numbers, talks and robots from the day."
-excerpt: "The first Italian ROSCon, in Bologna, was an unexpected success: sold out, with 150+ participants. Numbers, talks and robots from a day with the Italian ROS 2 community."
+excerpt: "The first Italian ROSCon, in Bologna: sold out with 150+ participants. Numbers, talks and robots from a day with the Italian ROS 2 community."
 author: "Walter Lucetti"
 date: 2026-09-12 00:00:00 +01:00
 last_modified_at: 2026-12-04 17:54:49 +01:00
@@ -64,7 +64,7 @@ And there was a nice jump back in time: **Mirko Ferrati**, one of the main organ
 
 ## The first Italian ROSCon, and an unexpected success
 
-This was the first Italian ROSCon ever, and it turned out to be an unexpected success: the event was sold out, and the opening session started with the numbers of the day:
+The event was sold out, and the opening session started with the numbers of the day:
 
 | ROSCon Italia 2026 | |
 | --- | ---: |
@@ -104,7 +104,7 @@ Between talks, the exhibition area had real robots to look at, from a mobile man
 
 ## My takeaway
 
-Italy has a large ROS community: many university research groups and a growing number of interesting young companies building robots with ROS 2. Until now, though, it had no official ROS event of its own, and people met mostly abroad or at general robotics fairs. ROSCon Italia filled that gap, and the sold-out room showed how much it was needed. I hope it becomes a regular appointment, and I'll be happy to be there again next year.
+Italy has a large ROS community: many university research groups and a growing number of interesting young companies building robots with ROS 2. Until now, though, it had no official ROS event of its own, and people met mostly abroad or at general robotics fairs. ROSCon Italia filled that gap, and the sold-out room showed how much it was needed. I hope it becomes a regular event, and I'll be happy to be there again next year.
 
 ## Photos
 

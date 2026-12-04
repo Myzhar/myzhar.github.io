@@ -33,7 +33,7 @@ I didn't want these to be boring, academic tests. I've personally designed each 
 
 ## What it looks like
 
-Each quiz is a short set of multiple-choice questions covering the key ideas from that tutorial. Questions are deliberately practical, they focus on concepts that tend to trip people up or that matter when you're working on a real system. You pick an answer, then expand a collapsible panel to see whether you got it right and, more importantly, **why**.
+For each question, you pick an answer, then expand a collapsible panel to see whether you got it right and, more importantly, **why**.
 
 It looks like this:
 

@@ -1,5 +1,5 @@
 ---
-title: "ROS 2 Projects"
+title: "Open Source ROS 2 Projects"
 description: "Open source ROS 2 packages by Walter Lucetti: lidar drivers, lidar odometry, tools and integration libraries for robotics, with docs and source code."
 excerpt: "Open source ROS 2 packages for robotics: drivers, tools, and integration libraries."
 author: "Walter Lucetti"
@@ -16,7 +16,7 @@ sitemap: true
 noindex: false
 ---
 
-Welcome to the **ROS 2 Projects** collection! These are open source ROS 2 packages built to solve real integration problems that came up while working on actual robots, drivers and odometry components that are designed to be dropped into a running system rather than studied as examples. Every package here is written against modern ROS 2 practices: Nav2-style Lifecycle nodes, composable components, and the parameter and QoS conventions that make a node behave predictably inside a larger stack.
+Welcome to the **ROS 2 Projects** collection! These are open source ROS 2 packages, drivers and odometry components, built to solve real integration problems that came up while I was working on actual robots. They are designed to be dropped into a running system rather than studied as examples. Every package here is written against modern ROS 2 practices: Nav2-style Lifecycle nodes, composable components, and the parameter and QoS conventions that make a node behave predictably inside a larger stack.
 
 ## What these projects have in common
 
@@ -32,7 +32,7 @@ All packages target current ROS 2 LTS distributions on Ubuntu and follow Lifecyc
 
 ## Why these projects are open source
 
-Low-cost 2D lidars are common in hobbyist and educational robots, but the drivers and odometry algorithms available for them are often unmaintained, tied to ROS 1, or missing the Lifecycle and composition support that a modern Nav2 stack expects. These projects exist to close that gap, maintained, benchmarked, and kept current with ROS 2 best practices, so you can spend your time building the rest of your robot instead of patching a sensor driver.
+Low-cost 2D lidars are common in hobbyist and educational robots, but the drivers and odometry algorithms available for them are often unmaintained, tied to ROS 1, or missing the Lifecycle and composition support that a modern Nav2 stack expects. These projects exist to close that gap: they are maintained, benchmarked, and kept current with ROS 2 best practices, so you can spend your time building the rest of your robot instead of patching a sensor driver.
 
 |  | Project | Description |
 | :----: | :------: | :---------- |

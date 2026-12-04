@@ -2,7 +2,7 @@
 title: "MyzharBot v2: First Steps to Autonomous Navigation"
 last_modified_at: 2026-12-04 16:03:37 +01:00
 description: "MyzharBot v2: the first steps of my tracked robot toward autonomous navigation, with new hardware, sensors and software compared with the first version."
-excerpt: "First steps toward autonomous navigation"
+excerpt: "First steps toward autonomous navigation: a new chassis, the RoboController v2 board and stereo vision experiments."
 author: "Walter Lucetti"
 date: 2012-10-01 12:00:00 +02:00
 index: 200
@@ -17,12 +17,12 @@ classes: single
 gallery_panda:
     - url: /assets/images/projects/myzharbot/v2/Pandaboard.jpg
       image_path: /assets/images/projects/myzharbot/v2/Pandaboard.jpg
-      alt: "Pandaboard ES"
-      title: "Pandaboard ES"
+      alt: "PandaBoard ES"
+      title: "PandaBoard ES"
     - url: /assets/images/projects/myzharbot/v2/PandaBoard_described.png
       image_path: /assets/images/projects/myzharbot/v2/PandaBoard_described.png
-      alt: "Pandaboard ES Described"
-      title: "Pandaboard ES Described"
+      alt: "PandaBoard ES Described"
+      title: "PandaBoard ES Described"
 
 gallery_v2:
 
@@ -719,7 +719,7 @@ In late 2012, I began developing the second version of MyzharBot with the ambiti
 
 The first version had a critical limitation: insufficient space to accommodate a computer for autonomous navigation.
 
-I chose the [Pandaboard ES](https://en.wikipedia.org/wiki/PandaBoard), a compact ARM-based embedded Linux computer that showed promise for robotics applications. It offered a robust set of I/O pins and competitive performance for its time.
+I chose the [PandaBoard ES](https://en.wikipedia.org/wiki/PandaBoard), a compact ARM-based embedded Linux computer that showed promise for robotics applications. It offered a robust set of I/O pins and competitive performance for its time.
 
 {% include gallery id="gallery_panda" %}
 
@@ -727,7 +727,7 @@ My initial plan involved implementing stereo vision using two standard webcams. 
 
 ## New Layout
 
-I redesigned the chassis to accommodate the Pandaboard ES and two USB webcams. The new design featured an additional top plate for mounting the board and cameras, with reorganized components to optimize space utilization and weight distribution.
+I redesigned the chassis to accommodate the PandaBoard ES and two USB webcams. The new design featured an additional top plate for mounting the board and cameras, with reorganized components to optimize space utilization and weight distribution.
 
 The initial prototype utilized laser-cut wood, which I later replaced with a refined laser-cut plastic version (see [A new chassis](#a-new-chassis-from-wood-to-black-plastic) below).
 
@@ -743,7 +743,7 @@ MyzharBot was the first project to reach 100% of its funding on the platform. Wh
 
 The old website called this chassis **MyzharBot v3.1**: in those years I counted the chassis revisions, not the robot generations, so it belongs to the second version of the robot described on this page.
 
-The chassis is made of laser-cut sheets, cut by the [Vectorealism](https://www.vectorealism.com/){:target="_blank"} service. The first chassis was 3 mm thick, then 4 mm, and this one 5 mm: the thicker the sheets, the more robust the structure. Finding 2.5" M3 tapped spacers to keep the track bases at the right distance turned out to be very hard, so I replaced them with three spacers designed to be laser cut together with the other parts. In December 2013 I received the pieces in wood to check every measure, and in March 2014 the final chassis was ready in black plastic.
+The chassis is made of laser-cut sheets, cut by the [Vectorealism](https://www.vectorealism.com/){:target="_blank"} service. The first chassis was 3 mm thick, then 4 mm, and this one 5 mm: the thicker the sheets, the more robust the structure. Finding 2.5" M3 tapped spacers to keep the track bases at the right distance turned out to be very hard, so I replaced them with three spacers designed to be laser cut together with the other parts. In December 2013 I received the pieces in wood to check every measurement, and in March 2014 the final chassis was ready in black plastic.
 
 {% include video id="Kv3baPGNWyo" provider="youtube" %}
 
@@ -753,9 +753,9 @@ The chassis is made of laser-cut sheets, cut by the [Vectorealism](https://www.v
 
 The low-level electronics were designed by my friend Mauro Soligo of Katodo:
 
-- **RoboController v2**: the motor control board, based on a dsPIC33FJ128MC804, a dsPIC designed for motor control. It drives two DC motors in real time with encoder feedback, and it can save the mechanical parameters of the robot (wheel radius, wheelbase, gear ratio, encoder resolution) in its EEPROM, to compute the linear speed of the robot. In February 2014 its firmware ran for more than one hour continuously without a single reset, also thanks to the tests Mauro made on his own robot, WoodyBot. In January 2014 the board also had its own campaign on Technofunding.
+- **RoboController v2**: the motor control board, based on a dsPIC33FJ128MC804, a dsPIC designed for motor control. It drives two DC motors in real time with encoder feedback, and it can save the mechanical parameters of the robot (wheel radius, wheelbase, gear ratio, encoder resolution) in its EEPROM, to compute the linear speed of the robot. In February 2014 its firmware ran for more than one hour continuously without a single reset, thanks in part to the tests Mauro ran on his own robot, WoodyBot. In January 2014 the board also had its own campaign on Technofunding.
 - **Roboponte-MD v2**: the power stage that receives the control signals from the RoboController and drives the motors.
-- **DCDC-USB**: an intelligent DC-DC converter designed for Mini-ITX systems and programmable over USB, which powers the Pandaboard ES with a stable voltage.
+- **DCDC-USB**: an intelligent DC-DC converter designed for Mini-ITX systems and programmable over USB, which powers the PandaBoard ES with a stable voltage.
 
 {% include video id="MauO5nkVhjk" provider="youtube" %}
 
@@ -763,7 +763,7 @@ The low-level electronics were designed by my friend Mauro Soligo of Katodo:
 
 ### More brains
 
-The Pandaboard ES was not alone. A **Cubieboard2** was meant to run the navigation algorithms, and a **BeagleBone Black** the speech module, based on the Sphinx toolkit by Carnegie Mellon University. The BeagleBone Black has a small story: in February 2014 MyzharBot was one of the 10 winners of the first BeagleBone Black case contest by Adafruit, and in April 2014 the board finally arrived.
+The PandaBoard ES was not alone. A **Cubieboard2** was meant to run the navigation algorithms, and a **BeagleBone Black** the speech module, based on the Sphinx toolkit by Carnegie Mellon University. The BeagleBone Black has a small story: in February 2014 MyzharBot was one of the 10 winners of the first BeagleBone Black case contest by Adafruit, and in April 2014 the board finally arrived.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v2/beaglebone-black.jpg" alt="BeagleBone Black board with its box, WiFi dongle and cables" caption="The BeagleBone Black for the speech module, April 2014" %}
 
@@ -777,7 +777,7 @@ After the eyes, MyzharBot needed ears. With Mauro I designed **RoboDiscovery-F4*
 
 MyzharBot v2 still didn't use ROS. I still wanted to design everything myself, from scratch... and I did it, with many limitations, using **Qt4**.
 
-I built my own robotics framework on top of Qt4, implementing the core functionalities one by one: motor control, webcam image acquisition, and publishing the image data over the network. It worked, but every feature took a lot of time, because I was avoiding existing libraries and frameworks and kept reinventing pieces that already existed. The hardest part was the video. To stream the webcam images to the ground station I designed a rough communication protocol on top of **raw UDP**: each frame was split into fragments small enough to fit in a datagram, and the receiver had to put them back together, dealing with fragments arriving out of order or never arriving at all. It was a pain, but when the first images finally appeared smoothly on the GUI, it was a big satisfaction.
+I built my own robotics framework on top of Qt4, implementing the core functionalities one by one: motor control, webcam image acquisition, and publishing the image data over the network. It worked, but every feature took a lot of time, because I was avoiding existing libraries and frameworks and kept reinventing pieces that already existed. The hardest part was the video. To stream the webcam images to the ground station I designed a rough communication protocol on top of **raw UDP**: each frame was split into fragments small enough to fit in a datagram, and the receiver had to put them back together, dealing with fragments arriving out of order or never arriving at all. It was a pain, but when the first images finally appeared smoothly on the GUI, it was very satisfying.
 
 Without AI assistants, this was real C++ programming: protocols, threads and sockets written and debugged line by line. It was slow and often frustrating, but I don't regret those days, because they taught me how things work under the hood.
 
@@ -802,7 +802,7 @@ In early 2014 I moved everything to **Qt5**, which let me run the same code on W
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v2/sdk-communication-scheme.png" alt="Block diagram of the SDK communication: Robot Server, Robot AI, Video Server and Remote Client connected through TCP and UDP channels, RoboController connected over RS232 Modbus" caption="The communication infrastructure of the Qt5 SDK, February 2014" %}
 
-Cross-compiling Qt 5.2.1 for the Pandaboard ES took a long fight. Then, to see the robot move as soon as possible, I compiled Qt and OpenCV 2.4.8 directly on the board. On 7 April 2014 MyzharBot moved again, controlled over WiFi from my notebook and from an Android phone, with the video from its webcam on the remote GUI. Just in time for the first edition of **Officine Robotiche** in Rome, on 12 and 13 April 2014, a meeting of robotics amateurs and professionals with workshops, robots on show and mini-sumo competitions for kids.
+Cross-compiling Qt 5.2.1 for the PandaBoard ES was a long fight. Then, to see the robot move as soon as possible, I compiled Qt and OpenCV 2.4.8 directly on the board. On 7 April 2014 MyzharBot moved again, controlled over WiFi from my notebook and from an Android phone, with the video from its webcam on the remote GUI. Just in time for the first edition of **Officine Robotiche** in Rome, on 12 and 13 April 2014, a meeting of robotics amateurs and professionals with workshops, robots on show and mini-sumo competitions for kids.
 
 {% include video id="Gt4eZa9lod8" provider="youtube" %}
 

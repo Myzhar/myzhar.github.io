@@ -1,6 +1,7 @@
 ---
 title: "New ROS 2 Tutorial: Lifecycle (Managed) Nodes"
-excerpt: "A new in-depth tutorial covering the ROS 2 lifecycle state machine, all states and transitions, C++ implementation, Nav2 Lifecycle Manager, and real hardware driver examples."
+excerpt: "A new in-depth tutorial on ROS 2 lifecycle nodes: states and transitions, C++ implementation, Nav2 Lifecycle Manager and real hardware driver examples."
+description: "New ROS 2 tutorial on lifecycle (managed) nodes: the state machine, every transition, a C++ implementation, Nav2 Lifecycle Manager and hardware drivers."
 date: 2026-05-24 22:00:00 +01:00
 author: "Walter Lucetti"
 layout: single

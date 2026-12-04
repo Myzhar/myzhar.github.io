@@ -1,7 +1,7 @@
 ---
-title: "YALIO: Yet Another Lidar ICP Odometry"
+title: "Announcing YALIO, Yet Another Lidar ICP Odometry"
 description: "YALIO, my new ROS 2 package, turns cheap 2D lidars like the LDRobot LD19 and LD06 into a reliable odometry source with Point-to-Line ICP matching."
-excerpt: "A new side project is born: YALIO, a ROS 2 package that turns cheap 2D lidars like the LDRobot LD19/LD06 into a reliable odometry source using Point-to-Line ICP scan matching."
+excerpt: "YALIO, a new ROS 2 package that turns cheap 2D lidars like the LDRobot LD19/LD06 into a reliable odometry source with Point-to-Line ICP scan matching."
 date: 2026-06-11 22:00:00 +01:00
 author: "Walter Lucetti"
 layout: single
@@ -29,7 +29,7 @@ tags:
   - "Odometry & SLAM"
 ---
 
-In the few spare hours I've managed to carve out lately, I started working on a nice little project that I'm quite excited about: using **cheap 2D lidars to calculate robot odometry**. It’s one of those technical challenges that seems straightforward on paper but gets surprisingly deep once I started looking at the noise profiles of budget sensors and the nuances of real-time scan matching.
+In the few spare hours I've managed to carve out lately, I started working on a nice little project that I'm quite excited about: using **cheap 2D lidars to calculate robot odometry**. It’s one of those technical challenges that seems straightforward on paper but gets surprisingly deep once you start looking at the noise profiles of budget sensors and the nuances of real-time scan matching.
 
 The project is called **YALIO**, which stands for *Yet Another Lidar ICP Odometry*, and I've made it available on GitHub at **[Myzhar/yalio-ros2](https://github.com/Myzhar/yalio-ros2){:target="_blank"}**.
 

@@ -2,7 +2,7 @@
 title: "ROS 2 Lifecycle Nodes: Why, What and How"
 short_title: "ROS 2 Lifecycle Nodes"
 description: "The ROS 2 lifecycle state machine from first principles: states, transitions, the callbacks to implement, and how Nav2's Lifecycle Manager uses them."
-excerpt: "Understand the ROS 2 lifecycle state machine from first principles: all states, all transitions, the callbacks you must implement, and how Nav2's Lifecycle Manager and real hardware drivers use it."
+excerpt: "The ROS 2 lifecycle state machine from first principles: states, transitions, the callbacks to implement, and how Nav2 and real drivers use it."
 author: "Walter Lucetti"
 index: 1110
 date: 2026-05-25 12:00:00 +01:00
@@ -316,7 +316,7 @@ This echoes every `TransitionEvent` message, so you can see exactly when the nod
 
 The CLI is fine for poking at a single node, but it does not scale once your robot has several lifecycle nodes running at once. Typing `ros2 lifecycle get` and `ros2 lifecycle set` for each one, then re-checking with `list` to see what is valid next, gets old fast. This is where a GUI helps: [`rqt_lifecycle_manager`](https://github.com/ajtudela/rqt_lifecycle_manager){:target="_blank"}, an `rqt` plugin by [ajtudela](https://github.com/ajtudela){:target="_blank"}, gives you exactly that.
 
-The plugin auto-discovers every lifecycle node on the ROS graph, by looking for nodes exposing a `~/get_state` service, lists them in a panel, and shows the current state of the selected node with color coding. For the selected node, it exposes buttons for every transition that is valid from its current state, `configure`, `activate`, `deactivate`, `cleanup`, `shutdown`, and clicking one triggers that transition immediately; only the transitions actually valid from the current state are shown, so you cannot request an illegal one by mistake. All service calls are asynchronous, so the interface stays responsive even if a node is slow to respond.
+The plugin auto-discovers every lifecycle node on the ROS graph, by looking for nodes exposing a `~/get_state` service, lists them in a panel, and shows the current state of the selected node with color coding. For the selected node, it shows a button for each transition that is valid from its current state (`configure`, `activate`, `deactivate`, `cleanup`, `shutdown`), and clicking one triggers that transition immediately. Because only valid transitions are shown, you cannot request an illegal one by mistake. All service calls are asynchronous, so the interface stays responsive even if a node is slow to respond.
 
 ### Installing it
 
@@ -362,7 +362,6 @@ Selecting each node in the left panel updates the state indicator and the transi
 
 I maintain the [ldrobot-lidar-ros2](https://myzhar.tech/projects/ros2/ldrobot-lidar-ros2/){:target="_blank"} GitHub repository, which provides ROS 2 support for the LDRobot LD-series LiDAR sensors. Hardware drivers are one of the canonical use cases for lifecycle nodes, and this project is a good example of why.
 
-> You can find all the details about the [LD Lidar ROS 2 Driver](/projects/ros2/ldrobot-lidar-ros2/){:target="_blank"} in the [ROS 2 Project section](/projects/ros2/){:target="_blank"} of the website.
 
 The LiDAR driver must:
 
@@ -429,11 +428,11 @@ The key configuration parameters for the bond mechanism are:
 > };
 > ```
 >
-> The Nav2 `LifecycleNode` handles all the bond setup and teardown internally. From your callback perspective it is identical to the standard lifecycle > node; you just get crash detection for free.
+> The Nav2 `LifecycleNode` handles all the bond setup and teardown internally. From your callback perspective it is identical to the standard lifecycle node; you just get crash detection for free.
 
 ## Lifecycle Nodes in Launch Files
 
-You can trigger lifecycle transitions from a ROS 2 Python launch file using `EmitEvent` and `ChangeNodeLifecycleState`:
+You can trigger lifecycle transitions from a ROS 2 Python launch file using `EmitEvent` and `ChangeState`:
 
 ```python
 from launch import LaunchDescription
@@ -442,6 +441,7 @@ from launch_ros.event_handlers import OnStateTransition
 from launch_ros.events.lifecycle import ChangeState
 from lifecycle_msgs.msg import Transition
 from launch.actions import EmitEvent, RegisterEventHandler
+from launch.events import matches_action
 
 def generate_launch_description():
     my_node = LifecycleNode(
@@ -459,9 +459,7 @@ def generate_launch_description():
             goal_state='inactive',
             entities=[
                 EmitEvent(event=ChangeState(
-                    lifecycle_node_matcher=launch_ros.events.lifecycle.matches_node_name(
-                        node_name='my_node'
-                    ),
+                    lifecycle_node_matcher=matches_action(my_node),
                     transition_id=Transition.TRANSITION_ACTIVATE,
                 )),
             ],
@@ -471,9 +469,7 @@ def generate_launch_description():
     # Configure immediately at startup
     configure_event = EmitEvent(
         event=ChangeState(
-            lifecycle_node_matcher=launch_ros.events.lifecycle.matches_node_name(
-                node_name='my_node'
-            ),
+            lifecycle_node_matcher=matches_action(my_node),
             transition_id=Transition.TRANSITION_CONFIGURE,
         )
     )
@@ -485,7 +481,7 @@ def generate_launch_description():
     ])
 ```
 
-This pattern, configure at startup, then activate once inactive, is the standard way to bring up a lifecycle node from a launch file without an external manager.
+This pattern (configure at startup, then activate once inactive) is the standard way to bring up a lifecycle node from a launch file without an external manager.
 
 > :pushpin: **Note**: For production systems with many lifecycle nodes, prefer the Nav2 Lifecycle Manager over manual `EmitEvent` chains. The event-chain approach is useful for small setups or when you need fine-grained control over the startup sequence.
 

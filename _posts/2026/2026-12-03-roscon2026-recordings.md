@@ -1,8 +1,8 @@
 ---
-title: "ROSCon Global 2026 Recordings Are Online, My Lightning Talk Included"
+title: "ROSCon Global 2026 Recordings, My Talk Included"
 last_modified_at: 2026-12-04 17:54:49 +01:00
-description: "The ROSCon Global 2026 talks from Toronto are now free to watch on Vimeo. My lightning talk on ROS 2 middleware and stereo point clouds starts at 13:25 of Lightning Talks 1."
-excerpt: "Open Robotics published the ROSCon Global 2026 recordings on Vimeo, ad-free. You can now watch my main-stage lightning talk, \"Where Did My Point Cloud Go?\", on making ROS 2 middleware handle stereo camera data."
+description: "The ROSCon Global 2026 talks from Toronto are free on Vimeo. My lightning talk on ROS 2 middleware and stereo point clouds starts at 13:25."
+excerpt: "The ROSCon Global 2026 recordings are on Vimeo, ad-free, including my lightning talk \"Where Did My Point Cloud Go?\" on ROS 2 and stereo camera data."
 date: 2026-12-03 10:00:00 +01:00
 author: "Walter Lucetti"
 layout: single
@@ -58,7 +58,7 @@ The details, with the slides, are in my [ROSCon Global 2026 event page](/events/
 
 ## Also in the same session: Isaac ROS 5
 
-A few minutes later in the same session, at **22:50**, my friend **[Raffaello Bonghi](https://rnext.it/){:target="_blank"}**, who works at NVIDIA and is a fellow member of Pizza Robotics and one of the organisers of [ROSCon Italia 2026](/events/2026/roscon-italia-2026/), gave a lightning talk about **NVIDIA Isaac ROS 5**. If you run ROS 2 on NVIDIA Jetson, it's worth the five minutes: [watch Raffaello's talk on Vimeo](https://vimeo.com/1233903312#t=1370s){:target="_blank"}.
+A few minutes later in the same session, at **22:50**, my friend **[Raffaello Bonghi](https://rnext.it/){:target="_blank"}** gave a lightning talk about **NVIDIA Isaac ROS 5**. Raffaello works at NVIDIA, is a fellow member of Pizza Robotics, and was one of the organisers of [ROSCon Italia 2026](/events/2026/roscon-italia-2026/). If you run ROS 2 on NVIDIA Jetson, it's worth the five minutes: [watch Raffaello's talk on Vimeo](https://vimeo.com/1233903312#t=1370s){:target="_blank"}.
 
 ## Going deeper
 

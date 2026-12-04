@@ -1,5 +1,5 @@
 ---
-title: Events
+title: "Robotics Events and Conferences"
 last_modified_at: 2026-12-04 18:21:46 +01:00
 description: "Conferences and community events where Walter Lucetti presents and attends, on ROS 2, robotics, computer vision and AI, in Italy and around the world."
 layout: collection
@@ -28,4 +28,4 @@ Conferences and community events where I present, exhibit or simply meet the rob
 - **[RoboBusiness 2015](/events/2015/robobusiness-2015/)**, Milan: my talk "MyzharBot, ROS powered maker robotic platform", with the slides.
 - **[GTC 2015](/events/2015/gtc-2015/)**, San Jose: MyzharBot and 4UDE wandering autonomously in the NVIDIA booth, and the day I met StereoLabs.
 - **[Maker Faire Rome 2014](/events/2014/maker-faire-rome-2014/)**, Rome: the first public appearance of MyzharBot v3 and its new ROS software.
-- **[Officine Robotiche 2014](/events/2014/officine-robotiche-2014/)**, Rome: the first edition of a robotics meeting made by amateurs, with MyzharBot v2.
+- **[Officine Robotiche 2014](/events/2014/officine-robotiche-2014/)**, Rome: the first edition of a robotics meeting organised by amateurs, with MyzharBot v2.

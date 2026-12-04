@@ -60,7 +60,7 @@ It was the first public appearance of [MyzharBot v3](/projects/myzharbot/myzharb
 
 ## A month of ROS
 
-In the weeks before the faire I had very little time for the blog: I was writing C++ code at 100% for the migration of MyzharBot to ROS. At the faire the ROS node that controls the robot through the RoboController board was ready, with a Modbus driver based on libmodbus, all the services to configure the robot, and all the status messages: telemetry, odometry and so on.
+In the weeks before the faire I had very little time for the blog: I was writing C++ code full time for the migration of MyzharBot to ROS. By the faire, the ROS node that controls the robot through the RoboController board was ready, with a Modbus driver based on libmodbus, all the services to configure the robot, and all the status messages: telemetry, odometry and so on.
 
 Functionally, MyzharBot could "only" be remote controlled over a distributed WiFi network, nothing more than what my old Qt-based SDK already did. The difference was the time: less than one month with ROS, against more than two years spent designing and writing the previous SDK. I first met Qt 4 and then learned to love Qt 5, but that was work for computer science lovers, not for robotics ones. I love computer science, but I love robotics even more.
 

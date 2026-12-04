@@ -2,7 +2,7 @@
 title: "MyzharBot v1: My First Tracked Robot, Built in 2012"
 last_modified_at: 2026-12-04 17:33:44 +01:00
 description: "MyzharBot v1, my first tracked robot (2012): STM32 motor driver over Modbus, 4S LiPo, Qt control app with a virtual joypad, and why I later needed ROS."
-excerpt: "The first version of MyzharBot"
+excerpt: "My first tracked robot, built in 2012: STM32 motor driver, Modbus, a 4S LiPo and a Qt control app."
 author: "Walter Lucetti"
 date: 2012-01-01 12:00:00 +01:00
 index: 100
@@ -84,7 +84,7 @@ The Bode plot shows three things:
 - **The real slope is not −60 dB per decade**: above a few kHz the ESR of the electrolytic capacitors becomes larger than their reactance, and the filter behaves more like a first-order one. This is why the two small capacitors are there, and why good low-ESR capacitors matter as much as the inductor.
 - **It is underdamped**: the only damping comes from the ESR and from the inductor resistance, so the quality factor is about 3. Noise around 700 Hz is amplified by up to 3 times instead of being reduced. The load current changes this very little, because the load resistance (1.5 to 15 Ω) is much larger than Z₀.
 
-The time response tells the same story. A sudden 1 V sag of the battery voltage, for example when both motors start together, makes the output ring at about 700 Hz with an undershoot of more than half a volt below the final value. Short spikes, instead, are filtered very well: a 5 V spike lasting 20 µs becomes a bump of about 0.35 V.
+The time response tells the same story. A sudden 1 V sag of the battery voltage, for example when both motors start together, makes the output ring at about 700 Hz with an undershoot of more than half a volt below the final value. Short spikes, on the other hand, are filtered very well: a 5 V spike lasting 20 µs becomes a bump of about 0.35 V.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v1/mickey-mouse-filter-transient.png" alt="Simulated time response: a 1 V supply sag produces a damped ringing at about 700 Hz on the filtered output; a 5 V, 20 microsecond spike produces only a 0.35 V bump" caption="Response to a 1 V supply sag (left) and to a short 5 V motor spike (right), with a 5 A load." %}
 
@@ -138,7 +138,7 @@ A few videos of my first tests in 2012.
 
 {% include video id="o4W0ir7bfkw" provider="youtube" %}
 
-**On-place rotation**: a mechanical test to verify that the robot could turn on the spot.
+**In-place rotation**: a mechanical test to verify that the robot could turn on the spot.
 
 {% include video id="x7R6s1xjjNg" provider="youtube" %}
 

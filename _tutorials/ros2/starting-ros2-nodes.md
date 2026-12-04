@@ -1,7 +1,7 @@
 ---
 title: "Starting ROS 2 Nodes"
 date: 2026-01-31 21:16:14 +01:00
-excerpt: "Step-by-step guide to starting ROS 2 nodes with ros2 run and ros2 launch, inspecting active nodes with CLI tools, and understanding the node execution model."
+excerpt: "Step-by-step guide to starting ROS 2 nodes with ros2 run and ros2 launch, stopping them cleanly, and organizing Python launch files in a package."
 author: "Walter Lucetti"
 index: 1050
 header:

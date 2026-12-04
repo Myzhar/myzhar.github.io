@@ -2,7 +2,7 @@
 title: "MyzharBot v3: Jetson TK1 and the Jetson Champions"
 last_modified_at: 2026-12-04 17:54:49 +01:00
 description: "MyzharBot v3, the tracked robot built on NVIDIA Jetson and stereo vision that made me one of the first NVIDIA Jetson Champions in 2015."
-excerpt: "The robot that made me a Jetson™ Champion"
+excerpt: "The Jetson TK1 robot, with ROS and stereo vision, that made me one of the first Jetson™ Champions."
 author: "Walter Lucetti"
 date: 2014-09-01 12:00:00 +02:00
 index: 300
@@ -17,8 +17,8 @@ classes: single
 gallery_embedded:
     - url: /assets/images/projects/myzharbot/v2/Pandaboard.jpg
       image_path: /assets/images/projects/myzharbot/v2/Pandaboard.jpg
-      alt: "Pandaboard ES"
-      title: "Pandaboard ES"
+      alt: "PandaBoard ES"
+      title: "PandaBoard ES"
     - url: /assets/images/projects/myzharbot/v3/TK1_Dev_Kit-6350-GREEN-V4_280.jpg
       image_path: /assets/images/projects/myzharbot/v3/TK1_Dev_Kit-6350-GREEN-V4_280.jpg
       alt: "NVIDIA® Jetson™ TK1"
@@ -356,27 +356,27 @@ tags:
 
 ## MyzharBot v3 - The Beginning of a New Era
 
-In mid 2014, I embarked on developing MyzharBot's third version, upgrading from the [Pandaboard ES](https://en.wikipedia.org/wiki/PandaBoard) to the [NVIDIA® Jetson™ TK1](https://developer.nvidia.com/blog/jetson-tk1-mobile-embedded-supercomputer-cuda-everywhere/) as the main computer. My dream had finally materialized: NVIDIA® released a powerful CUDA™-enabled embedded platform capable of running real-time computer vision on a small robot!
+In mid 2014, I embarked on developing MyzharBot's third version, upgrading from the [PandaBoard ES](https://en.wikipedia.org/wiki/PandaBoard) to the [NVIDIA® Jetson™ TK1](https://developer.nvidia.com/blog/jetson-tk1-mobile-embedded-supercomputer-cuda-everywhere/) as the main computer. My dream had finally materialized: NVIDIA® released a powerful CUDA™-enabled embedded platform capable of running real-time computer vision on a small robot!
 
-{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/MyzharBot-v3.1.1-Myzhar.jpg" alt="MyzharBot-v3.1.1" caption="MyzharBot-v3.1.1 and me" %}
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/MyzharBot-v3.1.1-Myzhar.jpg" alt="Walter holding MyzharBot v3.1.1, a tracked robot with a stereo camera and two WiFi antennas" caption="MyzharBot-v3.1.1 and me" %}
 
-{% include gallery id="gallery_embedded" caption="Pandaboard ES vs NVIDIA® Jetson™ TK1" %}
+{% include gallery id="gallery_embedded" caption="PandaBoard ES vs NVIDIA® Jetson™ TK1" %}
 
 {% include video id="8iJ-h96syKE" provider="youtube" %}
 
-In September 2014, MyzharBot-v3.0 was operational, even if not yet fully autonomous, and from 3 to 5 October I exposed it at Maker Faire Rome, together with the other robots of Officine Robotiche. It was my first public appearance with the robot, and I was thrilled to showcase its new capabilities.
+In September 2014, MyzharBot-v3.0 was operational, even if not yet fully autonomous, and from 3 to 5 October I exhibited it at Maker Faire Rome, together with the other robots of Officine Robotiche. It was the first public appearance of MyzharBot v3, and I was thrilled to showcase its new capabilities.
 
-In December 2014, I received an unexpected Facebook message from an NVIDIA® representative. They were recruiting Jetson™ TK1 enthusiasts for a new program called [Jetson™ Champions](https://developer.nvidia.com/embedded/community/jetson-champions). Initially skeptical, it seemed too good to be true, I soon realized the opportunity was genuine. They had discovered my blog and wanted me to continue **sharing my knowledge and experience with the community** while developing projects using NVIDIA® Jetson™ platforms. **Nothing easier than that!**
+In December 2014, I received an unexpected Facebook message from an NVIDIA® representative. They were recruiting Jetson™ TK1 enthusiasts for a new program called [Jetson™ Champions](https://developer.nvidia.com/embedded/community/jetson-champions). I was initially skeptical, because it seemed too good to be true, but I soon realized the opportunity was genuine. They had discovered my blog and wanted me to continue **sharing my knowledge and experience with the community** while developing projects using NVIDIA® Jetson™ platforms. **Nothing easier than that!**
 
-## MyzharBot (and Me) on the Spotlight
+## MyzharBot (and Me) in the Spotlight
 
 Weeks later, NVIDIA® invited me to showcase MyzharBot at their GTC 2015 booth in San Jose, California. I was thrilled: my first trip to the USA, representing NVIDIA®, and demonstrating my robot to a global audience!
 
 A new chapter was unfolding, a new robot, a powerful brain, and an exciting adventure ahead.
 
-I was not alone on this journey; my old friend [Raffaello Bonghi](https://rnext.it/){:target="_blank"} collaborated with me on the firmware for the motor driver board, ensuring seamless integration with the new system. For this reason, I asked NVIDIA® to invite him to GTC 2015 as well, and they gladly accepted. This was a great opportunity for Raffaello too, as he is now a Technical Marketing Engineer at NVIDIA®.
+I was not alone on this journey; my old friend [Raffaello Bonghi](https://rnext.it/){:target="_blank"} collaborated with me on the firmware for the motor driver board, ensuring seamless integration with the new system. For this reason, I asked NVIDIA® to invite him to GTC 2015 as well, and they gladly accepted. It turned out to be a great opportunity for Raffaello too: today he is a Technical Marketing Engineer at NVIDIA®.
 
-{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/20150315_175912.jpg " alt="Raffaello, doing Raffaello things" caption="Raffaello, doing Raffaello things" %}
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/20150315_175912.jpg " alt="Raffaello Bonghi giving two thumbs up in an airport waiting area, next to luggage carts loaded with suitcases" caption="Raffaello, doing Raffaello things" %}
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/gtc2015-myzharbot-4ude-wandering.jpg" alt="MyzharBot and 4UDE driving around on the gray carpet of the NVIDIA booth" caption="MyzharBot and Raffaello's 4UDE wandering in the NVIDIA booth at GTC 2015" %}
 
@@ -384,13 +384,13 @@ It was an unforgettable experience because we also had the chance to visit San F
 
 ## Software Overhaul: Embracing ROS
 
-Coincidentally, I decided to abandon my custom robotics framework and adopt [ROS (Robot Operating System)](https://www.ros.org/) as MyzharBot's primary software platform. Whether it was [ROS Hydro or Indigo](https://wiki.ros.org/Distributions#List_of_Distributions), within weeks I replicated my previous functionality while leveraging ROS's extensive ecosystem. Most importantly, I could finally focus on **high-level robotics software** without worrying about low-level details like data communication, hardware abstraction, or control interfaces; ROS handled it all.
+Around the same time, I decided to abandon my custom robotics framework and adopt [ROS (Robot Operating System)](https://www.ros.org/) as MyzharBot's primary software platform. Whether it was [ROS Hydro or Indigo](https://wiki.ros.org/Distributions#List_of_Distributions), within weeks I replicated my previous functionality while leveraging ROS's extensive ecosystem. Most importantly, I could finally focus on **high-level robotics software** without worrying about low-level details like data communication, hardware abstraction, or control interfaces; ROS handled it all.
 
 {% include gallery id="gallery_ros" %}
 
 This was the first step toward full autonomous navigation. I implemented a node that allowed MyzharBot to safely navigate while avoiding any kind of obstacle using 3D data from the Asus Xtion Pro Live RGB-D camera (see below).
 
-The source code is still available on [GitHub](https://github.com/Myzhar/ros_robot_wandering_demo) in a fork of the original [ros_robot_wandering_demo](https://github.com/officinerobotiche/ros_robot_wandering_demo) repository that I published in Officine Robotiche's GitHub account, where I contributed as a founder and member in those years.
+The source code is still available on [GitHub](https://github.com/Myzhar/ros_robot_wandering_demo) in a fork of the original [ros_robot_wandering_demo](https://github.com/officinerobotiche/ros_robot_wandering_demo) repository that I published in the GitHub account of Officine Robotiche, the association I was a founder and member of in those years.
 
 ## Hardware Upgrades
 
@@ -408,7 +408,7 @@ In August 2014 the two perfboard prototypes for power distribution and filtering
 
 ### Seeing in 3D
 
-The Asus Xtion Pro Live arrived on 4 August 2014. It is an RGB-D sensor based on the PrimeSense technology of the first Microsoft Kinect: an infrared emitter projects a pattern of dots, an infrared camera acquires it, and the depth of each pixel is computed by triangulation. I first tested it with a Qt5 application based on OpenNI2, then I compiled OpenNI2 for the Jetson TK1 and added the sensor to ROS. To fix it on the robot I used a support designed by a Thingiverse user, 3D printed by Katodo (you can see it in the photos at the end of the page).
+The Asus Xtion Pro Live arrived on 4 August 2014. It is an RGB-D sensor based on the PrimeSense technology of the first Microsoft Kinect: an infrared emitter projects a pattern of dots, an infrared camera acquires it, and the depth of each pixel is computed by triangulation. I first tested it with a Qt5 application based on OpenNI2, then I compiled OpenNI2 for the Jetson TK1 and added the sensor to ROS. To mount it on the robot I used a bracket designed by a Thingiverse user, 3D printed by Katodo (you can see it in the photos at the end of the page).
 
 With the [depthimage_to_laserscan](https://wiki.ros.org/depthimage_to_laserscan){:target="_blank"} package I also extracted a 2D laser scan from the depth image, to use the standard 2D navigation tools of ROS without a real laser scanner.
 
@@ -436,15 +436,15 @@ At the end of 2014 the robots of Officine Robotiche moved to a common motor cont
 
 ## An Encounter That Changed My Life
 
-At GTC 2015, during a lunch break while manning the NVIDIA® booth alone, a girl approached holding a silver device with two camera eyes. [Cecile Schmollgruber](https://www.linkedin.com/in/cecile-schmollgruber-63563126/), co-founder and CEO of Stereolabs, introduced herself and her revolutionary product: the first [ZED Stereo Camera](https://www.stereolabs.com/). This high-resolution passive stereo camera featured perfect CMOS sensor synchronization and a powerful CUDA™-accelerated SDK: a computer vision enthusiast's dream, my eyes sparkled with excitement.
+At GTC 2015, during a lunch break while manning the NVIDIA® booth alone, a girl approached holding a silver device with two camera eyes. [Cecile Schmollgruber](https://www.linkedin.com/in/cecile-schmollgruber-63563126/), co-founder and CEO of StereoLabs, introduced herself and her revolutionary product: the first [ZED Stereo Camera](https://www.stereolabs.com/). This high-resolution passive stereo camera featured perfect CMOS sensor synchronization and a powerful CUDA™-accelerated SDK: a computer vision enthusiast's dream. My eyes sparkled with excitement.
 
-Cecile and [Edwin Azzam](https://www.linkedin.com/in/edwinazzam/), another Stereolabs co-founder and CTO, were announcing the ZED's launch at GTC with a booth at the conference. Their SDK leveraged CUDA™ for real-time processing, generating high-resolution depth maps and point clouds with natively synchronized color information.
+Cecile and [Edwin Azzam](https://www.linkedin.com/in/edwinazzam/), another StereoLabs co-founder and CTO, were announcing the ZED's launch at GTC with a booth at the conference. Their SDK leveraged CUDA™ for real-time processing, generating high-resolution depth maps and point clouds with natively synchronized color information.
 
-Fascinated by the ZED's potential for robotics, we exchanged contacts. I promised to connect them with the NVIDIA® team, and a few hours later, I led one of the NVIDIA® managers to their booth. This encounter sparked a long-lasting friendship and collaboration that led me to join Stereolabs in 2018 as a Senior Software Engineer, where I became a key ambassador and contributor to their products and SDKs.
+Fascinated by the ZED's potential for robotics, we exchanged contact details. I promised to connect them with the NVIDIA® team, and a few hours later, I led one of the NVIDIA® managers to their booth. This encounter sparked a long-lasting friendship and collaboration that led me to join StereoLabs in 2018 as a Senior Software Engineer, where I became a key ambassador and contributor to their products and SDKs.
 
 **Spoiler alert**: the ZED camera was later integrated into MyzharBot-v4 :smile:
 
-Below are two of the first ZED cameras released that Stereolabs donated to me after GTC to use with the next version of MyzharBot. They still work like jewels and I treasure them. Behind a Jetson™ Champion cup, I love using it for breakfast as a daily reminder of how far I've come since those early days.
+Below are two of the first ZED cameras released that StereoLabs donated to me after GTC to use with the next version of MyzharBot. They still work like jewels and I treasure them. Behind them is my Jetson™ Champion cup, which I love using for breakfast as a daily reminder of how far I've come since those early days.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/zed-jetson-champ.jpg" alt="My two ZED cameras and my Jetson™ Champion mug" caption="My two ZED cameras and my Jetson™ Champion mug" %}
 
@@ -464,7 +464,7 @@ In August 2015 MyzharBot v3 was packed in a box and shipped to California, where
 
 ## Videos
 
-A couple of videos from MyzharBot-v3 era:
+A couple of videos from the MyzharBot v3 era:
 
 {% include video id="jOqYklaJp5s" provider="youtube" %}
 
@@ -485,7 +485,7 @@ A couple of videos from MyzharBot-v3 era:
 
 ## Photos
 
-A few memorable moments from the MyzharBot-v3 era: building the robot, developing, showcase at MakerFaire 2014, and GTC 2015.
+A few memorable moments from the MyzharBot-v3 era: building the robot, developing, showcase at Maker Faire Rome 2014, and GTC 2015.
 
 {% include gallery id="gallery_myzharbot_v3" %}
 

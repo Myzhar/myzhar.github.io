@@ -1,7 +1,7 @@
 ---
 title: "News by Year"
 description: "All news from myzhar.tech by year: new ROS 2, OpenCV and CUDA tutorials, robotics projects, events and updates from Walter Lucetti's robotics lab."
-excerpt: "All posts by Year"
+excerpt: "All news from myzhar.tech by year: new tutorials, projects, events and site updates."
 permalink: /posts/
 layout: posts
 entries_layout: grid

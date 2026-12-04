@@ -52,13 +52,13 @@ tags:
 
 ## How it started
 
-It was May 2017 when I bumped into a web page about a challenge organized by [FLIR®](https://www.flir.com/){:target="_blank"} and the [BeagleBoard.org Foundation](https://www.beagleboard.org/){:target="_blank"}: the [BeagleBone Blue challenge with FLIR Lepton](https://www.beagleboard.org/blog/2017-06-27-beaglebone-blue-challenge-with-flir-lepton){:target="_blank"}. I know FLIR cameras very well, and it was clear in my head how useful they can be for robotic applications. Pairing a [FLIR® Lepton3](https://oem.flir.com/products/lepton/){:target="_blank"} thermal sensor with the [BeagleBone Blue](https://www.beagleboard.org/boards/beaglebone-blue){:target="_blank"} single board computer was the right starting point to put that idea into practice, and so the project **SmarTC, Smart Thermal Camera**, was born.
+It was May 2017 when I bumped into a web page about a challenge organized by [FLIR®](https://www.flir.com/){:target="_blank"} and the [BeagleBoard.org Foundation](https://www.beagleboard.org/){:target="_blank"}: the [BeagleBone Blue challenge with FLIR Lepton](https://www.beagleboard.org/blog/2017-06-27-beaglebone-blue-challenge-with-flir-lepton){:target="_blank"}. I know FLIR cameras very well, and I had a clear idea of how useful they could be for robotic applications. Pairing a [FLIR® Lepton3](https://oem.flir.com/products/lepton/){:target="_blank"} thermal sensor with the [BeagleBone Blue](https://www.beagleboard.org/boards/beaglebone-blue){:target="_blank"} single board computer was the right starting point to put that idea into practice, and so the project **SmarTC, Smart Thermal Camera**, was born.
 
 ## The idea
 
 As a computer engineer specialized in robotics, computer vision and artificial intelligence, I wanted to use the FLIR Lepton3 LWIR (Long Wave Infrared) camera to create an intelligent sensor, capable of better understanding the environment where a robot operates:
 
-- with a LWIR sensor, the robot can better distinguish the obstacles around it and separate *animated* (hot) objects from *inanimate* (cold) ones, reacting to their movements according to their classification;
+- with an LWIR sensor, the robot can better distinguish the obstacles around it and separate *animated* (hot) objects from *inanimate* (cold) ones, reacting to their movements according to their classification;
 - the same sensor can detect humans and animals, making robots safer;
 - a thermal sensor does not need visible light, so the robot can keep working safely in the dark, at night or during an electrical fault.
 
@@ -93,23 +93,23 @@ To protect the sensor and mount it on a robot, I designed a small 3D printed cas
 
 These videos show the progress of the project, step by step.
 
-### Flir Lepton3 on BeagleBone Blue #1
+### FLIR Lepton3 on BeagleBone Blue #1
 
 {% include video id="x8RtKqNIoiE" provider="youtube" %}
 
-### Flir Lepton3 on BeagleBone Blue #2
+### FLIR Lepton3 on BeagleBone Blue #2
 
 {% include video id="Yov98Ps2ttc" provider="youtube" %}
 
-### Flir Lepton3 on BeagleBone Blue #3
+### FLIR Lepton3 on BeagleBone Blue #3
 
 {% include video id="WnkK0AOtyL8" provider="youtube" %}
 
-### Flir Lepton3 on BeagleBone Blue #4 [RGB]
+### FLIR Lepton3 on BeagleBone Blue #4 [RGB]
 
 {% include video id="q9jo-DKUZwI" provider="youtube" %}
 
-### Flir Lepton3 on BeagleBone Blue #5 [RGB + GStreamer + WiFi]
+### FLIR Lepton3 on BeagleBone Blue #5 [RGB + GStreamer + WiFi]
 
 {% include video id="M3fWsL04igE" provider="youtube" %}
 

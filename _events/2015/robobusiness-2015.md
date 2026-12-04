@@ -43,7 +43,7 @@ The talk started from a simple question:
 
 > Is it possible to perform research in robotics outside University or Industry in Italy?
 
-MyzharBot is a robotic project born to study algorithms for autonomous navigation based on computer vision and 3D perception. In the talk I covered the origins and the motivation of the project, its evolution over the years, and how the ROS framework boosted its development in the previous months, up to the invitation by NVIDIA® to [GTC 2015](/events/2015/gtc-2015/) to demonstrate the NVIDIA® Jetson™ TK1 applied to autonomous mobile robotics, just a few weeks before.
+MyzharBot is a robotic project born to study algorithms for autonomous navigation based on computer vision and 3D perception. In the talk I covered the origins and the motivation of the project, its evolution over the years, and how the ROS framework had boosted its development in the previous months. The story ended with NVIDIA® inviting me, just a few weeks earlier, to [GTC 2015](/events/2015/gtc-2015/) to demonstrate the NVIDIA® Jetson™ TK1 applied to autonomous mobile robotics.
 
 The slides of the talk are still available on [Dropbox](https://www.dropbox.com/s/7doecji3mqx8kml/RoboBusiness2015-MyzharBot-Walter_Lucetti.pdf?dl=0){:target="_blank"}.
 

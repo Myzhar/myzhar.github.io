@@ -1,5 +1,5 @@
 ---
-title: "Configure a ROS 2 node using parameters"
+title: "Configuring a ROS 2 Node Using Parameters"
 short_title: "ROS 2 Node Parameters"
 date: 2026-02-14 17:45:07 +01:00
 excerpt: "Learn how to declare, read, and dynamically update ROS 2 node parameters with the rclcpp API, YAML configuration files, and the ros2 param command-line tool."
@@ -66,7 +66,7 @@ $ ros2 param list
     use_sim_time
 ```
 
-> :pushpin: **Note**: here comes again the name "QoS" as `qos_overrides`. This is a concept that we will analyze in a later important tutorial.
+> :pushpin: **Note**: the name "QoS" appears again here, in `qos_overrides`. This is a concept that we will analyze in a later important tutorial.
 
 ### Reading parameter values and types
 
@@ -133,7 +133,7 @@ Under the hood, `ros2 param set` calls the `SetParameters` service, which takes 
 
 The `rqt` framework provides a graphical interface for managing ROS 2 parameters. You can use the `Dynamic Reconfigure` plugin to visualize and modify parameters in real time. You can open the plugin interface from the `Plugins` -> `Configure` -> `Dynamic Reconfigure` menu.
 
-If the plugin is not available you can install it as:
+If the plugin is not available, you can install it with:
 
 ```bash
 sudo apt install ros-<distro>-rqt-reconfigure
@@ -147,7 +147,7 @@ rqt --force-discover
 
 to launch the rqt GUI forcing a new discovery of the available plugins.
 
-{% include figure popup=true image_path="/assets/images/tutorials/configure_ros2_nodes/rqt_dynamic_reconfigure.jpg" alt="rqt Dynamic Reconfigure" caption="The rqt Dynamic Reconfigure plugin" %}
+{% include figure popup=true image_path="/assets/images/tutorials/configure_ros2_nodes/rqt_dynamic_reconfigure.jpg" alt="rqt Parameter Reconfigure plugin showing the parameters of the /talker node, with the read-only ones grayed out" caption="The rqt Dynamic Reconfigure plugin" %}
 
 > :pushpin: **Note**: The parameters that are not declared as "dynamic" in the node's code are grayed out and not editable.
 
@@ -192,9 +192,9 @@ talker:
                 /clock:
                         subscription:
                                 depth: 1
-                        durability: volatile
-                        history: keep_last
-                        reliability: best_effort
+                                durability: volatile
+                                history: keep_last
+                                reliability: best_effort
                 /parameter_events:
                         publisher:
                                 depth: 1000
@@ -224,7 +224,7 @@ This approach will be analyzed in more detail in a future tutorial dedicated to 
 
 ## Dynamic parameters and callbacks
 
-In ROS 2, parameters are inherently dynamic in the sense that they can be changed at runtime via services, without a separate "dynamic reconfigure" framework, as ROS 1 users had. However, your node must explicitly react to these changes if you want updated values to affect its internal behavior.
+In ROS 2, parameters are inherently dynamic in the sense that they can be changed at runtime via services, without a separate "dynamic reconfigure" framework like the one ROS 1 users needed. However, your node must explicitly react to these changes if you want updated values to affect its internal behavior.
 
 ### Dynamic updates via parameter services
 
@@ -338,6 +338,6 @@ ROS 2 parameters are strongly typed. If the new value is incompatible with the d
 
 ## What's next
 
-The next tutorial of this series explains important concepts as **Namespace** and **Node Name**: [Understanding ROS 2 Node Names and Namespaces](/tutorials/ros2/understanding-ros2-namespace-node-name/).
+The next tutorial of this series explains important concepts such as **Namespace** and **Node Name**: [Understanding ROS 2 Node Names and Namespaces](/tutorials/ros2/understanding-ros2-namespace-node-name/).
 
 **Happy robotics programming!** :robot:

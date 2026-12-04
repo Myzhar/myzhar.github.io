@@ -28,7 +28,7 @@ tags:
 
 ## Introduction
 
-In the previous tutorials we have seen how to start ROS 2 nodes as standalone processes using `ros2 run` and how to manage them with launch files. By default, each node lives in its own operating system process. This is simple and safe, a crash in one node does not affect the others, but it comes with a cost: every message exchanged between nodes must be serialized, copied through the DDS middleware, and deserialized on the other side, even when both nodes run on the same machine.
+In the previous tutorials we have seen how to start ROS 2 nodes as standalone processes using `ros2 run` and how to manage them with launch files. By default, each node lives in its own operating system process. This is simple and safe (a crash in one node does not affect the others), but it comes with a cost: every message exchanged between nodes must be serialized, copied through the DDS middleware, and deserialized on the other side, even when both nodes run on the same machine.
 
 **Node Composition** is a ROS 2 mechanism that lets you load multiple nodes into a single process, called a *component container*, while keeping each node's code fully independent. When two composed nodes exchange messages within the same container, ROS 2 can use **intra-process communication**, which skips serialization entirely and passes a raw pointer. The result is lower latency, less CPU usage, and reduced memory bandwidth, which is especially valuable in perception pipelines where large sensor data (images, point clouds) flows between nodes at high frequency.
 
@@ -551,6 +551,7 @@ Create `include/composition_demo/talker_component.hpp`:
 ```cpp
 #pragma once
 #include "rclcpp/rclcpp.hpp"
+#include "std_msgs/msg/string.hpp"
 
 namespace composition_demo
 {
@@ -571,6 +572,7 @@ And `include/composition_demo/listener_component.hpp`:
 ```cpp
 #pragma once
 #include "rclcpp/rclcpp.hpp"
+#include "std_msgs/msg/string.hpp"
 
 namespace composition_demo
 {
@@ -711,25 +713,25 @@ sub_ = create_subscription<std_msgs::msg::String>(
   });
 ```
 
-> :pushpin: **Note**: `borrow_loaned_message()` throws `rclcpp::exceptions::UnimplementedError` if the active RMW does not support loans. Wrap it in a `try/catch` or check `pub_->can_loan_messages()` before use if your code must work across multiple RMW implementations.
+> :pushpin: **Note**: if the active RMW does not support loans, `borrow_loaned_message()` silently falls back to allocating the message with the publisher allocator (logging "Currently used middleware can't loan messages. Local allocator will be used." once); check `pub_->can_loan_messages()` if you need to know whether you really got a zero-copy loan, for example when your code must work across multiple RMW implementations.
 
 #### RMW support for loaned messages
 
-Not all DDS middleware implementations expose the loaned messages API. The table below summarises the status for the two active LTS distributions:
+Not all DDS middleware implementations expose the loaned messages API. The table below summarizes the status for Humble and Jazzy:
 
 | RMW package          | Middleware         | Humble (Humble Hawksbill) | Jazzy (Jazzy Jalisco) | Notes |
 | -------------------- | ------------------ | ------------------------- | --------------------- | --- |
-| `rmw_iceoryx_cpp`    | Eclipse iceoryx    | Yes                       | Yes                   | Full zero-copy via shared memory; the reference implementation for loans in ROS 2 |
-| `rmw_fastrtps_cpp`   | eProsima Fast DDS  | No                        | No                    | Fast DDS has its own SHM transport but does not expose the ROS 2 loaned messages API through `borrow_loaned_message()` |
+| `rmw_iceoryx_cpp`    | Eclipse iceoryx    | Yes (built from source)   | Yes (built from source) | Full zero-copy via shared memory; the reference implementation for loans in ROS 2 |
+| `rmw_fastrtps_cpp`   | eProsima Fast DDS  | Yes (fixed-size/POD types, data sharing) | Yes (fixed-size/POD types, data sharing) | Loans require plain (bounded) message types and Fast DDS data-sharing; see the rmw_fastrtps "Enable Zero Copy Data Sharing" docs |
 | `rmw_cyclonedds_cpp` | Eclipse CycloneDDS | No                        | No                    | CycloneDDS does not implement the loan API; zero-copy between processes requires pairing it with iceoryx via the `CycloneDDS + iceoryx` integration |
 
-`rmw_fastrtps_cpp` is the default RMW in both Humble and Jazzy. To use loaned messages you must switch to `rmw_iceoryx_cpp`:
+`rmw_fastrtps_cpp` is the default RMW in both Humble and Jazzy, and it can already loan plain (bounded) message types. For zero-copy with any message type, `rmw_iceoryx_cpp` is the reference implementation. It is not released as a binary package, so build it from source in your workspace ([ros2/rmw_iceoryx](https://github.com/ros2/rmw_iceoryx){: target="_blank"}); the iceoryx core libraries, including `iox-roudi`, are available as `ros-jazzy-iceoryx-posh`:
 
 ```bash
-# Install iceoryx and its RMW
-sudo apt install ros-jazzy-rmw-iceoryx-cpp
+# Install the iceoryx core libraries and the RouDi daemon
+sudo apt install ros-jazzy-iceoryx-posh
 
-# Select it for the current shell session
+# After building rmw_iceoryx from source, select it for the current shell session
 export RMW_IMPLEMENTATION=rmw_iceoryx_cpp
 ```
 
@@ -846,6 +848,6 @@ With dynamic composition the container process starts first and nodes are loaded
 
 ## What's next
 
-The next tutorial of this series deep dives into the concepts of **Lifecycle Nodes**: [Lifecycle (Managed) Nodes](/tutorials/ros2/ros2-lifecycle-nodes/).
+The next tutorial of this series dives deep into the concepts of **Lifecycle Nodes**: [Lifecycle (Managed) Nodes](/tutorials/ros2/ros2-lifecycle-nodes/).
 
 **Happy robotics programming!** :robot:

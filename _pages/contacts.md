@@ -1,5 +1,5 @@
 ---
-title: Contact
+title: "Contact Walter Lucetti"
 description: "Get in touch with Walter Lucetti, robotics engineer, ROS 2 expert and computer vision specialist, by email or on LinkedIn, GitHub and social platforms."
 author: "Walter Lucetti"
 layout: collection
@@ -34,7 +34,6 @@ I typically reply within 1–3 business days.
 
 If you have a **bug report or feature request** related to one of my open-source projects, please open an issue directly on GitHub rather than emailing me; it helps keep things organized and benefits the whole community.
 
-- **GitHub Issues:** [github.com/myzhar](https://github.com/myzhar)
 
 ## 📝 Blog & Collaborations
 

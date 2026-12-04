@@ -29,7 +29,7 @@ tags:
 
 ## Understanding CUDA™ Compute Capability
 
-The **Compute Capability** identifies the architecture and feature set of an NVIDIA® GPU. It is written as a `major.minor` version (e.g. `8.9`) and describes *what the GPU can do*, supported instructions, data types, and hardware features, not how fast it is. Each new GPU generation introduces a new compute capability.
+The **Compute Capability** identifies the architecture and feature set of an NVIDIA® GPU. It is written as a `major.minor` version (e.g. `8.9`) and describes *what the GPU can do* (supported instructions, data types, and hardware features), not how fast it is. Each new GPU generation introduces a new compute capability.
 
 When compiling CUDA™ code, you need to tell the compiler which compute capability to target. You may have encountered this error:
 
@@ -42,7 +42,7 @@ This usually means one of two things:
 - You specified a compute capability that does not match your GPU, **or**
 - Your installed CUDA™ Toolkit is **too old** to support your GPU. Support for each compute capability is added in a specific toolkit version (for example, `compute_120` requires CUDA™ 12.8 or newer). With a brand-new GPU, the fix is often to **upgrade the CUDA™ Toolkit**, not to change the flag.
 
-### The Solution
+### Fixing the Error with the -gencode Flag
 
 Add the appropriate flag to your `nvcc` compiler command:
 
@@ -138,7 +138,7 @@ ARCH="-gencode arch=compute_75,code=sm_75 \
 -gencode arch=compute_80,code=sm_80 \
 -gencode arch=compute_86,code=sm_86 \
 -gencode arch=compute_89,code=sm_89 \
--gencode arch=compute_120,code=[sm_120,compute_120]" \
+-gencode arch=compute_120,code=[sm_120,compute_120]"
 nvcc ${ARCH} [other nvcc options] <input_file> -o <output_file>
 ```
 
@@ -166,7 +166,7 @@ Here's a summary of NVIDIA® GPU architectures and their compute capabilities
 
 ### Older Architectures
 
-NVIDIA® lists these GPUs on its [legacy CUDA™ GPUs page](https://developer.nvidia.com/cuda/gpus/legacy){: target="_blank"}. Starting with CUDA™ 13.0, offline compilation and library support for compute capabilities below 7.5 has been removed: to build for these GPUs, use a CUDA™ 12.x toolkit.
+NVIDIA® lists these GPUs on its [legacy CUDA™ GPUs page](https://developer.nvidia.com/cuda/gpus/legacy){: target="_blank"}. Starting with CUDA™ 13.0, offline compilation and library support for compute capabilities below 7.5 have been removed: to build for these GPUs, use a CUDA™ 12.x toolkit.
 
 | Compute Capability | Data Center | Workstation/Consumer | Jetson™ |
 | ------------------ | ----------- | -------------------- | ------ |

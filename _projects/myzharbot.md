@@ -1,5 +1,5 @@
 ---
-title: "The MyzharBot project"
+title: "MyzharBot: an Open Source Robotic Platform"
 last_modified_at: 2026-12-04 17:19:36 +01:00
 excerpt: "MyzharBot is an open source and open hardware robotic platform born to study sensor fusion algorithms for autonomous navigation"
 author: "Walter Lucetti"
@@ -16,7 +16,7 @@ sitemap: true
 noindex: false
 ---
 
-Welcome to **MyzharBot**, my main project since 2012! It's an open source and open hardware robotic platform I started to study sensor fusion algorithms for autonomous navigation, and it's the project I keep coming back to whenever I want to try out a new sensor, a new algorithm, or a new piece of hardware on something real rather than in simulation.
+Welcome to **MyzharBot**, my main project since 2012! It's an open source and open hardware robotic platform that I started in order to study sensor fusion algorithms for autonomous navigation, and it's the project I keep coming back to whenever I want to try out a new sensor, a new algorithm, or a new piece of hardware on something real rather than in simulation.
 
 ## Why I built it
 
@@ -24,7 +24,7 @@ I didn't set out to build a commercial product; I wanted a physical robot I full
 
 ## How the project has evolved
 
-I designed [MyzharBot v1](/projects/myzharbot/myzharbot-v1/) from scratch as a tracked platform, mostly to get the mechanics and low-level control right before touching anything autonomous. With [MyzharBot v2](/projects/myzharbot/myzharbot-v2/) I took my first real steps toward autonomy, improving the hardware and adding early autonomous capabilities. [MyzharBot v3](/projects/myzharbot/myzharbot-v3/) is the version I'm proudest of: powered by an NVIDIA Jetson and advanced AI-driven navigation, it's also the robot that earned me the NVIDIA Jetson™ Champion recognition. [MyzharBot v4](/projects/myzharbot/myzharbot-v4/) is honestly the version I'm least proud of: it suffered from enough mechanical problems that it was almost unusable, and its page tells the hard lesson it taught me. I'm currently working on [MyzharBot v5](/projects/myzharbot/myzharbot-v5/), so check back for updates as I publish them.
+I designed [MyzharBot v1](/projects/myzharbot/myzharbot-v1/) from scratch as a tracked platform, mostly to get the mechanics and low-level control right before touching anything autonomous. With [MyzharBot v2](/projects/myzharbot/myzharbot-v2/) I took my first real steps toward autonomy, improving the hardware and adding early autonomous capabilities. [MyzharBot v3](/projects/myzharbot/myzharbot-v3/) is the version I'm proudest of: powered by an NVIDIA Jetson and advanced AI-driven navigation, it's also the robot that earned me the NVIDIA Jetson™ Champion recognition. [MyzharBot v4](/projects/myzharbot/myzharbot-v4/) is honestly the version I'm least proud of: it had so many mechanical problems that it was almost unusable, and its page tells the hard lesson it taught me. I'm currently working on [MyzharBot v5](/projects/myzharbot/myzharbot-v5/), so check back for updates as I publish them.
 
 ## What you'll find in each version's writeup
 

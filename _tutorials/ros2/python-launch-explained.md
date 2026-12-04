@@ -165,7 +165,7 @@ Here is a breakdown of the key functions, classes, and properties provided by ea
 
 For more details, refer to the [source code on GitHub](https://github.com/ros2/launch_ros/tree/rolling/launch_ros/launch_ros){: target="_blank"}.
 
-## Usage
+## Using Python launch files
 
 We have seen that the `launch` and `launch_ros` modules provide a rich set of functionalities for managing the launch of ROS 2 nodes and systems. By leveraging the various actions, conditions, descriptions, event handlers, events, parameters, substitutions, and utilities, users can create flexible and powerful launch configurations.
 
@@ -175,7 +175,7 @@ This tutorial will focus on basic usage patterns for launching ROS 2 nodes. Futu
 
 ### Basic example
 
-In the [Starting ROS 2 Nodes tutorial](/tutorials/ros2/starting-ros2-nodes/#creating-a-simple-launch-file) we have already seen a basic example of launch file:
+In the [Starting ROS 2 Nodes tutorial](/tutorials/ros2/starting-ros2-nodes/#creating-a-simple-launch-file) we have already seen a basic example of a launch file:
 
 ```python
 from launch import LaunchDescription
@@ -212,7 +212,7 @@ This basic launch file demonstrates how to launch multiple ROS 2 nodes using the
 
 ## Launch file configuration
 
-Launch file can have their own specific settings used to customize the launch process.
+Launch files can have their own specific settings used to customize the launch process.
 
 Settings are defined as `LaunchConfiguration` objects, which can be created using the `LaunchConfiguration` class from the `launch` module. These settings can then be accessed and modified throughout the launch file.
 
@@ -247,7 +247,7 @@ def generate_launch_description():
     ])
 ```
 
-This example makes the launch file more flexible, but it still misses something: the ability to customize the namespace from the command line.
+This example makes the launch file more flexible, but it still lacks something: the ability to customize the namespace from the command line.
 
 ### Declaring Launch Arguments
 
@@ -288,7 +288,7 @@ def generate_launch_description():
     ])
 ```
 
-Let's suppose to have created a package named `test_launch_pkg` and to have saved the launch file as `test_launch_pkg/launch/talker_listener_adv.launch.py`.
+Let's suppose we have created a package named `test_launch_pkg` and saved the launch file as `test_launch_pkg/launch/talker_listener_adv.launch.py`.
 Now we can launch the file with a custom namespace using the command line:
 
 ```bash
@@ -392,7 +392,7 @@ and
 name=name_prefix + 'listener',
 ```
 
-What does it happen if we try to run this new launch file?
+What happens if we try to run this new launch file?
 
 ```bash
 $ ros2 launch test_launch_pkg talker_listener_advanced.launch.py namespace:=custom_namespace name_prefix:=demo_
@@ -411,9 +411,9 @@ In this case, we need a way to substitute their values into the strings we want 
 
 To achieve this, we can use `launch.actions.OpaqueFunction` to create a function that will be called at runtime with the actual values of the launch configurations.
 
-Inside this function we can use `perform()` passing the execution context as parameter to obtain the resolved values to be elaborated.
+Inside this function we can use `perform()` passing the execution context as parameter to obtain the resolved values to be processed.
 
-The example above must be modified. In my opinion, this is the most effective way of creating Python launch files, and this is how I normally do:
+The example above must be modified. In my opinion, this is the most effective way of creating Python launch files, and this is how I normally do it:
 
 ```python
 from launch import LaunchDescription
@@ -504,7 +504,7 @@ When `generate_launch_description()` is executed, it:
 
 ### Example execution
 
-Let's suppose to have saved the new launch file as `talker_listener_with_args.launch.py` in the package `test_launch_pkg`.
+Let's suppose we have saved the new launch file as `talker_listener_with_args.launch.py` in the package `test_launch_pkg`.
 
 When you launch this file with:
 
@@ -577,19 +577,20 @@ The idea is to create a launch file to be launched with this command:
 ros2 launch my_package multi_webcam.launch.py cam_names:=[front,rear,left,right] cam_ids:=[0,1,2,3]
 ```
 
-The launch files will create _N_ nodes according to the size of the `cam_names` and `cam_ids` arrays.
+The launch file will create _N_ nodes according to the size of the `cam_names` and `cam_ids` arrays.
 
 ```python
 import os
 from launch import LaunchDescription
 from launch.actions import (
     DeclareLaunchArgument,
+    GroupAction,
     IncludeLaunchDescription,
     OpaqueFunction,
 )
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
-from launch_ros.actions import GroupAction, PushRosNamespace
+from launch_ros.actions import PushRosNamespace
 from launch_ros.substitutions import FindPackageShare
 
 

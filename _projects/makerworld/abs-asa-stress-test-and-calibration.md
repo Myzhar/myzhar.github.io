@@ -15,7 +15,7 @@ header:
     - label: "<i class='fas fa-cube'></i> Download on MakerWorld"
       url: "https://makerworld.com/en/models/187139-abs-asa-stress-test-and-calibration"
       target: _blank
-    - label: "<i class='fas fa-cube'></i> 3D Model on OnShape"
+    - label: "<i class='fas fa-cube'></i> 3D Model on Onshape"
       url: "https://cad.onshape.com/documents/983ac572c575ad90eec56080/w/ad6133a1d5e53377ef56fd71/e/a11e37f7c28f171bd058486f?renderMode=0&uiState=65cdf8580bc2b577b9022890"
       target: _blank
 layout: single
@@ -24,16 +24,16 @@ classes: single
 gallery_photos:
   - url: /assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/gallery-1.jpg
     image_path: /assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/gallery-1.jpg
-    alt: "ABS ASA stress test and calibration"
+    alt: "Blue stress test print on the build plate: stacked square bases, a sphere, an angled cube and a stepped pillar"
   - url: /assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/gallery-2.jpg
     image_path: /assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/gallery-2.jpg
-    alt: "ABS ASA stress test and calibration"
+    alt: "White version of the stress test print inside the enclosed printer"
   - url: /assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/gallery-3.jpg
     image_path: /assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/gallery-3.jpg
-    alt: "ABS ASA stress test and calibration"
+    alt: "Blue stress test print on a cutting mat, showing the layered bases and the angled cube on the sphere"
   - url: /assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/gallery-4.jpg
     image_path: /assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/gallery-4.jpg
-    alt: "ABS ASA stress test and calibration"
+    alt: "Dark gray stress test print on the build plate inside the printer"
 categories:
   - "Projects"
 tags:
@@ -46,7 +46,7 @@ A single test print that checks bed adhesion, flow, wall quality, overhangs, sma
 
 **Version history**
 
-- *v2 (2024/02/25):* axes labels and a new overhang test on the top faces.
+- *v2 (2024/02/25):* axis labels and a new overhang test on the top faces.
 - *2024/11/27:* new print profile for **Bambu Lab ABS-GF**.
 
 ## What it tests
@@ -119,7 +119,7 @@ Try to break the square column by hand. If you can't, temperature, infill and fl
 
 ## Remix it
 
-The model is parametric and public on [OnShape](https://cad.onshape.com/documents/983ac572c575ad90eec56080/w/ad6133a1d5e53377ef56fd71/e/a11e37f7c28f171bd058486f){: target="_blank"}: open it there to change the dimensions for your own use case instead of working from the mesh.
+The model is parametric and public on [Onshape](https://cad.onshape.com/documents/983ac572c575ad90eec56080/w/ad6133a1d5e53377ef56fd71/e/a11e37f7c28f171bd058486f){: target="_blank"}: open it there to change the dimensions for your own use case instead of working from the mesh.
 
 ## Photos
 

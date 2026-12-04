@@ -1,7 +1,7 @@
 ---
-title: "NVIDIA® Announces Jetson™ Orin Nano 2 for Entry-Level Edge AI"
+title: "NVIDIA® Jetson™ Orin Nano 2: Entry-Level Edge AI"
 description: "NVIDIA announced the Jetson Orin Nano 2: twice the inference performance of the Orin Nano Super at 40% lower power, shipping in the first half of 2027."
-excerpt: "NVIDIA® has unveiled the Jetson™ Orin Nano 2, a new entry-level robotics computer promising 2x the inference performance of the Orin Nano Super at 40% lower power, though it won't ship until H1 2027."
+excerpt: "NVIDIA® unveiled the Jetson™ Orin Nano 2: 2x the inference performance of the Orin Nano Super at 40% lower power, but it won't ship until H1 2027."
 date: 2026-08-27 22:00:00 +01:00
 author: "Walter Lucetti"
 layout: single
@@ -29,7 +29,7 @@ tags:
   - "Releases"
 ---
 
-NVIDIA® just announced the **Jetson™ Orin Nano 2**, a new robotics computer aimed at entry-level edge AI. It's worth noting right away: this is a different product from the older **Jetson™ Orin Nano 2GB**, a low-cost developer kit variant released a couple of years ago; the naming is close enough to cause confusion, but the "2" here refers to a second-generation Orin Nano, not a memory configuration.
+NVIDIA® just announced the **Jetson™ Orin Nano 2**, a new robotics computer aimed at entry-level edge AI. It's worth noting right away: this is a different product from the older **Jetson™ Nano 2GB**, a low-cost developer kit variant released back in 2020; the naming is close enough to cause confusion, but the "2" here refers to a second-generation Orin Nano, not a memory configuration.
 
 ## What's new
 
@@ -63,15 +63,15 @@ This is the part that stands out most: the module and developer kit are **not ex
 
 I've been working with NVIDIA® Jetson™ boards since the first "TK1" development kit (see [MyzharBot v3](/projects/myzharbot/myzharbot-v3/)), and I've been part of the [Jetson Champion program](https://developer.nvidia.com/embedded/community/jetson-champions){:target="_blank"} since 2015. I've used every Jetson™ module for both hobby and professional work, right up to the latest monster, "Thor", so I'm genuinely curious to get my hands on this new one as soon as it ships.
 
-That history is exactly why this generation excites me. Doubling inference performance while cutting power draw by 40% at the same performance level is a genuine generational leap, not an incremental bump, and it's the combination of the two that stands out: most of the edge robotics projects I've worked on are thermally or power constrained long before they're compute constrained, so getting more performance per watt and higher raw throughput at once is exactly what unlocks new form factors, like smaller drones, battery-powered inspection robots, and always-on home robots, rather than just making existing designs marginally faster.
+That history is exactly why this generation excites me. Doubling inference performance while cutting power draw by 40% at the same performance level is a genuine generational leap, not an incremental bump. It's the combination of the two that stands out. Most of the edge robotics projects I've worked on are thermally or power constrained long before they're compute constrained, so getting more performance per watt and higher raw throughput at once is exactly what unlocks new form factors, like smaller drones, battery-powered inspection robots, and always-on home robots, rather than just making existing designs marginally faster.
 
 I'm also genuinely impressed by the "frontier-class generative AI at the edge" framing, even if I'd temper the marketing language a bit. Running a capable VLM at low latency on 8GB, fast enough for real-time perception and reasoning, would have sounded like science fiction on the Jetson™ boards I was using a few years ago. Watching small and medium models catch up to what used to require a full frontier model in the cloud, and then seeing that capability land on a compact, power-sipping module, is exactly the kind of progress that makes edge robotics more accessible for everyone, not just teams with big power and thermal budgets.
 
 The H1 2027 availability window is the detail I'd flag to anyone planning a design around this: that's a long lead time for a product announced today, and it leaves plenty of room for the roadmap to shift. I'll be keeping an eye on developer kit pricing once it's announced, since that (along with the Jetson™ Orin Nano Super's current $249 price point) has historically been what actually drives adoption in the maker and small robotics community.
 
-What I'm most curious about, though, is the final specifications that NVIDIA® hasn't detailed yet: the hardware video encoders and decoders, camera connectivity, and the hardware ISP. The original Jetson™ Orin Nano shipped without a hardware encoder, and that was a real limitation for anyone streaming video off a robot; you either burned precious compute cycles on software encoding or had to work around it entirely. If the Jetson™ Orin Nano 2 brings back proper hardware encode/decode alongside solid camera and ISP support, that would matter just as much to real deployments as the headline TOPS and power numbers.
+What I'm most curious about, though, are the final specifications that NVIDIA® hasn't detailed yet: the hardware video encoders and decoders, camera connectivity, and the hardware ISP. The original Jetson™ Orin Nano shipped without a hardware encoder, and that was a real limitation for anyone streaming video off a robot; you either burned precious compute cycles on software encoding or had to work around it entirely. If the Jetson™ Orin Nano 2 brings back proper hardware encode/decode alongside solid camera and ISP support, that would matter just as much to real deployments as the headline TOPS and power numbers.
 
-Stay tuned for more details as NVIDIA® reveals additional information ahead of the planned Q1 2027 launch.
+Stay tuned for more details as NVIDIA® reveals additional information ahead of the planned first-half 2027 launch.
 
 ---
 

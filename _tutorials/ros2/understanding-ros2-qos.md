@@ -1,9 +1,9 @@
 ---
-title: "ROS 2 QoS: Why Your Nodes Aren't Talking (and How to Fix It)"
+title: "ROS 2 QoS Explained: Why Your Nodes Aren't Talking"
 short_title: "ROS 2 QoS"
 date: 2026-07-01 21:47:52 +02:00
 description: "ROS 2 Quality of Service explained: every QoS policy, publisher and subscriber compatibility, and how to tune QoS with parameters and QoS overrides."
-excerpt: "A deep dive into ROS 2 Quality of Service: why QoS matters, every QoS policy explained, publisher/subscriber compatibility tables, and how to tune QoS using node parameters and qos_overrides."
+excerpt: "ROS 2 Quality of Service in depth: every QoS policy, publisher/subscriber compatibility tables, and how to tune QoS with node parameters and qos_overrides."
 author: "Walter Lucetti"
 index: 1120
 header:
@@ -185,7 +185,7 @@ These follow the same "offered must be at least as strict as requested" principl
 | Policy | Compatible when... |
 | :--- | :--- |
 | **Deadline** | publisher's offered period **≤** subscriber's requested period |
-| **Liveliness (kind)** | publisher's offered kind is **as strict or stricter** than requested (`MANUAL_BY_TOPIC` ≥ `AUTOMATIC`) |
+| **Liveliness (kind)** | publisher's offered kind is **as strict as or stricter** than requested (`MANUAL_BY_TOPIC` ≥ `AUTOMATIC`) |
 | **Lease Duration** | publisher's offered lease **≤** subscriber's requested lease |
 
 The recurring pattern across *all* policies: **the publisher must make a promise at least as strong as what the subscriber demands.** Memorize that one sentence and you can derive every table above from scratch.

@@ -1,7 +1,7 @@
 ---
-title: "ROSCon 2025"
+title: "ROSCon 2025 in Singapore"
 description: "ROSCon 2025 in Singapore, where I represented StereoLabs as sponsor and exhibitor: the ROS 2 community, the booth, the talks and what I brought home."
-excerpt: "My presence at ROSCon 2025 with Stereolabs as a sponsor and exhibitor"
+excerpt: "My presence at ROSCon 2025 with StereoLabs as a sponsor and exhibitor"
 author: "Walter Lucetti"
 date: 2025-10-27 00:00:00 +01:00
 header:
@@ -32,27 +32,27 @@ gallery:
       title: "A detail of the Subway Robot Cleaner"    
     - url: /assets/images/events/ROSCon2025/20251027_193617.jpg
       image_path: /assets/images/events/ROSCon2025/20251027_193617.jpg
-      alt: "At the Conference"
+      alt: "Selfie in front of the red ROSCon '25 Singapore stage backdrop"
       title: "At the Conference"
     - url: /assets/images/events/ROSCon2025/20251028_101742.jpg
       image_path: /assets/images/events/ROSCon2025/20251028_101742.jpg
-      alt: "Stereolabs Booth at ROSCon 2025"
-      title: "Stereolabs Booth at ROSCon 2025"
+      alt: "StereoLabs Booth at ROSCon 2025"
+      title: "StereoLabs Booth at ROSCon 2025"
     - url: /assets/images/events/ROSCon2025/20251029_112251.jpg
       image_path: /assets/images/events/ROSCon2025/20251029_112251.jpg
       alt: "ZED Mini camera in the head of a dual arm robot"
       title: "ZED Mini camera in the head of a dual arm robot"
     - url: /assets/images/events/ROSCon2025/20251029_112246.jpg
       image_path: /assets/images/events/ROSCon2025/20251029_112246.jpg
-      alt: "The robot with arms using a Stereolabs ZED Mini camera to detect objects"
-      title: "The robot with arms using a Stereolabs ZED Mini camera to detect objects"
+      alt: "The robot with arms using a StereoLabs ZED Mini camera to detect objects"
+      title: "The robot with arms using a StereoLabs ZED Mini camera to detect objects"
     - url: /assets/images/events/ROSCon2025/20251028_103029.jpg
       image_path: /assets/images/events/ROSCon2025/20251028_103029.jpg
-      alt: "MyzharBot v5 perception head as Stereolabs multi-camera setup demo"
-      title: "MyzharBot v5 perception head as Stereolabs multi-camera setup demo"
+      alt: "MyzharBot v5 perception head as StereoLabs multi-camera setup demo"
+      title: "MyzharBot v5 perception head as StereoLabs multi-camera setup demo"
     - url: /assets/images/events/ROSCon2025/20251028_191710.jpg
       image_path: /assets/images/events/ROSCon2025/20251028_191710.jpg
-      alt: "Robots... Robots everywhere!"
+      alt: "A black and white service robot and other robots on display at an exhibitor booth"
       title: "Robots... Robots everywhere!"
     - url: /assets/images/events/ROSCon2025/20251028_205732.jpg
       image_path: /assets/images/events/ROSCon2025/20251028_205732.jpg
@@ -64,7 +64,7 @@ gallery:
       title: "The Marina Bay Sands Hotel"
     - url: /assets/images/events/ROSCon2025/20251026_152431.jpg
       image_path: /assets/images/events/ROSCon2025/20251026_152431.jpg
-      alt: "Yes, I was there!"
+      alt: "Selfie with the Marina Bay Sands hotel and the ArtScience Museum in the background"
       title: "Yes, I was there!"
 categories:
   - "Events"
@@ -73,17 +73,17 @@ tags:
   - "Conferences"
 ---
 
-On October 27-29, 2025, I had the opportunity to attend [ROSCon 2025 in Singapore](https://roscon.ros.org/2025/), representing [Stereolabs](https://www.stereolabs.com) as a sponsor and exhibitor. It was my first time at ROSCon, and also my first time in Singapore; so the whole trip felt like a double adventure from the very start.
+On October 27-29, 2025, I had the opportunity to attend [ROSCon 2025 in Singapore](https://roscon.ros.org/2025/), representing [StereoLabs](https://www.stereolabs.com) as a sponsor and exhibitor. It was my first time at ROSCon, and also my first time in Singapore, so the whole trip felt like a double adventure from the very start.
 
 ## Robots before the conference even began
 
-I landed the day before the event, and Singapore wasted no time making an impression. At the airport I spotted my first robot of the trip: an autonomous cleaning machine quietly doing its rounds between travellers. A few hours later, riding the subway into the city, I found another one, a different design, but same idea. It felt oddly fitting: I was heading to a robotics conference, and the city was already showing me what the future of autonomous systems looks like when deployed at scale in the real world. I took photos of both, half amused and half genuinely impressed.
+I landed the day before the event, and Singapore wasted no time making an impression. At the airport I spotted my first robot of the trip: an autonomous cleaning machine quietly doing its rounds between travellers. A few hours later, riding the subway into the city, I found another one, a different design, but the same idea. It felt oddly fitting: I was heading to a robotics conference, and the city was already showing me what the future of autonomous systems looks like when deployed at scale in the real world. I took photos of both, half amused and half genuinely impressed.
 
 ## The conference
 
-This was my first ROSCon, and I honestly didn't know exactly what to expect. What I found was a community that is both deeply technical and genuinely welcoming. The talks covered a wide range of topics, from middleware performance and lifecycle node management to hardware integration and AI-driven perception, and the quality of the presentations was consistently high. There were moments where I found myself scribbling notes just to keep up.
+I honestly didn't know exactly what to expect. What I found was a community that is both deeply technical and genuinely welcoming. The talks covered a wide range of topics, from middleware performance and lifecycle node management to hardware integration and AI-driven perception, and the quality of the presentations was consistently high. There were moments where I found myself scribbling notes just to keep up.
 
-The [Stereolabs](https://www.stereolabs.com) booth was a constant buzz of activity. We showcased our latest [ROS 2](https://docs.ros.org/en/rolling/index.html) integrations and I brought along something close to my heart: the perception head of **MyzharBot v5**, my personal robotics project, repurposed as a live demo of a multi-camera setup. Seeing people interact with it and ask questions about the hardware choices and the software stack was genuinely rewarding; it's one thing to share a project online, it's another to walk someone through it in person.
+The [StereoLabs](https://www.stereolabs.com) booth was a constant buzz of activity. We showcased our latest [ROS 2](https://docs.ros.org/en/rolling/index.html) integrations and I brought along something close to my heart: the perception head of **MyzharBot v5**, my personal robotics project, repurposed as a live demo of a multi-camera setup. Seeing people interact with it and ask questions about the hardware choices and the software stack was genuinely rewarding; it's one thing to share a project online, it's another to walk someone through it in person.
 
 One of the highlights I didn't anticipate was seeing a dual-arm robot at the event using a ZED Mini camera in its head for object detection. It was a great reminder of how versatile the ZED ecosystem has become, and it sparked a few good conversations about perception pipelines and how teams integrate depth sensing into manipulation tasks.
 

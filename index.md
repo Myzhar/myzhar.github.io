@@ -35,21 +35,21 @@ featured_tutorials_fallback:
 
 feature_row:
   - image_path: /assets/images/robots_default.jpg
-    alt: "projects"
+    alt: "Rendering of MyzharBot v5, a yellow and black tracked robot with a stereo camera"
     title: "Projects"
     excerpt: "MyzharBot and other robotics, computer vision, and AI projects. From concept to hardware."
     url: "/projects/"
     btn_label: "Explore"
     btn_class: "btn--warning"
   - image_path: /assets/images/post_default.jpg
-    alt: "tutorials"
+    alt: "Illustration of a glowing brain connected to a robot arm, a processor, a 3D printer and a small robot"
     title: "Tutorials"
     excerpt: "Deep‑dive guides on ROS 2, stereo vision, NVIDIA Jetson, CUDA, 3D printing, and more."
     url: "/tutorials/"
     btn_label: "Learn"
     btn_class: "btn--info"
   - image_path: /assets/images/events_default.jpg
-    alt: "events"
+    alt: "Illustrated portrait of Walter at a Maker Faire stand with MyzharBot v5 and a monitor"
     title: "Events"
     excerpt: "Workshops, conferences, and meetups where you can find Myzhar and the MyzharBot."
     url: "/events/"
