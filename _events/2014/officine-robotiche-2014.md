@@ -23,10 +23,6 @@ gallery:
       image_path: /assets/images/projects/myzharbot/v2/20140412_105925.jpg
       alt: "MyzharBot v2 on a long table with the other robots of the event"
       title: "MyzharBot v2 with the other robots on show"
-    - url: /assets/images/projects/myzharbot/v2/20140412_105932.jpg
-      image_path: /assets/images/projects/myzharbot/v2/20140412_105932.jpg
-      alt: "Close-up of the black tracked MyzharBot v2 next to a round robot and a humanoid robot kit"
-      title: "MyzharBot v2 among the robots of Officine Robotiche"
 categories:
   - "Events"
 tags:

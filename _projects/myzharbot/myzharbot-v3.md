@@ -255,10 +255,6 @@ gallery_myzharbot_v3:
       image_path: /assets/images/projects/myzharbot/v3/20150305_180031.jpg
       alt: "MyzharBot v3 with the Asus Xtion sensor mounted above the Jetson TK1"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20150315_175912.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20150315_175912.jpg
-      alt: "Raffaello Bonghi giving two thumbs up in an airport waiting area"
-      title: "MyzharBot v3"
     - url: /assets/images/projects/myzharbot/v3/20150316_204419.jpg
       image_path: /assets/images/projects/myzharbot/v3/20150316_204419.jpg
       alt: "MyzharBot v3 on the NVIDIA booth at GTC 2015"

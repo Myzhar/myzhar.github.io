@@ -81,10 +81,6 @@ gallery_mf2024:
       image_path: /assets/images/projects/myzharbot/v5/makerfaire-2024-robot-front.jpg
       alt: "Front view of MyzharBot v5 with the yellow and black body, the status display and the stereo camera"
       title: "The new yellow and black body, October 2024"
-    - url: /assets/images/projects/myzharbot/v5/makerfaire-2024-robot.jpg
-      image_path: /assets/images/projects/myzharbot/v5/makerfaire-2024-robot.jpg
-      alt: "MyzharBot v5 with the yellow and black body and the red track modules"
-      title: "With the red tracks of 2023"
     - url: /assets/images/projects/myzharbot/v5/makerfaire-2024-stand.jpg
       image_path: /assets/images/projects/myzharbot/v5/makerfaire-2024-stand.jpg
       alt: "The yellow MyzharBot v5 on a table at the Maker Faire Rome 2024 stand"

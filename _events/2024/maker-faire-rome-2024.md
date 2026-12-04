@@ -19,10 +19,6 @@ classes: single
 breadcrumbs: false
 
 gallery:
-    - url: /assets/images/projects/myzharbot/v5/makerfaire-2024-robot-front.jpg
-      image_path: /assets/images/projects/myzharbot/v5/makerfaire-2024-robot-front.jpg
-      alt: "Front view of MyzharBot v5 with the yellow and black body, the status display and the stereo camera"
-      title: "The new yellow and black body"
     - url: /assets/images/projects/myzharbot/v5/makerfaire-2024-robot.jpg
       image_path: /assets/images/projects/myzharbot/v5/makerfaire-2024-robot.jpg
       alt: "MyzharBot v5 with the yellow and black body and the red track modules"

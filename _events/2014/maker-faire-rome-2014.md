@@ -31,10 +31,6 @@ gallery:
       image_path: /assets/images/projects/myzharbot/v3/20141003_113432.jpg
       alt: "MyzharBot v3 next to another tracked robot on the stand table"
       title: "MyzharBot v3 and another tracked robot"
-    - url: /assets/images/projects/myzharbot/v3/1412411166051.jpg
-      image_path: /assets/images/projects/myzharbot/v3/1412411166051.jpg
-      alt: "Front view of MyzharBot v3 with the Asus Xtion, the Jetson TK1 and two control boards in front of it"
-      title: "MyzharBot v3 at the stand"
     - url: /assets/images/projects/myzharbot/v3/1412411317499.jpg
       image_path: /assets/images/projects/myzharbot/v3/1412411317499.jpg
       alt: "Close-up of the Jetson TK1 in its transparent case on top of MyzharBot v3"

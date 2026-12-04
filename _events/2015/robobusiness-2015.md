@@ -19,10 +19,6 @@ gallery:
       image_path: /assets/images/events/RoboBusiness2015/robobusiness-2015-officine-robotiche-stand.jpg
       alt: "The Officine Robotiche stand with a red table, a laptop and MyzharBot, next to the Officine Robotiche sign"
       title: "The Officine Robotiche stand, waiting for 4UDE"
-    - url: /assets/images/projects/myzharbot/v3/robobusiness-2015.jpg
-      image_path: /assets/images/projects/myzharbot/v3/robobusiness-2015.jpg
-      alt: "MyzharBot v3 on a red table at the RoboBusiness 2015 exhibition"
-      title: "MyzharBot at RoboBusiness 2015"
     - url: /assets/images/projects/myzharbot/v3/IMG_20150430_103959.jpg
       image_path: /assets/images/projects/myzharbot/v3/IMG_20150430_103959.jpg
       alt: "MyzharBot seen from above next to a cup of coffee and a cake on the red table"
