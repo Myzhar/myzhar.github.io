@@ -9,6 +9,13 @@ on:
 permissions:
   pages: read       # needed to read Pages build status
 
+# Several pushes in a row (PR merges plus the commits pushed by the
+# "Update front matter dates" workflow) start one run each. Only the newest
+# one matters: it submits the sitemap once the final Pages build is done.
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
 jobs:
   indexnow:
     runs-on: ubuntu-latest
@@ -18,24 +25,39 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
+          # A new push cancels the Pages build in progress, and the Pages API
+          # reports a cancelled build as "errored". So an "errored" status is
+          # only trusted when it stays unchanged for several checks in a row,
+          # with no newer build started in the meantime.
           echo "Waiting for the latest Pages build to reach 'built'..."
-          for i in $(seq 1 30); do
-            status=$(curl -s \
+          sleep 30   # let the build for this push register first
+          errored_streak=0
+          last_id=""
+          for i in $(seq 1 45); do
+            read -r status build_id < <(curl -s \
               -H "Authorization: Bearer $GH_TOKEN" \
               -H "Accept: application/vnd.github+json" \
               "https://api.github.com/repos/$REPO/pages/builds/latest" \
-              | python3 -c "import sys, json; print(json.load(sys.stdin).get('status',''))")
-            echo "Attempt $i: status=$status"
+              | python3 -c "import sys, json; d=json.load(sys.stdin); print(d.get('status',''), d.get('url','').rsplit('/',1)[-1])") || true
+            echo "Attempt $i: status=$status build=$build_id"
             if [ "$status" = "built" ]; then
               echo "Pages build complete."
               # Brief grace period for the CDN to serve the new files
               sleep 15
               exit 0
             fi
-            if [ "$status" = "errored" ]; then
-              echo "Pages build errored; aborting submission."
+            if [ "$status" = "errored" ] && [ "$build_id" = "$last_id" ]; then
+              errored_streak=$((errored_streak + 1))
+            elif [ "$status" = "errored" ]; then
+              errored_streak=1
+            else
+              errored_streak=0
+            fi
+            if [ "$errored_streak" -ge 6 ]; then
+              echo "Pages build errored and no newer build started; aborting submission."
               exit 1
             fi
+            last_id="$build_id"
             sleep 20
           done
           echo "Timed out waiting for Pages build."
