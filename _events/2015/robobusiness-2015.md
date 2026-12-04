@@ -1,6 +1,6 @@
 ---
 title: "RoboBusiness 2015"
-last_modified_at: 2026-12-04 19:59:46 +01:00
+last_modified_at: 2026-12-04 20:05:07 +01:00
 description: "RoboBusiness 2015 in Milan: my talk \"MyzharBot, ROS powered maker robotic platform\" and MyzharBot v3 at the Officine Robotiche stand."
 excerpt: "My talk \"MyzharBot, ROS powered maker robotic platform\" in Milan, with MyzharBot and 4UDE at the Officine Robotiche stand."
 author: "Walter Lucetti"
