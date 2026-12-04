@@ -54,7 +54,7 @@ gallery_makerfaire:
     - url: /assets/images/projects/myzharbot/v4/makerfaire-2015-settorezero.jpg
       image_path: /assets/images/projects/myzharbot/v4/makerfaire-2015-settorezero.jpg
       alt: "MyzharBot v4 at the Officine Robotiche stand at Maker Faire Rome 2015"
-      title: "MyzharBot v4 at the Officine Robotiche stand (photo by Settorezero)"
+      title: "MyzharBot v4 at the Officine Robotiche stand (photo by Giovanni Bernardo, Settorezero)"
 
 gallery_sprockets:
     - url: /assets/images/projects/myzharbot/v4/old-track-sprocket.jpg
@@ -118,9 +118,9 @@ While v4 was taking shape, I started writing a ROS driver for the ZED camera on 
 
 ## Maker Faire Rome 2015
 
-In October 2015 MyzharBot v4 was at Maker Faire Rome, at the Officine Robotiche stand, to demonstrate the uNav motor control board. With Raffaello's robot 4UDE on top of it, it looked a lot like Wall-E.
+In October 2015 MyzharBot v4 was at Maker Faire Rome, at the Officine Robotiche stand, to demonstrate the uNav motor control board. With the robot 4UDE of my friend [Raffaello Bonghi](https://rnext.it/){:target="_blank"} on top of it, it looked a lot like Wall-E.
 
-{% include gallery id="gallery_makerfaire" %}
+{% include gallery id="gallery_makerfaire" caption="The third photo is by my friend [Giovanni Bernardo (CyB3rn0id)](https://www.settorezero.com/){:target='_blank'} of Settorezero." %}
 
 ## Ultrasonic bumpers
 

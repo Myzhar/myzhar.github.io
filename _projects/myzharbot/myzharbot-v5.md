@@ -195,7 +195,7 @@ The mechanics are designed in OnShape, and the CAD project is [public](https://c
 
 In October 2023 MyzharBot v5 made its debut at [Maker Faire Rome](https://makerfairerome.eu/edizioni/edizione-2023/espositori/?bb=140){:target="_blank"}: a fully 3D printed robot, with an NVIDIA® Jetson™ and a StereoLabs stereo camera. It used the 3D data from the camera to plan its route, set its speed to stay safe around people, and adjust its trajectory according to the kind of obstacles it detected.
 
-As in every edition, I was at the stand of **Pizza Robotics**, the group I share with my friends Giovanni Bernardo, Giovanni Di Dio Bruno, Raffaello Bonghi, Alessio Morale and Simone Tolomei.
+As in every edition, I was at the stand of **Pizza Robotics**, the group I share with my friends [Giovanni Bernardo (CyB3rn0id)](https://www.settorezero.com/){:target="_blank"}, Giovanni Di Dio Bruno, [Raffaello Bonghi](https://rnext.it/){:target="_blank"}, Alessio Morale and Simone Tolomei.
 
 {% include gallery id="gallery_mf2023" %}
 
