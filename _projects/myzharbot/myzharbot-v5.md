@@ -90,6 +90,65 @@ gallery_mf2024:
       alt: "The open yellow body with the electronics mounted inside the frame"
       title: "Inside the yellow body, December 2024"
 
+gallery_build2024:
+    - url: /assets/images/projects/myzharbot/v5/2024/red-white-body-2024.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2024/red-white-body-2024.jpg
+      alt: "MyzharBot v5 with a red and white printed body and the stereo camera on a red mount, on a shelf"
+      title: "The red and white body, June 2024"
+    - url: /assets/images/projects/myzharbot/v5/2024/red-white-body-inside.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2024/red-white-body-inside.jpg
+      alt: "Top view inside the red and white body, full of cables and electronics"
+      title: "Inside the red and white body"
+    - url: /assets/images/projects/myzharbot/v5/2024/lidar-mount-2024.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2024/lidar-mount-2024.jpg
+      alt: "LDRobot 2D lidar on a black printed mount with the MyzharBot name"
+      title: "The 2D lidar on its printed mount, September 2024"
+    - url: /assets/images/projects/myzharbot/v5/2024/yellow-body-front-2024.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2024/yellow-body-front-2024.jpg
+      alt: "Front view of MyzharBot v5.1 with the yellow and black body and the stereo camera on top"
+      title: "The new yellow and black body, October 2024"
+    - url: /assets/images/projects/myzharbot/v5/2024/yellow-body-logo-2024.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2024/yellow-body-logo-2024.jpg
+      alt: "MyzharBot v5.1 seen from the side of the red track frame, with the MyzharBot logo on the body"
+      title: "The MyzharBot logo on the body"
+    - url: /assets/images/projects/myzharbot/v5/2024/yellow-body-open-2024.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2024/yellow-body-open-2024.jpg
+      alt: "The yellow body without its cover, with the electronics on two levels"
+      title: "The yellow body opened, December 2024"
+    - url: /assets/images/projects/myzharbot/v5/2024/yellow-body-battery.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2024/yellow-body-battery.jpg
+      alt: "The battery compartment at the bottom of the yellow body"
+      title: "The battery compartment"
+gallery_panel2024:
+    - url: /assets/images/projects/myzharbot/v5/2024/power-panel-prototype.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2024/power-panel-prototype.jpg
+      alt: "The power control panel prototype printed in blue, with switches, fuses and a display"
+      title: "The first prototype, printed in blue, October 2024"
+    - url: /assets/images/projects/myzharbot/v5/2024/power-panel-prototype-wiring.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2024/power-panel-prototype-wiring.jpg
+      alt: "Back of the blue prototype panel with the red power cables, held in one hand"
+      title: "Wiring the prototype"
+    - url: /assets/images/projects/myzharbot/v5/2024/power-panel-printing.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2024/power-panel-printing.jpg
+      alt: "The black panel printing on the Bambu Lab P1S"
+      title: "Printing the final panel"
+    - url: /assets/images/projects/myzharbot/v5/2024/power-panel-inside.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2024/power-panel-inside.jpg
+      alt: "The inside of the black panel box, with the power cables and two small boards"
+      title: "Inside the final panel"
+    - url: /assets/images/projects/myzharbot/v5/2024/power-panel-fuses.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2024/power-panel-fuses.jpg
+      alt: "The black panel with the FUSES and RECHARGE labels"
+      title: "Fuses and recharge connector"
+gallery_ultrasonic2024:
+    - url: /assets/images/projects/myzharbot/v5/2024/ultrasonic-case-front.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2024/ultrasonic-case-front.jpg
+      alt: "An HC-SR04 ultrasonic sensor inside a green printed case, seen from the front"
+      title: "The ultrasonic sensor in its printed case, September 2024"
+    - url: /assets/images/projects/myzharbot/v5/2024/ultrasonic-case-back.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2024/ultrasonic-case-back.jpg
+      alt: "Back of the green case with the HC-SR04 board and its pins"
+      title: "The back of the case"
 gallery_repair:
     - url: /assets/images/projects/myzharbot/v5/damage-after-test.jpg
       image_path: /assets/images/projects/myzharbot/v5/damage-after-test.jpg
@@ -210,6 +269,10 @@ For [Maker Faire Rome 2024](https://makerfairerome.eu/edizioni/edizione-2024/esp
 
 {% include gallery id="gallery_mf2024" %}
 
+Before the yellow body, in June 2024, v5 wore a red and white body. In September the 2D lidar got its printed mount, and in October the new body was ready, just in time for the fair.
+
+{% include gallery id="gallery_build2024" caption="From the red and white body to v5.1, June to December 2024" %}
+
 ### The power control panel
 
 The front of the yellow body hosts the power control panel:
@@ -225,11 +288,17 @@ The battery is recharged through an Amass XT60E-F panel connector, protected by 
 
 The motors have their own switch, so I can turn on the control electronics and the NVIDIA® Jetson™ AGX Orin while the motors stay off. This way I can test new software safely, with no power to the motors.
 
+The panel started as a prototype printed in blue, to check the position of every component, before I printed the final one in black.
+
+{% include gallery id="gallery_panel2024" caption="Building the power control panel, October 2024" %}
+
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/power-control-panel.jpg" alt="Black power control panel on the front of MyzharBot v5: red covered toggle switch for motor power, battery LCD showing 100 percent, power and recharge fuses, run and charge switch, and the yellow-capped recharge connector" caption="The power control panel: motor power switch, battery monitor, fuses, recharge switch and recharge connector" %}
 
 ### Ultrasonic sensors, always on board
 
 Below the panel there are ultrasonic sensors, always on board. They are driven by my old [Ultrasonic Bumper Board](/tutorials/electronics/ultrasonic-bumper-board/), the one I designed for MyzharBot v4. Stereo cameras and lidars cannot see some obstacles: mirrors, glass doors and glass walls reflect or let through the light they rely on. Sound bounces back from all of them, so the ultrasonic sensors are the last safety net before the robot hits something the other sensors missed.
+
+{% include gallery id="gallery_ultrasonic2024" caption="An HC-SR04 ultrasonic sensor in its printed case" %}
 
 ### A bad test, an easy fix
 
