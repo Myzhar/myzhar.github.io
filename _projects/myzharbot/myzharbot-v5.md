@@ -449,6 +449,36 @@ gallery_dolphin:
       image_path: /assets/images/projects/myzharbot/v5/dolphin-track-test.jpg
       alt: "Hand holding the Dolphin rubber track around a black printed sprocket"
       title: "Fitting test, November 2026"
+gallery_dolphin2:
+    - url: /assets/images/projects/myzharbot/v5/2026/dolphin-ring-test.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2026/dolphin-ring-test.jpg
+      alt: "A black printed ring with the grey Dolphin track wrapped around it, on a cutting mat"
+      title: "A ring to test the track teeth, 24 November 2026"
+    - url: /assets/images/projects/myzharbot/v5/2026/dolphin-sprocket-ring.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2026/dolphin-sprocket-ring.jpg
+      alt: "A black printed sprocket ring with grey teeth, held in one hand"
+      title: "The sprocket ring with its teeth, 27 November 2026"
+    - url: /assets/images/projects/myzharbot/v5/2026/dolphin-track-detail.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2026/dolphin-track-detail.jpg
+      alt: "Close view of the grey rubber Dolphin track held in one hand"
+      title: "The Dolphin rubber track, 28 November 2026"
+gallery_p2s:
+    - url: /assets/images/projects/myzharbot/v5/2026/p2s-box.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2026/p2s-box.jpg
+      alt: "The box of the Bambu Lab P2S on the floor"
+      title: "The Bambu Lab P2S arrives, 23 March 2026"
+    - url: /assets/images/projects/myzharbot/v5/2026/p2s-unboxing.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2026/p2s-unboxing.jpg
+      alt: "The P2S still in its box, with the transport ties on the toolhead"
+      title: "Unboxing"
+    - url: /assets/images/projects/myzharbot/v5/2026/p2s-first-calibration.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2026/p2s-first-calibration.jpg
+      alt: "The touchscreen of the P2S showing the first calibration, homing the toolhead"
+      title: "The first calibration"
+    - url: /assets/images/projects/myzharbot/v5/2026/p2s-with-ams-ht.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2026/p2s-with-ams-ht.jpg
+      alt: "The Bambu Lab P2S in the workshop, with three AMS HT units on top"
+      title: "The P2S with three AMS HT units"
 categories:
   - "Projects"
 tags:
@@ -660,6 +690,8 @@ This is work in progress: these are the first fitting tests, from November 2026.
 
 {% include gallery id="gallery_dolphin" %}
 
+{% include gallery id="gallery_dolphin2" caption="Testing the sprocket rings with the Dolphin track, November 2026" %}
+
 ## The printers behind v5
 
 Every part of MyzharBot v5 is 3D printed, and the printers grew together with the robot:
@@ -674,6 +706,10 @@ Every part of MyzharBot v5 is 3D printed, and the printers grew together with th
 In 2020 the Ender 3 received most of its modifications: printed upgrade parts, a BIGTREETECH TF35 touchscreen and an enclosure.
 
 {% include gallery id="gallery_ender2020" caption="Modifying the Ender 3, November and December 2020" %}
+
+The P2S arrived on 23 March 2026, and it now works with three AMS HT units.
+
+{% include gallery id="gallery_p2s" caption="The Bambu Lab P2S, March 2026" %}
 
 The X2D would bring a dual nozzle and a heated chamber, for better prints with technical materials like the ABS-GF of the new black parts.
 
