@@ -79,7 +79,7 @@ These pages are new, written for myzhar.tech:
 
 ### From my photo archive
 
-I went through my photo archive, year by year from 2012 to 2026, and added almost 200 photos and a few short videos to the pages where they belong:
+I went through my photo archive, year by year from 2012 to 2026, and added almost 200 photos and six short videos to the pages where they belong:
 
 - the build of every MyzharBot version, from the first prototype with the PandaBoard ES and the drawings of my brother Diego, author of the MyzharBot logo, to the [Jetson™ TK1 sandwich](/projects/myzharbot/myzharbot-v3/#a-sandwich-for-the-jetson-tk1) of v3 and the uNavSB board of v4;
 - the full story of [MyzharBot v5](/projects/myzharbot/myzharbot-v5/): the abandoned brushless experiment of 2018, the first track module of 2019, the first big sprocket of 2020, the linear track modules of 2021 and 2022, the first [navigation tests with Nav2](/projects/myzharbot/myzharbot-v5/#navigation-tests-with-nav2-2022), the preparation for Maker Faire Rome 2023, the power control panel of v5.1 and the latest tests with the Maytronics Dolphin tracks;
