@@ -8,6 +8,7 @@ name: Update front matter dates
 #    - assigns tags and categories from _data/tags.yml (adds missing tags, removes
 #      wrong or unknown ones), see .github/scripts/update_tags.py;
 #    - shrinks oversized images (longest side over 1600 px, heavy JPEGs);
+#    - makes the gallery thumbnails and _data/thumbs.yml (make_thumbnails.py);
 #    - downloads thumbnails and titles of new embedded YouTube videos;
 #    - regenerates _data/related.yml (the "Related" block), based on those tags;
 #    - rebuilds assets/css/fa-subset.min.css with only the Font Awesome icons in use.
@@ -28,6 +29,7 @@ on:
       - ".github/scripts/update_related_pages.py"
       - ".github/scripts/update_video_thumbnails.py"
       - ".github/scripts/optimize_images.py"
+      - ".github/scripts/make_thumbnails.py"
       - "assets/images/**"
       - "_includes/**"
       - "_layouts/**"
@@ -98,6 +100,11 @@ jobs:
         run: |
           python -m pip install --quiet --disable-pip-version-check pillow
           python .github/scripts/optimize_images.py
+
+      - name: Make gallery thumbnails
+        run: |
+          python -m pip install --quiet --disable-pip-version-check pillow pyyaml
+          python .github/scripts/make_thumbnails.py
 
       - name: Assign tags and categories
         run: python3 .github/scripts/update_tags.py

@@ -1,0 +1,45 @@
+{%- comment -%}
+  Override of the Minimal Mistakes gallery include:
+  - shows the thumbnail from _data/thumbs.yml (made by .github/scripts/make_thumbnails.py)
+    and keeps the full image for the lightbox link; without a thumbnail, the full image is used;
+  - loads every image lazily, with its size when known, so the page does not jump.
+{%- endcomment -%}
+{% if include.id %}
+  {% assign gallery = page[include.id] %}
+{% else %}
+  {% assign gallery = page.gallery %}
+{% endif %}
+
+{% if include.layout %}
+  {% assign gallery_layout = include.layout %}
+{% else %}
+  {% if gallery.size == 2 %}
+    {% assign gallery_layout = 'half' %}
+  {% elsif gallery.size >= 3 %}
+    {% assign gallery_layout = 'third' %}
+  {% else %}
+    {% assign gallery_layout = '' %}
+  {% endif %}
+{% endif %}
+
+<figure class="{{ gallery_layout }} {{ include.class }}">
+  {% for img in gallery %}
+    {% assign thumb = site.data.thumbs[img.image_path] %}
+    {% if thumb.thumb %}{% assign img_src = thumb.thumb %}{% else %}{% assign img_src = img.image_path %}{% assign thumb = nil %}{% endif %}
+    {% if img.url %}
+      <a href="{{ img.url | relative_url }}"
+        {% if img.title %}title="{{ img.title | escape_once }}"{% endif %}>
+          <img src="{{ img_src | relative_url }}"
+               alt="{% if img.alt %}{{ img.alt | escape_once }}{% endif %}"
+               loading="lazy" decoding="async"{% if thumb %} width="{{ thumb.w }}" height="{{ thumb.h }}"{% endif %}>
+      </a>
+    {% else %}
+      <img src="{{ img_src | relative_url }}"
+           alt="{% if img.alt %}{{ img.alt | escape_once }}{% endif %}"
+           loading="lazy" decoding="async"{% if thumb %} width="{{ thumb.w }}" height="{{ thumb.h }}"{% endif %}>
+    {% endif %}
+  {% endfor %}
+  {% if include.caption %}
+    <figcaption>{{ include.caption | markdownify | remove: "<p>" | remove: "</p>" }}</figcaption>
+  {% endif %}
+</figure>
