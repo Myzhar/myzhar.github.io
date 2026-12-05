@@ -739,6 +739,30 @@ In August 2013 I opened the first website dedicated to MyzharBot, and the projec
 
 MyzharBot was the first project to reach 100% of its funding on the platform. When the campaign closed at the end of October 2013, it had collected €650 against a goal of €500. After paying for the rewards, the rest of the money went into new sensors, new electronics and the changes to the chassis described below. In 2014 a second campaign on **TakeOff Crowdfunding** helped me build the new power distribution board, and a few more backers supported the project on Indiegogo. Thank you all again!
 
+At the end of August 2013, while the Technofunding campaign was running, MyzharBot also appeared in **Il Tirreno**, the Tuscan daily newspaper. Unfortunately the image of the page is not in the backup of the old website.
+
+### Thanks to the supporters
+
+These are the people who supported MyzharBot on the crowdfunding platforms, as listed on the old website:
+
+| Supporter | Platform | Level |
+| --- | --- | --- |
+| Manuel Marques Vieira | Technofunding | Gold |
+| Matteo | Technofunding | Wood |
+| Anonymous (5 backers) | Technofunding | Silver (2), Bronze, Wood, Paper |
+| Davide Dessi | TakeOff Crowdfunding | Gold |
+| Alya78 | TakeOff Crowdfunding | Silver |
+| Giovanni Pesce | TakeOff Crowdfunding | Bronze |
+| Davide Pesce | TakeOff Crowdfunding | Bronze |
+| Thomas Iacchetti | TakeOff Crowdfunding | Bronze (three times) |
+| Alessandro Balzano | TakeOff Crowdfunding | Bronze |
+| Luigi Tessitore | TakeOff Crowdfunding | Paper |
+| mknorr | Indiegogo | Gold |
+| Chufo | Indiegogo | Wood |
+| Revolve Robotics | Indiegogo | Paper |
+| David Papp | Indiegogo | Paper |
+| RackbotRobotics | Indiegogo | Paper |
+
 ## A new chassis: from wood to black plastic
 
 The old website called this chassis **MyzharBot v3.1**: in those years I counted the chassis revisions, not the robot generations, so it belongs to the second version of the robot described on this page.

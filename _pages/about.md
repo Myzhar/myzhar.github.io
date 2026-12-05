@@ -66,6 +66,7 @@ A few places where MyzharBot and my work have been featured over the years:
 - **March 2015**: [MyzharBot on Taiwanese TV news](https://www.youtube.com/watch?v=g4OY0clOLWE){:target="_blank"}, a report filmed at GTC 2015 (Mandarin).
 - **March 2015**: [Al GTC un robot capace di esplorare ambienti sconosciuti](https://www.hwupgrade.it/news/skvideo/al-gtc-un-robot-capace-di-esplorare-ambienti-sconosciuti_56500.html){:target="_blank"}, Hardware Upgrade interview with [Raffaello Bonghi](https://rnext.it/){:target="_blank"} and me about MyzharBot and 4UDE at GTC 2015 (Italian).
 - **May 2014**: [interview about MyzharBot](https://www.mixcloud.com/radiostonata/radiostonatacrowdfunding14052014myzhartbottakeoffcrowdfundingsilosproductionpdb/){:target="_blank"} and its TakeOff Crowdfunding campaign on the web radio Radio Stonata (Italian).
+- **August 2013**: MyzharBot in the Tuscan newspaper Il Tirreno (Italian), during the [Technofunding campaign](/projects/myzharbot/myzharbot-v2/#crowdfunding-the-upgrade).
 
 ## My Philosophy
 

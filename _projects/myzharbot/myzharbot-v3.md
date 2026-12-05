@@ -343,6 +343,20 @@ gallery_myzharbot_v3:
       image_path: /assets/images/projects/myzharbot/v3/wp-1412263298162.jpg
       alt: "MyzharBot v3 on the Officine Robotiche stand at Maker Faire Rome"
       title: "MyzharBot v3"
+gallery_xtion_scan:
+    - url: /assets/images/projects/myzharbot/v3/xtion-pointcloud-distance.png
+      image_path: /assets/images/projects/myzharbot/v3/xtion-pointcloud-distance.png
+      alt: "RViz showing the point cloud of a room colored by the distance of each point along the X axis"
+      title: "The point cloud colored by distance"
+    - url: /assets/images/projects/myzharbot/v3/xtion-flat-pointcloud-laserscan.png
+      image_path: /assets/images/projects/myzharbot/v3/xtion-flat-pointcloud-laserscan.png
+      alt: "RViz showing a flat slice of the point cloud together with the 2D laser scan"
+      title: "A flat point cloud to sharpen the 2D laser scan"
+    - url: /assets/images/projects/myzharbot/v3/xtion-laserscan.png
+      image_path: /assets/images/projects/myzharbot/v3/xtion-laserscan.png
+      alt: "RViz showing only the 2D laser scan extracted from the depth image"
+      title: "The laser scan extracted from the depth image"
+
 categories:
   - "Projects"
 tags:
@@ -412,6 +426,10 @@ With the [depthimage_to_laserscan](https://wiki.ros.org/depthimage_to_laserscan)
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/xtion-pointcloud-laserscan.png" alt="RViz showing the colored point cloud of a room with the simulated 2D laser scan in the middle" caption="RGB point cloud and the 2D laser scan extracted from the depth image" %}
 
+The [depthimage_to_laserscan](https://wiki.ros.org/depthimage_to_laserscan){:target="_blank"} node takes a horizontal band of the depth image, 10 pixel rows in my configuration, and for each column keeps the nearest point, discarding everything closer than 0.45 m, the minimum range of the Xtion. I ran it as a nodelet inside the nodelet manager of the OpenNI2 driver, so the depth images never left the process, and it only started working when a node subscribed to the scan topic. The launch file was in the `ros_myzharbot_robot` package on [GitHub](https://github.com/Myzhar/ros_myzharbot_robot){:target="_blank"}, adapted from the 3D sensor launch file of TurtleBot.
+
+{% include gallery id="gallery_xtion_scan" caption="The Asus Xtion Pro Live in RViz: point cloud colored by distance, the flat point cloud used to tune the scan, and the final laser scan, February 2015" %}
+
 In February 2015 I also started a ROS driver for the SoftKinetic DepthSense DS325, a time-of-flight RGB-D camera that works well below 1 meter, with the heavy processing on the 192 CUDA cores of the Jetson.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/depthsense-ds325-rviz.png" alt="RViz showing the colored point cloud of a vase and a toy car acquired by the DepthSense DS325" caption="A vase and a car model seen by the DepthSense DS325, February 2015" %}
@@ -476,6 +494,33 @@ In December 2014 MyzharBot was also one of the three finalists of the 6th Kublai
 In August 2015 MyzharBot v3 was packed in a box and shipped to California, where Raffaello was going to reassemble it in a workshop. Meanwhile, its place on my desk was taken by [MyzharBot v4](/projects/myzharbot/myzharbot-v4/).
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/myzharbot-v3-disassembled-california.jpg" alt="The parts of MyzharBot v3 spread on a workshop table: tracks, chassis plates and electronics" caption="MyzharBot v3 fully disassembled in a California workshop, August 2015" %}
+
+## How it was built
+
+On the old website I kept a "build your own" section, with the complete list of components of MyzharBot v3.1.1, the version with the Jetson™ TK1, and the description of its chassis. Most of the shop links are long dead, but the list is still a good picture of what a maker robot looked like in 2014.
+
+### The chassis
+
+The chassis was made with a laser cutting service. I tested two materials: acrylic plastic, for MyzharBot v1, and beech plywood. Both work well, but wood does not like humid environments. The sheets grew thicker with each version, from 3 mm to 4 mm to 5 mm: the thicker the sheets, the more robust the structure. I first used [Ponoko](https://www.ponoko.com/){:target="_blank"}, and through Ponoko I met its Italian partner [Vectorealism](https://www.vectorealism.com/it/){:target="_blank"}, which then cut all my parts and made prototyping faster. The drawings were made for 5 mm sheets: with a different thickness, the joints do not match. The story of how the 5 mm chassis was born is on the [MyzharBot v2 page](/projects/myzharbot/myzharbot-v2/#a-new-chassis-from-wood-to-black-plastic).
+
+The structure has two parts:
+
+- **The main bases**: two horizontal plates separated by three spacers that fit into slots. The top base has a big hole for the motor encoders and their cables, which reach the electronics on the bottom base, and two side openings that let the motor sprockets rotate freely. Along the sides, each base has a long slot for an M3 bolt crossed by two short slots for one or two M3 nuts: tightening the bolt into the nuts locks the horizontal bases to the track supports.
+- **The track supports**: two "triangular" structures, each made of two vertical plates separated by three laser-cut spacers, long, medium and short. The inner plate holds the Micromotors e192-12-18 gearmotor, which drives the small sprocket of the track; both plates hold the flanged bearings of the lower axle, with the large sprocket that transmits the motor power to the ground.
+
+The main bases fit completely inside the track supports, and four aluminium bars make the whole structure stiffer. The complete robot was 42 cm long, 36.5 cm wide and 16 cm high, and weighed more than 2 kg.
+
+### The components
+
+| Group | Components |
+| --- | --- |
+| Chassis | Laser-cut 5 mm chassis; 4 aluminium square bars (2 long, 2 short) with Lynxmotion 4-40 screws and washers; M3 spacers, bolts, nuts and washers; M4 screws to fix the motors |
+| Tracks | 3 sets of Lynxmotion 3" wide track (21 links each, for two tracks of 30 links), Lynxmotion 9-tooth and 6-tooth sprockets, HUB-13 passive idler hubs, 8 mm motor hubs |
+| Motors | 2 Micromotors e192-12-18 gearmotors with CUI AMT102-V quadrature encoders; motor driver: the Katodo RoboPonte-MD, replaceable by two miniIBT H-bridges |
+| Sensors | Asus Xtion Pro Live, SoftKinetic DepthSense DS325, ST iNemo-M1 Discovery 9-DoF IMU |
+| Brains | NVIDIA® Jetson™ TK1; optional PandaBoard ES, Cubieboard2 or BeagleBone Black; Katodo RoboController v2 motor board, connected to the main board through an RS232-UART converter |
+| Connectivity | Intel Dual Band Wireless-AC 7260 mini PCIe card with 2 antennas for the Jetson™ TK1, FT232RL USB-to-TTL adapter |
+| Power | Turnigy 5000 mAh 4S 30C LiPo battery in a silicone protector, IMAX B6 charger, programmable DCDC-USB converter for a stable supply to the main board, the [power distribution board](/projects/myzharbot/myzharbot-v1/#the-mickey-mouse-power-filter), 3 XL4015 DC-DC step-down converters, 5.5 mm gold connectors |
 
 ## Videos
 

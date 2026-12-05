@@ -74,6 +74,42 @@ gallery_sprockets:
       alt: "New 3D printed passive sprocket with a bearing"
       title: "A new passive sprocket"
 
+gallery_tx1_power:
+    - url: /assets/images/projects/myzharbot/v4/tx1-power/03-xt60-shrink-tubes.jpg
+      image_path: /assets/images/projects/myzharbot/v4/tx1-power/03-xt60-shrink-tubes.jpg
+      alt: "The XT60 connector with the shrink tubes, ready to be soldered"
+      title: "XT60 connector ready to be soldered"
+    - url: /assets/images/projects/myzharbot/v4/tx1-power/04-v-plus-ready.jpg
+      image_path: /assets/images/projects/myzharbot/v4/tx1-power/04-v-plus-ready.jpg
+      alt: "The V+ wire soldered to the XT60 connector, with its shrink tube"
+      title: "V+ is ready"
+    - url: /assets/images/projects/myzharbot/v4/tx1-power/05-soldering-v-minus.jpg
+      image_path: /assets/images/projects/myzharbot/v4/tx1-power/05-soldering-v-minus.jpg
+      alt: "The GND wire being soldered to the XT60 connector held in a helping hand"
+      title: "Soldering V-"
+    - url: /assets/images/projects/myzharbot/v4/tx1-power/06-v-minus-soldered.jpg
+      image_path: /assets/images/projects/myzharbot/v4/tx1-power/06-v-minus-soldered.jpg
+      alt: "Both wires soldered to the XT60 connector"
+      title: "V- soldered"
+    - url: /assets/images/projects/myzharbot/v4/tx1-power/07-connector-ready.jpg
+      image_path: /assets/images/projects/myzharbot/v4/tx1-power/07-connector-ready.jpg
+      alt: "The XT60 connector with both shrink tubes in place, next to the Jetson TX1 carrier board"
+      title: "The connector is ready"
+
+gallery_tx1_glue:
+    - url: /assets/images/projects/myzharbot/v4/tx1-power/08-hot-glue.jpg
+      image_path: /assets/images/projects/myzharbot/v4/tx1-power/08-hot-glue.jpg
+      alt: "A blob of hot glue covering the solder joints under the carrier board"
+      title: "Hot glue to insulate the joints and make them stronger"
+    - url: /assets/images/projects/myzharbot/v4/tx1-power/09-cutter.jpg
+      image_path: /assets/images/projects/myzharbot/v4/tx1-power/09-cutter.jpg
+      alt: "A cutter trimming the cold hot glue under the carrier board"
+      title: "A cutter to tidy it up"
+    - url: /assets/images/projects/myzharbot/v4/tx1-power/10-finished.jpg
+      image_path: /assets/images/projects/myzharbot/v4/tx1-power/10-finished.jpg
+      alt: "The trimmed hot glue under the power connector of the carrier board"
+      title: "A little better"
+
 categories:
   - "Projects"
 tags:
@@ -137,6 +173,38 @@ For this reason I designed an **ultrasonic bumper board** with four HC-SR04 sens
 The motors of MyzharBot were far too powerful for the small drivers on the original uBridge shield of the uNav board. So Mauro Soligo designed the **uNavSB** carrier board, with an ST L6205 dual H-bridge, an FTDI USB-to-serial converter and a switching regulator to power the uNav from the motor battery.
 
 {% include video id="FwFtRnjnHW8" provider="youtube" %}
+
+## A robust power connection for the Jetson TX1
+
+The power connector of the NVIDIA® Jetson™ TX1 carrier board is solid and well made, but the strong vibrations of a tracked robot can make it unreliable. In March 2016, before GTC, I modified the carrier board to give MyzharBot v4 a really robust power connection.
+
+The first step was to solder two wires under the power connector of the carrier board. Under the connector there are five pins: the central bottom one is V+, all the others are GND. I soldered the GND wire to the two external pins.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/tx1-power/01-pins.jpg" alt="Two white wires soldered under the power connector of the Jetson TX1 carrier board" caption="Under the power connector: V+ on the bottom pin, GND on the pins on the right" %}
+
+I had moved the WiFi antennas to the chassis of the robot, so their two holes on the carrier board became a handy cable keeper.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/tx1-power/02-cable-keeper.jpg" alt="The two white power wires passing through the empty antenna holders of the Jetson TX1 carrier board" caption="The antenna holders used as cable keeper" %}
+
+At the other end of the wires I soldered an **XT60** connector, the same kind used for LiPo batteries, which holds well against shocks and vibrations, with two shrink tubes to insulate the solder pins.
+
+{% include gallery id="gallery_tx1_power" caption="Soldering the XT60 connector" %}
+
+Then I covered the solder joints under the carrier board with hot glue, to insulate them and make them stronger, and once the glue was cold I trimmed it with a cutter.
+
+{% include gallery id="gallery_tx1_glue" caption="Hot glue to insulate and protect the solder joints" %}
+
+Connected to a regulated 12 V supply, the Jetson™ TX1 worked as expected.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/tx1-power/11-12v-supply.jpg" alt="The XT60 connector of the Jetson TX1 carrier board plugged into the power wiring, among transparent acrylic parts" caption="Connected to a regulated 12 V supply" %}
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/tx1-power/12-tx1-running.jpg" alt="The Jetson TX1 carrier board with its green power LEDs on" caption="The Jetson TX1 up and running" %}
+
+Finally, a small piece of Plexiglas and some 3M Dual Lock made the micro USB OTG connector more solid too.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/tx1-power/13-usb-otg-support.jpg" alt="A strip of Plexiglas fixed above the micro USB OTG connector of the carrier board, holding the cable in place" caption="A Plexiglas support for the micro USB OTG connector" %}
+
+The idea was not mine: Mauro Soligo had made a similar hack on the power connector of the Jetson™ TK1 of his robot, Plutarco. Thank you, Mauro!
 
 ## GTC 2016 and the hard lesson
 
