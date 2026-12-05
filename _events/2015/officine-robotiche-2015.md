@@ -13,6 +13,19 @@ header:
 layout: single
 classes: single
 breadcrumbs: false
+gallery:
+    - url: /assets/images/projects/myzharbot/v3/or2015-wandering-visitors.jpg
+      image_path: /assets/images/projects/myzharbot/v3/or2015-wandering-visitors.jpg
+      alt: "MyzharBot v3 driving on the wooden floor among the visitors, next to another robot"
+      title: "Wandering among the visitors, 23 May 2015"
+    - url: /assets/images/projects/myzharbot/v3/or2015-myzharbot-closeup.jpg
+      image_path: /assets/images/projects/myzharbot/v3/or2015-myzharbot-closeup.jpg
+      alt: "Close-up of MyzharBot v3 with the Asus Xtion Pro Live on top"
+      title: "MyzharBot v3 at the event"
+    - url: /assets/images/projects/myzharbot/v3/or2015-outdoor.jpg
+      image_path: /assets/images/projects/myzharbot/v3/or2015-outdoor.jpg
+      alt: "MyzharBot v3 outdoors next to a silver tracked robot"
+      title: "Outside, with another tracked robot, 24 May 2015"
 categories:
   - "Events"
 pinned_tags:
@@ -26,6 +39,8 @@ tags:
 On 23 and 24 May 2015 Rome hosted the second edition of **Officine Robotiche**, the robotics meeting organised by the association of the same name, which I was one of the founders of. A year after the [first edition](/events/2014/officine-robotiche-2014/), MyzharBot was on show again, now as [MyzharBot v3](/projects/myzharbot/myzharbot-v3/), but this time it did not stand still on a table: it wandered among the legs of the visitors, about 300 of whom were expected.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/20150305_180031.jpg" alt="MyzharBot v3 seen from the front, with the Asus Xtion Pro Live on top of the chassis" caption="MyzharBot v3 in March 2015, a couple of months before Officine Robotiche 2015" %}
+
+{% include gallery caption="MyzharBot v3 at Officine Robotiche 2015" %}
 
 ## My talk: SLAM in simple words
 

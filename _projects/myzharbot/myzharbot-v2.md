@@ -630,12 +630,12 @@ gallery_v2:
   image_path: /assets/images/projects/myzharbot/v2/20140410_200139.jpg
   alt: "MyzharBot packed in a padded travel case"
   title: "MyzharBot v2"
-- url: /assets/images/projects/myzharbot/v2/20140412_094453_Circonvallazione Tiburtina.jpg
-  image_path: /assets/images/projects/myzharbot/v2/20140412_094453_Circonvallazione Tiburtina.jpg
+- url: /assets/images/projects/myzharbot/v2/20140412_094453.jpg
+  image_path: /assets/images/projects/myzharbot/v2/20140412_094453.jpg
   alt: "Makers setting up their robots on tables at a robotics meeting"
   title: "MyzharBot v2"
-- url: /assets/images/projects/myzharbot/v2/20140412_094622_Circonvallazione Tiburtina.jpg
-  image_path: /assets/images/projects/myzharbot/v2/20140412_094622_Circonvallazione Tiburtina.jpg
+- url: /assets/images/projects/myzharbot/v2/20140412_094622.jpg
+  image_path: /assets/images/projects/myzharbot/v2/20140412_094622.jpg
   alt: "MyzharBot with cables and a small display on a table at a robotics meeting"
   title: "MyzharBot v2"
 - url: /assets/images/projects/myzharbot/v2/20140412_105925.jpg
@@ -654,8 +654,8 @@ gallery_v2:
   image_path: /assets/images/projects/myzharbot/v2/20140412_110009.jpg
   alt: "Room full of robots and makers at a robotics meeting"
   title: "MyzharBot v2"
-- url: /assets/images/projects/myzharbot/v2/20140412_131654_Via di Portonaccio.jpg
-  image_path: /assets/images/projects/myzharbot/v2/20140412_131654_Via di Portonaccio.jpg
+- url: /assets/images/projects/myzharbot/v2/20140412_131654.jpg
+  image_path: /assets/images/projects/myzharbot/v2/20140412_131654.jpg
   alt: "MyzharBot connected to a notebook showing its webcam video"
   title: "MyzharBot v2"
 - url: /assets/images/projects/myzharbot/v2/Capture.JPG
@@ -706,6 +706,28 @@ gallery_v2:
   image_path: /assets/images/projects/myzharbot/v2/Qt-Compiling-on-Pandaboard-ES.JPG
   alt: "Terminal compiling Qt 5.2.1 directly on the PandaBoard ES"
   title: "MyzharBot v2"
+gallery_android:
+    - url: /assets/images/projects/myzharbot/v2/android-client-landscape.png
+      image_path: /assets/images/projects/myzharbot/v2/android-client-landscape.png
+      alt: "Android screenshot in landscape with TCP address and port fields, a Connect button and a green virtual joypad"
+      title: "Landscape"
+    - url: /assets/images/projects/myzharbot/v2/android-client-portrait.png
+      image_path: /assets/images/projects/myzharbot/v2/android-client-portrait.png
+      alt: "Android screenshot in portrait with TCP address and port fields, a Connect button and a green virtual joypad"
+      title: "Portrait"
+    - url: /assets/images/projects/myzharbot/v2/android-client-speed-2014.jpg
+      image_path: /assets/images/projects/myzharbot/v2/android-client-speed-2014.jpg
+      alt: "Android screenshot with TCP address field, Connect and Find Server buttons, linear and rotation speed displays and the virtual joypad"
+      title: "March 2014: speed displays and server discovery"
+gallery_robodiscovery:
+    - url: /assets/images/projects/myzharbot/v2/robodiscovery-f4-assembled.jpg
+      image_path: /assets/images/projects/myzharbot/v2/robodiscovery-f4-assembled.jpg
+      alt: "The assembled RoboDiscovery-F4 board with the green STM32F4-Discovery plugged in and one HC-SR04 sensor connected"
+      title: "The assembled board with the first sensor, August 2014"
+    - url: /assets/images/projects/myzharbot/v2/robodiscovery-f4-five-sonars.jpg
+      image_path: /assets/images/projects/myzharbot/v2/robodiscovery-f4-five-sonars.jpg
+      alt: "The RoboDiscovery-F4 board with five HC-SR04 sensors connected and their status LEDs lit in green and yellow"
+      title: "Five sensors at the same time, September 2014"
 categories:
   - "Projects"
 tags:
@@ -738,6 +760,28 @@ The initial prototype utilized laser-cut wood, which I later replaced with a ref
 In August 2013 I opened the first website dedicated to MyzharBot, and the project was accepted on **Technofunding**, a new European crowdfunding platform dedicated to technology projects. Backers could get a Base Kit or a Full Kit of the robot and join the development.
 
 MyzharBot was the first project to reach 100% of its funding on the platform. When the campaign closed at the end of October 2013, it had collected €650 against a goal of €500. After paying for the rewards, the rest of the money went into new sensors, new electronics and the changes to the chassis described below. In 2014 a second campaign on **TakeOff Crowdfunding** helped me build the new power distribution board, and a few more backers supported the project on Indiegogo. Thank you all again!
+
+### Thanks to the supporters
+
+These are the people who supported MyzharBot on the crowdfunding platforms, as listed on the old website:
+
+| Supporter | Platform | Level |
+| --- | --- | --- |
+| Manuel Marques Vieira | Technofunding | Gold |
+| Matteo | Technofunding | Wood |
+| Anonymous (5 backers) | Technofunding | Silver (2), Bronze, Wood, Paper |
+| Davide Dessi | TakeOff Crowdfunding | Gold |
+| Alya78 | TakeOff Crowdfunding | Silver |
+| Giovanni Pesce | TakeOff Crowdfunding | Bronze |
+| Davide Pesce | TakeOff Crowdfunding | Bronze |
+| Thomas Iacchetti | TakeOff Crowdfunding | Bronze (three times) |
+| Alessandro Balzano | TakeOff Crowdfunding | Bronze |
+| Luigi Tessitore | TakeOff Crowdfunding | Paper |
+| mknorr | Indiegogo | Gold |
+| Chufo | Indiegogo | Wood |
+| Revolve Robotics | Indiegogo | Paper |
+| David Papp | Indiegogo | Paper |
+| RackbotRobotics | Indiegogo | Paper |
 
 ## A new chassis: from wood to black plastic
 
@@ -781,6 +825,10 @@ After the eyes, MyzharBot needed ears. With Mauro I designed **RoboDiscovery-F4*
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v2/robodiscovery-f4-pcb.jpg" alt="PCB layout of the RoboDiscovery-F4 sonar carrier board for the STM32F4-Discovery" caption="The RoboDiscovery-F4 PCB, May 2014" %}
 
+In August 2014 the board was assembled, and in September it was reading five sensors at the same time, each with its LED showing the status.
+
+{% include gallery id="gallery_robodiscovery" caption="RoboDiscovery-F4 at work" %}
+
 ## The road of 2013 and 2014
 
 2013 was the year of hard development of the SDK. The wooden prototype was really robust, but getting a stable TCP/UDP communication took a lot of work, and porting Qt5 and the TCP/UDP servers to the embedded ARM Linux of the PandaBoard ES brought a lot of problems; the first success arrived only at the end of the year. In early 2014 the protocol was finally working on the PandaBoard ES, even if the SDK was still not really stable, and MyzharBot made its first remote-controlled runs over WiFi before its first public presentation at Officine Robotiche, in April. At the same time I was already evaluating a new brain for the robot: the BeagleBone Black or the Cubieboard2? In the end, the answer was neither, as told on the [MyzharBot v3 page](/projects/myzharbot/myzharbot-v3/).
@@ -811,6 +859,10 @@ In early 2014 I moved everything to **Qt5**, which let me run the same code on W
 
 - one TCP socket for the configuration messages, slower but reliable;
 - three UDP sockets, one for the control commands, one for the status messages and one for the video, with minimal latency. Losing one of these frequent messages is not a problem, except for emergency messages, which needed a software handshake.
+
+The remote client ran on Android too. In November 2013 the first version on my phone was already working: a field for the address of the robot, a port, a Connect button and the same virtual joypad of the desktop GUI, in landscape and portrait. By March 2014 it also showed the linear and rotation speed of the robot and could search for the robot server on the network.
+
+{% include gallery id="gallery_android" caption="The Android remote client, November 2013 and March 2014" %}
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v2/sdk-communication-scheme.png" alt="Block diagram of the SDK communication: Robot Server, Robot AI, Video Server and Remote Client connected through TCP and UDP channels, RoboController connected over RS232 Modbus" caption="The communication infrastructure of the Qt5 SDK, February 2014" %}
 

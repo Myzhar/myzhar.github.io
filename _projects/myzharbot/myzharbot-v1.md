@@ -13,6 +13,55 @@ header:
   teaser: /assets/images/projects/myzharbot/v1/MyzharBot-v1.0.jpg
 layout: single
 classes: single
+gallery_pandaboard:
+    - url: /assets/images/projects/myzharbot/v1/2012/pandaboard-first-tests.jpg
+      image_path: /assets/images/projects/myzharbot/v1/2012/pandaboard-first-tests.jpg
+      alt: "MyzharBot v1 resting on a keyboard on the floor, with the PandaBoard ES next to it and a netbook used as console"
+      title: "First tests with the PandaBoard ES, September 2012"
+    - url: /assets/images/projects/myzharbot/v1/2012/pandaboard-serial-console.jpg
+      image_path: /assets/images/projects/myzharbot/v1/2012/pandaboard-serial-console.jpg
+      alt: "The PandaBoard ES with a serial cable and a USB adapter, next to the robot and a netbook showing a terminal"
+      title: "The PandaBoard ES with its serial connections, September 2012"
+    - url: /assets/images/projects/myzharbot/v1/2012/pandaboard-es.jpg
+      image_path: /assets/images/projects/myzharbot/v1/2012/pandaboard-es.jpg
+      alt: "The PandaBoard ES on the floor next to a track of MyzharBot v1, with its SD card inserted"
+      title: "The PandaBoard ES, September 2012"
+
+gallery_v1_2012:
+    - url: /assets/images/projects/myzharbot/v1/2012/myzharbot-v1-three-quarter.jpg
+      image_path: /assets/images/projects/myzharbot/v1/2012/myzharbot-v1-three-quarter.jpg
+      alt: "MyzharBot v1 seen from the side and above: black chassis, rubber tracks, the two motors, the LiPo battery and a lot of wires"
+      title: "MyzharBot v1, September 2012"
+    - url: /assets/images/projects/myzharbot/v1/2012/myzharbot-v1-front.jpg
+      image_path: /assets/images/projects/myzharbot/v1/2012/myzharbot-v1-front.jpg
+      alt: "MyzharBot v1 from the front, with the motors on top, the blue LiPo battery and the wiring between the tracks"
+      title: "From the front"
+    - url: /assets/images/projects/myzharbot/v1/2012/myzharbot-v1-low-front.jpg
+      image_path: /assets/images/projects/myzharbot/v1/2012/myzharbot-v1-low-front.jpg
+      alt: "MyzharBot v1 from the front at floor level, showing the motors between the two tracks"
+      title: "At floor level"
+    - url: /assets/images/projects/myzharbot/v1/2012/myzharbot-v1-top.jpg
+      image_path: /assets/images/projects/myzharbot/v1/2012/myzharbot-v1-top.jpg
+      alt: "MyzharBot v1 from above, with the electronics, the motors and the LiPo battery between the tracks"
+      title: "From above"
+    - url: /assets/images/projects/myzharbot/v1/2012/myzharbot-v1-track-side.jpg
+      image_path: /assets/images/projects/myzharbot/v1/2012/myzharbot-v1-track-side.jpg
+      alt: "The triangular track of MyzharBot v1 from the side, with its black laser-cut plate"
+      title: "The track from the side"
+
+gallery_diego:
+    - url: /assets/images/projects/myzharbot/v1/2012/myzharbot-by-diego-sketch.jpg
+      image_path: /assets/images/projects/myzharbot/v1/2012/myzharbot-by-diego-sketch.jpg
+      alt: "Pencil drawing of MyzharBot v1 with its tracks, motors, wires and webcam"
+      title: "The pencil sketch"
+    - url: /assets/images/projects/myzharbot/v1/2012/myzharbot-by-diego-1.jpg
+      image_path: /assets/images/projects/myzharbot/v1/2012/myzharbot-by-diego-1.jpg
+      alt: "Colored, comic-style drawing of MyzharBot v1 with red lightning lines"
+      title: "In color"
+    - url: /assets/images/projects/myzharbot/v1/2012/myzharbot-by-diego-2.jpg
+      image_path: /assets/images/projects/myzharbot/v1/2012/myzharbot-by-diego-2.jpg
+      alt: "Photo of MyzharBot v1 edited with a vintage filter and butterflies"
+      title: "A vintage version, 1 October 2012"
 categories:
   - "Projects"
 tags:
@@ -131,6 +180,8 @@ The **low level** controlled the movement of the robot:
 
 The **high level** was the computer on board: first the Intel Atom Mini-ITX board, then the PandaBoard ES. There was no automation yet: it ran the control software and talked to the RoboController.
 
+{% include gallery id="gallery_pandaboard" caption="Testing the PandaBoard ES with MyzharBot v1, September 2012" %}
+
 ## Software
 
 To control the robot I wrote a **Qt-based control application**. It showed the odometry computed from the encoders and a few telemetry values, and it had a virtual joypad to drive the robot from a touch screen.
@@ -146,6 +197,12 @@ In 2012 the robot made its first movements, and the software grew around them:
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v1/robocontroller-gui-2012.jpg" alt="The RoboController GUI on a Linux desktop: control type, PWM parameters, encoder and speed readings for both motors, and a green virtual joypad" caption="The first RoboController GUI, August 2012: direct PWM control, encoder readings and the virtual joypad" %}
 
+## In the newspaper
+
+On Saturday 5 January 2013, **Il Tirreno**, the Tuscan daily newspaper, dedicated a page of its Massa local news to MyzharBot: "Robot 'massese' da guidare col tablet" (a robot from Massa to drive with a tablet), by Melania Carnevali. The article told the story of the project and of the crowdfunding campaigns on Indiegogo and Start.ac, with a picture of MyzharBot v1 and its main parts: the 3" tracks, the 20 W motors with 2048 CPR encoders, the LiPo battery, the laser-cut chassis and the PandaBoard as its brain.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v1/il-tirreno-2013-01-05.jpg" alt="Page of the newspaper Il Tirreno of 5 January 2013 with the article about MyzharBot, a picture of the robot with its parts labelled and a photo of Walter Lucetti" caption="Il Tirreno, 5 January 2013, Massa pages (in Italian)" %}
+
 ## What went wrong
 
 The hardware worked, but the software quickly became the real problem. Every piece had to be written from scratch: the communication with the ground control station, the video streaming, the motor controller interface... Each new feature meant writing and debugging another layer of infrastructure before I could even start working on the robot behaviour.
@@ -155,6 +212,16 @@ ROS already existed at that time, and I had heard about it, but I wrongly though
 ## Lessons for MyzharBot v2
 
 At the end of this first version I knew that something was missing in my approach, but I didn't know its name yet. It was **ROS**, and it took me another version of the robot to understand it. The story continues with [MyzharBot v2](/projects/myzharbot/myzharbot-v2/).
+
+## Photos
+
+A few photos of MyzharBot v1 at the end of September 2012.
+
+{% include gallery id="gallery_v1_2012" caption="MyzharBot v1, September 2012" %}
+
+In 2012 my brother Diego turned MyzharBot into art: a pencil sketch, a colored comic-style version, which later became the header of the old website, and a vintage photo edit. Diego is also the author of the MyzharBot logo: its final version is the one you still see at the top of this website.
+
+{% include gallery id="gallery_diego" caption="MyzharBot v1 by my brother Diego, 2012" %}
 
 ## Videos
 

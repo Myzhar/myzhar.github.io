@@ -167,32 +167,32 @@ gallery_myzharbot_v3:
       image_path: /assets/images/projects/myzharbot/v3/2014-04-01.jpg
       alt: "MyzharBot v3 with its tracks and motors seen from an angle"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20140601_111938_Via Cucchiara.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20140601_111938_Via Cucchiara.jpg
+    - url: /assets/images/projects/myzharbot/v3/20140601_111938.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20140601_111938.jpg
       alt: "MyzharBot v3 on a desk next to a computer monitor"
       title: "MyzharBot v3"
     - url: /assets/images/projects/myzharbot/v3/2014-06-01.jpg
       image_path: /assets/images/projects/myzharbot/v3/2014-06-01.jpg
       alt: "MyzharBot v3 on a desk next to a monitor showing its software"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20140624_224551_Via Cucchiara.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20140624_224551_Via Cucchiara.jpg
+    - url: /assets/images/projects/myzharbot/v3/20140624_224551.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20140624_224551.jpg
       alt: "Jetson TK1 under the transparent cover on top of MyzharBot v3"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20140624_224625_Via Cucchiara.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20140624_224625_Via Cucchiara.jpg
+    - url: /assets/images/projects/myzharbot/v3/20140624_224625.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20140624_224625.jpg
       alt: "Jetson TK1 and voltage display on MyzharBot v3, seen from above"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20140624_224639_Via Cucchiara.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20140624_224639_Via Cucchiara.jpg
+    - url: /assets/images/projects/myzharbot/v3/20140624_224639.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20140624_224639.jpg
       alt: "MyzharBot v3 from the front with the Jetson TK1, motors and power boards"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20140624_224705_Via Cucchiara.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20140624_224705_Via Cucchiara.jpg
+    - url: /assets/images/projects/myzharbot/v3/20140624_224705.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20140624_224705.jpg
       alt: "Jetson TK1 with its fan mounted on the robot, next to a voltage display"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20140624_224736_Via Cucchiara.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20140624_224736_Via Cucchiara.jpg
+    - url: /assets/images/projects/myzharbot/v3/20140624_224736.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20140624_224736.jpg
       alt: "Power supply board, filter coil and motor wiring on the lower deck"
       title: "MyzharBot v3"
     - url: /assets/images/projects/myzharbot/v3/2014-06-24.jpg
@@ -207,28 +207,28 @@ gallery_myzharbot_v3:
       image_path: /assets/images/projects/myzharbot/v3/20140812_190355.jpg
       alt: "Power board with the filter coil and a blue voltage display inside the robot"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20140812_190448_Via Flavio Torello Baracchini.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20140812_190448_Via Flavio Torello Baracchini.jpg
+    - url: /assets/images/projects/myzharbot/v3/20140812_190448.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20140812_190448.jpg
       alt: "Power board and voltage display mounted on the lower deck"
       title: "MyzharBot v3"
     - url: /assets/images/projects/myzharbot/v3/2014-08-12.jpg
       image_path: /assets/images/projects/myzharbot/v3/2014-08-12.jpg
       alt: "Hand holding the green power board with its connectors"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20140813_114038_Via Cucchiara.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20140813_114038_Via Cucchiara.jpg
+    - url: /assets/images/projects/myzharbot/v3/20140813_114038.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20140813_114038.jpg
       alt: "MyzharBot v3 from the front with the Asus Xtion RGB-D sensor"
       title: "MyzharBot v3"
     - url: /assets/images/projects/myzharbot/v3/2014-09-27.jpg
       image_path: /assets/images/projects/myzharbot/v3/2014-09-27.jpg
       alt: "Jetson TK1 under the transparent cover with two WiFi antennas"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20141001_180007_Via Cucchiara.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20141001_180007_Via Cucchiara.jpg
+    - url: /assets/images/projects/myzharbot/v3/20141001_180007.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20141001_180007.jpg
       alt: "MyzharBot v3 packed in a padded travel case"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20141003_112110_Via Giulio Gaudini.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20141003_112110_Via Giulio Gaudini.jpg
+    - url: /assets/images/projects/myzharbot/v3/20141003_112110.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20141003_112110.jpg
       alt: "Two tracked robots on the Officine Robotiche stand table, with posters"
       title: "MyzharBot v3"
     - url: /assets/images/projects/myzharbot/v3/20141003_113432.jpg
@@ -239,16 +239,16 @@ gallery_myzharbot_v3:
       image_path: /assets/images/projects/myzharbot/v3/20150110_180028.jpg
       alt: "MyzharBot v3 next to monitors showing a terminal and a 3D visualization"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20150125_164222_Via Cucchiara_Richtone(HDR).jpg
-      image_path: /assets/images/projects/myzharbot/v3/20150125_164222_Via Cucchiara_Richtone(HDR).jpg
+    - url: /assets/images/projects/myzharbot/v3/20150125_164222_Richtone(HDR).jpg
+      image_path: /assets/images/projects/myzharbot/v3/20150125_164222_Richtone(HDR).jpg
       alt: "MyzharBot v3 behind a tablet showing a ROS visualization"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20150304_222222_Via Cucchiara.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20150304_222222_Via Cucchiara.jpg
+    - url: /assets/images/projects/myzharbot/v3/20150304_222222.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20150304_222222.jpg
       alt: "Printed bracket holding the Asus Xtion sensor, seen from below"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20150304_222242_Via Cucchiara.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20150304_222242_Via Cucchiara.jpg
+    - url: /assets/images/projects/myzharbot/v3/20150304_222242.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20150304_222242.jpg
       alt: "Asus Xtion Pro Live RGB-D sensor on its 3D printed bracket"
       title: "MyzharBot v3"
     - url: /assets/images/projects/myzharbot/v3/20150305_180031.jpg
@@ -343,6 +343,89 @@ gallery_myzharbot_v3:
       image_path: /assets/images/projects/myzharbot/v3/wp-1412263298162.jpg
       alt: "MyzharBot v3 on the Officine Robotiche stand at Maker Faire Rome"
       title: "MyzharBot v3"
+gallery_xtion_scan:
+    - url: /assets/images/projects/myzharbot/v3/xtion-pointcloud-distance.png
+      image_path: /assets/images/projects/myzharbot/v3/xtion-pointcloud-distance.png
+      alt: "RViz showing the point cloud of a room colored by the distance of each point along the X axis"
+      title: "The point cloud colored by distance"
+    - url: /assets/images/projects/myzharbot/v3/xtion-flat-pointcloud-laserscan.png
+      image_path: /assets/images/projects/myzharbot/v3/xtion-flat-pointcloud-laserscan.png
+      alt: "RViz showing a flat slice of the point cloud together with the 2D laser scan"
+      title: "A flat point cloud to sharpen the 2D laser scan"
+    - url: /assets/images/projects/myzharbot/v3/xtion-laserscan.png
+      image_path: /assets/images/projects/myzharbot/v3/xtion-laserscan.png
+      alt: "RViz showing only the 2D laser scan extracted from the depth image"
+      title: "The laser scan extracted from the depth image"
+
+gallery_tk1_sandwich:
+    - url: /assets/images/projects/myzharbot/v3/tk1-sandwich-plates-side.jpg
+      image_path: /assets/images/projects/myzharbot/v3/tk1-sandwich-plates-side.jpg
+      alt: "Two transparent laser-cut plates held apart by metal spacers, seen from the side"
+      title: "The two plates of the sandwich"
+    - url: /assets/images/projects/myzharbot/v3/tk1-sandwich-plates.jpg
+      image_path: /assets/images/projects/myzharbot/v3/tk1-sandwich-plates.jpg
+      alt: "The empty transparent sandwich on a cutting mat"
+      title: "The empty sandwich"
+    - url: /assets/images/projects/myzharbot/v3/tk1-sandwich-front.jpg
+      image_path: /assets/images/projects/myzharbot/v3/tk1-sandwich-front.jpg
+      alt: "The Jetson TK1 mounted inside the transparent sandwich, on its box"
+      title: "The Jetson TK1 inside, front"
+    - url: /assets/images/projects/myzharbot/v3/tk1-sandwich-side.jpg
+      image_path: /assets/images/projects/myzharbot/v3/tk1-sandwich-side.jpg
+      alt: "Side view of the Jetson TK1 inside the transparent sandwich"
+      title: "The Jetson TK1 inside, side"
+gallery_xtion_first:
+    - url: /assets/images/projects/myzharbot/v3/xtion-first-test.jpg
+      image_path: /assets/images/projects/myzharbot/v3/xtion-first-test.jpg
+      alt: "A laptop showing the image of the Asus Xtion Pro Live, placed on a box behind it"
+      title: "The first test, 6 August 2014"
+    - url: /assets/images/projects/myzharbot/v3/xtion-depth-rgb-live.jpg
+      image_path: /assets/images/projects/myzharbot/v3/xtion-depth-rgb-live.jpg
+      alt: "A laptop showing the depth map and the RGB image of the Asus Xtion Pro Live side by side, with handwritten labels"
+      title: "Depth map and RGB image live, 7 August 2014"
+gallery_inemo:
+    - url: /assets/images/projects/myzharbot/v3/inemo-parcel-contents.jpg
+      image_path: /assets/images/projects/myzharbot/v3/inemo-parcel-contents.jpg
+      alt: "The ST-Link/V2 box and the iNemo-M1 Discovery in its antistatic bag"
+      title: "The ST-Link/V2 and the iNemo-M1 Discovery"
+    - url: /assets/images/projects/myzharbot/v3/inemo-m1-and-jtag.jpg
+      image_path: /assets/images/projects/myzharbot/v3/inemo-m1-and-jtag.jpg
+      alt: "The iNemo-M1 Discovery board with its JTAG adapter cable, on its box"
+      title: "The iNemo-M1 Discovery and the JTAG adapter"
+    - url: /assets/images/projects/myzharbot/v3/inemo-m1-board.jpg
+      image_path: /assets/images/projects/myzharbot/v3/inemo-m1-board.jpg
+      alt: "Close-up of the iNemo-M1 Discovery board on its box"
+      title: "The iNemo-M1 Discovery board"
+gallery_track_element:
+    - url: /assets/images/projects/myzharbot/v3/track-element-top.jpg
+      image_path: /assets/images/projects/myzharbot/v3/track-element-top.jpg
+      alt: "A single track element seen from the top, with its rubber studs"
+      title: "Top"
+    - url: /assets/images/projects/myzharbot/v3/track-element-bottom.jpg
+      image_path: /assets/images/projects/myzharbot/v3/track-element-bottom.jpg
+      alt: "A single track element seen from the bottom, with the hinges"
+      title: "Bottom"
+    - url: /assets/images/projects/myzharbot/v3/track-element-short-side.jpg
+      image_path: /assets/images/projects/myzharbot/v3/track-element-short-side.jpg
+      alt: "A single track element held in a hand, seen from its short side"
+      title: "Short side"
+    - url: /assets/images/projects/myzharbot/v3/track-element-long-side.jpg
+      image_path: /assets/images/projects/myzharbot/v3/track-element-long-side.jpg
+      alt: "A single track element seen from its long side"
+      title: "Long side"
+    - url: /assets/images/projects/myzharbot/v3/track-element-width.jpg
+      image_path: /assets/images/projects/myzharbot/v3/track-element-width.jpg
+      alt: "A digital caliper measuring the width of a track element: 76.61 mm"
+      title: "The width: 76.6 mm, that is 3 inches"
+gallery_xtion_support:
+    - url: /assets/images/projects/myzharbot/v3/xtion-3d-printed-support.jpg
+      image_path: /assets/images/projects/myzharbot/v3/xtion-3d-printed-support.jpg
+      alt: "The Asus Xtion Pro Live on a blue 3D printed support"
+      title: "The Xtion on its support"
+    - url: /assets/images/projects/myzharbot/v3/xtion-bracket-3d-printed.jpg
+      image_path: /assets/images/projects/myzharbot/v3/xtion-bracket-3d-printed.jpg
+      alt: "A black 3D printed bracket"
+      title: "A 3D printed bracket"
 categories:
   - "Projects"
 tags:
@@ -402,15 +485,35 @@ The Jetson TK1 arrived in June 2014. To protect it, I designed a laser-cut trans
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/jetson-tk1-inside-sandwich.jpg" alt="The NVIDIA Jetson TK1 board inside its transparent laser-cut protection" caption="The Jetson TK1 inside its sandwich, June 2014" %}
 
+{% include gallery id="gallery_tk1_sandwich" caption="The sandwich for the Jetson TK1, 18 June 2014" %}
+
+The unboxing and the first boot of the Jetson TK1:
+
+<figure class="video-local">
+  <video controls muted playsinline preload="none" poster="/assets/videos/projects/myzharbot/v3/jetson-tk1-unboxing-2014.jpg" style="width: 100%; max-height: 640px; background: #000;">
+    <source src="/assets/videos/projects/myzharbot/v3/jetson-tk1-unboxing-2014.mp4" type="video/mp4">
+  </video>
+  <figcaption>Unboxing and first boot of the NVIDIA Jetson TK1, 2014</figcaption>
+</figure>
+
 In August 2014 the two perfboard prototypes for power distribution and filtering were replaced by a single PCB, the Power Distribution v1.0. Its story, and the analysis of its filter, is on the [MyzharBot v1 page](/projects/myzharbot/myzharbot-v1/).
 
 ### Seeing in 3D
 
-The Asus Xtion Pro Live arrived on 4 August 2014. It is an RGB-D sensor based on the PrimeSense technology of the first Microsoft Kinect: an infrared emitter projects a pattern of dots, an infrared camera acquires it, and the depth of each pixel is computed by triangulation. I first tested it with a Qt5 application based on OpenNI2, then I compiled OpenNI2 for the Jetson TK1 and added the sensor to ROS. To mount it on the robot I used a bracket designed by a Thingiverse user, 3D printed by Katodo (you can see it in the photos at the end of the page).
+The Asus Xtion Pro Live arrived on 4 August 2014. It is an RGB-D sensor based on the PrimeSense technology of the first Microsoft Kinect: an infrared emitter projects a pattern of dots, an infrared camera acquires it, and the depth of each pixel is computed by triangulation. I first tested it with a Qt5 application based on OpenNI2, then I compiled OpenNI2 for the Jetson TK1 and added the sensor to ROS.
+
+{% include gallery id="gallery_xtion_first" caption="The first tests of the Asus Xtion Pro Live, August 2014" %}
+ To mount it on the robot I used a bracket designed by a Thingiverse user, 3D printed by Katodo (you can see it in the photos at the end of the page).
+
+{% include gallery id="gallery_xtion_support" caption="The 3D printed support of the Asus Xtion Pro Live, February and March 2015" %}
 
 With the [depthimage_to_laserscan](https://wiki.ros.org/depthimage_to_laserscan){:target="_blank"} package I also extracted a 2D laser scan from the depth image, to use the standard 2D navigation tools of ROS without a real laser scanner.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/xtion-pointcloud-laserscan.png" alt="RViz showing the colored point cloud of a room with the simulated 2D laser scan in the middle" caption="RGB point cloud and the 2D laser scan extracted from the depth image" %}
+
+The [depthimage_to_laserscan](https://wiki.ros.org/depthimage_to_laserscan){:target="_blank"} node takes a horizontal band of the depth image, 10 pixel rows in my configuration, and for each column keeps the nearest point, discarding everything closer than 0.45 m, the minimum range of the Xtion. I ran it as a nodelet inside the nodelet manager of the OpenNI2 driver, so the depth images never left the process, and it only started working when a node subscribed to the scan topic. The launch file was in the `ros_myzharbot_robot` package on [GitHub](https://github.com/Myzhar/ros_myzharbot_robot){:target="_blank"}, adapted from the 3D sensor launch file of TurtleBot.
+
+{% include gallery id="gallery_xtion_scan" caption="The Asus Xtion Pro Live in RViz: point cloud colored by distance, the flat point cloud used to tune the scan, and the final laser scan, February 2015" %}
 
 In February 2015 I also started a ROS driver for the SoftKinetic DepthSense DS325, a time-of-flight RGB-D camera that works well below 1 meter, with the heavy processing on the 192 CUDA cores of the Jetson.
 
@@ -420,6 +523,8 @@ In February 2015 I also started a ROS driver for the SoftKinetic DepthSense DS32
 
 In September 2014 MyzharBot was chosen for the Italian edition of the ST iNemo challenge. I received an iNemo-M1 Discovery board: a 10-DoF platform with a 9-axis inertial module, a pressure sensor and an ARM Cortex-M3 that also runs an AHRS algorithm, giving roll, pitch and yaw directly. In December 2014 my ROS node for the board was working, written as a multi-threaded node with Qt5. The code is on [GitHub](https://github.com/Myzhar/ros_inemo_m1_imu){:target="_blank"}.
 
+{% include gallery id="gallery_inemo" caption="What arrived from ST for the iNemo challenge, 9 September 2014" %}
+
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/inemo-m1-discovery.jpg" alt="ST iNemo-M1 Discovery board next to its box" caption="The iNemo-M1 Discovery board" %}
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/inemo-m1-rviz.png" alt="RViz showing the orientation of the iNemo-M1 IMU as axes inside a sphere" caption="The orientation from the iNemo-M1 in RViz, December 2014" %}
@@ -427,6 +532,8 @@ In September 2014 MyzharBot was chosen for the Italian edition of the ST iNemo c
 ### uNav: one firmware for the robots of Officine Robotiche
 
 At the end of 2014 the robots of Officine Robotiche moved to a common motor control board, **uNav**, a 4×4 cm navigation board with motor control and odometry, designed by Raffaello Bonghi and Mauro Soligo. The RoboController was hardware compatible with uNav, so Raffaello and Mauro ported the uNav firmware to it in a few days, and by the end of December MyzharBot ran the same firmware and ROS nodes as the other robots of the group. In January 2015 I also released a PID tuner for the two speed controllers of the board, available on [GitHub](https://github.com/officinerobotiche/uNav_PID_Tuner){:target="_blank"}.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/pid-tuner-2015-01.jpg" alt="A laptop showing the plots of the PID tuner, with MyzharBot behind it" caption="Tuning the speed controllers, 25 January 2015" %}
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/unav-board-rendering.jpg" alt="3D rendering of the uNav motor control board" caption="The uNav board" %}
 
@@ -476,6 +583,37 @@ In December 2014 MyzharBot was also one of the three finalists of the 6th Kublai
 In August 2015 MyzharBot v3 was packed in a box and shipped to California, where Raffaello was going to reassemble it in a workshop. Meanwhile, its place on my desk was taken by [MyzharBot v4](/projects/myzharbot/myzharbot-v4/).
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/myzharbot-v3-disassembled-california.jpg" alt="The parts of MyzharBot v3 spread on a workshop table: tracks, chassis plates and electronics" caption="MyzharBot v3 fully disassembled in a California workshop, August 2015" %}
+
+## How it was built
+
+On the old website I kept a "build your own" section, with the complete list of components of MyzharBot v3.1.1, the version with the Jetson™ TK1, and the description of its chassis. Most of the shop links are long dead, but the list is still a good picture of what a maker robot looked like in 2014.
+
+### The chassis
+
+The chassis was made with a laser cutting service. I tested two materials: acrylic plastic, for MyzharBot v1, and beech plywood. Both work well, but wood does not like humid environments. The sheets grew thicker with each version, from 3 mm to 4 mm to 5 mm: the thicker the sheets, the more robust the structure. I first used [Ponoko](https://www.ponoko.com/){:target="_blank"}, and through Ponoko I met its Italian partner [Vectorealism](https://www.vectorealism.com/it/){:target="_blank"}, which then cut all my parts and made prototyping faster. The drawings were made for 5 mm sheets: with a different thickness, the joints do not match. The story of how the 5 mm chassis was born is on the [MyzharBot v2 page](/projects/myzharbot/myzharbot-v2/#a-new-chassis-from-wood-to-black-plastic).
+
+The structure has two parts:
+
+- **The main bases**: two horizontal plates separated by three spacers that fit into slots. The top base has a big hole for the motor encoders and their cables, which reach the electronics on the bottom base, and two side openings that let the motor sprockets rotate freely. Along the sides, each base has a long slot for an M3 bolt crossed by two short slots for one or two M3 nuts: tightening the bolt into the nuts locks the horizontal bases to the track supports.
+- **The track supports**: two "triangular" structures, each made of two vertical plates separated by three laser-cut spacers, long, medium and short. The inner plate holds the Micromotors e192-12-18 gearmotor, which drives the small sprocket of the track; both plates hold the flanged bearings of the lower axle, with the large sprocket that transmits the motor power to the ground.
+
+Each track is a chain of rubber elements, 3" wide: I measured 76.6 mm with the caliper, against the nominal 76.2 mm.
+
+{% include gallery id="gallery_track_element" caption="A single track element, June 2014" %}
+
+The main bases fit completely inside the track supports, and four aluminium bars make the whole structure stiffer. The complete robot was 42 cm long, 36.5 cm wide and 16 cm high, and weighed more than 2 kg.
+
+### The components
+
+| Group | Components |
+| --- | --- |
+| Chassis | Laser-cut 5 mm chassis; 4 aluminium square bars (2 long, 2 short) with Lynxmotion 4-40 screws and washers; M3 spacers, bolts, nuts and washers; M4 screws to fix the motors |
+| Tracks | 3 sets of Lynxmotion 3" wide track (21 links each, for two tracks of 30 links), Lynxmotion 9-tooth and 6-tooth sprockets, HUB-13 passive idler hubs, 8 mm motor hubs |
+| Motors | 2 Micromotors e192-12-18 gearmotors with CUI AMT102-V quadrature encoders; motor driver: the Katodo RoboPonte-MD, replaceable by two miniIBT H-bridges |
+| Sensors | Asus Xtion Pro Live, SoftKinetic DepthSense DS325, ST iNemo-M1 Discovery 9-DoF IMU |
+| Brains | NVIDIA® Jetson™ TK1; optional PandaBoard ES, Cubieboard2 or BeagleBone Black; Katodo RoboController v2 motor board, connected to the main board through an RS232-UART converter |
+| Connectivity | Intel Dual Band Wireless-AC 7260 mini PCIe card with 2 antennas for the Jetson™ TK1, FT232RL USB-to-TTL adapter |
+| Power | Turnigy 5000 mAh 4S 30C LiPo battery in a silicone protector, IMAX B6 charger, programmable DCDC-USB converter for a stable supply to the main board, the [power distribution board](/projects/myzharbot/myzharbot-v1/#the-mickey-mouse-power-filter), 3 XL4015 DC-DC step-down converters, 5.5 mm gold connectors |
 
 ## Videos
 

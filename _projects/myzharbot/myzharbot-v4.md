@@ -74,6 +74,100 @@ gallery_sprockets:
       alt: "New 3D printed passive sprocket with a bearing"
       title: "A new passive sprocket"
 
+gallery_tx1_power:
+    - url: /assets/images/projects/myzharbot/v4/tx1-power/03-xt60-shrink-tubes.jpg
+      image_path: /assets/images/projects/myzharbot/v4/tx1-power/03-xt60-shrink-tubes.jpg
+      alt: "The XT60 connector with the shrink tubes, ready to be soldered"
+      title: "XT60 connector ready to be soldered"
+    - url: /assets/images/projects/myzharbot/v4/tx1-power/04-v-plus-ready.jpg
+      image_path: /assets/images/projects/myzharbot/v4/tx1-power/04-v-plus-ready.jpg
+      alt: "The V+ wire soldered to the XT60 connector, with its shrink tube"
+      title: "V+ is ready"
+    - url: /assets/images/projects/myzharbot/v4/tx1-power/05-soldering-v-minus.jpg
+      image_path: /assets/images/projects/myzharbot/v4/tx1-power/05-soldering-v-minus.jpg
+      alt: "The GND wire being soldered to the XT60 connector held in a helping hand"
+      title: "Soldering V-"
+    - url: /assets/images/projects/myzharbot/v4/tx1-power/06-v-minus-soldered.jpg
+      image_path: /assets/images/projects/myzharbot/v4/tx1-power/06-v-minus-soldered.jpg
+      alt: "Both wires soldered to the XT60 connector"
+      title: "V- soldered"
+    - url: /assets/images/projects/myzharbot/v4/tx1-power/07-connector-ready.jpg
+      image_path: /assets/images/projects/myzharbot/v4/tx1-power/07-connector-ready.jpg
+      alt: "The XT60 connector with both shrink tubes in place, next to the Jetson TX1 carrier board"
+      title: "The connector is ready"
+
+gallery_tx1_glue:
+    - url: /assets/images/projects/myzharbot/v4/tx1-power/08-hot-glue.jpg
+      image_path: /assets/images/projects/myzharbot/v4/tx1-power/08-hot-glue.jpg
+      alt: "A blob of hot glue covering the solder joints under the carrier board"
+      title: "Hot glue to insulate the joints and make them stronger"
+    - url: /assets/images/projects/myzharbot/v4/tx1-power/09-cutter.jpg
+      image_path: /assets/images/projects/myzharbot/v4/tx1-power/09-cutter.jpg
+      alt: "A cutter trimming the cold hot glue under the carrier board"
+      title: "A cutter to tidy it up"
+    - url: /assets/images/projects/myzharbot/v4/tx1-power/10-finished.jpg
+      image_path: /assets/images/projects/myzharbot/v4/tx1-power/10-finished.jpg
+      alt: "The trimmed hot glue under the power connector of the carrier board"
+      title: "A little better"
+
+gallery_track_build:
+    - url: /assets/images/projects/myzharbot/v4/build/rubber-tracks-arrived.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/rubber-tracks-arrived.jpg
+      alt: "The new rubber tracks still in their plastic wrapping, on top of printed drawings"
+      title: "The rubber tracks just arrived, June 2015"
+    - url: /assets/images/projects/myzharbot/v4/build/track-geometry-sketch.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/track-geometry-sketch.jpg
+      alt: "Pencil sketch on squared paper of the triangular track geometry with sprockets and idlers"
+      title: "Sketching the track geometry"
+    - url: /assets/images/projects/myzharbot/v4/build/track-on-drawing.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/track-on-drawing.jpg
+      alt: "A rubber track laid around a printed drawing of the track frame"
+      title: "The track on the drawing of the frame"
+    - url: /assets/images/projects/myzharbot/v4/build/wooden-track-frame.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/wooden-track-frame.jpg
+      alt: "A laser-cut wooden prototype of the triangular track frame with its sprockets, on a Make Things Not Slides sticker"
+      title: "A wooden prototype of the track frame, July 2015"
+    - url: /assets/images/projects/myzharbot/v4/build/wooden-sprocket.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/wooden-sprocket.jpg
+      alt: "Close-up of a layered laser-cut wooden sprocket on the prototype frame"
+      title: "A wooden sprocket"
+    - url: /assets/images/projects/myzharbot/v4/build/rubber-track-on-wooden-frame.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/rubber-track-on-wooden-frame.jpg
+      alt: "The rubber track mounted on the wooden prototype of the track frame"
+      title: "The rubber track on the prototype"
+    - url: /assets/images/projects/myzharbot/v4/build/transparent-sprocket-parts.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/transparent-sprocket-parts.jpg
+      alt: "Transparent laser-cut sprocket and spacers on a table"
+      title: "The transparent parts of the final sprockets"
+gallery_v4_build:
+    - url: /assets/images/projects/myzharbot/v4/build/transparent-chassis.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/transparent-chassis.jpg
+      alt: "The transparent acrylic chassis of MyzharBot v4 assembled on the workbench, without tracks"
+      title: "The transparent chassis, September 2015"
+    - url: /assets/images/projects/myzharbot/v4/build/motor-in-chassis.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/motor-in-chassis.jpg
+      alt: "A gearmotor mounted inside the transparent chassis"
+      title: "A motor in place"
+    - url: /assets/images/projects/myzharbot/v4/build/sprocket-axle.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/sprocket-axle.jpg
+      alt: "The axle of a sprocket with its bearings, between transparent laser-cut plates"
+      title: "Sprocket and axle, October 2015"
+    - url: /assets/images/projects/myzharbot/v4/build/jetson-tk1-box.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/jetson-tk1-box.jpg
+      alt: "The Jetson TK1 and the other electronics inside their transparent boxes on the workbench"
+      title: "The electronics in their boxes"
+    - url: /assets/images/projects/myzharbot/v4/build/track-mounted.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/track-mounted.jpg
+      alt: "The transparent track frame with the rubber track mounted"
+      title: "The first track mounted"
+    - url: /assets/images/projects/myzharbot/v4/build/v4-front-complete.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/v4-front-complete.jpg
+      alt: "MyzharBot v4 from the front, with the ZED camera on top, the ultrasonic sensors and the XT60 connector"
+      title: "Almost ready, 15 October 2015"
+    - url: /assets/images/projects/myzharbot/v4/build/battery-voltmeter.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/battery-voltmeter.jpg
+      alt: "The green voltmeter of MyzharBot v4 showing 15.4 V, next to the power switch"
+      title: "The battery voltmeter"
 categories:
   - "Projects"
 tags:
@@ -112,9 +206,21 @@ In June 2015 the new rubber tracks arrived from China, and they looked really go
 
 {% include gallery id="gallery_tracks" %}
 
+Before cutting the final parts, I checked the geometry of the track frame with a wooden prototype: first a sketch, then the track laid on the drawing, then a laser-cut frame with layered wooden sprockets and the real rubber track on it.
+
+{% include gallery id="gallery_track_build" caption="From the sketch to the prototype of the track frame, June and July 2015" %}
+
 ## The first ZED driver for ROS
 
 While v4 was taking shape, I started writing a ROS driver for the ZED camera on the Jetson TK1, in August 2015. It was a small CUDA-based driver, developed side by side with the one for the SoftKinetic DepthSense DS325: the DS325 works well below 1 meter, the ZED above 1 meter, so the two sensors together covered the whole range. The code is still on [GitHub](https://github.com/Myzhar/ros_simple_zed_cuda_driver){:target="_blank"}. A few years later, at StereoLabs, I would become the maintainer of the official [ZED ROS 2 Wrapper](https://github.com/stereolabs/zed-ros2-wrapper){:target="_blank"}.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/build/zed-driver-desk.jpg" alt="Workbench with MyzharBot, a ZED camera and a monitor showing the camera image" caption="Working on the ZED driver, August 2015" %}
+
+## Building MyzharBot v4
+
+Between September and October 2015 the transparent chassis came together: the motors, the sprocket axles with their bearings, the boxes for the Jetson™ TK1 and the other electronics, the tracks and finally the ZED camera, the ultrasonic sensors and a voltmeter for the battery, just in time for Maker Faire Rome.
+
+{% include gallery id="gallery_v4_build" caption="Building MyzharBot v4, September and October 2015" %}
 
 ## Maker Faire Rome 2015
 
@@ -137,6 +243,42 @@ For this reason I designed an **ultrasonic bumper board** with four HC-SR04 sens
 The motors of MyzharBot were far too powerful for the small drivers on the original uBridge shield of the uNav board. So Mauro Soligo designed the **uNavSB** carrier board, with an ST L6205 dual H-bridge, an FTDI USB-to-serial converter and a switching regulator to power the uNav from the motor battery.
 
 {% include video id="FwFtRnjnHW8" provider="youtube" %}
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/build/unav-stack.jpg" alt="A uNav board stacked on top of its shield, with pin headers and green terminal blocks" caption="The uNav board on its shield, July 2015" %}
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/build/unavsb-boards.jpg" alt="Two motor control boards side by side, each with green terminal blocks" caption="Two motor control boards ready for the robot, November 2015" %}
+
+## A robust power connection for the Jetson TX1
+
+The power connector of the NVIDIA® Jetson™ TX1 carrier board is solid and well made, but the strong vibrations of a tracked robot can make it unreliable. In March 2016, before GTC, I modified the carrier board to give MyzharBot v4 a really robust power connection.
+
+The first step was to solder two wires under the power connector of the carrier board. Under the connector there are five pins: the central bottom one is V+, all the others are GND. I soldered the GND wire to the two external pins.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/tx1-power/01-pins.jpg" alt="Two white wires soldered under the power connector of the Jetson TX1 carrier board" caption="Under the power connector: V+ on the bottom pin, GND on the pins on the right" %}
+
+I had moved the WiFi antennas to the chassis of the robot, so their two holes on the carrier board became a handy cable keeper.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/tx1-power/02-cable-keeper.jpg" alt="The two white power wires passing through the empty antenna holders of the Jetson TX1 carrier board" caption="The antenna holders used as cable keeper" %}
+
+At the other end of the wires I soldered an **XT60** connector, the same kind used for LiPo batteries, which holds well against shocks and vibrations, with two shrink tubes to insulate the solder pins.
+
+{% include gallery id="gallery_tx1_power" caption="Soldering the XT60 connector" %}
+
+Then I covered the solder joints under the carrier board with hot glue, to insulate them and make them stronger, and once the glue was cold I trimmed it with a cutter.
+
+{% include gallery id="gallery_tx1_glue" caption="Hot glue to insulate and protect the solder joints" %}
+
+Connected to a regulated 12 V supply, the Jetson™ TX1 worked as expected.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/tx1-power/11-12v-supply.jpg" alt="The XT60 connector of the Jetson TX1 carrier board plugged into the power wiring, among transparent acrylic parts" caption="Connected to a regulated 12 V supply" %}
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/tx1-power/12-tx1-running.jpg" alt="The Jetson TX1 carrier board with its green power LEDs on" caption="The Jetson TX1 up and running" %}
+
+Finally, a small piece of Plexiglas and some 3M Dual Lock made the micro USB OTG connector more solid too.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/tx1-power/13-usb-otg-support.jpg" alt="A strip of Plexiglas fixed above the micro USB OTG connector of the carrier board, holding the cable in place" caption="A Plexiglas support for the micro USB OTG connector" %}
+
+The idea was not mine: Mauro Soligo had made a similar hack on the power connector of the Jetson™ TK1 of his robot, Plutarco. Thank you, Mauro!
 
 ## GTC 2016 and the hard lesson
 
