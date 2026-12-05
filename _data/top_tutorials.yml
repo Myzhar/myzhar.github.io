@@ -2,6 +2,6 @@
 # Most visited tutorials in the last 30 days (GoatCounter), most visited first.
 - "/tutorials/opencv/installing-opencv5-cuda-ubuntu/"
 - "/tutorials/opencv/yolo-object-detection-cuda/"
+- "/tutorials/cuda/cuda-compute-capability/"
 - "/tutorials/ros2/understanding-ros2-qos/"
 - "/tutorials/ros2/configure-node-with-parameters/"
-- "/tutorials/cuda/cuda-compute-capability/"
