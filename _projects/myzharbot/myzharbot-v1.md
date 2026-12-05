@@ -146,6 +146,12 @@ In 2012 the robot made its first movements, and the software grew around them:
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v1/robocontroller-gui-2012.jpg" alt="The RoboController GUI on a Linux desktop: control type, PWM parameters, encoder and speed readings for both motors, and a green virtual joypad" caption="The first RoboController GUI, August 2012: direct PWM control, encoder readings and the virtual joypad" %}
 
+## In the newspaper
+
+On Saturday 5 January 2013, **Il Tirreno**, the Tuscan daily newspaper, dedicated a page of its Massa local news to MyzharBot: "Robot 'massese' da guidare col tablet" (a robot from Massa to drive with a tablet), by Melania Carnevali. The article told the story of the project and of the crowdfunding campaigns on Indiegogo and Start.ac, with a picture of MyzharBot v1 and its main parts: the 3" tracks, the 20 W motors with 2048 CPR encoders, the LiPo battery, the laser-cut chassis and the PandaBoard as its brain.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v1/il-tirreno-2013-01-05.jpg" alt="Page of the newspaper Il Tirreno of 5 January 2013 with the article about MyzharBot, a picture of the robot with its parts labelled and a photo of Walter Lucetti" caption="Il Tirreno, 5 January 2013, Massa pages (in Italian)" %}
+
 ## What went wrong
 
 The hardware worked, but the software quickly became the real problem. Every piece had to be written from scratch: the communication with the ground control station, the video streaming, the motor controller interface... Each new feature meant writing and debugging another layer of infrastructure before I could even start working on the robot behaviour.

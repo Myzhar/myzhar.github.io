@@ -739,8 +739,6 @@ In August 2013 I opened the first website dedicated to MyzharBot, and the projec
 
 MyzharBot was the first project to reach 100% of its funding on the platform. When the campaign closed at the end of October 2013, it had collected €650 against a goal of €500. After paying for the rewards, the rest of the money went into new sensors, new electronics and the changes to the chassis described below. In 2014 a second campaign on **TakeOff Crowdfunding** helped me build the new power distribution board, and a few more backers supported the project on Indiegogo. Thank you all again!
 
-At the end of August 2013, while the Technofunding campaign was running, MyzharBot also appeared in **Il Tirreno**, the Tuscan daily newspaper. Unfortunately the image of the page is not in the backup of the old website.
-
 ### Thanks to the supporters
 
 These are the people who supported MyzharBot on the crowdfunding platforms, as listed on the old website:
