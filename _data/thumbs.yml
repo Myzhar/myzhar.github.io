@@ -1304,6 +1304,201 @@
   src_size: 124977
   thumb: /assets/images/thumbs/projects/myzharbot/v4/tx1-power/10-finished.jpg
   w: 337
+/assets/images/projects/myzharbot/v5/2019/black-wheel-mounted.jpg:
+  h: 600
+  src_size: 126257
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2019/black-wheel-mounted.jpg
+  w: 284
+/assets/images/projects/myzharbot/v5/2019/black-wheel-printing.jpg:
+  h: 284
+  src_size: 188366
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2019/black-wheel-printing.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2019/bogie-assembled.jpg:
+  h: 450
+  src_size: 194481
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2019/bogie-assembled.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2019/bogie-on-mat.jpg:
+  h: 284
+  src_size: 170544
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2019/bogie-on-mat.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2019/first-drive-sprocket.jpg:
+  h: 600
+  src_size: 135597
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2019/first-drive-sprocket.jpg
+  w: 292
+/assets/images/projects/myzharbot/v5/2019/first-wheel-print.jpg:
+  h: 600
+  src_size: 159963
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2019/first-wheel-print.jpg
+  w: 292
+/assets/images/projects/myzharbot/v5/2019/onshape-bogie-3d.jpg:
+  h: 414
+  src_size: 157968
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2019/onshape-bogie-3d.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2019/onshape-bogie-front.jpg:
+  h: 334
+  src_size: 94156
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2019/onshape-bogie-front.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2019/printed-spring-tensioner.jpg:
+  h: 600
+  src_size: 137172
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2019/printed-spring-tensioner.jpg
+  w: 284
+/assets/images/projects/myzharbot/v5/2019/tensioner-parts.jpg:
+  h: 600
+  src_size: 143312
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2019/tensioner-parts.jpg
+  w: 450
+/assets/images/projects/myzharbot/v5/2019/track-beam.jpg:
+  h: 450
+  src_size: 245725
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2019/track-beam.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2019/wheel-and-yellow-support.jpg:
+  h: 600
+  src_size: 214851
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2019/wheel-and-yellow-support.jpg
+  w: 450
+/assets/images/projects/myzharbot/v5/2020/big-sprocket-print-spokes.jpg:
+  h: 450
+  src_size: 208729
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2020/big-sprocket-print-spokes.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2020/big-sprocket-print-start.jpg:
+  h: 450
+  src_size: 239425
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2020/big-sprocket-print-start.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2020/big-sprocket-print-teeth.jpg:
+  h: 450
+  src_size: 196938
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2020/big-sprocket-print-teeth.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2020/big-sprocket-printed.jpg:
+  h: 450
+  src_size: 234649
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2020/big-sprocket-printed.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2020/big-sprocket-rubber-track.jpg:
+  h: 600
+  src_size: 464111
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2020/big-sprocket-rubber-track.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2020/ender-3-electronics.jpg:
+  h: 600
+  src_size: 133095
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2020/ender-3-electronics.jpg
+  w: 280
+/assets/images/projects/myzharbot/v5/2020/ender-3-enclosure.jpg:
+  h: 280
+  src_size: 171032
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2020/ender-3-enclosure.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2020/ender-3-printed-upgrade.jpg:
+  h: 600
+  src_size: 140361
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2020/ender-3-printed-upgrade.jpg
+  w: 450
+/assets/images/projects/myzharbot/v5/2020/ender-3-touchscreen.jpg:
+  h: 600
+  src_size: 202912
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2020/ender-3-touchscreen.jpg
+  w: 280
+/assets/images/projects/myzharbot/v5/2020/track-layout-cad-2020.jpg:
+  h: 540
+  src_size: 96512
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2020/track-layout-cad-2020.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2024/electronics-plate-2024.jpg:
+  h: 600
+  src_size: 600086
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2024/electronics-plate-2024.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2024/lidar-mount-2024.jpg:
+  h: 600
+  src_size: 347344
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2024/lidar-mount-2024.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2024/pizza-robotics-keychain-1.jpg:
+  h: 600
+  src_size: 476142
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2024/pizza-robotics-keychain-1.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2024/pizza-robotics-keychain-2.jpg:
+  h: 600
+  src_size: 467074
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2024/pizza-robotics-keychain-2.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2024/power-panel-fuses.jpg:
+  h: 600
+  src_size: 412268
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2024/power-panel-fuses.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2024/power-panel-inside.jpg:
+  h: 600
+  src_size: 509075
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2024/power-panel-inside.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2024/power-panel-printing.jpg:
+  h: 600
+  src_size: 413629
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2024/power-panel-printing.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2024/power-panel-prototype-wiring.jpg:
+  h: 600
+  src_size: 313832
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2024/power-panel-prototype-wiring.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2024/power-panel-prototype.jpg:
+  h: 600
+  src_size: 362265
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2024/power-panel-prototype.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2024/red-white-body-2024.jpg:
+  h: 600
+  src_size: 287590
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2024/red-white-body-2024.jpg
+  w: 450
+/assets/images/projects/myzharbot/v5/2024/red-white-body-inside.jpg:
+  h: 450
+  src_size: 414422
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2024/red-white-body-inside.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2024/ultrasonic-case-back.jpg:
+  h: 600
+  src_size: 320798
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2024/ultrasonic-case-back.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2024/ultrasonic-case-front.jpg:
+  h: 600
+  src_size: 286013
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2024/ultrasonic-case-front.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2024/yellow-body-battery.jpg:
+  h: 600
+  src_size: 411196
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2024/yellow-body-battery.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2024/yellow-body-front-2024.jpg:
+  h: 600
+  src_size: 333300
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2024/yellow-body-front-2024.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2024/yellow-body-logo-2024.jpg:
+  h: 600
+  src_size: 389061
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2024/yellow-body-logo-2024.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2024/yellow-body-open-2024.jpg:
+  h: 600
+  src_size: 263950
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2024/yellow-body-open-2024.jpg
+  w: 600
 /assets/images/projects/myzharbot/v5/abandoned/keda-brushless-connectors.jpg:
   h: 338
   src_size: 138357
@@ -1569,4 +1764,39 @@
   h: 600
   src_size: 211810
   thumb: /assets/images/thumbs/tutorials/flir_jetson/connections.jpg
+  w: 600
+/assets/images/tutorials/flir_jetson/fever-control-prototype-2020.jpg:
+  h: 284
+  src_size: 188861
+  thumb: /assets/images/thumbs/tutorials/flir_jetson/fever-control-prototype-2020.jpg
+  w: 600
+/assets/images/tutorials/flir_jetson/lepton3-printed-case-2020.jpg:
+  h: 284
+  src_size: 148718
+  thumb: /assets/images/thumbs/tutorials/flir_jetson/lepton3-printed-case-2020.jpg
+  w: 600
+/assets/images/tutorials/flir_jetson/red-case-back-2024.jpg:
+  h: 600
+  src_size: 267522
+  thumb: /assets/images/thumbs/tutorials/flir_jetson/red-case-back-2024.jpg
+  w: 450
+/assets/images/tutorials/flir_jetson/red-case-board-2024.jpg:
+  h: 600
+  src_size: 388132
+  thumb: /assets/images/thumbs/tutorials/flir_jetson/red-case-board-2024.jpg
+  w: 450
+/assets/images/tutorials/flir_jetson/red-case-closed-2024.jpg:
+  h: 600
+  src_size: 321803
+  thumb: /assets/images/thumbs/tutorials/flir_jetson/red-case-closed-2024.jpg
+  w: 450
+/assets/images/tutorials/flir_jetson/red-case-parts-2024.jpg:
+  h: 600
+  src_size: 357792
+  thumb: /assets/images/thumbs/tutorials/flir_jetson/red-case-parts-2024.jpg
+  w: 450
+/assets/images/tutorials/flir_jetson/zed2-lepton3-front-2020.jpg:
+  h: 284
+  src_size: 156513
+  thumb: /assets/images/thumbs/tutorials/flir_jetson/zed2-lepton3-front-2020.jpg
   w: 600
