@@ -264,6 +264,10 @@ Every part of MyzharBot v5 is 3D printed, and the printers grew together with th
 
 The X2D would bring a dual nozzle and a heated chamber, for better prints with technical materials like the ABS-GF of the new black parts.
 
+Before all of them there was my very first 3D printer, an XYZprinting da Vinci Mini, bought in 2018. I never used it for robot parts: it was not up to precise, technical prints.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/da-vinci-mini-2018.jpg" alt="An orange XYZprinting da Vinci Mini 3D printer printing a green part" caption="My first 3D printer, an XYZprinting da Vinci Mini, in August 2018" %}
+
 ## Abandoned experiments
 
 Before settling on the current choices, I tried a different configuration. These experiments did not make it into the robot:

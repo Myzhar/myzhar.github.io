@@ -509,3 +509,9 @@ nav.pagination {
     height: 90px;
   }
 }
+
+// Gallery and figure images load lazily with their width and height (see _includes/gallery):
+// keep their aspect ratio when the layout scales them.
+figure img[loading="lazy"] {
+  height: auto;
+}
