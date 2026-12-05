@@ -244,6 +244,35 @@ gallery_track2022:
       image_path: /assets/images/projects/myzharbot/v5/2022/red-track-module-april.jpg
       alt: "Side view of the red track module inside the rubber track"
       title: "The red track module, April 2022"
+gallery_build2023:
+    - url: /assets/images/projects/myzharbot/v5/2023/red-panel-printed.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2023/red-panel-printed.jpg
+      alt: "A large red printed panel with holes, just removed from the printer"
+      title: "A red panel of the body, September 2023"
+    - url: /assets/images/projects/myzharbot/v5/2023/p1s-printing.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2023/p1s-printing.jpg
+      alt: "Small parts printing on the textured plate of the Bambu Lab P1S"
+      title: "The new Bambu Lab P1S at work, October 2023"
+    - url: /assets/images/projects/myzharbot/v5/2023/tracks-and-frame-2023.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2023/tracks-and-frame-2023.jpg
+      alt: "The two red track modules joined by the chassis frame on a table"
+      title: "The tracks joined by the chassis frame"
+    - url: /assets/images/projects/myzharbot/v5/2023/chassis-outdoor-test.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2023/chassis-outdoor-test.jpg
+      alt: "The red chassis with the black rubber tracks on a marble floor outdoors"
+      title: "The chassis outdoors, October 2023"
+    - url: /assets/images/projects/myzharbot/v5/2023/power-toggle-switch.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2023/power-toggle-switch.jpg
+      alt: "A toggle switch with a red safety cover held between two fingers"
+      title: "The power switch with its safety cover"
+    - url: /assets/images/projects/myzharbot/v5/2023/body-printing.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2023/body-printing.jpg
+      alt: "The red body of the robot printing on the P1S, with its supports"
+      title: "Printing the body on the P1S"
+    - url: /assets/images/projects/myzharbot/v5/2023/body-logo-print.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2023/body-logo-print.jpg
+      alt: "A red printed part with the embossed text MyzharBot and Pizza Robotics"
+      title: "The logos printed in the body, October 2023"
 gallery_mf2023:
     - url: /assets/images/projects/myzharbot/v5/red-chassis-frame.jpg
       image_path: /assets/images/projects/myzharbot/v5/red-chassis-frame.jpg
@@ -517,6 +546,19 @@ As in every edition since 2023, I was at the stand of **Pizza Robotics**, the gr
     <source src="/assets/videos/projects/myzharbot/v5/makerfaire-2023-driving.mp4" type="video/mp4">
   </video>
   <figcaption>MyzharBot v5 driving among the visitors at Maker Faire Rome 2023</figcaption>
+</figure>
+
+### Getting ready (September and October 2023)
+
+In the weeks before Maker Faire Rome 2023 the new Bambu Lab P1S printed the big parts of the body, while the chassis frame joined the two red tracks.
+
+{% include gallery id="gallery_build2023" caption="Getting ready for Maker Faire Rome, September and October 2023" %}
+
+<figure class="video-local">
+  <video controls muted playsinline preload="none" poster="/assets/videos/projects/myzharbot/v5/driving-test-home-2023.jpg" style="width: 100%; max-height: 640px; background: #000;">
+    <source src="/assets/videos/projects/myzharbot/v5/driving-test-home-2023.mp4" type="video/mp4">
+  </video>
+  <figcaption>A driving test at home, 14 October 2023</figcaption>
 </figure>
 
 ## MyzharBot v5.1 at Maker Faire Rome 2024
