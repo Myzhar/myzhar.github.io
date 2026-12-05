@@ -90,6 +90,15 @@ gallery_mf2024:
       alt: "The open yellow body with the electronics mounted inside the frame"
       title: "Inside the yellow body, December 2024"
 
+gallery_keychains2024:
+    - url: /assets/images/projects/myzharbot/v5/2024/pizza-robotics-keychain-1.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2024/pizza-robotics-keychain-1.jpg
+      alt: "A Pizza Robotics keychain with a pizza slice robot, in black, red and cream"
+      title: "Pizza Robotics keychain"
+    - url: /assets/images/projects/myzharbot/v5/2024/pizza-robotics-keychain-2.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2024/pizza-robotics-keychain-2.jpg
+      alt: "Another Pizza Robotics keychain with its metal clip"
+      title: "Pizza Robotics keychain"
 gallery_build2024:
     - url: /assets/images/projects/myzharbot/v5/2024/red-white-body-2024.jpg
       image_path: /assets/images/projects/myzharbot/v5/2024/red-white-body-2024.jpg
@@ -103,6 +112,10 @@ gallery_build2024:
       image_path: /assets/images/projects/myzharbot/v5/2024/lidar-mount-2024.jpg
       alt: "LDRobot 2D lidar on a black printed mount with the MyzharBot name"
       title: "The 2D lidar on its printed mount, September 2024"
+    - url: /assets/images/projects/myzharbot/v5/2024/electronics-plate-2024.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2024/electronics-plate-2024.jpg
+      alt: "White hexagon plate with the ultrasonic bumper controller, the power voltage indicators and the wiring"
+      title: "The electronics plate: ultrasonic bumper controller and voltage indicators, October 2024"
     - url: /assets/images/projects/myzharbot/v5/2024/yellow-body-front-2024.jpg
       image_path: /assets/images/projects/myzharbot/v5/2024/yellow-body-front-2024.jpg
       alt: "Front view of MyzharBot v5.1 with the yellow and black body and the stereo camera on top"
@@ -269,7 +282,11 @@ For [Maker Faire Rome 2024](https://makerfairerome.eu/edizioni/edizione-2024/esp
 
 {% include gallery id="gallery_mf2024" %}
 
-Before the yellow body, in June 2024, v5 wore a red and white body. In September the 2D lidar got its printed mount, and in October the new body was ready, just in time for the fair.
+Pizza Robotics keychains were made for the fair too.
+
+{% include gallery id="gallery_keychains2024" caption="Pizza Robotics keychains, made for Maker Faire Rome 2024" %}
+
+Before the yellow body, in June 2024, v5 wore a red and white body. In September the 2D lidar got its printed mount. In October a white hexagon plate collected the electronics, with the ultrasonic bumper controller and the power voltage indicators, and the new body was ready, just in time for the fair.
 
 {% include gallery id="gallery_build2024" caption="From the red and white body to v5.1, June to December 2024" %}
 

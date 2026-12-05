@@ -42,6 +42,24 @@ gallery_case:
     alt: "The two open halves of the white 3D printed case for the Lepton3 breakout board"
     title: "3D Printed Enclosure for FLIR Lepton3 Breakout Board"
 
+gallery_case2024:
+  - url: /assets/images/tutorials/flir_jetson/red-case-parts-2024.jpg
+    image_path: /assets/images/tutorials/flir_jetson/red-case-parts-2024.jpg
+    alt: "The two red printed parts of the Lepton3 case on a cutting mat"
+    title: "The two parts of the red case"
+  - url: /assets/images/tutorials/flir_jetson/red-case-board-2024.jpg
+    image_path: /assets/images/tutorials/flir_jetson/red-case-board-2024.jpg
+    alt: "The Lepton3 breakout board inside the red printed case"
+    title: "The breakout board in the case"
+  - url: /assets/images/tutorials/flir_jetson/red-case-closed-2024.jpg
+    image_path: /assets/images/tutorials/flir_jetson/red-case-closed-2024.jpg
+    alt: "The closed red case with the hole for the Lepton3 lens and the pins on the side"
+    title: "The closed case"
+  - url: /assets/images/tutorials/flir_jetson/red-case-back-2024.jpg
+    image_path: /assets/images/tutorials/flir_jetson/red-case-back-2024.jpg
+    alt: "Back of the red case with the pin header of the breakout board"
+    title: "The back of the case, with the pin header"
+
 gallery_demo:
   - url: /assets/images/tutorials/flir_jetson/FeverNormal.png
     image_path: /assets/images/tutorials/flir_jetson/FeverNormal.png
@@ -214,6 +232,10 @@ The FLIR® Lepton3 module should appear at address `0x2a`:
 I designed a 3D printed enclosure to protect the breakout board. You can download the STL files from [MakerWorld](https://makerworld.com/en/models/44186-flir-lepton3-breakout-case).
 
 {% include gallery id="gallery_case" %}
+
+In February 2024 I printed a new red case for the FLIR® Lepton3 breakout board.
+
+{% include gallery id="gallery_case2024" caption="The red case for the FLIR® Lepton3, February 2024" %}
 
 ## Software
 
