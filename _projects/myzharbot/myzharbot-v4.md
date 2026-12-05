@@ -110,6 +110,64 @@ gallery_tx1_glue:
       alt: "The trimmed hot glue under the power connector of the carrier board"
       title: "A little better"
 
+gallery_track_build:
+    - url: /assets/images/projects/myzharbot/v4/build/rubber-tracks-arrived.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/rubber-tracks-arrived.jpg
+      alt: "The new rubber tracks still in their plastic wrapping, on top of printed drawings"
+      title: "The rubber tracks just arrived, June 2015"
+    - url: /assets/images/projects/myzharbot/v4/build/track-geometry-sketch.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/track-geometry-sketch.jpg
+      alt: "Pencil sketch on squared paper of the triangular track geometry with sprockets and idlers"
+      title: "Sketching the track geometry"
+    - url: /assets/images/projects/myzharbot/v4/build/track-on-drawing.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/track-on-drawing.jpg
+      alt: "A rubber track laid around a printed drawing of the track frame"
+      title: "The track on the drawing of the frame"
+    - url: /assets/images/projects/myzharbot/v4/build/wooden-track-frame.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/wooden-track-frame.jpg
+      alt: "A laser-cut wooden prototype of the triangular track frame with its sprockets, on a Make Things Not Slides sticker"
+      title: "A wooden prototype of the track frame, July 2015"
+    - url: /assets/images/projects/myzharbot/v4/build/wooden-sprocket.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/wooden-sprocket.jpg
+      alt: "Close-up of a layered laser-cut wooden sprocket on the prototype frame"
+      title: "A wooden sprocket"
+    - url: /assets/images/projects/myzharbot/v4/build/rubber-track-on-wooden-frame.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/rubber-track-on-wooden-frame.jpg
+      alt: "The rubber track mounted on the wooden prototype of the track frame"
+      title: "The rubber track on the prototype"
+    - url: /assets/images/projects/myzharbot/v4/build/transparent-sprocket-parts.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/transparent-sprocket-parts.jpg
+      alt: "Transparent laser-cut sprocket and spacers on a table"
+      title: "The transparent parts of the final sprockets"
+gallery_v4_build:
+    - url: /assets/images/projects/myzharbot/v4/build/transparent-chassis.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/transparent-chassis.jpg
+      alt: "The transparent acrylic chassis of MyzharBot v4 assembled on the workbench, without tracks"
+      title: "The transparent chassis, September 2015"
+    - url: /assets/images/projects/myzharbot/v4/build/motor-in-chassis.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/motor-in-chassis.jpg
+      alt: "A gearmotor mounted inside the transparent chassis"
+      title: "A motor in place"
+    - url: /assets/images/projects/myzharbot/v4/build/sprocket-axle.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/sprocket-axle.jpg
+      alt: "The axle of a sprocket with its bearings, between transparent laser-cut plates"
+      title: "Sprocket and axle, October 2015"
+    - url: /assets/images/projects/myzharbot/v4/build/jetson-tk1-box.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/jetson-tk1-box.jpg
+      alt: "The Jetson TK1 and the other electronics inside their transparent boxes on the workbench"
+      title: "The electronics in their boxes"
+    - url: /assets/images/projects/myzharbot/v4/build/track-mounted.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/track-mounted.jpg
+      alt: "The transparent track frame with the rubber track mounted"
+      title: "The first track mounted"
+    - url: /assets/images/projects/myzharbot/v4/build/v4-front-complete.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/v4-front-complete.jpg
+      alt: "MyzharBot v4 from the front, with the ZED camera on top, the ultrasonic sensors and the XT60 connector"
+      title: "Almost ready, 15 October 2015"
+    - url: /assets/images/projects/myzharbot/v4/build/battery-voltmeter.jpg
+      image_path: /assets/images/projects/myzharbot/v4/build/battery-voltmeter.jpg
+      alt: "The green voltmeter of MyzharBot v4 showing 15.4 V, next to the power switch"
+      title: "The battery voltmeter"
 categories:
   - "Projects"
 tags:
@@ -148,9 +206,21 @@ In June 2015 the new rubber tracks arrived from China, and they looked really go
 
 {% include gallery id="gallery_tracks" %}
 
+Before cutting the final parts, I checked the geometry of the track frame with a wooden prototype: first a sketch, then the track laid on the drawing, then a laser-cut frame with layered wooden sprockets and the real rubber track on it.
+
+{% include gallery id="gallery_track_build" caption="From the sketch to the prototype of the track frame, June and July 2015" %}
+
 ## The first ZED driver for ROS
 
 While v4 was taking shape, I started writing a ROS driver for the ZED camera on the Jetson TK1, in August 2015. It was a small CUDA-based driver, developed side by side with the one for the SoftKinetic DepthSense DS325: the DS325 works well below 1 meter, the ZED above 1 meter, so the two sensors together covered the whole range. The code is still on [GitHub](https://github.com/Myzhar/ros_simple_zed_cuda_driver){:target="_blank"}. A few years later, at StereoLabs, I would become the maintainer of the official [ZED ROS 2 Wrapper](https://github.com/stereolabs/zed-ros2-wrapper){:target="_blank"}.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/build/zed-driver-desk.jpg" alt="Workbench with MyzharBot, a ZED camera and a monitor showing the camera image" caption="Working on the ZED driver, August 2015" %}
+
+## Building MyzharBot v4
+
+Between September and October 2015 the transparent chassis came together: the motors, the sprocket axles with their bearings, the boxes for the Jetson™ TK1 and the other electronics, the tracks and finally the ZED camera, the ultrasonic sensors and a voltmeter for the battery, just in time for Maker Faire Rome.
+
+{% include gallery id="gallery_v4_build" caption="Building MyzharBot v4, September and October 2015" %}
 
 ## Maker Faire Rome 2015
 
@@ -173,6 +243,10 @@ For this reason I designed an **ultrasonic bumper board** with four HC-SR04 sens
 The motors of MyzharBot were far too powerful for the small drivers on the original uBridge shield of the uNav board. So Mauro Soligo designed the **uNavSB** carrier board, with an ST L6205 dual H-bridge, an FTDI USB-to-serial converter and a switching regulator to power the uNav from the motor battery.
 
 {% include video id="FwFtRnjnHW8" provider="youtube" %}
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/build/unav-stack.jpg" alt="A uNav board stacked on top of its shield, with pin headers and green terminal blocks" caption="The uNav board on its shield, July 2015" %}
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/build/unavsb-boards.jpg" alt="Two motor control boards side by side, each with green terminal blocks" caption="Two motor control boards ready for the robot, November 2015" %}
 
 ## A robust power connection for the Jetson TX1
 

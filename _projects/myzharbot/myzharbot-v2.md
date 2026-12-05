@@ -630,12 +630,12 @@ gallery_v2:
   image_path: /assets/images/projects/myzharbot/v2/20140410_200139.jpg
   alt: "MyzharBot packed in a padded travel case"
   title: "MyzharBot v2"
-- url: /assets/images/projects/myzharbot/v2/20140412_094453_Circonvallazione Tiburtina.jpg
-  image_path: /assets/images/projects/myzharbot/v2/20140412_094453_Circonvallazione Tiburtina.jpg
+- url: /assets/images/projects/myzharbot/v2/20140412_094453.jpg
+  image_path: /assets/images/projects/myzharbot/v2/20140412_094453.jpg
   alt: "Makers setting up their robots on tables at a robotics meeting"
   title: "MyzharBot v2"
-- url: /assets/images/projects/myzharbot/v2/20140412_094622_Circonvallazione Tiburtina.jpg
-  image_path: /assets/images/projects/myzharbot/v2/20140412_094622_Circonvallazione Tiburtina.jpg
+- url: /assets/images/projects/myzharbot/v2/20140412_094622.jpg
+  image_path: /assets/images/projects/myzharbot/v2/20140412_094622.jpg
   alt: "MyzharBot with cables and a small display on a table at a robotics meeting"
   title: "MyzharBot v2"
 - url: /assets/images/projects/myzharbot/v2/20140412_105925.jpg
@@ -654,8 +654,8 @@ gallery_v2:
   image_path: /assets/images/projects/myzharbot/v2/20140412_110009.jpg
   alt: "Room full of robots and makers at a robotics meeting"
   title: "MyzharBot v2"
-- url: /assets/images/projects/myzharbot/v2/20140412_131654_Via di Portonaccio.jpg
-  image_path: /assets/images/projects/myzharbot/v2/20140412_131654_Via di Portonaccio.jpg
+- url: /assets/images/projects/myzharbot/v2/20140412_131654.jpg
+  image_path: /assets/images/projects/myzharbot/v2/20140412_131654.jpg
   alt: "MyzharBot connected to a notebook showing its webcam video"
   title: "MyzharBot v2"
 - url: /assets/images/projects/myzharbot/v2/Capture.JPG

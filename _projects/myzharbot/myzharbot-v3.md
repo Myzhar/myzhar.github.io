@@ -167,32 +167,32 @@ gallery_myzharbot_v3:
       image_path: /assets/images/projects/myzharbot/v3/2014-04-01.jpg
       alt: "MyzharBot v3 with its tracks and motors seen from an angle"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20140601_111938_Via Cucchiara.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20140601_111938_Via Cucchiara.jpg
+    - url: /assets/images/projects/myzharbot/v3/20140601_111938.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20140601_111938.jpg
       alt: "MyzharBot v3 on a desk next to a computer monitor"
       title: "MyzharBot v3"
     - url: /assets/images/projects/myzharbot/v3/2014-06-01.jpg
       image_path: /assets/images/projects/myzharbot/v3/2014-06-01.jpg
       alt: "MyzharBot v3 on a desk next to a monitor showing its software"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20140624_224551_Via Cucchiara.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20140624_224551_Via Cucchiara.jpg
+    - url: /assets/images/projects/myzharbot/v3/20140624_224551.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20140624_224551.jpg
       alt: "Jetson TK1 under the transparent cover on top of MyzharBot v3"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20140624_224625_Via Cucchiara.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20140624_224625_Via Cucchiara.jpg
+    - url: /assets/images/projects/myzharbot/v3/20140624_224625.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20140624_224625.jpg
       alt: "Jetson TK1 and voltage display on MyzharBot v3, seen from above"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20140624_224639_Via Cucchiara.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20140624_224639_Via Cucchiara.jpg
+    - url: /assets/images/projects/myzharbot/v3/20140624_224639.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20140624_224639.jpg
       alt: "MyzharBot v3 from the front with the Jetson TK1, motors and power boards"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20140624_224705_Via Cucchiara.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20140624_224705_Via Cucchiara.jpg
+    - url: /assets/images/projects/myzharbot/v3/20140624_224705.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20140624_224705.jpg
       alt: "Jetson TK1 with its fan mounted on the robot, next to a voltage display"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20140624_224736_Via Cucchiara.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20140624_224736_Via Cucchiara.jpg
+    - url: /assets/images/projects/myzharbot/v3/20140624_224736.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20140624_224736.jpg
       alt: "Power supply board, filter coil and motor wiring on the lower deck"
       title: "MyzharBot v3"
     - url: /assets/images/projects/myzharbot/v3/2014-06-24.jpg
@@ -207,28 +207,28 @@ gallery_myzharbot_v3:
       image_path: /assets/images/projects/myzharbot/v3/20140812_190355.jpg
       alt: "Power board with the filter coil and a blue voltage display inside the robot"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20140812_190448_Via Flavio Torello Baracchini.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20140812_190448_Via Flavio Torello Baracchini.jpg
+    - url: /assets/images/projects/myzharbot/v3/20140812_190448.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20140812_190448.jpg
       alt: "Power board and voltage display mounted on the lower deck"
       title: "MyzharBot v3"
     - url: /assets/images/projects/myzharbot/v3/2014-08-12.jpg
       image_path: /assets/images/projects/myzharbot/v3/2014-08-12.jpg
       alt: "Hand holding the green power board with its connectors"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20140813_114038_Via Cucchiara.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20140813_114038_Via Cucchiara.jpg
+    - url: /assets/images/projects/myzharbot/v3/20140813_114038.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20140813_114038.jpg
       alt: "MyzharBot v3 from the front with the Asus Xtion RGB-D sensor"
       title: "MyzharBot v3"
     - url: /assets/images/projects/myzharbot/v3/2014-09-27.jpg
       image_path: /assets/images/projects/myzharbot/v3/2014-09-27.jpg
       alt: "Jetson TK1 under the transparent cover with two WiFi antennas"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20141001_180007_Via Cucchiara.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20141001_180007_Via Cucchiara.jpg
+    - url: /assets/images/projects/myzharbot/v3/20141001_180007.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20141001_180007.jpg
       alt: "MyzharBot v3 packed in a padded travel case"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20141003_112110_Via Giulio Gaudini.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20141003_112110_Via Giulio Gaudini.jpg
+    - url: /assets/images/projects/myzharbot/v3/20141003_112110.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20141003_112110.jpg
       alt: "Two tracked robots on the Officine Robotiche stand table, with posters"
       title: "MyzharBot v3"
     - url: /assets/images/projects/myzharbot/v3/20141003_113432.jpg
@@ -239,16 +239,16 @@ gallery_myzharbot_v3:
       image_path: /assets/images/projects/myzharbot/v3/20150110_180028.jpg
       alt: "MyzharBot v3 next to monitors showing a terminal and a 3D visualization"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20150125_164222_Via Cucchiara_Richtone(HDR).jpg
-      image_path: /assets/images/projects/myzharbot/v3/20150125_164222_Via Cucchiara_Richtone(HDR).jpg
+    - url: /assets/images/projects/myzharbot/v3/20150125_164222_Richtone(HDR).jpg
+      image_path: /assets/images/projects/myzharbot/v3/20150125_164222_Richtone(HDR).jpg
       alt: "MyzharBot v3 behind a tablet showing a ROS visualization"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20150304_222222_Via Cucchiara.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20150304_222222_Via Cucchiara.jpg
+    - url: /assets/images/projects/myzharbot/v3/20150304_222222.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20150304_222222.jpg
       alt: "Printed bracket holding the Asus Xtion sensor, seen from below"
       title: "MyzharBot v3"
-    - url: /assets/images/projects/myzharbot/v3/20150304_222242_Via Cucchiara.jpg
-      image_path: /assets/images/projects/myzharbot/v3/20150304_222242_Via Cucchiara.jpg
+    - url: /assets/images/projects/myzharbot/v3/20150304_222242.jpg
+      image_path: /assets/images/projects/myzharbot/v3/20150304_222242.jpg
       alt: "Asus Xtion Pro Live RGB-D sensor on its 3D printed bracket"
       title: "MyzharBot v3"
     - url: /assets/images/projects/myzharbot/v3/20150305_180031.jpg
@@ -417,6 +417,15 @@ gallery_track_element:
       image_path: /assets/images/projects/myzharbot/v3/track-element-width.jpg
       alt: "A digital caliper measuring the width of a track element: 76.61 mm"
       title: "The width: 76.6 mm, that is 3 inches"
+gallery_xtion_support:
+    - url: /assets/images/projects/myzharbot/v3/xtion-3d-printed-support.jpg
+      image_path: /assets/images/projects/myzharbot/v3/xtion-3d-printed-support.jpg
+      alt: "The Asus Xtion Pro Live on a blue 3D printed support"
+      title: "The Xtion on its support"
+    - url: /assets/images/projects/myzharbot/v3/xtion-bracket-3d-printed.jpg
+      image_path: /assets/images/projects/myzharbot/v3/xtion-bracket-3d-printed.jpg
+      alt: "A black 3D printed bracket"
+      title: "A 3D printed bracket"
 categories:
   - "Projects"
 tags:
@@ -496,6 +505,8 @@ The Asus Xtion Pro Live arrived on 4 August 2014. It is an RGB-D sensor based on
 {% include gallery id="gallery_xtion_first" caption="The first tests of the Asus Xtion Pro Live, August 2014" %}
  To mount it on the robot I used a bracket designed by a Thingiverse user, 3D printed by Katodo (you can see it in the photos at the end of the page).
 
+{% include gallery id="gallery_xtion_support" caption="The 3D printed support of the Asus Xtion Pro Live, February and March 2015" %}
+
 With the [depthimage_to_laserscan](https://wiki.ros.org/depthimage_to_laserscan){:target="_blank"} package I also extracted a 2D laser scan from the depth image, to use the standard 2D navigation tools of ROS without a real laser scanner.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/xtion-pointcloud-laserscan.png" alt="RViz showing the colored point cloud of a room with the simulated 2D laser scan in the middle" caption="RGB point cloud and the 2D laser scan extracted from the depth image" %}
@@ -521,6 +532,8 @@ In September 2014 MyzharBot was chosen for the Italian edition of the ST iNemo c
 ### uNav: one firmware for the robots of Officine Robotiche
 
 At the end of 2014 the robots of Officine Robotiche moved to a common motor control board, **uNav**, a 4×4 cm navigation board with motor control and odometry, designed by Raffaello Bonghi and Mauro Soligo. The RoboController was hardware compatible with uNav, so Raffaello and Mauro ported the uNav firmware to it in a few days, and by the end of December MyzharBot ran the same firmware and ROS nodes as the other robots of the group. In January 2015 I also released a PID tuner for the two speed controllers of the board, available on [GitHub](https://github.com/officinerobotiche/uNav_PID_Tuner){:target="_blank"}.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/pid-tuner-2015-01.jpg" alt="A laptop showing the plots of the PID tuner, with MyzharBot behind it" caption="Tuning the speed controllers, 25 January 2015" %}
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/unav-board-rendering.jpg" alt="3D rendering of the uNav motor control board" caption="The uNav board" %}
 
