@@ -28,7 +28,7 @@ tags:
   - "OpenCV"
 ---
 
-The last few weeks have been busy on myzhar.tech. Most of the new content comes from the backup of my old WordPress website, [myzhar.com](https://www.myzhar.com){:target="_blank"}, which I have been reviewing page by page: the best articles are now here, rewritten, updated and with their original pictures. The rest is brand new. Here is everything, in one place, split in two parts so you know where each page comes from.
+The last few weeks have been busy on myzhar.tech. Most of the new content comes from the backup of my old WordPress website, myzhar.com (the domain now redirects here), which I have been reviewing page by page: the best articles are now here, rewritten, updated and with their original pictures. The rest is brand new. Here is everything, in one place, split in two parts so you know where each page comes from.
 
 ## Brought back from the old website
 
