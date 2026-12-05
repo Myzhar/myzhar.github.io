@@ -45,7 +45,48 @@ gallery_linear:
       image_path: /assets/images/projects/myzharbot/v5/red-tracks-and-motors.jpg
       alt: "The two red track modules connected by the two gearmotors"
       title: "The two tracks and the motors, April 2022"
-
+gallery_sprockets2020:
+    - url: /assets/images/projects/myzharbot/v5/2020/track-layout-cad-2020.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2020/track-layout-cad-2020.jpg
+      alt: "Onshape side view of a track with two big yellow sprockets and two small wheels on the ground"
+      title: "The first sketch of the new layout in Onshape, November 2020"
+    - url: /assets/images/projects/myzharbot/v5/2020/big-sprocket-print-start.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2020/big-sprocket-print-start.jpg
+      alt: "First layers of a big sprocket on the bed of the Ender 3"
+      title: "Printing the first big sprocket, November 2020"
+    - url: /assets/images/projects/myzharbot/v5/2020/big-sprocket-print-spokes.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2020/big-sprocket-print-spokes.jpg
+      alt: "The spokes of the big sprocket growing on the Ender 3"
+      title: "The spokes take shape"
+    - url: /assets/images/projects/myzharbot/v5/2020/big-sprocket-print-teeth.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2020/big-sprocket-print-teeth.jpg
+      alt: "The big sprocket with its teeth almost complete on the Ender 3"
+      title: "The teeth are almost done"
+    - url: /assets/images/projects/myzharbot/v5/2020/big-sprocket-printed.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2020/big-sprocket-printed.jpg
+      alt: "The finished yellow sprocket on the printer bed"
+      title: "The first big sprocket, finished"
+    - url: /assets/images/projects/myzharbot/v5/2020/big-sprocket-rubber-track.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2020/big-sprocket-rubber-track.jpg
+      alt: "The yellow printed sprocket inside a black rubber track on a cutting mat"
+      title: "The first fit test with the rubber track, November 2020"
+gallery_ender2020:
+    - url: /assets/images/projects/myzharbot/v5/2020/ender-3-printed-upgrade.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2020/ender-3-printed-upgrade.jpg
+      alt: "Yellow printed upgrade part mounted on the frame of the Ender 3"
+      title: "A printed upgrade on the Ender 3 frame, November 2020"
+    - url: /assets/images/projects/myzharbot/v5/2020/ender-3-electronics.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2020/ender-3-electronics.jpg
+      alt: "The electronics of the Ender 3 with the wiring exposed"
+      title: "Working on the Ender 3 electronics, December 2020"
+    - url: /assets/images/projects/myzharbot/v5/2020/ender-3-touchscreen.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2020/ender-3-touchscreen.jpg
+      alt: "BIGTREETECH TF35 touchscreen connected to the Ender 3 wiring"
+      title: "The new BIGTREETECH TF35 touchscreen, December 2020"
+    - url: /assets/images/projects/myzharbot/v5/2020/ender-3-enclosure.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2020/ender-3-enclosure.jpg
+      alt: "The Ender 3 inside a white cabinet used as enclosure"
+      title: "The Ender 3 in its enclosure, December 2020"
 gallery_mf2023:
     - url: /assets/images/projects/myzharbot/v5/red-chassis-frame.jpg
       image_path: /assets/images/projects/myzharbot/v5/red-chassis-frame.jpg
@@ -170,6 +211,10 @@ All the 3D printable parts of the two tracks are available [on MakerWorld](https
 
 {% include gallery id="gallery_linear" %}
 
+The idea of the linear layout started in November 2020, a hard year for all the world. The first step was a sketch in Onshape and a big yellow sprocket printed on the Ender 3, to check that the teeth fit the rubber track.
+
+{% include gallery id="gallery_sprockets2020" caption="The first big sprocket, November 2020" %}
+
 ## The starting points (2021)
 
 In 2021 the project started from a few fixed points:
@@ -261,6 +306,10 @@ Every part of MyzharBot v5 is 3D printed, and the printers grew together with th
 | From 2023, just before Maker Faire Rome 2023 | [Bambu Lab P1S](https://eu.store.bambulab.com/products/p1s){:target="_blank"} |
 | Since March 2026 | [Bambu Lab P2S](https://bambulab.com/en/p2s){:target="_blank"} |
 | Probably in 2027 | [Bambu Lab X2D](https://bambulab.com/en/x2d){:target="_blank"} |
+
+In 2020 the Ender 3 received most of its modifications: printed upgrade parts, a BIGTREETECH TF35 touchscreen and an enclosure.
+
+{% include gallery id="gallery_ender2020" caption="Modifying the Ender 3, November and December 2020" %}
 
 The X2D would bring a dual nozzle and a heated chamber, for better prints with technical materials like the ABS-GF of the new black parts.
 

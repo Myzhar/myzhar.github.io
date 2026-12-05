@@ -18,6 +18,19 @@ header:
 layout: single
 classes: single
 
+gallery_fever2020:
+  - url: /assets/images/tutorials/flir_jetson/zed2-lepton3-front-2020.jpg
+    image_path: /assets/images/tutorials/flir_jetson/zed2-lepton3-front-2020.jpg
+    alt: "Front view of the StereoLabs ZED 2 with the FLIR Lepton3 in a white printed case on top"
+    title: "The Lepton3 on top of the ZED 2, September 2020"
+  - url: /assets/images/tutorials/flir_jetson/lepton3-printed-case-2020.jpg
+    image_path: /assets/images/tutorials/flir_jetson/lepton3-printed-case-2020.jpg
+    alt: "Close view of the FLIR Lepton3 inside its white 3D printed case on the carrier board"
+    title: "The Lepton3 in its 3D printed case"
+  - url: /assets/images/tutorials/flir_jetson/fever-control-prototype-2020.jpg
+    image_path: /assets/images/tutorials/flir_jetson/fever-control-prototype-2020.jpg
+    alt: "The ZED 2 and the Lepton3 on a tripod, next to the Jetson board on a yellow printed base"
+    title: "The whole prototype on my desk"
 gallery_pcb:
   - url: /assets/images/tutorials/flir_jetson/breadboard.jpg
     image_path: /assets/images/tutorials/flir_jetson/breadboard.jpg
@@ -264,6 +277,8 @@ The ZED 2 needs CUDA to compute depth and to run the deep learning models that d
 I mounted the FLIR® Lepton3 carrier board above the left camera sensor of the ZED 2, so that the thermal image is horizontally aligned with the left RGB image.
 
 {% include figure popup=true image_path="/assets/images/tutorials/flir_jetson/zed2-lepton3-assembly.jpg" alt="FLIR Lepton3 in its 3D printed enclosure mounted on top of a StereoLabs ZED 2, above the left camera sensor" caption="The FLIR® Lepton3 aligned with the left camera sensor of the ZED 2" %}
+
+{% include gallery id="gallery_fever2020" caption="The Fever Control prototype, September 2020" %}
 
 This assembly is rough: its only purpose was to test the software. For a stable setup, a 3D printed bracket can easily keep all the components together.
 
