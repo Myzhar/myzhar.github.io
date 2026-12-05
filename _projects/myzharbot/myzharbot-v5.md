@@ -31,6 +31,55 @@ gallery_abandoned:
       image_path: /assets/images/projects/myzharbot/v5/abandoned/keda-brushless-connectors.jpg
       alt: "The two brushless motors with their connectors soldered"
       title: "Connectors soldered"
+gallery_design2019:
+    - url: /assets/images/projects/myzharbot/v5/2019/onshape-bogie-front.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2019/onshape-bogie-front.jpg
+      alt: "OnShape model of the first track module, seen from the side, with the drive sprocket on top and two wheels"
+      title: "The first design in OnShape, September 2019"
+    - url: /assets/images/projects/myzharbot/v5/2019/onshape-bogie-3d.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2019/onshape-bogie-3d.jpg
+      alt: "OnShape 3D view of the first track module with motor, sprocket and wheels"
+      title: "The same module in 3D"
+    - url: /assets/images/projects/myzharbot/v5/2019/first-wheel-print.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2019/first-wheel-print.jpg
+      alt: "A blue 3D printed wheel with a metal axle"
+      title: "The first printed wheel, 13 September 2019"
+    - url: /assets/images/projects/myzharbot/v5/2019/first-drive-sprocket.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2019/first-drive-sprocket.jpg
+      alt: "A black 3D printed drive sprocket with an aluminium hub"
+      title: "The first drive sprocket, 27 September 2019"
+    - url: /assets/images/projects/myzharbot/v5/2019/wheel-and-yellow-support.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2019/wheel-and-yellow-support.jpg
+      alt: "A blue double wheel mounted on a yellow printed support with a flange bearing"
+      title: "Wheel and support, 8 October 2019"
+    - url: /assets/images/projects/myzharbot/v5/2019/track-beam.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2019/track-beam.jpg
+      alt: "A blue printed beam with two yellow wheel supports at the ends"
+      title: "The beam that holds the wheels"
+    - url: /assets/images/projects/myzharbot/v5/2019/tensioner-parts.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2019/tensioner-parts.jpg
+      alt: "Yellow printed parts of the track tensioner on a blue beam"
+      title: "Tensioner parts, 12 October 2019"
+    - url: /assets/images/projects/myzharbot/v5/2019/bogie-assembled.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2019/bogie-assembled.jpg
+      alt: "The blue and yellow track module assembled, with the wheels on their supports"
+      title: "The first module assembled, 23 October 2019"
+    - url: /assets/images/projects/myzharbot/v5/2019/bogie-on-mat.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2019/bogie-on-mat.jpg
+      alt: "The complete blue and yellow track module on a cutting mat"
+      title: "The complete module, 31 October 2019"
+    - url: /assets/images/projects/myzharbot/v5/2019/printed-spring-tensioner.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2019/printed-spring-tensioner.jpg
+      alt: "A yellow wheel support with green printed springs sliding in the blue beam"
+      title: "The tensioner with printed springs, December 2019"
+    - url: /assets/images/projects/myzharbot/v5/2019/black-wheel-printing.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2019/black-wheel-printing.jpg
+      alt: "A black spoked wheel being printed on the Ender 3"
+      title: "Printing the new black wheels, 3 December 2019"
+    - url: /assets/images/projects/myzharbot/v5/2019/black-wheel-mounted.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2019/black-wheel-mounted.jpg
+      alt: "The black spoked wheel mounted on the yellow support"
+      title: "A black wheel in place"
 gallery_first:
     - url: /assets/images/projects/myzharbot/v5/first-tracks-cad-2019.jpg
       image_path: /assets/images/projects/myzharbot/v5/first-tracks-cad-2019.jpg
@@ -274,6 +323,10 @@ The project is still in progress, so some of the choices below may change. The w
 
 The first tracks of v5 were a quick test, printed in yellow and blue. They still had a raised drive sprocket, with the motor on top and two wheels on the ground, and a tensioner with printed springs to keep the rubber track tight.
 
+The work started in September 2019, with the first design in OnShape and the first printed parts: wheels, a drive sprocket, the wheel supports and the beam that holds them, then the tensioner, with printed springs in December, and new black spoked wheels.
+
+{% include gallery id="gallery_design2019" caption="Designing and printing the first track module, September to December 2019" %}
+
 {% include gallery id="gallery_first" %}
 
 <figure class="video-local">
@@ -405,7 +458,7 @@ Every part of MyzharBot v5 is 3D printed, and the printers grew together with th
 
 | Period | Printer |
 | --- | --- |
-| Until 2023 | [Creality Ender 3](https://www.creality.com/products/ender-3-3d-printer){:target="_blank"}, strongly modified |
+| 2019 to 2023 | [Creality Ender 3](https://www.creality.com/products/ender-3-3d-printer){:target="_blank"}, strongly modified |
 | From 2023, just before Maker Faire Rome 2023 | [Bambu Lab P1S](https://eu.store.bambulab.com/products/p1s){:target="_blank"} |
 | Since March 2026 | [Bambu Lab P2S](https://bambulab.com/en/p2s){:target="_blank"} |
 | Probably in 2027 | [Bambu Lab X2D](https://bambulab.com/en/x2d){:target="_blank"} |
@@ -419,6 +472,8 @@ The X2D would bring a dual nozzle and a heated chamber, for better prints with t
 Before all of them there was my very first 3D printer, an XYZprinting da Vinci Mini, bought in 2018. I never used it for robot parts: it was not up to precise, technical prints.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/da-vinci-mini-2018.jpg" alt="An orange XYZprinting da Vinci Mini 3D printer printing a green part" caption="My first 3D printer, an XYZprinting da Vinci Mini, in August 2018" %}
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/2019/ender-3-2019.jpg" alt="A Creality Ender 3 3D printer on a shelf, printing a white part" caption="The Ender 3, in July 2019: the printer of the first v5 parts" %}
 
 ## Abandoned experiments
 
