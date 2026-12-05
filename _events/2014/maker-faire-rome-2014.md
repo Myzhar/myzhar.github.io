@@ -43,6 +43,18 @@ gallery:
       image_path: /assets/images/projects/myzharbot/v3/FB_IMG_14124184970043271.jpg
       alt: "MyzharBot v3 on the table next to a Make Things Not Slides sticker"
       title: "Make things, not slides"
+    - url: /assets/images/projects/myzharbot/v3/mf2014-tk1-on-board.jpg
+      image_path: /assets/images/projects/myzharbot/v3/mf2014-tk1-on-board.jpg
+      alt: "Close-up of the Jetson TK1 with its fan inside the transparent case on MyzharBot v3"
+      title: "The Jetson TK1 on board, 4 October 2014"
+    - url: /assets/images/projects/myzharbot/v3/mf2014-stand.jpg
+      image_path: /assets/images/projects/myzharbot/v3/mf2014-stand.jpg
+      alt: "The Officine Robotiche stand at Maker Faire Rome 2014 with MyzharBot v3 and another robot on the table"
+      title: "The stand"
+    - url: /assets/images/projects/myzharbot/v3/mf2014-group.jpg
+      image_path: /assets/images/projects/myzharbot/v3/mf2014-group.jpg
+      alt: "A group of friends posing at the Officine Robotiche stand of Maker Faire Rome 2014"
+      title: "Friends at the stand"
 categories:
   - "Events"
 tags:

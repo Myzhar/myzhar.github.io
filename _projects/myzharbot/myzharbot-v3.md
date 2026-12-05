@@ -357,6 +357,66 @@ gallery_xtion_scan:
       alt: "RViz showing only the 2D laser scan extracted from the depth image"
       title: "The laser scan extracted from the depth image"
 
+gallery_tk1_sandwich:
+    - url: /assets/images/projects/myzharbot/v3/tk1-sandwich-plates-side.jpg
+      image_path: /assets/images/projects/myzharbot/v3/tk1-sandwich-plates-side.jpg
+      alt: "Two transparent laser-cut plates held apart by metal spacers, seen from the side"
+      title: "The two plates of the sandwich"
+    - url: /assets/images/projects/myzharbot/v3/tk1-sandwich-plates.jpg
+      image_path: /assets/images/projects/myzharbot/v3/tk1-sandwich-plates.jpg
+      alt: "The empty transparent sandwich on a cutting mat"
+      title: "The empty sandwich"
+    - url: /assets/images/projects/myzharbot/v3/tk1-sandwich-front.jpg
+      image_path: /assets/images/projects/myzharbot/v3/tk1-sandwich-front.jpg
+      alt: "The Jetson TK1 mounted inside the transparent sandwich, on its box"
+      title: "The Jetson TK1 inside, front"
+    - url: /assets/images/projects/myzharbot/v3/tk1-sandwich-side.jpg
+      image_path: /assets/images/projects/myzharbot/v3/tk1-sandwich-side.jpg
+      alt: "Side view of the Jetson TK1 inside the transparent sandwich"
+      title: "The Jetson TK1 inside, side"
+gallery_xtion_first:
+    - url: /assets/images/projects/myzharbot/v3/xtion-first-test.jpg
+      image_path: /assets/images/projects/myzharbot/v3/xtion-first-test.jpg
+      alt: "A laptop showing the image of the Asus Xtion Pro Live, placed on a box behind it"
+      title: "The first test, 6 August 2014"
+    - url: /assets/images/projects/myzharbot/v3/xtion-depth-rgb-live.jpg
+      image_path: /assets/images/projects/myzharbot/v3/xtion-depth-rgb-live.jpg
+      alt: "A laptop showing the depth map and the RGB image of the Asus Xtion Pro Live side by side, with handwritten labels"
+      title: "Depth map and RGB image live, 7 August 2014"
+gallery_inemo:
+    - url: /assets/images/projects/myzharbot/v3/inemo-parcel-contents.jpg
+      image_path: /assets/images/projects/myzharbot/v3/inemo-parcel-contents.jpg
+      alt: "The ST-Link/V2 box and the iNemo-M1 Discovery in its antistatic bag"
+      title: "The ST-Link/V2 and the iNemo-M1 Discovery"
+    - url: /assets/images/projects/myzharbot/v3/inemo-m1-and-jtag.jpg
+      image_path: /assets/images/projects/myzharbot/v3/inemo-m1-and-jtag.jpg
+      alt: "The iNemo-M1 Discovery board with its JTAG adapter cable, on its box"
+      title: "The iNemo-M1 Discovery and the JTAG adapter"
+    - url: /assets/images/projects/myzharbot/v3/inemo-m1-board.jpg
+      image_path: /assets/images/projects/myzharbot/v3/inemo-m1-board.jpg
+      alt: "Close-up of the iNemo-M1 Discovery board on its box"
+      title: "The iNemo-M1 Discovery board"
+gallery_track_element:
+    - url: /assets/images/projects/myzharbot/v3/track-element-top.jpg
+      image_path: /assets/images/projects/myzharbot/v3/track-element-top.jpg
+      alt: "A single track element seen from the top, with its rubber studs"
+      title: "Top"
+    - url: /assets/images/projects/myzharbot/v3/track-element-bottom.jpg
+      image_path: /assets/images/projects/myzharbot/v3/track-element-bottom.jpg
+      alt: "A single track element seen from the bottom, with the hinges"
+      title: "Bottom"
+    - url: /assets/images/projects/myzharbot/v3/track-element-short-side.jpg
+      image_path: /assets/images/projects/myzharbot/v3/track-element-short-side.jpg
+      alt: "A single track element held in a hand, seen from its short side"
+      title: "Short side"
+    - url: /assets/images/projects/myzharbot/v3/track-element-long-side.jpg
+      image_path: /assets/images/projects/myzharbot/v3/track-element-long-side.jpg
+      alt: "A single track element seen from its long side"
+      title: "Long side"
+    - url: /assets/images/projects/myzharbot/v3/track-element-width.jpg
+      image_path: /assets/images/projects/myzharbot/v3/track-element-width.jpg
+      alt: "A digital caliper measuring the width of a track element: 76.61 mm"
+      title: "The width: 76.6 mm, that is 3 inches"
 categories:
   - "Projects"
 tags:
@@ -416,11 +476,25 @@ The Jetson TK1 arrived in June 2014. To protect it, I designed a laser-cut trans
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/jetson-tk1-inside-sandwich.jpg" alt="The NVIDIA Jetson TK1 board inside its transparent laser-cut protection" caption="The Jetson TK1 inside its sandwich, June 2014" %}
 
+{% include gallery id="gallery_tk1_sandwich" caption="The sandwich for the Jetson TK1, 18 June 2014" %}
+
+The unboxing and the first boot of the Jetson TK1:
+
+<figure class="video-local">
+  <video controls muted playsinline preload="none" poster="/assets/videos/projects/myzharbot/v3/jetson-tk1-unboxing-2014.jpg" style="width: 100%; max-height: 640px; background: #000;">
+    <source src="/assets/videos/projects/myzharbot/v3/jetson-tk1-unboxing-2014.mp4" type="video/mp4">
+  </video>
+  <figcaption>Unboxing and first boot of the NVIDIA Jetson TK1, 2014</figcaption>
+</figure>
+
 In August 2014 the two perfboard prototypes for power distribution and filtering were replaced by a single PCB, the Power Distribution v1.0. Its story, and the analysis of its filter, is on the [MyzharBot v1 page](/projects/myzharbot/myzharbot-v1/).
 
 ### Seeing in 3D
 
-The Asus Xtion Pro Live arrived on 4 August 2014. It is an RGB-D sensor based on the PrimeSense technology of the first Microsoft Kinect: an infrared emitter projects a pattern of dots, an infrared camera acquires it, and the depth of each pixel is computed by triangulation. I first tested it with a Qt5 application based on OpenNI2, then I compiled OpenNI2 for the Jetson TK1 and added the sensor to ROS. To mount it on the robot I used a bracket designed by a Thingiverse user, 3D printed by Katodo (you can see it in the photos at the end of the page).
+The Asus Xtion Pro Live arrived on 4 August 2014. It is an RGB-D sensor based on the PrimeSense technology of the first Microsoft Kinect: an infrared emitter projects a pattern of dots, an infrared camera acquires it, and the depth of each pixel is computed by triangulation. I first tested it with a Qt5 application based on OpenNI2, then I compiled OpenNI2 for the Jetson TK1 and added the sensor to ROS.
+
+{% include gallery id="gallery_xtion_first" caption="The first tests of the Asus Xtion Pro Live, August 2014" %}
+ To mount it on the robot I used a bracket designed by a Thingiverse user, 3D printed by Katodo (you can see it in the photos at the end of the page).
 
 With the [depthimage_to_laserscan](https://wiki.ros.org/depthimage_to_laserscan){:target="_blank"} package I also extracted a 2D laser scan from the depth image, to use the standard 2D navigation tools of ROS without a real laser scanner.
 
@@ -437,6 +511,8 @@ In February 2015 I also started a ROS driver for the SoftKinetic DepthSense DS32
 ### The IMU: iNemo challenge
 
 In September 2014 MyzharBot was chosen for the Italian edition of the ST iNemo challenge. I received an iNemo-M1 Discovery board: a 10-DoF platform with a 9-axis inertial module, a pressure sensor and an ARM Cortex-M3 that also runs an AHRS algorithm, giving roll, pitch and yaw directly. In December 2014 my ROS node for the board was working, written as a multi-threaded node with Qt5. The code is on [GitHub](https://github.com/Myzhar/ros_inemo_m1_imu){:target="_blank"}.
+
+{% include gallery id="gallery_inemo" caption="What arrived from ST for the iNemo challenge, 9 September 2014" %}
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/inemo-m1-discovery.jpg" alt="ST iNemo-M1 Discovery board next to its box" caption="The iNemo-M1 Discovery board" %}
 
@@ -507,6 +583,10 @@ The structure has two parts:
 
 - **The main bases**: two horizontal plates separated by three spacers that fit into slots. The top base has a big hole for the motor encoders and their cables, which reach the electronics on the bottom base, and two side openings that let the motor sprockets rotate freely. Along the sides, each base has a long slot for an M3 bolt crossed by two short slots for one or two M3 nuts: tightening the bolt into the nuts locks the horizontal bases to the track supports.
 - **The track supports**: two "triangular" structures, each made of two vertical plates separated by three laser-cut spacers, long, medium and short. The inner plate holds the Micromotors e192-12-18 gearmotor, which drives the small sprocket of the track; both plates hold the flanged bearings of the lower axle, with the large sprocket that transmits the motor power to the ground.
+
+Each track is a chain of rubber elements, 3" wide: I measured 76.6 mm with the caliper, against the nominal 76.2 mm.
+
+{% include gallery id="gallery_track_element" caption="A single track element, June 2014" %}
 
 The main bases fit completely inside the track supports, and four aluminium bars make the whole structure stiffer. The complete robot was 42 cm long, 36.5 cm wide and 16 cm high, and weighed more than 2 kg.
 

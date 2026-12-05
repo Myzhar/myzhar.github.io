@@ -23,6 +23,14 @@ gallery:
       image_path: /assets/images/projects/myzharbot/v2/20140412_105925.jpg
       alt: "MyzharBot v2 on a long table with the other robots of the event"
       title: "MyzharBot v2 with the other robots on show"
+    - url: /assets/images/projects/myzharbot/v2/or2014-robots-1.jpg
+      image_path: /assets/images/projects/myzharbot/v2/or2014-robots-1.jpg
+      alt: "A table full of robots at Officine Robotiche 2014, with blue wires sticking out of one of them"
+      title: "The robots of the participants, 12 April 2014"
+    - url: /assets/images/projects/myzharbot/v2/or2014-robots-2.jpg
+      image_path: /assets/images/projects/myzharbot/v2/or2014-robots-2.jpg
+      alt: "Another view of the table with the robots of Officine Robotiche 2014"
+      title: "More robots on the table"
 categories:
   - "Events"
 tags:

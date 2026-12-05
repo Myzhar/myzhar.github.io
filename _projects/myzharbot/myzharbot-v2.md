@@ -715,6 +715,19 @@ gallery_android:
       image_path: /assets/images/projects/myzharbot/v2/android-client-portrait.png
       alt: "Android screenshot in portrait with TCP address and port fields, a Connect button and a green virtual joypad"
       title: "Portrait"
+    - url: /assets/images/projects/myzharbot/v2/android-client-speed-2014.jpg
+      image_path: /assets/images/projects/myzharbot/v2/android-client-speed-2014.jpg
+      alt: "Android screenshot with TCP address field, Connect and Find Server buttons, linear and rotation speed displays and the virtual joypad"
+      title: "March 2014: speed displays and server discovery"
+gallery_robodiscovery:
+    - url: /assets/images/projects/myzharbot/v2/robodiscovery-f4-assembled.jpg
+      image_path: /assets/images/projects/myzharbot/v2/robodiscovery-f4-assembled.jpg
+      alt: "The assembled RoboDiscovery-F4 board with the green STM32F4-Discovery plugged in and one HC-SR04 sensor connected"
+      title: "The assembled board with the first sensor, August 2014"
+    - url: /assets/images/projects/myzharbot/v2/robodiscovery-f4-five-sonars.jpg
+      image_path: /assets/images/projects/myzharbot/v2/robodiscovery-f4-five-sonars.jpg
+      alt: "The RoboDiscovery-F4 board with five HC-SR04 sensors connected and their status LEDs lit in green and yellow"
+      title: "Five sensors at the same time, September 2014"
 categories:
   - "Projects"
 tags:
@@ -812,6 +825,10 @@ After the eyes, MyzharBot needed ears. With Mauro I designed **RoboDiscovery-F4*
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v2/robodiscovery-f4-pcb.jpg" alt="PCB layout of the RoboDiscovery-F4 sonar carrier board for the STM32F4-Discovery" caption="The RoboDiscovery-F4 PCB, May 2014" %}
 
+In August 2014 the board was assembled, and in September it was reading five sensors at the same time, each with its LED showing the status.
+
+{% include gallery id="gallery_robodiscovery" caption="RoboDiscovery-F4 at work" %}
+
 ## The road of 2013 and 2014
 
 2013 was the year of hard development of the SDK. The wooden prototype was really robust, but getting a stable TCP/UDP communication took a lot of work, and porting Qt5 and the TCP/UDP servers to the embedded ARM Linux of the PandaBoard ES brought a lot of problems; the first success arrived only at the end of the year. In early 2014 the protocol was finally working on the PandaBoard ES, even if the SDK was still not really stable, and MyzharBot made its first remote-controlled runs over WiFi before its first public presentation at Officine Robotiche, in April. At the same time I was already evaluating a new brain for the robot: the BeagleBone Black or the Cubieboard2? In the end, the answer was neither, as told on the [MyzharBot v3 page](/projects/myzharbot/myzharbot-v3/).
@@ -843,9 +860,9 @@ In early 2014 I moved everything to **Qt5**, which let me run the same code on W
 - one TCP socket for the configuration messages, slower but reliable;
 - three UDP sockets, one for the control commands, one for the status messages and one for the video, with minimal latency. Losing one of these frequent messages is not a problem, except for emergency messages, which needed a software handshake.
 
-The remote client ran on Android too. In November 2013 the first version on my phone was already working: a field for the address of the robot, a port, a Connect button and the same virtual joypad of the desktop GUI, in landscape and portrait.
+The remote client ran on Android too. In November 2013 the first version on my phone was already working: a field for the address of the robot, a port, a Connect button and the same virtual joypad of the desktop GUI, in landscape and portrait. By March 2014 it also showed the linear and rotation speed of the robot and could search for the robot server on the network.
 
-{% include gallery id="gallery_android" caption="The first Android remote client, 19 November 2013" %}
+{% include gallery id="gallery_android" caption="The Android remote client, November 2013 and March 2014" %}
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v2/sdk-communication-scheme.png" alt="Block diagram of the SDK communication: Robot Server, Robot AI, Video Server and Remote Client connected through TCP and UDP channels, RoboController connected over RS232 Modbus" caption="The communication infrastructure of the Qt5 SDK, February 2014" %}
 
