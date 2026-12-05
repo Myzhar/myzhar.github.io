@@ -706,6 +706,15 @@ gallery_v2:
   image_path: /assets/images/projects/myzharbot/v2/Qt-Compiling-on-Pandaboard-ES.JPG
   alt: "Terminal compiling Qt 5.2.1 directly on the PandaBoard ES"
   title: "MyzharBot v2"
+gallery_android:
+    - url: /assets/images/projects/myzharbot/v2/android-client-landscape.png
+      image_path: /assets/images/projects/myzharbot/v2/android-client-landscape.png
+      alt: "Android screenshot in landscape with TCP address and port fields, a Connect button and a green virtual joypad"
+      title: "Landscape"
+    - url: /assets/images/projects/myzharbot/v2/android-client-portrait.png
+      image_path: /assets/images/projects/myzharbot/v2/android-client-portrait.png
+      alt: "Android screenshot in portrait with TCP address and port fields, a Connect button and a green virtual joypad"
+      title: "Portrait"
 categories:
   - "Projects"
 tags:
@@ -833,6 +842,10 @@ In early 2014 I moved everything to **Qt5**, which let me run the same code on W
 
 - one TCP socket for the configuration messages, slower but reliable;
 - three UDP sockets, one for the control commands, one for the status messages and one for the video, with minimal latency. Losing one of these frequent messages is not a problem, except for emergency messages, which needed a software handshake.
+
+The remote client ran on Android too. In November 2013 the first version on my phone was already working: a field for the address of the robot, a port, a Connect button and the same virtual joypad of the desktop GUI, in landscape and portrait.
+
+{% include gallery id="gallery_android" caption="The first Android remote client, 19 November 2013" %}
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v2/sdk-communication-scheme.png" alt="Block diagram of the SDK communication: Robot Server, Robot AI, Video Server and Remote Client connected through TCP and UDP channels, RoboController connected over RS232 Modbus" caption="The communication infrastructure of the Qt5 SDK, February 2014" %}
 

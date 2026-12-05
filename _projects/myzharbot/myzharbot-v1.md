@@ -219,9 +219,9 @@ A few photos of MyzharBot v1 at the end of September 2012.
 
 {% include gallery id="gallery_v1_2012" caption="MyzharBot v1, September 2012" %}
 
-In 2012 Diego turned MyzharBot into art: a pencil sketch, a colored comic-style version, which later became the header of the old website, and a vintage photo edit.
+In 2012 my brother Diego turned MyzharBot into art: a pencil sketch, a colored comic-style version, which later became the header of the old website, and a vintage photo edit. Diego is also the author of the MyzharBot logo: its final version is the one you still see at the top of this website.
 
-{% include gallery id="gallery_diego" caption="MyzharBot v1 by Diego, 2012" %}
+{% include gallery id="gallery_diego" caption="MyzharBot v1 by my brother Diego, 2012" %}
 
 ## Videos
 
