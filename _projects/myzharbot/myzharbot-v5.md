@@ -153,6 +153,60 @@ gallery_ender2020:
       image_path: /assets/images/projects/myzharbot/v5/2020/ender-3-enclosure.jpg
       alt: "The Ender 3 inside a white cabinet used as enclosure"
       title: "The Ender 3 in its enclosure, December 2020"
+
+gallery_tracks2021:
+    - url: /assets/images/projects/myzharbot/v5/2021/track-module-cad-2021.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2021/track-module-cad-2021.jpg
+      alt: "Onshape model of a track module with a yellow drive sprocket, a yellow idler and small wheels between them"
+      title: "The track module in Onshape, March 2021"
+    - url: /assets/images/projects/myzharbot/v5/2021/gearmotor-printed-hub.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2021/gearmotor-printed-hub.jpg
+      alt: "White printed hub mounted on the shaft of a gearmotor"
+      title: "A printed hub for the gearmotor, March 2021"
+    - url: /assets/images/projects/myzharbot/v5/2021/printed-hubs.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2021/printed-hubs.jpg
+      alt: "Four black printed hubs on the printer bed"
+      title: "The black hubs"
+    - url: /assets/images/projects/myzharbot/v5/2021/sprocket-printing-2021.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2021/sprocket-printing-2021.jpg
+      alt: "A black sprocket printing on the Ender 3"
+      title: "Printing the black sprockets, March 2021"
+    - url: /assets/images/projects/myzharbot/v5/2021/sprocket-brass-inserts.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2021/sprocket-brass-inserts.jpg
+      alt: "Close view of the brass threaded inserts in the center of a black sprocket"
+      title: "Brass inserts in the sprocket"
+    - url: /assets/images/projects/myzharbot/v5/2021/two-black-sprockets.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2021/two-black-sprockets.jpg
+      alt: "Two black printed sprockets on a cutting mat"
+      title: "The two sprockets of a track"
+    - url: /assets/images/projects/myzharbot/v5/2021/bearing-holders.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2021/bearing-holders.jpg
+      alt: "Four green printed rings, two of them holding a ball bearing"
+      title: "Printed bearing holders, April 2021"
+    - url: /assets/images/projects/myzharbot/v5/2021/idler-wheel-printed.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2021/idler-wheel-printed.jpg
+      alt: "A black printed idler wheel on the printer bed"
+      title: "Printing the idler wheel"
+    - url: /assets/images/projects/myzharbot/v5/2021/idler-wheel-bearing.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2021/idler-wheel-bearing.jpg
+      alt: "The black idler wheel with a green bearing holder and the bearing in its center"
+      title: "The idler wheel with its bearing"
+    - url: /assets/images/projects/myzharbot/v5/2021/idler-wheel-halves.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2021/idler-wheel-halves.jpg
+      alt: "Two halves of a black wheel being joined around the green bearing holder"
+      title: "Joining the two halves of a wheel"
+    - url: /assets/images/projects/myzharbot/v5/2021/track-arm.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2021/track-arm.jpg
+      alt: "A black printed arm with a slot, on a cutting mat"
+      title: "A printed part of the track frame, April 2021"
+    - url: /assets/images/projects/myzharbot/v5/2021/track-module-cad-black.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2021/track-module-cad-black.jpg
+      alt: "Onshape model of the track module with black sprockets and wheels"
+      title: "The updated model in Onshape, April 2021"
+    - url: /assets/images/projects/myzharbot/v5/2021/track-module-assembled-2021.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2021/track-module-assembled-2021.jpg
+      alt: "The assembled track module with the black sprocket and wheel inside the rubber track"
+      title: "The first complete track module, May 2021"
 gallery_mf2023:
     - url: /assets/images/projects/myzharbot/v5/red-chassis-frame.jpg
       image_path: /assets/images/projects/myzharbot/v5/red-chassis-frame.jpg
@@ -373,6 +427,21 @@ In 2021 the project started from a few fixed points:
 After the motor driver problems of v4, the Sabertooth offers plenty of current headroom, and the Kangaroo closes the speed loop on the encoders, so the Jetson only has to send speed commands.
 
 The main processor changed while the robot grew: I started with the Jetson Xavier NX, then moved to the Jetson AGX Xavier, and finally to the [NVIDIA® Jetson™ AGX Orin](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/){:target="_blank"}, the board that powers MyzharBot v5 today.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/2021/jetson-xavier-nx-box.jpg" alt="The box of the NVIDIA Jetson Xavier NX Developer Kit on the desk" caption="The Jetson Xavier NX Developer Kit, March 2021" %}
+
+### The first linear track module (March to May 2021)
+
+The first months of 2021 were spent on the track module: a sprocket on the gearmotor, a free idler wheel at the other end, and small wheels on the ground between them. Every part was printed in black on the Ender 3, with brass threaded inserts for the screws and green printed holders for the ball bearings.
+
+{% include gallery id="gallery_tracks2021" caption="The first linear track module, March to May 2021" %}
+
+<figure class="video-local">
+  <video controls muted playsinline preload="none" poster="/assets/videos/projects/myzharbot/v5/sprocket-inserts-2021.jpg" style="width: 100%; max-height: 640px; background: #000;">
+    <source src="/assets/videos/projects/myzharbot/v5/sprocket-inserts-2021.mp4" type="video/mp4">
+  </video>
+  <figcaption>Pressing the brass inserts into a sprocket with the soldering iron, March 2021</figcaption>
+</figure>
 
 The mechanics are designed in Onshape, and the CAD project is [public](https://cad.onshape.com/documents/50acc1b7a8077e4c66d50557/w/84be38947baf954e1690c6ee/e/338f26cf9fb7ff02372a65f8){:target="_blank"}.
 
