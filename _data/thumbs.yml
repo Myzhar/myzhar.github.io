@@ -1414,6 +1414,116 @@
   src_size: 96512
   thumb: /assets/images/thumbs/projects/myzharbot/v5/2020/track-layout-cad-2020.jpg
   w: 600
+/assets/images/projects/myzharbot/v5/2021/bearing-holders.jpg:
+  h: 600
+  src_size: 284047
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2021/bearing-holders.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2021/gearmotor-printed-hub.jpg:
+  h: 600
+  src_size: 188626
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2021/gearmotor-printed-hub.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2021/idler-wheel-bearing.jpg:
+  h: 600
+  src_size: 446565
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2021/idler-wheel-bearing.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2021/idler-wheel-halves.jpg:
+  h: 600
+  src_size: 372551
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2021/idler-wheel-halves.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2021/idler-wheel-printed.jpg:
+  h: 600
+  src_size: 356588
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2021/idler-wheel-printed.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2021/printed-hubs.jpg:
+  h: 338
+  src_size: 245168
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2021/printed-hubs.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2021/sprocket-brass-inserts.jpg:
+  h: 338
+  src_size: 234080
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2021/sprocket-brass-inserts.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2021/sprocket-printing-2021.jpg:
+  h: 338
+  src_size: 340299
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2021/sprocket-printing-2021.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2021/track-arm.jpg:
+  h: 600
+  src_size: 358551
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2021/track-arm.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2021/track-module-assembled-2021.jpg:
+  h: 280
+  src_size: 256834
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2021/track-module-assembled-2021.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2021/track-module-cad-2021.jpg:
+  h: 455
+  src_size: 146552
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2021/track-module-cad-2021.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2021/track-module-cad-black.jpg:
+  h: 297
+  src_size: 76751
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2021/track-module-cad-black.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2021/two-black-sprockets.jpg:
+  h: 600
+  src_size: 473752
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2021/two-black-sprockets.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2022/black-frame-bearing.jpg:
+  h: 600
+  src_size: 226269
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2022/black-frame-bearing.jpg
+  w: 270
+/assets/images/projects/myzharbot/v5/2022/black-w-frame.jpg:
+  h: 270
+  src_size: 211506
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2022/black-w-frame.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2022/idler-tensioner.jpg:
+  h: 600
+  src_size: 202307
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2022/idler-tensioner.jpg
+  w: 270
+/assets/images/projects/myzharbot/v5/2022/red-frame-in-track.jpg:
+  h: 338
+  src_size: 295791
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2022/red-frame-in-track.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2022/red-frame-printing.jpg:
+  h: 600
+  src_size: 218918
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2022/red-frame-printing.jpg
+  w: 450
+/assets/images/projects/myzharbot/v5/2022/red-parts-printing.jpg:
+  h: 600
+  src_size: 295248
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2022/red-parts-printing.jpg
+  w: 450
+/assets/images/projects/myzharbot/v5/2022/red-track-module-april.jpg:
+  h: 338
+  src_size: 267106
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2022/red-track-module-april.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2022/spring-tensioners.jpg:
+  h: 270
+  src_size: 229271
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2022/spring-tensioners.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/2022/track-and-motor-assembly.jpg:
+  h: 338
+  src_size: 333359
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/2022/track-and-motor-assembly.jpg
+  w: 600
 /assets/images/projects/myzharbot/v5/2024/electronics-plate-2024.jpg:
   h: 600
   src_size: 600086
