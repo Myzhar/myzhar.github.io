@@ -1,6 +1,6 @@
 ---
 title: "Officine Robotiche 2016"
-last_modified_at: 2026-12-04 20:22:08 +01:00
+last_modified_at: 2026-12-05 14:52:31 +01:00
 description: "Officine Robotiche 2016 in Rome: my talk \"Robots that see like humans\" on real-time stereo vision with the StereoLabs ZED camera and the NVIDIA Jetson TX1."
 excerpt: "My talk \"Robots that see like humans\": real-time stereo vision for mobile robots, with the ZED camera and the Jetson TX1."
 author: "Walter Lucetti"

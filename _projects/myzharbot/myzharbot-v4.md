@@ -1,6 +1,6 @@
 ---
 title: "MyzharBot v4: A Hard Lesson to Learn"
-last_modified_at: 2026-12-05 13:26:02 +01:00
+last_modified_at: 2026-12-05 14:52:31 +01:00
 description: "MyzharBot v4, the outdoor tracked robot with ZED stereo vision, Jetson TX1 and ultrasonic bumpers that taught me to never underestimate track friction."
 excerpt: "An outdoor robot with a ZED camera, Jetson TX1 and ultrasonic bumpers, and a hard lesson about track friction."
 author: "Walter Lucetti"
