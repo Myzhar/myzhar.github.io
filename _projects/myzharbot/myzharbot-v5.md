@@ -493,6 +493,17 @@ The first months of 2021 were spent on the track module: a sprocket on the gearm
 
 The mechanics are designed in Onshape, and the CAD project is [public](https://cad.onshape.com/documents/50acc1b7a8077e4c66d50557/w/84be38947baf954e1690c6ee/e/338f26cf9fb7ff02372a65f8){:target="_blank"}.
 
+## Navigation tests with Nav2 (2022)
+
+In September 2022 I started the navigation tests with Nav2, using ZED 2 cameras for obstacle detection: the 3D data of the cameras fill the costmaps that Nav2 uses to plan a safe path.
+
+<figure class="video-local">
+  <video controls muted playsinline preload="none" poster="/assets/videos/projects/myzharbot/v5/nav2-obstacles-2022.jpg" style="width: 100%; max-height: 640px; background: #000;">
+    <source src="/assets/videos/projects/myzharbot/v5/nav2-obstacles-2022.mp4" type="video/mp4">
+  </video>
+  <figcaption>Nav2 tests in RViz: the obstacles detected by the ZED 2 cameras in the costmap, September 2022</figcaption>
+</figure>
+
 ## Maker Faire Rome 2023
 
 In October 2023 MyzharBot v5 made its debut at [Maker Faire Rome](https://makerfairerome.eu/edizioni/edizione-2023/espositori/?bb=140){:target="_blank"}: a fully 3D printed robot, with an NVIDIA® Jetson™ and a StereoLabs stereo camera. It used the 3D data from the camera to plan its route, set its speed to stay safe around people, and adjust its trajectory according to the kind of obstacles it detected.
