@@ -73,6 +73,30 @@ gallery_sprockets:
       image_path: /assets/images/projects/myzharbot/v4/new-passive-sprocket.jpg
       alt: "New 3D printed passive sprocket with a bearing"
       title: "A new passive sprocket"
+    - url: /assets/images/projects/myzharbot/v4/2016/sprocket-3d-printed.jpg
+      image_path: /assets/images/projects/myzharbot/v4/2016/sprocket-3d-printed.jpg
+      alt: "A black 3D printed active sprocket on a cutting mat"
+      title: "A 3D printed active sprocket, April 2016"
+    - url: /assets/images/projects/myzharbot/v4/2016/passive-sprocket-bearing.jpg
+      image_path: /assets/images/projects/myzharbot/v4/2016/passive-sprocket-bearing.jpg
+      alt: "A 3D printed passive sprocket with an aluminium flange and bearing in the middle"
+      title: "A passive sprocket with its bearing"
+    - url: /assets/images/projects/myzharbot/v4/2016/aluminium-flange-bearing.jpg
+      image_path: /assets/images/projects/myzharbot/v4/2016/aluminium-flange-bearing.jpg
+      alt: "An aluminium flange with a bearing, next to its screws and washers"
+      title: "The aluminium flange with the bearing"
+    - url: /assets/images/projects/myzharbot/v4/2016/sprockets-on-motors.jpg
+      image_path: /assets/images/projects/myzharbot/v4/2016/sprockets-on-motors.jpg
+      alt: "Two black 3D printed sprockets mounted on the gearmotors, on the transparent track frame"
+      title: "The active sprockets on the motors, May 2016"
+    - url: /assets/images/projects/myzharbot/v4/2016/sprocket-in-track.jpg
+      image_path: /assets/images/projects/myzharbot/v4/2016/sprocket-in-track.jpg
+      alt: "A passive sprocket with its aluminium flange mounted inside the transparent track frame"
+      title: "A passive sprocket in the track"
+    - url: /assets/images/projects/myzharbot/v4/2016/track-assembled-new-sprockets.jpg
+      image_path: /assets/images/projects/myzharbot/v4/2016/track-assembled-new-sprockets.jpg
+      alt: "The transparent track frame assembled with the rubber track and the new sprockets"
+      title: "The track with the new sprockets, 15 May 2016"
 
 gallery_tx1_power:
     - url: /assets/images/projects/myzharbot/v4/tx1-power/03-xt60-shrink-tubes.jpg
@@ -168,6 +192,15 @@ gallery_v4_build:
       image_path: /assets/images/projects/myzharbot/v4/build/battery-voltmeter.jpg
       alt: "The green voltmeter of MyzharBot v4 showing 15.4 V, next to the power switch"
       title: "The battery voltmeter"
+gallery_unavsb:
+    - url: /assets/images/projects/myzharbot/v4/2016/unav-on-unavsb.jpg
+      image_path: /assets/images/projects/myzharbot/v4/2016/unav-on-unavsb.jpg
+      alt: "The white uNav board mounted on the blue uNavSB carrier board, with green terminal blocks"
+      title: "The uNav on the uNavSB, February 2016"
+    - url: /assets/images/projects/myzharbot/v4/2016/unavsb-l6205.jpg
+      image_path: /assets/images/projects/myzharbot/v4/2016/unavsb-l6205.jpg
+      alt: "Close-up of the ST L6205 dual H-bridge on the uNavSB board"
+      title: "The L6205 dual H-bridge"
 categories:
   - "Projects"
 tags:
@@ -236,6 +269,8 @@ For this reason I designed an **ultrasonic bumper board** with four HC-SR04 sens
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/ultrasonic-board-prototype.jpg" alt="Prototype of the ultrasonic bumper board with the ST Nucleo32 board" caption="The ultrasonic bumper board prototype, February 2016" %}
 
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/2016/ultrasonic-sensors-nucleo32.jpg" alt="Two HC-SR04 ultrasonic sensors wired to an STM32 Nucleo32 board on a transparent plate" caption="The first test with two sensors and the Nucleo32, February 2016" %}
+
 {% include video id="uFcyyHFn-L8" provider="youtube" %}
 
 ## More power for the motors: uNavSB
@@ -243,6 +278,8 @@ For this reason I designed an **ultrasonic bumper board** with four HC-SR04 sens
 The motors of MyzharBot were far too powerful for the small drivers on the original uBridge shield of the uNav board. So Mauro Soligo designed the **uNavSB** carrier board, with an ST L6205 dual H-bridge, an FTDI USB-to-serial converter and a switching regulator to power the uNav from the motor battery.
 
 {% include video id="FwFtRnjnHW8" provider="youtube" %}
+
+{% include gallery id="gallery_unavsb" caption="The uNavSB carrier board, February 2016" %}
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/build/unav-stack.jpg" alt="A uNav board stacked on top of its shield, with pin headers and green terminal blocks" caption="The uNav board on its shield, July 2015" %}
 
@@ -294,13 +331,15 @@ In April 2016 MyzharBot v4 was again in the NVIDIA® booth at GTC in San Jose, t
 
 GTC also showed all the limits of the tracks. The toothed sprockets that transmitted the motor power to the rubber tracks were badly designed: the friction between the teeth of the sprockets and the teeth of the tracks wasted a lot of power, and on some surfaces the robot could hardly turn on the spot. After GTC I redesigned the sprockets, 3D printed them, and added more bearings to remove every other source of friction.
 
-{% include gallery id="gallery_sprockets" caption="From the laser-cut sprockets to the new 3D printed ones, May 2016" %}
+{% include gallery id="gallery_sprockets" caption="From the laser-cut sprockets to the new 3D printed ones, April and May 2016" %}
 
 It was not enough. The real problem was the **power** needed to move the new rubber tracks: I had badly underestimated it. The robot struggled to move and to rotate, the motor driver overheated and stopped after a few minutes of operation. Many small changes to reduce friction and improve the transmission increased the operating time little by little, but the problem was in the basic design, and in the end I abandoned the project out of frustration.
 
 {% include video id="fjsk-5f837k" provider="youtube" %}
 
 Despite all of this, MyzharBot v4 had a good life on stage. From 2016 it was part of the robot patrol of the RoboSec team, which developed robots for autonomous surveillance indoors and outdoors, and it was shown at Maker Faire Rome in 2016 and 2017.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v4/2016/mf2016-robosec-stand.jpg" alt="The RoboSec team stand at Maker Faire Rome 2016, with robots on a table" caption="The RoboSec stand at Maker Faire Rome 2016" %}
 
 ## Lessons for MyzharBot v5
 
