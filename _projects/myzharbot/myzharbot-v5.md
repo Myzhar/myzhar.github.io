@@ -14,6 +14,23 @@ header:
 layout: single
 classes: single
 
+gallery_abandoned:
+    - url: /assets/images/projects/myzharbot/v5/abandoned/odrive-v3-4-kit.jpg
+      image_path: /assets/images/projects/myzharbot/v5/abandoned/odrive-v3-4-kit.jpg
+      alt: "The ODrive v3.4 board with its encoders, power resistor, connectors and USB cable"
+      title: "The ODrive v3.4 kit, March 2018"
+    - url: /assets/images/projects/myzharbot/v5/abandoned/keda-brushless-motors.jpg
+      image_path: /assets/images/projects/myzharbot/v5/abandoned/keda-brushless-motors.jpg
+      alt: "Two orange Keda KD 53-30 brushless outrunner motors with their cables"
+      title: "The two Keda KD 53-30 outrunners, April 2018"
+    - url: /assets/images/projects/myzharbot/v5/abandoned/keda-brushless-stator.jpg
+      image_path: /assets/images/projects/myzharbot/v5/abandoned/keda-brushless-stator.jpg
+      alt: "A hand holding a brushless outrunner seen from the back, showing the copper windings of the stator"
+      title: "The stator windings"
+    - url: /assets/images/projects/myzharbot/v5/abandoned/keda-brushless-connectors.jpg
+      image_path: /assets/images/projects/myzharbot/v5/abandoned/keda-brushless-connectors.jpg
+      alt: "The two brushless motors with their connectors soldered"
+      title: "Connectors soldered"
 gallery_first:
     - url: /assets/images/projects/myzharbot/v5/first-tracks-cad-2019.jpg
       image_path: /assets/images/projects/myzharbot/v5/first-tracks-cad-2019.jpg
@@ -275,6 +292,8 @@ Before settling on the current choices, I tried a different configuration. These
 | Motors | Two Keda KD 53-30 190 KV brushless outrunners |
 | Motor controller | ODrive v3.4 48 V |
 | Battery | 6S 5000 mAh LiPo |
+
+{% include gallery id="gallery_abandoned" caption="The brushless experiment: ODrive v3.4 and Keda KD 53-30 outrunners, 2018" %}
 
 The brushless motors were the biggest change, and I abandoned them. MyzharBot v5 stays with the [Micromotors e192-12-18](https://www.micromotors.eu/motoriduttori/serie-e192/){:target="_blank"} gearmotors, the same family used since [MyzharBot v1](/projects/myzharbot/myzharbot-v1/), and I will probably test the e192-12-25 version in the near future.
 
