@@ -389,6 +389,31 @@ gallery_ultrasonic2024:
       image_path: /assets/images/projects/myzharbot/v5/2024/ultrasonic-case-back.jpg
       alt: "Back of the green case with the HC-SR04 board and its pins"
       title: "The back of the case"
+gallery_frame2025:
+    - url: /assets/images/projects/myzharbot/v5/2025/frame-parts-2025.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2025/frame-parts-2025.jpg
+      alt: "The parts of a track frame printed in black and yellow, laid out on a cutting mat"
+      title: "The parts of the new track frame, February 2025"
+    - url: /assets/images/projects/myzharbot/v5/2025/frame-idler-bearing-2025.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2025/frame-idler-bearing-2025.jpg
+      alt: "The black idler support with a yellow ring around the bearing, next to the yellow slider"
+      title: "The idler support and its slider"
+    - url: /assets/images/projects/myzharbot/v5/2025/frame-slider-2025.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2025/frame-slider-2025.jpg
+      alt: "The yellow slider inserted in the black frame, with yellow inserts in the ventilation holes"
+      title: "The slider in the frame"
+    - url: /assets/images/projects/myzharbot/v5/2025/frame-complete-2025.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2025/frame-complete-2025.jpg
+      alt: "The complete black and yellow W-shaped track frame with a bearing at each end"
+      title: "The black and yellow track frame"
+    - url: /assets/images/projects/myzharbot/v5/2025/wago-holder-printed.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2025/wago-holder-printed.jpg
+      alt: "A red printed holder for lever connectors on the printer bed"
+      title: "A printed holder for the lever connectors"
+    - url: /assets/images/projects/myzharbot/v5/2025/wago-holder-installed.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2025/wago-holder-installed.jpg
+      alt: "The red holder with the lever connectors and the power cables, inside the robot"
+      title: "The holder installed in the robot"
 gallery_repair:
     - url: /assets/images/projects/myzharbot/v5/damage-after-test.jpg
       image_path: /assets/images/projects/myzharbot/v5/damage-after-test.jpg
@@ -608,11 +633,24 @@ Testing a robot means breaking it, sooner or later. In February 2025 a test went
 
 {% include gallery id="gallery_repair" %}
 
+In February 2025 I also reprinted the track frames in black and yellow, and I printed a holder to keep the lever connectors of the power wiring in place.
+
+{% include gallery id="gallery_frame2025" caption="The black and yellow track frame and the connector holder, February 2025" %}
+
 In 2025 I worked on new mounts for the stereo camera.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/camera-mount-2025.jpg" alt="The printed yellow and black stereo camera mount on the workbench" caption="The printed camera mount, February 2025" %}
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/camera-mount-cad-2025.jpg" alt="Onshape model of the new stereo camera mount" caption="The new camera mount in Onshape, October 2025" %}
+
+<figure class="video-local">
+  <video controls muted playsinline preload="none" poster="/assets/videos/projects/myzharbot/v5/sensor-mount-fit-2025.jpg" style="width: 100%; max-height: 640px; background: #000;">
+    <source src="/assets/videos/projects/myzharbot/v5/sensor-mount-fit-2025.mp4" type="video/mp4">
+  </video>
+  <figcaption>Fitting the printed sensor mount, October 2025</figcaption>
+</figure>
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/2025/camera-mount-two-cameras-2025.jpg" alt="The yellow and black mount with two small cameras and their cables, in the workshop" caption="The new mount with two cameras, November 2025" %}
 
 ## The next tracks: Maytronics Dolphin (2026)
 
