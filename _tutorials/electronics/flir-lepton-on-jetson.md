@@ -277,7 +277,7 @@ The application demonstrates practical use of thermal imaging for health screeni
 
 ## Jetson Fever Control with a ZED 2 (2020 Prototype)
 
-In October 2020 I extended the demo into the "Jetson Fever Control" application. It detects the 3D position of the people in front of the camera, calculates the body temperature of each of them, and raises an alarm if the nearest person is above 37.5°C, the common fever threshold used for COVID-19 screening.
+In September 2020 I extended the demo into the "Jetson Fever Control" application. It detects the 3D position of the people in front of the camera, calculates the body temperature of each of them, and raises an alarm if the nearest person is above 37.5°C, the common fever threshold used for COVID-19 screening.
 
 To detect people I added a [StereoLabs](https://www.stereolabs.com/){:target="_blank"} [ZED 2](https://www.stereolabs.com/products/zed-2){:target="_blank"} stereo camera. The [ZED SDK object detection module](https://docs.stereolabs.com/docs/development/zed-sdk/modules/object-detection){:target="_blank"} provides bounding boxes, skeletons and 3D tracking of people out of the box, so I did not need to train any neural network.
 

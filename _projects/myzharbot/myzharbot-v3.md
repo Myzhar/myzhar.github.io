@@ -455,7 +455,7 @@ A new chapter was unfolding, a new robot, a powerful brain, and an exciting adve
 
 I was not alone on this journey; my old friend [Raffaello Bonghi](https://rnext.it/){:target="_blank"} collaborated with me on the firmware for the motor driver board, ensuring seamless integration with the new system. For this reason, I asked NVIDIA® to invite him to GTC 2015 as well, and they gladly accepted. It turned out to be a great opportunity for Raffaello too: today he is a Technical Marketing Engineer at NVIDIA®.
 
-{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/20150315_175912.jpg " alt="Raffaello Bonghi giving two thumbs up in an airport waiting area, next to luggage carts loaded with suitcases" caption="Raffaello, doing Raffaello things" %}
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/20150315_175912.jpg" alt="Raffaello Bonghi giving two thumbs up in an airport waiting area, next to luggage carts loaded with suitcases" caption="Raffaello, doing Raffaello things" %}
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/gtc2015-myzharbot-4ude-wandering.jpg" alt="MyzharBot and 4UDE driving around on the gray carpet of the NVIDIA booth" caption="MyzharBot and Raffaello's 4UDE wandering in the NVIDIA booth at GTC 2015" %}
 
@@ -503,7 +503,7 @@ In August 2014 the two perfboard prototypes for power distribution and filtering
 The Asus Xtion Pro Live arrived on 4 August 2014. It is an RGB-D sensor based on the PrimeSense technology of the first Microsoft Kinect: an infrared emitter projects a pattern of dots, an infrared camera acquires it, and the depth of each pixel is computed by triangulation. I first tested it with a Qt5 application based on OpenNI2, then I compiled OpenNI2 for the Jetson TK1 and added the sensor to ROS.
 
 {% include gallery id="gallery_xtion_first" caption="The first tests of the Asus Xtion Pro Live, August 2014" %}
- To mount it on the robot I used a bracket designed by a Thingiverse user, 3D printed by Katodo (you can see it in the photos at the end of the page).
+To mount it on the robot I used a bracket designed by a Thingiverse user, 3D printed by Katodo.
 
 {% include gallery id="gallery_xtion_support" caption="The 3D printed support of the Asus Xtion Pro Live, February and March 2015" %}
 
