@@ -1,6 +1,6 @@
 ---
 title: "MyzharBot v5: A Completely New Project"
-last_modified_at: 2026-12-05 14:58:26 +01:00
+last_modified_at: 2026-12-05 14:59:32 +01:00
 description: "MyzharBot v5, my current tracked robot: a new 3D printed design with big sprockets, built on the lessons of v4. Plans, parts and progress."
 excerpt: "A completely new, 3D printed MyzharBot built on the lessons of v4: printed tracks, a power control panel and Maker Faire demos."
 author: "Walter Lucetti"
