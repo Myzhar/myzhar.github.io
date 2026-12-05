@@ -306,6 +306,12 @@ The interface is simple. It displays the RGB image of the ZED 2 and, when a pers
 
 The faces of the tracked people are highlighted by a bounding box that shows their mean measured temperature and their distance from the camera. Above the live view, the application shows the temperature and distance of the nearest person, together with a clear alarm status.
 
+{% include figure popup=true image_path="/assets/images/tutorials/flir_jetson/fever-control-gui-2020.jpg" alt="Jetson Fever Control window: a face highlighted in green with 36.2 degrees, nearest person at 0.6 m, NO FEVER status, full thermal image and configuration panel on the right" caption="The Jetson Fever Control GUI, a frame from my demo video, September 2020" %}
+
+The right side of the window shows the full thermal image, a "Simulate Fever" slider to test the alarm without a real fever, the option to show the skeleton of the detected people, and the calibration panel described below.
+
+{% include figure popup=true image_path="/assets/images/tutorials/flir_jetson/fever-control-first-gui-2020.jpg" alt="An early version of the Fever Control GUI on the monitor, with the ZED 2, the Lepton3 and the Jetson board on the desk below" caption="An early version of the GUI running on the prototype, September 2020" %}
+
 ### System Calibration
 
 The thermal overlay must be calibrated to match the RGB frames. The FLIR® Lepton3 has a narrower field of view than the ZED 2, and there is always a vertical offset between the two sensors because their optical axes cannot be mechanically aligned.
