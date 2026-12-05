@@ -1014,6 +1014,121 @@
   src_size: 193751
   thumb: /assets/images/thumbs/projects/myzharbot/v3/xtion-pointcloud-distance.png
   w: 600
+/assets/images/projects/myzharbot/v4/2016/aluminium-flange-bearing.jpg:
+  h: 600
+  src_size: 113296
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/aluminium-flange-bearing.jpg
+  w: 337
+/assets/images/projects/myzharbot/v4/2016/gtc2016-ai-deep-learning.jpg:
+  h: 338
+  src_size: 179369
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/gtc2016-ai-deep-learning.jpg
+  w: 600
+/assets/images/projects/myzharbot/v4/2016/gtc2016-nvidia-area.jpg:
+  h: 338
+  src_size: 223552
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/gtc2016-nvidia-area.jpg
+  w: 600
+/assets/images/projects/myzharbot/v4/2016/gtc2016-robotics-showcase.jpg:
+  h: 338
+  src_size: 176617
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/gtc2016-robotics-showcase.jpg
+  w: 600
+/assets/images/projects/myzharbot/v4/2016/gtc2016-robots-on-table.jpg:
+  h: 338
+  src_size: 244884
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/gtc2016-robots-on-table.jpg
+  w: 600
+/assets/images/projects/myzharbot/v4/2016/gtc2016-two-robots-window.jpg:
+  h: 338
+  src_size: 223618
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/gtc2016-two-robots-window.jpg
+  w: 600
+/assets/images/projects/myzharbot/v4/2016/or2016-robots.jpg:
+  h: 600
+  src_size: 188902
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/or2016-robots.jpg
+  w: 337
+/assets/images/projects/myzharbot/v4/2016/or2016-v4-closeup.jpg:
+  h: 400
+  src_size: 222545
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/or2016-v4-closeup.jpg
+  w: 600
+/assets/images/projects/myzharbot/v4/2016/or2016-v4-floor.jpg:
+  h: 400
+  src_size: 215642
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/or2016-v4-floor.jpg
+  w: 600
+/assets/images/projects/myzharbot/v4/2016/passive-sprocket-bearing.jpg:
+  h: 600
+  src_size: 228188
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/passive-sprocket-bearing.jpg
+  w: 337
+/assets/images/projects/myzharbot/v4/2016/sprocket-3d-printed.jpg:
+  h: 338
+  src_size: 246718
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/sprocket-3d-printed.jpg
+  w: 600
+/assets/images/projects/myzharbot/v4/2016/sprocket-in-track.jpg:
+  h: 338
+  src_size: 293632
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/sprocket-in-track.jpg
+  w: 600
+/assets/images/projects/myzharbot/v4/2016/sprockets-on-motors.jpg:
+  h: 338
+  src_size: 280515
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/sprockets-on-motors.jpg
+  w: 600
+/assets/images/projects/myzharbot/v4/2016/track-assembled-new-sprockets.jpg:
+  h: 338
+  src_size: 282642
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/track-assembled-new-sprockets.jpg
+  w: 600
+/assets/images/projects/myzharbot/v4/2016/travel-case-open.jpg:
+  h: 338
+  src_size: 219687
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/travel-case-open.jpg
+  w: 600
+/assets/images/projects/myzharbot/v4/2016/travel-case-packed.jpg:
+  h: 338
+  src_size: 203149
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/travel-case-packed.jpg
+  w: 600
+/assets/images/projects/myzharbot/v4/2016/unav-on-unavsb.jpg:
+  h: 600
+  src_size: 273412
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/unav-on-unavsb.jpg
+  w: 337
+/assets/images/projects/myzharbot/v4/2016/unavsb-l6205.jpg:
+  h: 338
+  src_size: 212915
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/unavsb-l6205.jpg
+  w: 600
+/assets/images/projects/myzharbot/v4/2016/v4-electronics-top.jpg:
+  h: 338
+  src_size: 236440
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/v4-electronics-top.jpg
+  w: 600
+/assets/images/projects/myzharbot/v4/2016/v4-may-2016-front.jpg:
+  h: 338
+  src_size: 281254
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/v4-may-2016-front.jpg
+  w: 600
+/assets/images/projects/myzharbot/v4/2016/v4-may-2016-top.jpg:
+  h: 338
+  src_size: 245407
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/v4-may-2016-top.jpg
+  w: 600
+/assets/images/projects/myzharbot/v4/2016/v4-with-zed.jpg:
+  h: 338
+  src_size: 211984
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/v4-with-zed.jpg
+  w: 600
+/assets/images/projects/myzharbot/v4/2016/zed-on-v4.jpg:
+  h: 338
+  src_size: 232416
+  thumb: /assets/images/thumbs/projects/myzharbot/v4/2016/zed-on-v4.jpg
+  w: 600
 /assets/images/projects/myzharbot/v4/build/battery-voltmeter.jpg:
   h: 338
   src_size: 300593
@@ -1189,6 +1304,26 @@
   src_size: 124977
   thumb: /assets/images/thumbs/projects/myzharbot/v4/tx1-power/10-finished.jpg
   w: 337
+/assets/images/projects/myzharbot/v5/abandoned/keda-brushless-connectors.jpg:
+  h: 338
+  src_size: 138357
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/abandoned/keda-brushless-connectors.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/abandoned/keda-brushless-motors.jpg:
+  h: 338
+  src_size: 276203
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/abandoned/keda-brushless-motors.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/abandoned/keda-brushless-stator.jpg:
+  h: 338
+  src_size: 164334
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/abandoned/keda-brushless-stator.jpg
+  w: 600
+/assets/images/projects/myzharbot/v5/abandoned/odrive-v3-4-kit.jpg:
+  h: 338
+  src_size: 342934
+  thumb: /assets/images/thumbs/projects/myzharbot/v5/abandoned/odrive-v3-4-kit.jpg
+  w: 600
 /assets/images/projects/myzharbot/v5/damage-after-test.jpg:
   h: 600
   src_size: 448440
@@ -1319,10 +1454,20 @@
   src_size: 383491
   thumb: /assets/images/thumbs/projects/myzharbot/v5/yellow-body-inside.jpg
   w: 600
+/assets/images/projects/smartc/beaglebone-blue-and-lepton3-arrived.jpg:
+  h: 338
+  src_size: 218028
+  thumb: /assets/images/thumbs/projects/smartc/beaglebone-blue-and-lepton3-arrived.jpg
+  w: 600
 /assets/images/projects/smartc/lepton3-breakout-and-case-parts.jpg:
   h: 600
   src_size: 302815
   thumb: /assets/images/thumbs/projects/smartc/lepton3-breakout-and-case-parts.jpg
+  w: 337
+/assets/images/projects/smartc/lepton3-breakout-green-support.jpg:
+  h: 600
+  src_size: 252357
+  thumb: /assets/images/thumbs/projects/smartc/lepton3-breakout-green-support.jpg
   w: 337
 /assets/images/projects/smartc/lepton3-breakout-in-open-case.jpg:
   h: 338
@@ -1339,10 +1484,40 @@
   src_size: 174290
   thumb: /assets/images/thumbs/projects/smartc/lepton3-case-printed-parts.jpg
   w: 600
+/assets/images/projects/smartc/lepton3-first-wiring.jpg:
+  h: 338
+  src_size: 357742
+  thumb: /assets/images/thumbs/projects/smartc/lepton3-first-wiring.jpg
+  w: 600
 /assets/images/projects/smartc/lepton3-in-3d-printed-case.jpg:
   h: 338
   src_size: 136718
   thumb: /assets/images/thumbs/projects/smartc/lepton3-in-3d-printed-case.jpg
+  w: 600
+/assets/images/projects/smartc/lepton3-wired-beaglebone-blue.jpg:
+  h: 338
+  src_size: 362802
+  thumb: /assets/images/thumbs/projects/smartc/lepton3-wired-beaglebone-blue.jpg
+  w: 600
+/assets/images/projects/smartc/smartc-assembled-front.jpg:
+  h: 600
+  src_size: 199263
+  thumb: /assets/images/thumbs/projects/smartc/smartc-assembled-front.jpg
+  w: 337
+/assets/images/projects/smartc/smartc-assembled-side.jpg:
+  h: 338
+  src_size: 141770
+  thumb: /assets/images/thumbs/projects/smartc/smartc-assembled-side.jpg
+  w: 600
+/assets/images/projects/smartc/smartc-finished-walter.jpg:
+  h: 600
+  src_size: 154804
+  thumb: /assets/images/thumbs/projects/smartc/smartc-finished-walter.jpg
+  w: 337
+/assets/images/projects/smartc/smartc-on-beaglebone-box.jpg:
+  h: 338
+  src_size: 150995
+  thumb: /assets/images/thumbs/projects/smartc/smartc-on-beaglebone-box.jpg
   w: 600
 /assets/images/ros2/rqt_lifecycle_mgr_ldlidar.jpg:
   h: 444
