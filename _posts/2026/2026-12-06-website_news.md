@@ -1,7 +1,7 @@
 ---
 title: "Website News: MyzharBot History, New Tutorials and Past Events"
-excerpt: "A roundup of everything new on myzhar.tech: the pages brought back from my old website myzhar.com, from the MyzharBot history to SmarTC, four tutorials and eight past events, plus new pages about MyzharBot v5, recent events and a few improvements under the hood."
-description: "What's new on myzhar.tech: pages restored from the old myzhar.com website (MyzharBot v1 to v4, SmarTC, tutorials, events 2014 to 2016, press) and new content (MyzharBot v5, Maker Faire 2023 and 2024, ROSCon 2026)."
+excerpt: "A roundup of everything new on myzhar.tech: the pages brought back from my old website myzhar.com, from the MyzharBot history to SmarTC, four tutorials and eight past events, plus new pages about MyzharBot v5, recent events, almost 200 photos from my archive and a few improvements under the hood."
+description: "What's new on myzhar.tech: pages restored from the old myzhar.com website (MyzharBot v1 to v4, SmarTC, tutorials, events 2014 to 2016, press) and new content (MyzharBot v5, Maker Faire 2023 and 2024, ROSCon 2026, photos from 2012 to 2026)."
 date: 2026-12-06 22:00:00 +01:00
 author: "Walter Lucetti"
 layout: single
@@ -38,10 +38,10 @@ These pages, and parts of pages, come from the backup of myzhar.com. Each one ha
 
 The [MyzharBot](/projects/myzharbot/) section now tells the story of my tracked robot from the first prototype, using the posts I wrote while I was building it:
 
-- [**MyzharBot v1**](/projects/myzharbot/myzharbot-v1/): how it started, why tracks, the mechanics, the STM32 and Modbus control board, the Qt GUI and the lessons learned. The "Mickey Mouse" power filter comes from the old website too, and it now has a new engineering analysis with frequency response, impedance and transient plots.
-- [**MyzharBot v2**](/projects/myzharbot/myzharbot-v2/): the crowdfunding, the new chassis, RoboController v2 and a software framework written from scratch in Qt, with raw UDP image streaming.
-- [**MyzharBot v3**](/projects/myzharbot/myzharbot-v3/): the NVIDIA® Jetson™ TK1 era, the 3D sensors and the trip to California.
-- [**MyzharBot v4**](/projects/myzharbot/myzharbot-v4/): a new page, with the redesigned 3D printed sprockets.
+- [**MyzharBot v1**](/projects/myzharbot/myzharbot-v1/): how it started, why tracks, the mechanics, the STM32 and Modbus control board, the Qt GUI and the lessons learned. It also has the [article](/projects/myzharbot/myzharbot-v1/#in-the-newspaper) that the Tuscan newspaper Il Tirreno published about it in January 2013. The "Mickey Mouse" power filter comes from the old website too, and it now has a new engineering analysis with frequency response, impedance and transient plots.
+- [**MyzharBot v2**](/projects/myzharbot/myzharbot-v2/): the crowdfunding, the new chassis, RoboController v2 and a software framework written from scratch in Qt, with raw UDP image streaming. The people who backed the crowdfunding are [thanked by name](/projects/myzharbot/myzharbot-v2/#thanks-to-the-supporters).
+- [**MyzharBot v3**](/projects/myzharbot/myzharbot-v3/): the NVIDIA® Jetson™ TK1 era, the 3D sensors and the trip to California. From the old posts come the [How it was built](/projects/myzharbot/myzharbot-v3/#how-it-was-built) section and the [2D laser scan extracted from the Asus Xtion depth image](/projects/myzharbot/myzharbot-v3/#seeing-in-3d).
+- [**MyzharBot v4**](/projects/myzharbot/myzharbot-v4/): a new page, with the redesigned 3D printed sprockets and the [robust power connection for the Jetson™ TX1](/projects/myzharbot/myzharbot-v4/#a-robust-power-connection-for-the-jetson-tx1), a hack of the original power connector.
 
 ### Project: SmarTC
 
@@ -65,7 +65,7 @@ The [Events](/events/) section now goes back to 2014, with eight pages about the
 
 ### Press and mentions
 
-The [About](/about/) page has a new [Press and Mentions](/about/#press-and-mentions) section, based on the old "MyzharBot around the world" page: articles, videos, interviews and talks about MyzharBot over the years.
+The [About](/about/) page has a new [Press and Mentions](/about/#press-and-mentions) section, based on the old "MyzharBot around the world" page: articles, videos, interviews and talks about MyzharBot over the years, starting from the Il Tirreno article of January 2013.
 
 ## New content
 
@@ -77,6 +77,17 @@ These pages are new, written for myzhar.tech:
 - [**CUDA™ Compute Capability**](/tutorials/cuda/cuda-compute-capability/): now in sync with the NVIDIA® list of December 2026, with notes about CUDA™ 13.
 - The [Electronics](/tutorials/electronics/) and [OpenCV](/tutorials/opencv/) tutorial indexes now suggest a learning path, so you know where to start and what to read next.
 
+### From my photo archive
+
+I went through my photo archive, year by year from 2012 to 2026, and added almost 200 photos and a few short videos to the pages where they belong:
+
+- the build of every MyzharBot version, from the first prototype with the PandaBoard ES and the drawings of my brother Diego, author of the MyzharBot logo, to the [Jetson™ TK1 sandwich](/projects/myzharbot/myzharbot-v3/#a-sandwich-for-the-jetson-tk1) of v3 and the uNavSB board of v4;
+- the full story of [MyzharBot v5](/projects/myzharbot/myzharbot-v5/): the abandoned brushless experiment of 2018, the first track module of 2019, the first big sprocket of 2020, the linear track modules of 2021 and 2022, the first [navigation tests with Nav2](/projects/myzharbot/myzharbot-v5/#navigation-tests-with-nav2-2022), the preparation for Maker Faire Rome 2023, the power control panel of v5.1 and the latest tests with the Maytronics Dolphin tracks;
+- the 3D printers behind the robot, from my first da Vinci Mini to the modified Ender 3 and the Bambu Lab P2S;
+- [SmarTC](/projects/smartc/), from the first weeks of 2017 to the finished device;
+- the [Jetson Fever Control](/tutorials/electronics/flir-lepton-on-jetson/#jetson-fever-control-with-a-zed-2-2020-prototype) prototype of 2020, with its user interface, and a new red case for the FLIR® Lepton3;
+- the events of 2014, 2015 and 2016.
+
 ## Under the hood
 
 A few improvements you may not notice at first sight:
@@ -85,6 +96,7 @@ A few improvements you may not notice at first sight:
 - the [3D printing projects](/projects/makerworld/) are grouped in a single page;
 - embedded videos show a thumbnail with a Play button, and load only when you click it;
 - cookie consent is now handled by Google's certified consent message, and the [privacy policy](/privacy/) has been fully reviewed;
+- photo galleries load small thumbnails, and images load only when you scroll to them, so the pages with many photos are much lighter;
 - a cookieless page view counter, GoatCounter, helps me understand which pages are useful without collecting personal data.
 
 More content from the old website is still waiting to be reviewed, so stay tuned!
