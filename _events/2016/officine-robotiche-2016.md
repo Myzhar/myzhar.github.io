@@ -13,6 +13,27 @@ header:
 layout: single
 classes: single
 breadcrumbs: false
+gallery:
+    - url: /assets/images/projects/myzharbot/v4/2016/v4-may-2016-top.jpg
+      image_path: /assets/images/projects/myzharbot/v4/2016/v4-may-2016-top.jpg
+      alt: "MyzharBot v4 from above with the new sprockets, the electronics and the ultrasonic sensors"
+      title: "Ready for Rome, May 2016"
+    - url: /assets/images/projects/myzharbot/v4/2016/v4-may-2016-front.jpg
+      image_path: /assets/images/projects/myzharbot/v4/2016/v4-may-2016-front.jpg
+      alt: "MyzharBot v4 from the front with the ZED camera and the ultrasonic sensors"
+      title: "The ZED and the ultrasonic sensors"
+    - url: /assets/images/projects/myzharbot/v4/2016/or2016-v4-floor.jpg
+      image_path: /assets/images/projects/myzharbot/v4/2016/or2016-v4-floor.jpg
+      alt: "MyzharBot v4 on the floor at Officine Robotiche 2016"
+      title: "On the floor at the event"
+    - url: /assets/images/projects/myzharbot/v4/2016/or2016-v4-closeup.jpg
+      image_path: /assets/images/projects/myzharbot/v4/2016/or2016-v4-closeup.jpg
+      alt: "Close-up of MyzharBot v4 on a red table at Officine Robotiche 2016"
+      title: "MyzharBot v4 at the event"
+    - url: /assets/images/projects/myzharbot/v4/2016/or2016-robots.jpg
+      image_path: /assets/images/projects/myzharbot/v4/2016/or2016-robots.jpg
+      alt: "MyzharBot v4 with other robots next to the Officine Robotiche banner"
+      title: "With the other robots of Officine Robotiche"
 categories:
   - "Events"
 tags:
@@ -46,5 +67,7 @@ where *f* is the focal length in pixels, *B* the baseline and *d* the disparity.
 ## MyzharBot v4
 
 After [GTC 2016](/events/2016/gtc-2016/), Officine Robotiche was the next event for [MyzharBot v4](/projects/myzharbot/myzharbot-v4/), which was on show in Rome with its redesigned, 3D printed sprockets: very different from the version I had brought to San Jose a few weeks before.
+
+{% include gallery caption="MyzharBot v4 at Officine Robotiche 2016" %}
 
 Two years later, I joined StereoLabs: the ZED camera I recommended in this talk became my daily work.
