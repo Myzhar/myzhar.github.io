@@ -1,6 +1,6 @@
 ---
 title: "Officine Robotiche 2015"
-last_modified_at: 2026-12-04 20:22:08 +01:00
+last_modified_at: 2026-12-05 13:26:02 +01:00
 description: "The second Officine Robotiche in Rome, May 2015: MyzharBot v3 on show, my simple talk about SLAM and the uNav motor control board workshop."
 excerpt: "The second edition of Officine Robotiche in Rome: MyzharBot v3 on show among the visitors and a simple talk about SLAM."
 author: "Walter Lucetti"

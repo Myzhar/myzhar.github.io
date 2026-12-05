@@ -1,6 +1,6 @@
 ---
 title: "Walter Lucetti, Robotics and Vision Engineer"
-last_modified_at: 2026-12-04 19:59:46 +01:00
+last_modified_at: 2026-12-05 13:26:02 +01:00
 description: "Walter Lucetti (Myzhar), Italian computer engineer at StereoLabs, working on robotics, computer vision, AI and autonomous systems with ROS and Jetson."
 author: "Walter Lucetti"
 layout: collection

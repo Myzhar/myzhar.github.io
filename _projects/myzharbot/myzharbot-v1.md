@@ -1,6 +1,6 @@
 ---
 title: "MyzharBot v1: My First Tracked Robot, Built in 2012"
-last_modified_at: 2026-12-04 20:44:13 +01:00
+last_modified_at: 2026-12-05 13:26:02 +01:00
 description: "MyzharBot v1, my first tracked robot (2012): RoboController v2 over Modbus, 4S LiPo, Qt control app with a virtual joypad, and why I later needed ROS."
 excerpt: "My first tracked robot, built in 2012: RoboController v2, Modbus, a 4S LiPo and a Qt control app."
 author: "Walter Lucetti"

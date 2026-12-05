@@ -1,6 +1,6 @@
 ---
 title: "Maker Faire Rome 2014"
-last_modified_at: 2026-12-04 20:22:08 +01:00
+last_modified_at: 2026-12-05 13:26:02 +01:00
 description: "Maker Faire Rome 2014, the European Edition: the first public appearance of MyzharBot v3, with its brand new ROS software, at the Officine Robotiche stand."
 excerpt: "The first public appearance of MyzharBot v3 and its brand new ROS software, at the Officine Robotiche stand of Maker Faire Rome."
 author: "Walter Lucetti"
