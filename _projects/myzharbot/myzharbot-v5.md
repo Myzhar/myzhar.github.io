@@ -207,6 +207,43 @@ gallery_tracks2021:
       image_path: /assets/images/projects/myzharbot/v5/2021/track-module-assembled-2021.jpg
       alt: "The assembled track module with the black sprocket and wheel inside the rubber track"
       title: "The first complete track module, May 2021"
+gallery_track2022:
+    - url: /assets/images/projects/myzharbot/v5/2022/spring-tensioners.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2022/spring-tensioners.jpg
+      alt: "Two black printed parts with steel springs on a cutting mat"
+      title: "Spring tensioners, January 2022"
+    - url: /assets/images/projects/myzharbot/v5/2022/black-w-frame.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2022/black-w-frame.jpg
+      alt: "A black printed W-shaped frame with hexagonal holes on a wooden table"
+      title: "The first W-shaped frame, printed in black, February 2022"
+    - url: /assets/images/projects/myzharbot/v5/2022/idler-tensioner.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2022/idler-tensioner.jpg
+      alt: "The black tensioner with two springs on the side of the frame"
+      title: "The tensioner of the idler wheel"
+    - url: /assets/images/projects/myzharbot/v5/2022/black-frame-bearing.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2022/black-frame-bearing.jpg
+      alt: "The black frame with a ball bearing at one end"
+      title: "The black frame with the idler bearing"
+    - url: /assets/images/projects/myzharbot/v5/2022/red-parts-printing.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2022/red-parts-printing.jpg
+      alt: "Two red printed parts on the bed of the Ender 3"
+      title: "Printing the red parts, March 2022"
+    - url: /assets/images/projects/myzharbot/v5/2022/red-frame-printing.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2022/red-frame-printing.jpg
+      alt: "The red W-shaped frame printing on the Ender 3"
+      title: "Printing the red frame"
+    - url: /assets/images/projects/myzharbot/v5/2022/red-frame-in-track.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2022/red-frame-in-track.jpg
+      alt: "The red frame between the black sprocket and the idler wheel inside the rubber track"
+      title: "The red frame inside the track"
+    - url: /assets/images/projects/myzharbot/v5/2022/track-and-motor-assembly.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2022/track-and-motor-assembly.jpg
+      alt: "The red frame, the sprocket and the gearmotor on the workbench with tools and screws"
+      title: "Assembling a track with its motor, April 2022"
+    - url: /assets/images/projects/myzharbot/v5/2022/red-track-module-april.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2022/red-track-module-april.jpg
+      alt: "Side view of the red track module inside the rubber track"
+      title: "The red track module, April 2022"
 gallery_mf2023:
     - url: /assets/images/projects/myzharbot/v5/red-chassis-frame.jpg
       image_path: /assets/images/projects/myzharbot/v5/red-chassis-frame.jpg
@@ -410,6 +447,17 @@ All the 3D printable parts of the two tracks are available [on MakerWorld](https
 The idea of the linear layout started in November 2020, a hard year for all the world. The first step was a sketch in Onshape and a big yellow sprocket printed on the Ender 3, to check that the teeth fit the rubber track.
 
 {% include gallery id="gallery_sprockets2020" caption="The first big sprocket, November 2020" %}
+
+In 2022 the track module changed again: a W-shaped frame, first printed in black and then in red, with a spring tensioner on the idler wheel. On 21 March 2022 the first test proved that the track worked.
+
+{% include gallery id="gallery_track2022" caption="The W-shaped track frame, January to April 2022" %}
+
+<figure class="video-local">
+  <video controls muted playsinline preload="none" poster="/assets/videos/projects/myzharbot/v5/red-track-first-test-2022.jpg" style="width: 100%; max-height: 640px; background: #000;">
+    <source src="/assets/videos/projects/myzharbot/v5/red-track-first-test-2022.mp4" type="video/mp4">
+  </video>
+  <figcaption>The first test of the red track module, 21 March 2022</figcaption>
+</figure>
 
 ## The starting points (2021)
 
