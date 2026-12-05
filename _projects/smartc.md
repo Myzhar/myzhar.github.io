@@ -18,6 +18,40 @@ header:
 layout: single
 classes: single
 
+gallery_start:
+  - url: /assets/images/projects/smartc/beaglebone-blue-and-lepton3-arrived.jpg
+    image_path: /assets/images/projects/smartc/beaglebone-blue-and-lepton3-arrived.jpg
+    alt: "A BeagleBone Blue on its box, next to the FLIR Lepton3 sensor and its breakout board"
+    title: "The BeagleBone Blue and the Lepton3 just arrived, 3 August 2017"
+  - url: /assets/images/projects/smartc/lepton3-first-wiring.jpg
+    image_path: /assets/images/projects/smartc/lepton3-first-wiring.jpg
+    alt: "The Lepton3 breakout board wired to the BeagleBone Blue with jumper wires"
+    title: "The first wiring, 12 August 2017"
+  - url: /assets/images/projects/smartc/lepton3-wired-beaglebone-blue.jpg
+    image_path: /assets/images/projects/smartc/lepton3-wired-beaglebone-blue.jpg
+    alt: "The BeagleBone Blue powered on, with the Lepton3 breakout connected"
+    title: "Talking to the sensor, 25 August 2017"
+  - url: /assets/images/projects/smartc/lepton3-breakout-green-support.jpg
+    image_path: /assets/images/projects/smartc/lepton3-breakout-green-support.jpg
+    alt: "The Lepton3 breakout board and its wiring mounted on a green support"
+    title: "The breakout on its support, 26 August 2017"
+gallery_final:
+  - url: /assets/images/projects/smartc/smartc-assembled-front.jpg
+    image_path: /assets/images/projects/smartc/smartc-assembled-front.jpg
+    alt: "SmarTC assembled: the Lepton3 in its white case on top of the BeagleBone Blue in a green case"
+    title: "SmarTC assembled, 17 October 2017"
+  - url: /assets/images/projects/smartc/smartc-assembled-side.jpg
+    image_path: /assets/images/projects/smartc/smartc-assembled-side.jpg
+    alt: "SmarTC assembled, seen from the side, on the BeagleBone Blue box"
+    title: "From the side"
+  - url: /assets/images/projects/smartc/smartc-on-beaglebone-box.jpg
+    image_path: /assets/images/projects/smartc/smartc-on-beaglebone-box.jpg
+    alt: "SmarTC from above, resting on the BeagleBone Blue box"
+    title: "From above"
+  - url: /assets/images/projects/smartc/smartc-finished-walter.jpg
+    image_path: /assets/images/projects/smartc/smartc-finished-walter.jpg
+    alt: "Me holding the finished SmarTC"
+    title: "The finished SmarTC and me"
 gallery_case:
   - url: /assets/images/projects/smartc/lepton3-breakout-and-case-parts.jpg
     image_path: /assets/images/projects/smartc/lepton3-breakout-and-case-parts.jpg
@@ -68,6 +102,8 @@ The combination of the Lepton3 sensor and the computational power of the BeagleB
 
 I submitted my idea and crossed my fingers. On August 1st, 2017, I received an email from the judging panel telling me that I was one of the five finalists. A few days later a Lepton3 thermal camera and a BeagleBone Blue arrived, and the real work started.
 
+{% include gallery id="gallery_start" caption="The first weeks with the Lepton3 and the BeagleBone Blue, August 2017" %}
+
 It was not easy to get started with the Lepton3. I ran into a lot of trouble writing stable C/C++ code to acquire thermal images on the BeagleBone Blue, but with the help of previous work done on the former Lepton sensors, and a lot of patience from Jason Kridner (the father of the Beagle board family), I finally reached my goal: a thermal video stream in my hands.
 
 In the end SmarTC won the challenge: FLIR announced it in the news post [Lepton 3/BeagleBone Blue contest winner](https://lepton.flir.com/news-and-updates/lepton-3-beaglebone-blue-contest-winner/){:target="_blank"}, and the project is also listed on the [BeagleBoard.org projects page](https://www.beagleboard.org/projects/smartc-smart-thermal-camera){:target="_blank"}. The full write-up I submitted is on [Hackster.io](https://www.hackster.io/Myzhar/smartc-smart-thermal-camera-477acb){:target="_blank"}.
@@ -88,6 +124,10 @@ Everything is described in two FLIR documents, the *Lepton 3 Long Wave Infrared 
 To protect the sensor and mount it on a robot, I designed a small 3D printed case for the Lepton3 breakout board: a front half that holds the board with an opening for the lens, and a back cover with ventilation slots. The model is free to download on [MakerWorld](https://makerworld.com/en/models/44186-flir-lepton3-breakout-case){:target="_blank"}.
 
 {% include gallery id="gallery_case" caption="The 3D printed case I designed for the FLIR Lepton3 breakout board." %}
+
+In October 2017 SmarTC was complete: the Lepton3 in its case, mounted on the BeagleBone Blue.
+
+{% include gallery id="gallery_final" caption="SmarTC complete, October 2017" %}
 
 ## The work, step by step
 
