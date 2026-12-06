@@ -7,7 +7,7 @@ date: 2026-12-06 22:00:00 +01:00
 permalink: /posts/website-news-december-2026/
 author: "Walter Lucetti"
 layout: single
-classes: wide
+classes: single
 toc: true
 breadcrumbs: false
 
