@@ -77,6 +77,31 @@
       }
     };
   })();
+
+  // 5. Clean Google's link decoration (_gl=...) out of the address bar, so copied and shared URLs stay clean.
+  //    The parameter is only removed after the Google tag has read it (gtag 'get' callback) and the page,
+  //    GTM container included, has finished loading; tracking is not affected.
+  //    Fallback: removed anyway after 8 s, e.g. when gtag.js is blocked by an ad blocker.
+  (function () {
+    if (!window.history || !history.replaceState || !/[?&]_gl=/.test(location.search)) return;
+    var tagRead = false, pageLoaded = false, done = false;
+
+    function strip() {
+      if (done) return;
+      done = true;
+      // Only _gl is removed; other parameters keep their original order and encoding
+      var search = location.search.replace(/([?&])_gl=[^&]*(&|$)/, function (m, sep, next) {
+        return next ? sep : "";
+      });
+      history.replaceState(history.state, "", location.pathname + search + location.hash);
+    }
+    function check() { if (tagRead && pageLoaded) strip(); }
+
+    gtag('get', 'G-PYMBS7K65Z', 'session_id', function () { tagRead = true; check(); });
+    if (document.readyState === "complete") pageLoaded = true;
+    else window.addEventListener("load", function () { pageLoaded = true; check(); });
+    setTimeout(strip, 8000);
+  })();
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYMBS7K65Z"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WPN5V2NZ"></script>
