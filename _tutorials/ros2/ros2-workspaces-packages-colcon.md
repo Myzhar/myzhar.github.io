@@ -1,5 +1,7 @@
 ---
 title: "ROS 2 Workspaces, Packages and colcon Explained"
+date: 2026-12-06 23:20:08 +01:00
+last_modified_at: 2026-12-06 23:20:08 +01:00
 short_title: "ROS 2 Workspaces and colcon"
 description: "ROS 2 workspaces, packages and colcon explained: underlay and overlay, sourcing, package.xml, rosdep, and how to fix the \"Package not found\" error."
 excerpt: "Create ROS 2 packages in C++ and Python, build them with colcon, understand underlay and overlay workspaces, and fix the \"Package not found\" error for good."
