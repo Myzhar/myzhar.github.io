@@ -20,6 +20,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -66,6 +67,38 @@ def normalize(path):
     return path if path.endswith("/") else path + "/"
 
 
+RETRIES = 5          # retries after the first attempt
+RETRY_WAIT = 15      # seconds before the first retry, doubled each time (at most 7 min 45 s in total)
+RETRY_CODES = {404, 429, 500, 502, 503, 504}
+
+
+def request_json(req, label):
+    """GET a GoatCounter API URL, retrying transient errors.
+
+    GoatCounter sometimes answers 404 "not found" for a valid stats request and
+    succeeds a minute later, so 404 is retried together with rate limits and
+    server errors.
+    """
+    wait = RETRY_WAIT
+    for attempt in range(1, RETRIES + 2):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                return json.load(resp)
+        except urllib.error.HTTPError as err:
+            body = err.read().decode("utf-8", "replace")[:500]
+            if err.code not in RETRY_CODES or attempt > RETRIES:
+                sys.exit(f"GoatCounter API error {err.code} for {label} "
+                         f"(attempt {attempt}/{RETRIES + 1}): {body}")
+            msg = f"GoatCounter API error {err.code} for {label}: {body.strip()}"
+        except (urllib.error.URLError, TimeoutError) as err:
+            if attempt > RETRIES:
+                sys.exit(f"GoatCounter API unreachable for {label} (attempt {attempt}/{RETRIES + 1}): {err}")
+            msg = f"GoatCounter API unreachable for {label}: {err}"
+        print(f"{msg}; retry {attempt}/{RETRIES} in {wait} s", file=sys.stderr, flush=True)
+        time.sleep(wait)
+        wait *= 2
+
+
 def fetch_hits(code, token, days):
     """Visitors per path for the last `days` days, following the API pagination."""
     end = dt.datetime.now(dt.timezone.utc).replace(minute=0, second=0, microsecond=0)
@@ -79,12 +112,7 @@ def fetch_hits(code, token, days):
         url = f"https://{code}.goatcounter.com/api/v0/stats/hits?" + urllib.parse.urlencode(params)
         req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}",
                                                    "Content-Type": "application/json"})
-        try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                data = json.load(resp)
-        except urllib.error.HTTPError as err:
-            body = err.read().decode("utf-8", "replace")[:500]
-            sys.exit(f"GoatCounter API error {err.code} for {url.split('?')[0]}: {body}")
+        data = request_json(req, url.split("?")[0])
         for hit in data.get("hits", []):
             seen.append(hit["path_id"])
             if not hit.get("event"):
