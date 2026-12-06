@@ -485,9 +485,9 @@ I use `--symlink-install` in every development workspace. The only time I don't 
 
 > :bulb: **TIP**: build in one terminal and run your nodes in another. The official ROS 2 documentation recommends not to source an overlay in the same terminal where you build it, because building in an environment where that same overlay is already sourced can produce confusing results. My routine is one terminal dedicated to `colcon build`, and the others for running and testing.
 
-### A real example: building the ZED ROS 2 wrapper
+### A real example: building a project from source
 
-Everything we have seen so far comes together when you build a real project from source. As an example, this is how you build the [ZED ROS 2 wrapper](https://github.com/stereolabs/zed-ros2-wrapper){:target="_blank"}, the ROS 2 driver for the [StereoLabs](https://www.stereolabs.com/){:target="_blank"} ZED stereo cameras (the ZED SDK must be installed first, see the [official documentation](https://www.stereolabs.com/docs/ros2){:target="_blank"}):
+Everything we have seen so far comes together when you build a real project from source. As an example, this is the sequence of commands I usually type to build the [ZED ROS 2 wrapper](https://github.com/stereolabs/zed-ros2-wrapper){:target="_blank"}, an open source project of which I am one of the main maintainers:
 
 ```bash
 cd ~/ros2_ws/src/
