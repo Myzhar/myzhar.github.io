@@ -1,5 +1,6 @@
 ---
 title: "Website News: MyzharBot History, New Tutorials and Past Events"
+last_modified_at: 2026-12-06 22:04:21 +01:00
 excerpt: "A roundup of everything new on myzhar.tech: the pages brought back from my old website myzhar.com, from the MyzharBot history to SmarTC, four tutorials and eight past events, plus new pages about MyzharBot v5, recent events, almost 200 photos from my archive and a few improvements under the hood."
 description: "What's new on myzhar.tech: pages restored from the old myzhar.com website (MyzharBot v1 to v4, SmarTC, tutorials, events 2014 to 2016, press) and new content (MyzharBot v5, Maker Faire 2023 and 2024, ROSCon 2026, photos from 2012 to 2026)."
 date: 2026-12-06 22:00:00 +01:00
