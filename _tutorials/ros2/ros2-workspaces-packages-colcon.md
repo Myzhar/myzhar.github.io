@@ -517,7 +517,7 @@ hello world my_cpp_pkg package
 Hi from my_py_pkg.
 ```
 
-They are not real ROS 2 nodes yet: they print a line and exit, without creating a node or communicating with anything. Writing real nodes is the subject of the next tutorial. What matters now is that the packages are built, installed, and found by ROS 2.
+They are not real ROS 2 nodes yet: they print a line and exit, without creating a node or communicating with anything. Writing real nodes is the subject of a future tutorial of this series. What matters now is that the packages are built, installed, and found by ROS 2.
 
 > :bulb: **TIP**: `ros2 pkg executables <package_name>` lists the executables that `ros2 run` can find in a package. If your node is not in the list, the problem is in the `install()` rule or in the `entry_points`, not in your code.
 >
@@ -561,7 +561,7 @@ This is the sibling error: the package **is** found, but the executable is not i
 
 In this tutorial we opened the "black box" that we used in the previous tutorials. A **workspace** is a folder with a `src` directory that you own and three folders that colcon generates. Workspaces stack on top of each other as **underlay** and **overlay**: you source them from the bottom up, and ROS 2 resolves packages from the top down, so your packages can shadow the ones installed with `apt`. A **package** is defined by its `package.xml`, whose dependencies drive both `rosdep` and the build order of **colcon**. Finally, the dreaded "Package not found" is almost always a sourcing problem, and `ros2 pkg prefix` tells you in a second whether ROS 2 can see your package.
 
-With the packages in place, we are ready to fill them with real code.
+With the packages in place, the next step is to understand how the nodes they contain talk to each other.
 
 ## Test your knowledge
 
@@ -664,6 +664,6 @@ colcon must be run from the <strong>root</strong> of the workspace (d is wrong):
 
 ## What's next
 
-The next tutorial of this series will put real code into these packages: **writing your first publisher and subscriber**, in both C++ and Python. **Stay tuned**.
+The next tutorial of this series will explain how different ROS 2 nodes communicate: [Understanding the ROS 2 Communication Middleware](/tutorials/ros2/understanding-ros2-middleware/).
 
 **Happy robotics programming!** :robot:
