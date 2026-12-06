@@ -119,7 +119,7 @@ A stack can have more than two layers. For example, you can have the distributio
 | Variable | Used by |
 |----------|---------|
 | `AMENT_PREFIX_PATH` | `ros2 run`, `ros2 launch`, `ros2 pkg`: the list of install prefixes searched for packages, in order |
-| `CMAKE_PREFIX_PATH` | CMake, to find dependencies when building C++ packages |
+| `CMAKE_PREFIX_PATH` | CMake, to find the C++ packages installed in your overlays when building other packages |
 | `PYTHONPATH` | Python, to import modules such as `rclpy` or your own packages |
 | `COLCON_PREFIX_PATH` | colcon, to know which workspaces are already part of the environment |
 
@@ -166,7 +166,7 @@ source ~/ros2_ws/install/local_setup.bash
 source ~/ros2_ws/install/setup.bash
 ```
 
-Sourcing only `local_setup.bash` in a brand new terminal does not work, because the underlay is missing. You don't even get to the "Package not found" message:
+Sourcing only `local_setup.bash` in a terminal where nothing has been sourced yet does not work, because the underlay is missing. You don't even get to the "Package not found" message:
 
 ```bash
 $ source ~/ros2_ws/install/local_setup.bash
@@ -193,7 +193,7 @@ If you understand the risks and want to override a package anyways, add the foll
 	--allow-overriding turtlesim
 ```
 
-The second paragraph is the important one. Other packages in `/opt/ros/jazzy` were compiled against the original version of the package. If your copy changes its API or ABI (a function signature, the layout of a class), those packages can crash at run time. If you only change the implementation, you are safe, and you can confirm your intent with `--allow-overriding turtlesim`.
+The important sentence is the one that starts with "If the overridden package is used by another package". Other packages in `/opt/ros/jazzy` were compiled against the original version of the package. If your copy changes its API or ABI (a function signature, the layout of a class), those packages can crash at run time. Keeping the API and ABI unchanged avoids crashes, but the other packages still get your new behavior, so test them too. When you are sure, confirm your intent with `--allow-overriding turtlesim`.
 
 ## What is a ROS 2 package
 
@@ -279,7 +279,7 @@ ament_package()
 
 Reading it from top to bottom:
 
-- `find_package()` locates each dependency in the underlay, using `CMAKE_PREFIX_PATH`. This is why the underlay must be sourced before building.
+- `find_package()` locates each dependency in the sourced workspaces: CMake searches the prefixes that sourcing added to the environment, such as `/opt/ros/jazzy` (found through `PATH`) and your overlays (listed in `CMAKE_PREFIX_PATH`). This is why the underlay must be sourced before building.
 - `add_executable()` compiles `hello_node.cpp` into an executable.
 - `ament_target_dependencies()` links the executable to `rclcpp` and `std_msgs`.
 - `install(TARGETS ... DESTINATION lib/${PROJECT_NAME})` copies the executable into `install/my_cpp_pkg/lib/my_cpp_pkg/`. **This line is what makes `ros2 run` able to find the executable.** Forget it, and the build succeeds but `ros2 run` answers "No executable found".
@@ -367,7 +367,7 @@ setup(
 
 Two sections deserve your attention:
 
-- **`entry_points`** is the Python equivalent of the `install(TARGETS ...)` line in CMake. Each entry creates an executable named `hello_node` that calls the `main()` function of `my_py_pkg/hello_node.py`. Every new node you write needs a new line here, otherwise `ros2 run` answers "No executable found".
+- **`entry_points`** is the Python equivalent of the `install(TARGETS ...)` line in CMake. Each entry creates an executable; this one, `hello_node`, calls the `main()` function of `my_py_pkg/hello_node.py`. Every new node you write needs a new line here, otherwise `ros2 run` answers "No executable found".
 - **`data_files`** lists the non-Python files to install. This is where you add launch files and configuration files, exactly as we did in [Starting ROS 2 Nodes](/tutorials/ros2/starting-ros2-nodes/) for the `launch` folder.
 
 > :pushpin: **Note for Lyrical users**: Lyrical also adds an empty `py.typed` marker in the module folder, `package_data={'': ['py.typed']}` in `setup.py`, and two more linters (`mypy` and `xmllint`) to the `test` folder. Nothing changes in the way you build and run the package.
@@ -500,7 +500,9 @@ colcon build --symlink-install --cmake-args=-DCMAKE_BUILD_TYPE=Release --paralle
 source install/local_setup.bash
 ```
 
-You can now read every line: clone the sources into `src`, let rosdep install the dependencies declared in the `package.xml` files, build an optimized version with colcon, and source the overlay. The repository contains several packages that depend on each other, and colcon builds them in the correct order without any help.
+You can now read every line: clone the sources into `src`, let rosdep install the dependencies declared in the `package.xml` files, build an optimized version with colcon, and source the overlay. The repository contains several packages that depend on each other, and colcon builds them in the correct order without any help. This project also needs its camera SDK installed before building, a dependency that rosdep cannot install for you.
+
+Sourcing the overlay right after the build, in the same terminal, looks like it contradicts the previous tip. It is fine at the end of a one-off build like this one, when you won't run `colcon build` again in that terminal. During development, when you rebuild many times, keep building and running in separate terminals.
 
 ## Running your nodes
 
@@ -543,7 +545,7 @@ We can finally explain the error from the introduction. `ros2 run` searches the 
    Hi from late_pkg.
    ```
 
-3. **The build failed.** Read the `Summary` line of `colcon build`. A failed package is not installed.
+3. **The build failed.** Read the `Summary` line of `colcon build`. A package that never built successfully is not installed. If an older build had succeeded, the package is found, but you are running that old version.
 4. **You built in the wrong place.** Check that `~/ros2_ws/install/<package_name>` exists. If it doesn't, look for `build`/`install` folders inside `src`, or in another workspace.
 5. **The name is wrong.** The package name is the `<name>` in `package.xml`, which may differ from the folder name. `colcon list` shows the real names.
 
@@ -597,7 +599,7 @@ Workspaces are sourced from the bottom up and packages are looked up from the to
 
 ---
 
-**3. You open a brand new terminal and run only `source ~/ros2_ws/install/local_setup.bash`. What happens when you run `ros2 run my_py_pkg hello_node`?**
+**3. In a terminal where nothing has been sourced yet, you run only `source ~/ros2_ws/install/local_setup.bash`. What happens when you run `ros2 run my_py_pkg hello_node`?**
 
 - a) The node starts normally
 - b) `Package 'my_py_pkg' not found`
