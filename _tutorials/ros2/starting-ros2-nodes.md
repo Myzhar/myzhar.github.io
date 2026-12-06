@@ -193,7 +193,7 @@ ros2 pkg create --build-type ament_python test_launch_pkg
 cd test_launch_pkg
 ```
 
-> :pushpin: **Note**: `ros2 pkg create` scaffolds a new ROS 2 package directory with the required boilerplate files (`package.xml`, `CMakeLists.txt`, and a skeleton source tree). The `--build-type ament_cmake` flag selects a C++ package; use `ament_python` for pure Python packages. The `--dependencies` flag pre-populates both `package.xml` and `CMakeLists.txt` with the listed dependencies so you do not have to add them by hand. The generated `CMakeLists.txt` and `package.xml` still need to be edited to add the component-specific CMake calls shown below.
+> :pushpin: **Note**: `ros2 pkg create` scaffolds a new ROS 2 package directory with the required boilerplate files (`package.xml`, the build files, and a skeleton source tree). The `--build-type ament_python` flag selects a pure Python package, which uses a `setup.py` file instead of `CMakeLists.txt`; use `ament_cmake` for C++ packages. The generated `setup.py` still needs to be edited to install the launch files, as shown below.
 
 Now create a `launch` directory and save the above launch file as `talker_listener.launch.py`:
 
@@ -270,7 +270,7 @@ This output shows that both nodes are running simultaneously, with the talker pu
 
 It is clear that the Python launch system also provides more logging information, such as process IDs and log file locations, which can be very useful for debugging and monitoring your nodes.
 
-> :pushpin: **NOTE**: I will cover more advanced topics about packages, the details of their structure, and how to create them in future tutorials. If you are interested in learning more about ROS 2 packages, please refer to the official ROS 2 documentation on [Creating a ROS 2 Package](https://docs.ros.org/en/rolling/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html).
+> :pushpin: **NOTE**: packages, their structure, how to create them, and how colcon builds them are explained in detail in the next tutorial of this series: [ROS 2 Workspaces, Packages and colcon Explained](/tutorials/ros2/ros2-workspaces-packages-colcon/).
 
 ## Conclusion
 
@@ -362,6 +362,6 @@ The ROS 2 launch system looks for a function named <code>generate_launch_descrip
 
 ## What's next
 
-The next tutorial of this series will explain how different ROS 2 nodes communicate: [Understanding the ROS 2 Communication Middleware](/tutorials/ros2/understanding-ros2-middleware/).
+The next tutorial of this series explains what a ROS 2 package really is, how workspaces stack on top of each other, and how to fix the dreaded "Package not found" error: [ROS 2 Workspaces, Packages and colcon Explained](/tutorials/ros2/ros2-workspaces-packages-colcon/).
 
 **Happy robotics programming!** :robot:
