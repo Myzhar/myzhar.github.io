@@ -203,25 +203,7 @@ MyzharBot was the first project to reach 100% of its funding on the platform. Wh
 
 ### Thanks to the supporters
 
-These are the people who supported MyzharBot on the crowdfunding platforms, as listed on the old website:
-
-| Supporter | Platform | Level |
-| --- | --- | --- |
-| Manuel Marques Vieira | Technofunding | Gold |
-| Matteo | Technofunding | Wood |
-| Anonymous (5 backers) | Technofunding | Silver (2), Bronze, Wood, Paper |
-| Davide Dessi | TakeOff Crowdfunding | Gold |
-| Alya78 | TakeOff Crowdfunding | Silver |
-| Giovanni Pesce | TakeOff Crowdfunding | Bronze |
-| Davide Pesce | TakeOff Crowdfunding | Bronze |
-| Thomas Iacchetti | TakeOff Crowdfunding | Bronze (three times) |
-| Alessandro Balzano | TakeOff Crowdfunding | Bronze |
-| Luigi Tessitore | TakeOff Crowdfunding | Paper |
-| mknorr | Indiegogo | Gold |
-| Chufo | Indiegogo | Wood |
-| Revolve Robotics | Indiegogo | Paper |
-| David Papp | Indiegogo | Paper |
-| RackbotRobotics | Indiegogo | Paper |
+A big thank you to all the people who supported MyzharBot on the crowdfunding platforms **Technofunding**, **TakeOff Crowdfunding** and **Indiegogo**.
 
 ## A new chassis: from wood to black plastic
 
