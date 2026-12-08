@@ -1,7 +1,7 @@
 name: Update top tutorials
 
-# Ranks the tutorials by visitors in the last 30 days (GoatCounter) and updates
-# _data/top_tutorials.yml, used by "Featured Tutorials" on the home page.
+# Splits the tutorials into three groups by visitors in the last 30 days (GoatCounter) and updates
+# _data/top_tutorials.yml, used by "Featured Tutorials" on the home page and by the 404 page.
 # Needs the repository secret GOATCOUNTER_TOKEN (GoatCounter API key that can read statistics).
 on:
   schedule:

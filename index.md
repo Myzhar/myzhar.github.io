@@ -24,9 +24,10 @@ intro:
   - title: "Welcome to my personal lab space!"
     excerpt: "I'm Walter 'Myzhar' Lucetti, a Computer Engineer who loves robotics. This is where my robots come alive. It's a place fueled by code, sensors, and my endless curiosity about machines that can see and think for themselves.\n\nHere, you'll find my hands-on tutorials, in-depth guides, and honest stories from my projects. I dive into everything from **ROS 2** and stereo vision to **NVIDIA® Jetson**, **CUDA**, **3D printing**, and **AI**... always keeping things grounded in real hardware and the actual problems I'm trying to solve."
 
-# "Featured Tutorials" shows the most visited tutorials of the last 30 days (_data/top_tutorials.yml,
-# updated daily by .github/workflows/top-tutorials.yml). This list is used to complete it when
-# fewer tutorials have visits, and as a fallback when the data file is missing.
+# "Featured Tutorials" shows, at each visit, 1 random tutorial from the most visited third of the last
+# 30 days, 2 from the middle third and 2 from the least visited third (_data/top_tutorials.yml, updated
+# daily by .github/workflows/top-tutorials.yml). `featured: false` in a tutorial keeps it out.
+# This list is shown instead when the data file is missing.
 featured_tutorials_fallback:
   - "/tutorials/ros2/understanding-ros2-qos/"
   - "/tutorials/ros2/ros2-lifecycle-nodes/"
@@ -75,6 +76,7 @@ feature_row:
   .featured-tutorials .archive__item-teaser { aspect-ratio: 2 / 1; overflow: hidden; }
   /* Same-height cards with the Read button aligned at the bottom */
   .featured-tutorials .feature__item { display: flex; }
+  .featured-tutorials .feature__item[hidden] { display: none; }
   .featured-tutorials .archive__item { display: flex; flex-direction: column; width: 100%; }
   .featured-tutorials .archive__item-body { display: flex; flex-direction: column; flex: 1; }
   .featured-tutorials .archive__item-excerpt { flex: 1; }
