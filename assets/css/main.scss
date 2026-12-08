@@ -965,3 +965,22 @@ figure img[loading="lazy"] {
     .results .list__item { margin: 0; }
   }
 }
+
+/* Previous / Next pager: yellow arrows; on hover a yellow contour and a dark yellow tint
+   instead of the theme's grey block */
+.pagination--pager {
+  .pager-label { display: block; }
+  .pager-arrow { color: $mz-yellow; font-size: 1.15em; }
+
+  &:not(.disabled):hover,
+  &:not(.disabled):focus-visible {
+    // The two buttons overlap by 1px: bring the hovered one on top so its whole
+    // contour shows, including the middle line of the left button
+    position: relative;
+    z-index: 1;
+    color: $text-color;
+    background-color: rgba(245, 213, 71, 0.1);
+    border-color: $mz-yellow;
+    .pager-label { color: $mz-yellow; }
+  }
+}
