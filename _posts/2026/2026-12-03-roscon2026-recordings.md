@@ -15,6 +15,7 @@ noindex: false
 
 header:
   teaser: /assets/images/events/ROSCon2026/roscon2026-lightning-talk-title.jpg
+  og_image_alt: "ROSCon 2026 lightning talk title slide 'Where Did My Point Cloud Go?' by Walter Lucetti, with StereoLabs and Ouster logos"
   overlay_image: /assets/images/events/ROSCon2026/roscon2026-lightning-talk-title.jpg
   overlay_filter: "0.5"
   actions:

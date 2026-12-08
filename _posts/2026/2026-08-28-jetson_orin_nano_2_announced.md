@@ -15,6 +15,7 @@ noindex: false
 
 header:
   teaser: /assets/images/posts/20260828-jetson_orin_nano_2/jetson-orin-nano-2.jpg
+  og_image_alt: "Small fan-cooled computer board on a desk beside a laptop showing code, a robotic arm stacking blocks and soldering tools"
   overlay_image: /assets/images/posts/20260828-jetson_orin_nano_2/jetson-orin-nano-2.jpg
   overlay_filter: "0.5"
   actions:

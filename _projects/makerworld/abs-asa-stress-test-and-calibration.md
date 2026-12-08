@@ -12,6 +12,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/overlay.jpg
   teaser: /assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/teaser.jpg
+  og_image_alt: "White 3D printed test tower with a sphere, square overhangs and a thin tube, on a dark textured bed"
   actions:
     - label: "<i class='fas fa-cube'></i> Download on MakerWorld"
       url: "https://makerworld.com/en/models/187139-abs-asa-stress-test-and-calibration"

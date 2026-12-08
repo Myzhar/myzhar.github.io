@@ -8,6 +8,8 @@ header:
   overlay_color: "#000"
   overlay_filter: "0.5"
   overlay_image: /assets/images/background.jpg
+  og_image: /assets/images/home-og.jpg
+  og_image_alt: "MyzharBot logo, a drawn tracked robot, next to the title Myzhar & MyzharBot and the tagline Beyond Perception / Beyond Robotics"
   actions:
   - label: ":link: Follow Me"
     url: "https://linktr.ee/myzhar"

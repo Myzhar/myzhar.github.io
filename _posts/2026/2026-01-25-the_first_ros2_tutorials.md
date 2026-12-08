@@ -13,6 +13,8 @@ noindex: true
 
 header:
   teaser: /assets/images/ros2/ROS2_TM_Color.svg
+  og_image: /assets/images/ros2/ROS2_TM_Color-og.png
+  og_image_alt: "ROS 2 logo: a three-by-three grid of dark blue dots next to the letters ROS 2 on a white background"
   overlay_image: /assets/images/ros2/ROS2_TM_Color.svg
   overlay_filter: "0.5"
 

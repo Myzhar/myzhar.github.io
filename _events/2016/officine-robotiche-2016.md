@@ -10,6 +10,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/events/OfficineRobotiche2016/robots-that-see-like-humans-title.png
   teaser: /assets/images/events/OfficineRobotiche2016/robots-that-see-like-humans-title.png
+  og_image_alt: "Officine Robotiche title slide 'Robots that see like humans': Real Time Stereo Vision With ZED Camera on Nvidia Jetson"
 layout: single
 classes: single
 breadcrumbs: false

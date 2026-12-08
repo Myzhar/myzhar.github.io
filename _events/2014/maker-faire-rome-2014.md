@@ -10,6 +10,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/myzharbot/v3/1412411166051.jpg
   teaser: /assets/images/projects/myzharbot/v3/1412411166051.jpg
+  og_image_alt: "Tracked robot with an NVIDIA board under clear acrylic, two antennas and an Asus depth camera, on an exhibit table with posters"
   actions:
     - label: "Maker Faire Rome 2014"
       url: "https://makerfairerome.eu/edizioni/edizione-2014/"

@@ -12,6 +12,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/tutorials/opencv_kalman_tracker/kalman-tracker-frames.jpg
   teaser: /assets/images/tutorials/opencv_kalman_tracker/kalman-tracker-frames.jpg
+  og_image_alt: "Two tracker frames: a blue ball boxed in green, then hidden behind a brown bar with only a red predicted box"
   actions:
     - label: "<i class='fas fa-book'></i> cv::KalmanFilter Reference"
       url: "https://docs.opencv.org/4.13.0/dd/d6a/classcv_1_1KalmanFilter.html"

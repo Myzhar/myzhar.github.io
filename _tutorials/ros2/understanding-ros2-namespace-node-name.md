@@ -10,6 +10,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/understanding-ros2-node-names-namespaces.jpg
   teaser: /assets/images/ros2/understanding-ros2-node-names-namespaces.jpg
+  og_image_alt: "ROS 2 logo with Python launch code and the title Understanding Node Names and Namespaces"
   actions:
     - label: "<i class='fas fa-globe'></i> Official ROS 2 Website"
       url: "https://www.ros.org/"

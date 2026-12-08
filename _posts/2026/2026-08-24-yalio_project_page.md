@@ -15,6 +15,7 @@ noindex: true
 
 header:
   teaser: /assets/images/projects/yalio/yalio-odometry.png
+  og_image_alt: "RViz window showing a SLAM Toolbox occupancy grid map with lidar scan points and the odom, map and base frames"
   overlay_image: /assets/images/projects/yalio/yalio-odometry.png
   overlay_filter: "0.5"
   actions:

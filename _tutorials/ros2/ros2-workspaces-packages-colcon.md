@@ -12,6 +12,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/ros2-workspaces-packages-colcon.jpg
   teaser: /assets/images/ros2/ros2-workspaces-packages-colcon.jpg
+  og_image_alt: "ROS 2 logo under the title ROS 2 Workspaces: Packages and colcon, with a workspace folder tree and a colcon build command"
   actions:
     - label: "<i class='fas fa-globe'></i> Official ROS 2 Website"
       url: "https://www.ros.org/"

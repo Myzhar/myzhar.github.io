@@ -9,6 +9,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/robots_default.jpg
   teaser: /assets/images/robots_default.jpg
+  og_image_alt: "MyzharBot tracked robot with a yellow and black StereoLabs-branded body and a ZED stereo camera on top, lit in purple and orange"
 layout: single
 classes: wide
 toc: false

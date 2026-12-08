@@ -13,6 +13,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/makerworld/dual-suction-phone-holder-for-padel-recording/overlay.jpg
   teaser: /assets/images/projects/makerworld/dual-suction-phone-holder-for-padel-recording/teaser.jpg
+  og_image_alt: "Smartphone in a black 3D printed holder stuck to a glass pane with two suction cups, camera app open"
   actions:
     - label: "<i class='fas fa-cube'></i> Download on MakerWorld"
       url: "https://makerworld.com/en/models/1817784-dual-suction-phone-holder-for-padel-recording"

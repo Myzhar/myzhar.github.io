@@ -9,6 +9,8 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/tutorials/electronics-tutorials-banner.svg
   teaser: /assets/images/tutorials/electronics-tutorials-banner.svg
+  og_image: /assets/images/tutorials/electronics-tutorials-banner-og.jpg
+  og_image_alt: "ELECTRONICS TUTORIALS title in orange on a dark background framed by faint circuit traces, resistors and capacitors"
 layout: single
 classes: wide
 toc: false

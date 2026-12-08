@@ -11,6 +11,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/myzharbot/v2/MyzharBot-v2.0.jpg
   teaser: /assets/images/projects/myzharbot/v2/MyzharBot-v2.0.jpg
+  og_image_alt: "Tracked robot with a wooden chassis seen from above: single-board computer, two webcams, motors and wiring"
 layout: single
 classes: single
 

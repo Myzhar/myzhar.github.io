@@ -10,6 +10,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/understanding-ros2.jpg
   teaser: /assets/images/ros2/understanding-ros2.jpg
+  og_image_alt: "Neon ROS 2 logo under the title Understanding ROS 2, subtitled A Comprehensive Tutorial Series"
   actions:
     - label: "<i class='fas fa-globe'></i> Official ROS 2 Website"
       url: "https://www.ros.org/"

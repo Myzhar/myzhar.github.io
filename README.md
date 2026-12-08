@@ -48,6 +48,28 @@ profiles authored by `Myzhar`, writes `_data/makerworld_profiles.yml`, and gives
 each project page the shared profile table. Run it before publishing when
 profiles have changed.
 
+## Link preview image of a page
+
+When a page is shared (Facebook, LinkedIn, X, Bluesky, ...), the preview shows
+`header.og_image`, else `header.overlay_image`, else `header.image`, else `header.teaser`.
+Every page with one of them also needs a description of that image for screen readers:
+
+```yaml
+header:
+  overlay_image: /assets/images/ros2/understanding-ros2-qos.jpg
+  teaser: /assets/images/ros2/understanding-ros2-qos.jpg
+  og_image_alt: "ROS 2 QoS (Quality of Service): why your nodes don't talk, with a publisher and a subscriber"
+```
+
+- Describe what the image shows, including any title written on it, in at most 150 characters.
+- Social platforms don't show SVG images. When the page image is an SVG, keep it for the page
+  and add a 1200x630 JPG (photos, gradients) or PNG (flat logos) copy as `header.og_image`,
+  saved next to the SVG with an `-og` suffix.
+
+The "Content checks" workflow (`.github/scripts/check_preview_images.py`) fails on pull
+requests that leave a page without them. Run it locally with
+`python3 .github/scripts/check_preview_images.py`.
+
 ### Theme reference
 
 * https://mmistakes.github.io/minimal-mistakes/

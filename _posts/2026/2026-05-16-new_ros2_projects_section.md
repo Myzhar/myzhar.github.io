@@ -13,6 +13,7 @@ noindex: true
 
 header:
   teaser: /assets/images/projects/ldrobot-lidar-ros2/teaser.jpg
+  og_image_alt: "RViz window showing a top-down 2D lidar scan of a room as blue points, next to the LaserScan display settings"
   overlay_image: /assets/images/projects/ldrobot-lidar-ros2/teaser.jpg
   overlay_filter: "0.5"
 

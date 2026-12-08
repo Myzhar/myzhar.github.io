@@ -10,6 +10,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/myzharbot/v2/20140412_105925.jpg
   teaser: /assets/images/projects/myzharbot/v2/20140412_105925.jpg
+  og_image_alt: "Table in a bare room holding a tracked robot chassis, several small robots, a Rubik's cube and a robot arm"
 layout: single
 classes: single
 breadcrumbs: false

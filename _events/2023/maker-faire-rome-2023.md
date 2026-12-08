@@ -10,6 +10,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/myzharbot/v5/makerfaire-2023-stand.jpg
   teaser: /assets/images/projects/myzharbot/v5/makerfaire-2023-robot.jpg
+  og_image_alt: "Orange 3D printed tracked robot on a black case, beside ZED stereo cameras on a red stand at a Maker Faire Rome stand"
   actions:
     - label: "Maker Faire Rome 2023"
       url: "https://makerfairerome.eu/edizioni/edizione-2023/espositori/?bb=140"

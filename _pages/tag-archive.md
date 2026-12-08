@@ -17,6 +17,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/post_default.jpg
   teaser: /assets/images/post_default.jpg
+  og_image_alt: "Glowing circuit brain linked by neon lines to a robot arm, a 3D printer, a chip in a cube and a wheeled robot"
   actions:
     - label: "📜 by Year"
       url: "/posts/"

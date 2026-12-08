@@ -12,6 +12,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/understanding-ros2-qos.jpg
   teaser: /assets/images/ros2/understanding-ros2-qos.jpg
+  og_image_alt: "ROS 2 QoS (Quality of Service): why your nodes don't talk, with a publisher and a subscriber"
   actions:
     - label: "<i class='fas fa-globe'></i> Official ROS 2 Website"
       url: "https://www.ros.org/"

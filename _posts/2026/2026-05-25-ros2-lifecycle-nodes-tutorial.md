@@ -15,6 +15,7 @@ noindex: true
 
 header:
   teaser: /assets/images/ros2/ros2-lifecycle-nodes.jpg
+  og_image_alt: "Title 'ROS 2 Lifecycle Nodes' and ROS 2 logo over a faded diagram of lifecycle states like Unconfigured and Active"
   overlay_image: /assets/images/ros2/ros2-lifecycle-nodes.jpg
   overlay_filter: "0.5"
 

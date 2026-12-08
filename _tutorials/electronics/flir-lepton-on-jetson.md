@@ -11,6 +11,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/tutorials/flir_jetson/breadboard.jpg
   teaser: /assets/images/tutorials/flir_jetson/breadboard.jpg
+  og_image_alt: "FLIR Lepton thermal camera breakout board v1.4 with labelled pins, plugged into a perfboard with colored jumper wires"
   actions:
     - label: "<i class='fab fa-github'></i> GitHub Repository"
       url: "https://github.com/Myzhar/Lepton3_Jetson"

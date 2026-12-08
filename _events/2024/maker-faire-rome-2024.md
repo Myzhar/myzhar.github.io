@@ -10,6 +10,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/myzharbot/v5/makerfaire-2024-robot.jpg
   teaser: /assets/images/projects/myzharbot/v5/makerfaire-2024-robot-front.jpg
+  og_image_alt: "Yellow and black tracked robot labelled MyzharBot, with a red front bumper, a lidar and two ZED X Mini stereo cameras on top"
   actions:
     - label: "Maker Faire Rome 2024"
       url: "https://makerfairerome.eu/edizioni/edizione-2024/espositori/?bb=434"

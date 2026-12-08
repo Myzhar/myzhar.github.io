@@ -12,6 +12,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/myzharbot/v4/ultrasonic-board-prototype.jpg
   teaser: /assets/images/projects/myzharbot/v4/ultrasonic-board-prototype.jpg
+  og_image_alt: "Prototype board with an ST microcontroller module mounted over four black connectors on a green perfboard"
   actions:
     - label: "<i class='fab fa-github'></i> Firmware"
       url: "https://github.com/Myzhar/UltrasonicBumperBoard"

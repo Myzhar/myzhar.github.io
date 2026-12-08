@@ -15,6 +15,8 @@ noindex: true
 
 header:
   teaser: /assets/images/tutorials/opencv-tutorials-banner.svg
+  og_image: /assets/images/tutorials/opencv-tutorials-banner-og.jpg
+  og_image_alt: "OPENCV TUTORIALS title on a dark grid, flanked by detection boxes labelled person, dog, car, cup and laptop"
   overlay_image: /assets/images/tutorials/opencv-tutorials-banner.svg
   overlay_filter: "0.5"
   actions:

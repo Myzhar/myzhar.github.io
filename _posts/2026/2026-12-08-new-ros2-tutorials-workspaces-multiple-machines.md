@@ -15,6 +15,7 @@ noindex: false
 
 header:
   teaser: /assets/images/ros2/ros2-multi-machine-networking.jpg
+  og_image_alt: "Multi-Machine ROS 2, Domain ID and Discovery title over the ROS 2 logo, with ROS_DOMAIN_ID settings and a laptop-robot link"
   overlay_image: /assets/images/ros2/ros2-multi-machine-networking.jpg
   overlay_filter: "0.5"
   actions:

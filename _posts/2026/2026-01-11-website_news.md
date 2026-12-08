@@ -13,6 +13,7 @@ noindex: true
 
 header:
   teaser: /assets/images/tutorials/compute_capability/geforce-rtx-50series-nv-sfg-thumbnail-1920x1080.jpeg
+  og_image_alt: "NVIDIA GeForce RTX graphics card with twin fans floating over a wave of green curved lines"
   overlay_image: /assets/images/tutorials/compute_capability/geforce-rtx-50series-nv-sfg-thumbnail-1920x1080.jpeg
   overlay_filter: "0.5"
 

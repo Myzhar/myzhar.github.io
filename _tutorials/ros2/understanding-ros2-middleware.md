@@ -11,6 +11,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/understanding-ros2-middleware.jpg
   teaser: /assets/images/ros2/understanding-ros2-middleware.jpg
+  og_image_alt: "Orange neon title Understanding the ROS 2 Communication middleware above a circuit-style ROS 2 logo"
   actions:
     - label: "<i class='fas fa-globe'></i> Official ROS 2 Website"
       url: "https://www.ros.org/"

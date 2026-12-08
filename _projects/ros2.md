@@ -10,6 +10,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/ros2-projects.jpg
   teaser: /assets/images/ros2/ros2-projects.jpg
+  og_image_alt: "Neon ROS 2 logo on a dark background, titled 'ROS 2 Projects' with 'Open Source Packages for Robotics' below"
 layout: single
 classes: wide
 toc: false

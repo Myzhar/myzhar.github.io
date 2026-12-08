@@ -14,6 +14,7 @@ noindex: true
 
 header:
   teaser: /assets/images/tutorials/flir_jetson/breadboard.jpg
+  og_image_alt: "FLIR Lepton thermal camera breakout board v1.4 with labelled SPI and I2C pins, mounted on a perfboard with wires"
   overlay_image: /assets/images/tutorials/flir_jetson/breadboard.jpg
   overlay_filter: "0.5"
 

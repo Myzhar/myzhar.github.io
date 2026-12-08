@@ -12,6 +12,8 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/tutorials/yolo_opencv_cuda/yolo-opencv-cuda-banner.svg
   teaser: /assets/images/tutorials/yolo_opencv_cuda/yolo-opencv-cuda-banner.svg
+  og_image: /assets/images/tutorials/yolo_opencv_cuda/yolo-opencv-cuda-banner-og.jpg
+  og_image_alt: "YOLO object detection with OpenCV DNN and CUDA: boxes labelled person, dog, cup and laptop with confidence scores"
   actions:
     - label: "<i class='fas fa-book'></i> OpenCV DNN Tutorials"
       url: "https://docs.opencv.org/5.0/tutorials/dnn/table_of_content_dnn.html"

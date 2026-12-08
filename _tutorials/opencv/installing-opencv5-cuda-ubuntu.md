@@ -12,6 +12,8 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/tutorials/opencv5_cuda_install/opencv5-cuda-install-banner.svg
   teaser: /assets/images/tutorials/opencv5_cuda_install/opencv5-cuda-install-banner.svg
+  og_image: /assets/images/tutorials/opencv5_cuda_install/opencv5-cuda-install-banner-og.jpg
+  og_image_alt: "OpenCV 5 with CUDA, cuDNN and DNN on Ubuntu 24.04: build steps and CMake output"
   actions:
     - label: "<i class='fas fa-book'></i> OpenCV 5 Documentation"
       url: "https://docs.opencv.org/5.0/"

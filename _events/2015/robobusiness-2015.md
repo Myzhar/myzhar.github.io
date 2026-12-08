@@ -10,6 +10,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/myzharbot/v3/robobusiness-2015.jpg
   teaser: /assets/images/projects/myzharbot/v3/robobusiness-2015.jpg
+  og_image_alt: "Tracked robot with an RGB-D depth camera and two antennas on a red tablecloth, with business cards in front"
 layout: single
 classes: single
 breadcrumbs: false

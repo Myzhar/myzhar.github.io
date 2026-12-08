@@ -12,6 +12,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/tutorials/exponential_weighted_average/ewa-header.jpg
   teaser: /assets/images/tutorials/exponential_weighted_average/ewa-header.jpg
+  og_image_alt: "Chart of a noisy gray signal with a step change, smoothed by an orange and a blue filtered curve"
 layout: single
 classes: single
 categories:
