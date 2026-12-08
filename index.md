@@ -8,7 +8,7 @@ header:
   # overlay_color only makes the splash layout show a banner: home_hero below replaces it
   overlay_color: "#0d1117"
   og_image: /assets/images/home-og.png
-  og_image_alt: "MyzharBot logo, a drawn tracked robot, next to the title Myzhar & MyzharBot and the tagline Beyond Perception / Beyond Robotics"
+  og_image_alt: "MyzharBot logo, a drawn tracked robot on a yellow badge, next to the title Myzhar & MyzharBot and the tagline Beyond Perception / Beyond Robotics"
 
 # Home page banner (_includes/home-hero.html)
 home_hero:

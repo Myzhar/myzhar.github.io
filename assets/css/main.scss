@@ -36,9 +36,9 @@ $code-background-color-dark: #24272c;
 $form-background-color: $mz-surface;
 $primary-color: $mz-yellow;
 $focus-color: $mz-yellow;
-$link-color: $mz-yellow;
-$link-color-hover: $mz-yellow-light;
-$link-color-visited: $mz-yellow;
+$link-color: $mz-yellow-light;
+$link-color-hover: #fff6c9;
+$link-color-visited: $mz-yellow-light;
 $footer-background-color: $mz-black;
 $masthead-link-color: #e9e9e6;
 $masthead-link-color-hover: $mz-yellow;
@@ -503,18 +503,18 @@ nav.pagination {
   margin-top: 0.5em;
 }
 
-/* Links in text: yellow with a softer underline */
+/* Links in text: light yellow with a softer underline */
 .page__content a:not(.btn) {
-  &, &:visited { color: $mz-yellow; }
+  &, &:visited { color: $mz-yellow-light; }
   text-decoration: underline;
-  text-decoration-color: $mz-yellow-dim;
+  text-decoration-color: rgba(251, 233, 143, 0.5);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 
   &:hover,
   &:focus {
-    color: $mz-yellow-light;
-    text-decoration-color: $mz-yellow-light;
+    color: #fff6c9;
+    text-decoration-color: #fff6c9;
   }
 }
 
@@ -818,10 +818,11 @@ figure img[loading="lazy"] {
   .page__meta, .archive__item-excerpt, p { color: #b8b6ae; }
 }
 
-/* Author links: GitHub, TikTok, Threads and X icons are black, invisible on the dark page */
+/* Author links: yellow icons like the list bullets (GitHub, TikTok, Threads and X
+   icons are black and vanished on the dark page) */
 .author__urls.social-icons i,
 .author__urls.social-icons .svg-inline--fa {
-  color: inherit !important;
+  color: $mz-yellow !important;
 }
 
 /* Table of contents: the section being read (scrollspy .active) in yellow on a dark yellow tint
