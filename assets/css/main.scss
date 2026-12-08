@@ -231,6 +231,12 @@ div.highlighter-rouge
   margin-right: auto !important;
 }
 
+/* Code blocks: thin light yellow contour */
+div.highlighter-rouge,
+figure.highlight {
+  border: 1px solid rgba(251, 233, 143, 0.75);  // $mz-yellow-light, 75%
+}
+
 nav.pagination {
   display: flex !important;
   float: none !important;
@@ -815,4 +821,28 @@ figure img[loading="lazy"] {
 .author__urls.social-icons i,
 .author__urls.social-icons .svg-inline--fa {
   color: inherit !important;
+}
+
+/* Table of contents: the section being read (scrollspy .active) in yellow with black text.
+   The theme's pale highlight kept the off-white link colour above and was unreadable. */
+.toc .active a,
+.page__content .toc .active a {
+  &, &:visited, &:hover, &:focus {
+    color: $mz-black;
+    background-color: $mz-yellow;
+  }
+}
+
+/* Sidebar section menu: the current page in black on yellow, like the table of contents */
+.sidebar .section-nav .nav__items li ul li a.active {
+  &, &:visited, &:hover {
+    color: $mz-black;
+    font-weight: 700;
+    background-color: $mz-yellow;
+    padding: 0.1em 0.35em;
+    margin-left: -0.35em;
+    border-radius: 4px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
 }
