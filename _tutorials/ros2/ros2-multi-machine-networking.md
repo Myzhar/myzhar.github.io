@@ -162,6 +162,8 @@ The domain ID is not a "tag" added to the messages: DDS uses it to compute the *
 | Discovery unicast | `7410 + 250 * d + 2 * p` | `7410` |
 | User data unicast | `7411 + 250 * d + 2 * p` | `7411` |
 
+The constants in these formulas come from the RTPS standard, which DDS uses for discovery: **7400** is the *port base*, **250** is the *domain ID gain*, and **2** is the *participant ID gain*. The middleware lets you change them in its configuration, which is why the error message below mentions `portBase`, but I have never needed to. If you do change them, use the same values on every machine, or the machines will never meet.
+
 Nodes in different domains simply listen on different ports, so they never hear each other. This has three practical consequences:
 
 - **The valid range is limited.** UDP ports stop at 65535, so the highest possible domain ID is **232**. Try 233 and the node doesn't even start:
