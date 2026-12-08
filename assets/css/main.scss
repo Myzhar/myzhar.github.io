@@ -876,3 +876,26 @@ figure img[loading="lazy"] {
   padding: 0.6em 1.2em;
   border-radius: 8px;
 }
+
+/* Latest Articles cards: light yellow contour (like the code blocks) so they are clearly
+   separated on the dark background; the text keeps a small margin from the edge */
+.latest-news .feature__title {
+  margin-bottom: 0.9em;
+}
+
+.latest-news .grid__item .archive__item {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(251, 233, 143, 0.75);  // $mz-yellow-light, 75%
+  border-radius: 8px;
+  padding: 6px 6px 0.5em;   // a few pixels between the contour and the image and text
+
+  .archive__item-teaser {
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  > :not(.archive__item-teaser) {
+    padding-inline: 0.35em;
+  }
+}
