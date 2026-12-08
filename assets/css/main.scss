@@ -915,9 +915,53 @@ figure img[loading="lazy"] {
   overflow-wrap: anywhere;
 }
 
-/* Search results: a small teaser, so more than one result fits on screen */
-.search-content .archive__item-teaser {
-  max-width: 320px;
+/* Search results: outlined cards, two columns on tablets and desktops, one on phones */
+.search-content {
+  .results__found {
+    font-size: 0.9em;
+    color: $mz-muted;
+  }
 
-  img { max-height: 180px; object-fit: cover; }
+  .results .list__item {
+    width: 100%;
+    margin: 0 0 1.5em;
+  }
+
+  .results .archive__item {
+    width: 100%;
+    max-width: none;
+    float: none;
+    margin: 0;
+    height: 100%;
+    padding: 0.75em 1em 1em;
+    border: 1px solid $mz-yellow-dim;
+    border-radius: 6px;
+  }
+
+  .archive__item-title {
+    margin-top: 0;
+    font-size: 1.15em;
+  }
+
+  .archive__item-excerpt { font-size: 0.9em; }
+
+  .archive__item-teaser img {
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  @include breakpoint($medium) {
+    .results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5em 2em;
+      align-items: stretch;
+    }
+
+    .results__found { grid-column: 1 / -1; margin-bottom: 0; }
+
+    .results .list__item { margin: 0; }
+  }
 }
