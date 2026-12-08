@@ -184,7 +184,7 @@ My rule, after a few years of shared labs and trade fair booths, is **one domain
 
 Avoid domain `0` on any network that you share with other people: it is the default, so it is the domain where every new ROS 2 user lands without knowing it.
 
-> :bulb: **TIP**: `ROS_DOMAIN_ID` works with Zenoh too, even though Zenoh has nothing to do with UDP ports: `rmw_zenoh_cpp` puts the domain ID at the beginning of the key of every topic, so nodes in different domains are isolated in the same way. I verified it with two machines connected through Zenoh routers: with different domain IDs, the listener receives nothing.
+> :bulb: **TIP**: the domain ID is a DDS concept, and everything we have seen so far, from the port formulas to the safe range, is about how DDS works. Yet `ROS_DOMAIN_ID` **works with Zenoh too**, through a completely different mechanism. Zenoh doesn't compute any UDP port from the domain ID; instead, `rmw_zenoh_cpp` uses the domain ID as the first part of the **key** that identifies every topic, service and action on the Zenoh network. Two nodes in different domains publish and subscribe to different keys, so they are isolated exactly as with DDS, even when they are connected to the same Zenoh router. I verified it with two machines connected through Zenoh routers: with different domain IDs, the listener receives nothing. This means you can keep the same `ROS_DOMAIN_ID` habits if you switch from DDS to Zenoh: one domain per robot still works, while the port calculations simply don't play a role. I still keep the IDs between 0 and 101, so the same configuration works with both middlewares.
 
 ## Controlling the discovery range
 
