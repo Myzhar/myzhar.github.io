@@ -869,7 +869,8 @@ figure img[loading="lazy"] {
    dark page: give every content image a pale yellow background. Opaque photos and the
    diagrams with their own dark background look the same. */
 .page__content img:not(.emoji),
-.archive__item-teaser img {
+.archive__item-teaser img,
+.pagination--pager img {
   background-color: $mz-yellow-pale;
 }
 
@@ -885,7 +886,8 @@ figure img[loading="lazy"] {
   margin-bottom: 0.9em;
 }
 
-.latest-news .grid__item .archive__item {
+.latest-news .grid__item .archive__item,
+.page__related .grid__item .archive__item {   // "You May Also Enjoy" under posts
   height: 100%;
   overflow: hidden;
   border: 1px solid rgba(251, 233, 143, 0.75);  // $mz-yellow-light, 75%
@@ -983,4 +985,12 @@ figure img[loading="lazy"] {
     border-color: $mz-yellow;
     .pager-label { color: $mz-yellow; }
   }
+}
+
+/* "Follow" button of the author box on phones: yellow outline like the Read buttons,
+   instead of the theme's white button */
+.author__urls-wrapper .btn--inverse {
+  &, &:visited { color: $mz-yellow; background-color: transparent; border: 1.5px solid $mz-yellow; }
+
+  &:hover, &:focus { color: $mz-black; background-color: $mz-yellow; }
 }
