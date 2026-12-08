@@ -10,7 +10,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/tutorials/cuda-tutorials-banner.svg
   teaser: /assets/images/tutorials/cuda-tutorials-banner.svg
-  og_image: /assets/images/tutorials/cuda-tutorials-banner-og.jpg
+  og_image: /assets/images/tutorials/cuda-tutorials-banner-og.png
   og_image_alt: "CUDA TUTORIALS title inside a green chip outline on a dark background with rows of glowing green squares"
   actions:
     - label: "<i class='fas fa-microchip'></i> NVIDIA Developer"
