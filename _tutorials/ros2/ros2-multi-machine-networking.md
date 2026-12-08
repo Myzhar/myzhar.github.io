@@ -724,6 +724,6 @@ The Jazzy talker publishes <code>std_msgs/msg/String</code>, while the Lyrical l
 
 ## What's next
 
-The next tutorial in this series will cover **simulation time**: what `use_sim_time` and the `/clock` topic do, why your nodes misbehave when you play back a bag, and how RViz, MoveIt, Nav2, Gazebo and Isaac Sim deal with time. **Stay tuned**.
+The next tutorial in this series will finally cover the "hello world" of ROS 2: **writing your first publisher and subscriber**, in both C++ and Python, inside the packages you learned to create in [ROS 2 Workspaces, Packages and colcon Explained](/tutorials/ros2/ros2-workspaces-packages-colcon/). Now that your nodes can also talk across machines, you will be able to run the publisher on one computer and the subscriber on another. **Stay tuned**.
 
 **Happy robotics programming!** :robot:
