@@ -25,6 +25,7 @@ $mz-muted: #a8a69f;         // secondary text
 $mz-yellow: #f5d547;        // brand yellow: links, accents, buttons
 $mz-yellow-light: #fbe98f;  // hover
 $mz-yellow-dim: rgba(245, 213, 71, 0.45);  // link underlines
+$mz-yellow-pale: #fdf6d8;   // background of images with transparency
 
 $background-color: $mz-night;
 $text-color: $mz-text;
@@ -823,14 +824,28 @@ figure img[loading="lazy"] {
   color: inherit !important;
 }
 
-/* Table of contents: the section being read (scrollspy .active) in yellow with black text.
-   The theme's pale highlight kept the off-white link colour above and was unreadable. */
-.toc .active a,
-.page__content .toc .active a {
+/* Table of contents: the section being read (scrollspy .active) in yellow on a dark yellow tint
+   with a yellow bar, so it differs from the solid yellow title. The theme's pale highlight
+   kept the off-white link colour and was unreadable. Only the entry's own link is marked,
+   not the sub-entries of an active section. */
+.toc .active > a,
+.page__content .toc .active > a {
   &, &:visited, &:hover, &:focus {
-    color: $mz-black;
-    background-color: $mz-yellow;
+    color: $mz-yellow;
+    background-color: rgba(245, 213, 71, 0.14);
+    box-shadow: inset 3px 0 0 $mz-yellow;
+    text-decoration: none;
   }
+}
+
+.toc .active li:not(.active) > a,
+.page__content .toc .active li:not(.active) > a {
+  &, &:visited { color: $text-color; background-color: transparent; }
+}
+
+.page__content .toc a:hover,
+.page__content .toc a:focus {
+  text-decoration: none;
 }
 
 /* Sidebar section menu: the current page in black on yellow, like the table of contents */
@@ -845,4 +860,18 @@ figure img[loading="lazy"] {
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
+}
+
+/* Images with a transparent background (formulas, logos, schemes drawn in black) vanish on the
+   dark page: give every content image a pale yellow background. Opaque photos and the
+   diagrams with their own dark background look the same. */
+.page__content img:not(.emoji),
+.archive__item-teaser img {
+  background-color: $mz-yellow-pale;
+}
+
+/* Formulas: a little room around the equation, rounded like the code blocks */
+.page__content img[src*="/formula-"] {
+  padding: 0.6em 1.2em;
+  border-radius: 8px;
 }
