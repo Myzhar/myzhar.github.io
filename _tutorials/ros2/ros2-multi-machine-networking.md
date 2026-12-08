@@ -140,7 +140,7 @@ ROS_DOMAIN_ID=6 ros2 run demo_nodes_cpp listener
 ROS_DOMAIN_ID=5 ros2 run demo_nodes_cpp listener
 ```
 
-That's why the `~/.ros2_config.bash` script of the installation tutorial contains the `domain_id` variable and prints the active domain every time you open a terminal: when two machines don't talk to each other, the very first thing I check is that both use the same domain ID.
+That's why the `~/.ros2_config.bash` script of the [installation tutorial](/tutorials/ros2/installing-ros2/#a-useful-ros-2-terminal-configuration) contains the `domain_id` variable and prints the active domain every time you open a terminal: when two machines don't talk to each other, the very first thing I check is that both use the same domain ID.
 
 ### How the domain ID works
 
