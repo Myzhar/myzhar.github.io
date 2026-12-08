@@ -10,6 +10,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/ldrobot-lidar-ros2/ldlidar_rviz2.png
   teaser: /assets/images/projects/ldrobot-lidar-ros2/teaser.jpg
+  og_image_alt: "RViz window showing a top-down 2D lidar scan of a room as blue points around the sensor origin"
   actions:
     - label: "<i class='fab fa-github'></i> GitHub repository"
       url: "https://github.com/Myzhar/ldrobot-lidar-ros2"

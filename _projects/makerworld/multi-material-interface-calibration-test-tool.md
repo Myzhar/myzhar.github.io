@@ -13,6 +13,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/overlay.jpg
   teaser: /assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/teaser.jpg
+  og_image_alt: "3D printer toolhead printing a white ribbed test part with a red section on a textured build plate"
   actions:
     - label: "<i class='fas fa-cube'></i> Download on MakerWorld"
       url: "https://makerworld.com/en/models/464717-multi-material-interface-calibration-test-tool"

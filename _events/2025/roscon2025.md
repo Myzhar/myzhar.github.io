@@ -10,6 +10,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/events/ROSCon2025/20251027_193617.jpg
   teaser: /assets/images/events/ROSCon2025/20251027_193617.jpg
+  og_image_alt: "Walter Lucetti taking a selfie in front of a giant red ROSCon '25 Singapore screen"
   actions:
     - label: "ROSCon 2025"
       url: "https://roscon.ros.org/2025/"

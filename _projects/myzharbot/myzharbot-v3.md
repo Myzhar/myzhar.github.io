@@ -11,6 +11,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/myzharbot/v3/MyzharBot-v3.1.jpg
   teaser: /assets/images/projects/myzharbot/v3/MyzharBot-v3.1.jpg
+  og_image_alt: "Black tracked robot with an NVIDIA board under clear acrylic, two antennas and a depth sensor, on an expo table"
 layout: single
 classes: single
 

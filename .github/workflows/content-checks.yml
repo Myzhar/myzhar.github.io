@@ -1,0 +1,29 @@
+name: Content checks
+
+# Checks the link preview image of every page (see .github/scripts/check_preview_images.py):
+# each page with its own image needs header.og_image_alt, and SVG images need a JPG or PNG
+# copy in header.og_image. Fails on pull requests and pushes that leave a page without them.
+on:
+  pull_request:
+  push:
+    branches:
+      - gh-pages
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview-images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check link preview images
+        run: |
+          python -m pip install --quiet --disable-pip-version-check pyyaml
+          python .github/scripts/check_preview_images.py

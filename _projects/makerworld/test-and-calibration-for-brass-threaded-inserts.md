@@ -13,6 +13,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/overlay.jpg
   teaser: /assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/teaser.jpg
+  og_image_alt: "CAD model of a test plate with holes labelled 3.9 to 4.6 mm around two large circular openings"
   actions:
     - label: "<i class='fas fa-cube'></i> Download on MakerWorld"
       url: "https://makerworld.com/en/models/198751-test-and-calibration-for-brass-threaded-inserts"

@@ -13,6 +13,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/makerworld/robust-and-strong-shelf-wall-bracket/overlay.jpg
   teaser: /assets/images/projects/makerworld/robust-and-strong-shelf-wall-bracket/teaser.jpg
+  og_image_alt: "Black 3D printed triangular bracket screwed to a white wall, supporting a wooden shelf with a blue edge"
   actions:
     - label: "<i class='fas fa-cube'></i> Download on MakerWorld"
       url: "https://makerworld.com/en/models/167734-robust-and-strong-shelf-wall-bracket"

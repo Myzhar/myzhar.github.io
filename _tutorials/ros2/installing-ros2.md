@@ -11,6 +11,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/installing-ros2.jpg
   teaser: /assets/images/ros2/installing-ros2.jpg
+  og_image_alt: "Installing ROS 2 title in glowing yellow above a stylized ROS 2 logo over green circuit board traces"
   actions:
     - label: "<i class='fas fa-globe'></i> Official ROS 2 Website"
       url: "https://www.ros.org/"

@@ -11,6 +11,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/myzharbot/v4/MyzharBot-v4.1.jpg
   teaser: /assets/images/projects/myzharbot/v4/MyzharBot-v4.1.jpg
+  og_image_alt: "Tracked robot with a clear acrylic body, two antennas and a ZED stereo camera, on a window sill above a city"
 layout: single
 classes: single
 

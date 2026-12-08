@@ -10,6 +10,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/myzharbot/v4/makerfaire-2015-settorezero.jpg
   teaser: /assets/images/projects/myzharbot/v4/makerfaire-2015-myzharbot-v4.jpg
+  og_image_alt: "Tracked robot with a transparent acrylic body, a ZED stereo camera and antennas, beside Officine Robotiche posters"
   actions:
     - label: "Maker Faire Rome 2015"
       url: "https://makerfairerome.eu/edizioni/edizione-2015/"

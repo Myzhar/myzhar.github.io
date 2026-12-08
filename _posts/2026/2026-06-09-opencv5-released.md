@@ -15,6 +15,7 @@ noindex: false
 
 header:
   teaser: /assets/images/opencv5/opencv5-teaser.jpg
+  og_image_alt: "OpenCV logo above the text 'OpenCV 5' and the handwritten tagline 'My code. My commit.' on a dark background"
   overlay_image: /assets/images/opencv5/opencv5-teaser.jpg
   overlay_filter: "0.4"
   actions:

@@ -13,6 +13,7 @@ noindex: true
 
 header:
   teaser: /assets/images/ros2/understanding-ros2-node-names-namespaces.jpg
+  og_image_alt: "Yellow neon ROS 2 logo with the title 'Understanding Node Names and Namespaces' over Python launch code"
   overlay_image: /assets/images/ros2/understanding-ros2-node-names-namespaces.jpg
   overlay_filter: "0.5"
 

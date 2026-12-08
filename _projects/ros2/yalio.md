@@ -11,6 +11,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/yalio/yalio-odometry.png
   teaser: /assets/images/projects/yalio/yalio-odometry.png
+  og_image_alt: "RViz window with an occupancy grid map built from 2D lidar scans, robot frames and an orange scan overlay"
   actions:
     - label: "<i class='fab fa-github'></i> GitHub repository"
       url: "https://github.com/Myzhar/yalio-ros2"

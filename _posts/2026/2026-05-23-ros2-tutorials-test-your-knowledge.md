@@ -14,6 +14,7 @@ noindex: true
 
 header:
   teaser: /assets/images/ros2/ros2-test-your-knowledge-teaser.jpg
+  og_image_alt: "Quiz card with a question mark and four options, Option B checked, above the text 'Test your knowledge, ROS 2 tutorials'"
   overlay_image: /assets/images/ros2/ros2-test-your-knowledge-teaser.jpg
   overlay_filter: "0.45"
 

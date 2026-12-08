@@ -10,6 +10,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/events/ROSConItalia2026/teaser.jpg
   teaser: /assets/images/events/ROSConItalia2026/teaser.jpg
+  og_image_alt: "Cartoon turtle in Renaissance clothes with a compass beside a TurtleBot above Bologna, titled ROSCon Italy '26"
   actions:
     - label: "ROSCon Italia 2026"
       url: "https://roscon.ros.org/it/2026/"

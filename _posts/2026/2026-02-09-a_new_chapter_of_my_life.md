@@ -15,6 +15,7 @@ noindex: false
 
 header:
   teaser: /assets/images/posts/20260209-ouster_x_stereolabs/OUST_SL_Hero.jpg
+  og_image_alt: "Ouster lidar sensor stacked above a ZED stereo camera on glass blocks, with the Ouster + StereoLabs logos"
   overlay_image: /assets/images/posts/20260209-ouster_x_stereolabs/OUST_SL_Hero.jpg
   overlay_filter: "0.5"
 

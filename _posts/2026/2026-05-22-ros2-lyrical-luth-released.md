@@ -15,6 +15,7 @@ noindex: false
 
 header:
   teaser: /assets/images/ros2/ros2-lyrical-luth-teaser.jpg
+  og_image_alt: "Cartoon green turtle wearing a blue feathered cap under the title 'Lyrical Luth', with music notes around it"
   overlay_image: /assets/images/ros2/ros2-lyrical-luth-teaser.jpg
   overlay_filter: "0.4"
   actions:

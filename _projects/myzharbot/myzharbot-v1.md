@@ -11,6 +11,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/myzharbot/v1/MyzharBot-v1.0.jpg
   teaser: /assets/images/projects/myzharbot/v1/MyzharBot-v1.0.jpg
+  og_image_alt: "Open tracked robot chassis with two DC motors, a LiPo battery, red control boards and colourful wiring"
 layout: single
 classes: single
 gallery_pandaboard:

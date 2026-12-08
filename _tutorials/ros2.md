@@ -9,6 +9,8 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/tutorials/ros2-tutorials-banner.svg
   teaser: /assets/images/tutorials/ros2-tutorials-banner.svg
+  og_image: /assets/images/tutorials/ros2-tutorials-banner-og.jpg
+  og_image_alt: "ROS 2 TUTORIALS title in blue on a dark background with network node graphs on both sides"
   actions:
     - label: "<i class='fas fa-globe'></i> Official ROS 2 Website"
       url: "https://www.ros.org/"

@@ -11,6 +11,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/smartc/lepton3-in-3d-printed-case.jpg
   teaser: /assets/images/projects/smartc/lepton3-in-3d-printed-case.jpg
+  og_image_alt: "Small white 3D printed case with a round lens opening, mounted on a green perforated circuit board"
   actions:
     - label: "<i class='fab fa-github'></i> GitHub Repository"
       url: "https://github.com/Myzhar/Lepton3_BBB"

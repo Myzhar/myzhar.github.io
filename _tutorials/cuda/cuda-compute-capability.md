@@ -11,6 +11,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/tutorials/compute_capability/geforce-rtx-50series-nv-sfg-thumbnail-1920x1080.jpeg
   teaser: /assets/images/tutorials/compute_capability/geforce-rtx-50series-nv-sfg-thumbnail-1920x1080.jpeg
+  og_image_alt: "NVIDIA GeForce RTX graphics card on a black and green background"
   actions:
     - label: "<i class='fas fa-microchip'></i> Official Source"
       url: "https://developer.nvidia.com/cuda/gpus"

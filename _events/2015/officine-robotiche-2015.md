@@ -10,6 +10,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/myzharbot/v3/20150305_180031.jpg
   teaser: /assets/images/projects/myzharbot/v3/20150305_180031.jpg
+  og_image_alt: "Front view of a tracked robot with an RGB-D depth camera mounted above an exposed computer board, cables and a battery"
 layout: single
 classes: single
 breadcrumbs: false

@@ -15,6 +15,7 @@ noindex: true
 
 header:
   teaser: /assets/images/ros2/understanding-ros2-qos.jpg
+  og_image_alt: "Title 'ROS 2 QoS: Quality of Service, why your nodes don't talk, and how to fix it' with a glowing ROS 2 logo"
   overlay_image: /assets/images/ros2/understanding-ros2-qos.jpg
   overlay_filter: "0.5"
 
