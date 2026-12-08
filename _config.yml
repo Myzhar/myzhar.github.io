@@ -1,7 +1,11 @@
 # minimal mistakes Jekyll reference
 # https://github.com/mmistakes/minimal-mistakes/blob/master/docs/_config.yml
 
-remote_theme: mmistakes/minimal-mistakes
+# Pinned to a fixed upstream commit (4.28.1 + the fixes merged up to 2026-12-03), so a
+# theme change can't alter the site without a commit here. The overrides in _includes/
+# and _layouts/ are copies of 4.28.1: to upgrade, change the ref (tag or commit) and
+# re-check those overrides against the new version.
+remote_theme: mmistakes/minimal-mistakes@475c4875f43786fe47340f7bdf041b2628fcbec4
 #theme: "minimal-mistakes-jekyll"
 
 minimal_mistakes_skin: "air"
@@ -17,6 +21,9 @@ repository: "Myzhar/myzhar.github.io/"
 teaser: "/assets/images/MyzharbotLogo.png"
 logo: "/assets/images/MyzharbotLogo_transparent.png"
 og_image: "/assets/images/MyzharbotLogo.png"
+# Alt text of og_image, used only by pages without an image of their own: pages with one
+# need header.og_image_alt (checked by .github/scripts/check_preview_images.py)
+og_image_alt: "MyzharBot logo: a drawn tracked robot with exposed colored wiring"
 twitter:
   username: "MyzharBot"
 
@@ -266,5 +273,4 @@ tag_archive:
   path: /tags/
 
 after_footer_scripts :
-  - /assets/js/copyCode.js
   - /assets/js/video-embed.js
