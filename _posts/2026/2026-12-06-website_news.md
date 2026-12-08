@@ -16,7 +16,7 @@ noindex: false
 
 header:
   teaser: /assets/images/projects/myzharbot/v5/makerfaire-2024-robot.jpg
-  og_image_alt: "Yellow and black tracked robot labelled MyzharBot, with a red front bumper, a lidar and two ZED X Mini stereo cameras on top"
+  og_image_alt: "Side view of the yellow and black MyzharBot tracked robot, with red 3D printed parts, a lidar and two ZED X Mini stereo cameras on top"
   overlay_image: /assets/images/projects/myzharbot/v5/makerfaire-2024-robot.jpg
   overlay_filter: "0.5"
 

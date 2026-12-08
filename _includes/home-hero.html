@@ -1,0 +1,39 @@
+{% comment %}
+  Home page banner, used instead of the theme hero when the page has a `home_hero` block
+  (see index.md). Text on the left, a photo on the right (below the text on phones).
+  Each tag links to its section of the tags page; tags not in _data/tags.yml are skipped.
+  Styles: "Home page banner" in assets/css/main.scss.
+{% endcomment %}
+{% assign hh = page.home_hero %}
+<section class="home-hero">
+  <div class="home-hero__inner">
+    <div class="home-hero__text">
+      {% if hh.eyebrow %}<p class="home-hero__eyebrow">{{ hh.eyebrow | escape }}</p>{% endif %}
+      {% comment %}Each " / "-separated part of the title stays on one line (&#32;: the layout strips plain spaces between tags){% endcomment %}
+      {% assign title_parts = hh.title | default: page.title | split: " / " %}
+      <h1 id="page-title" class="home-hero__title" itemprop="headline">{% for part in title_parts %}<span class="home-hero__title-part">{{ part | escape }}{% unless forloop.last %} /{% endunless %}</span>{% unless forloop.last %}&#32;{% endunless %}{% endfor %}</h1>
+      {% if hh.lead %}<p class="home-hero__lead">{{ hh.lead | escape }}</p>{% endif %}
+      <div class="home-hero__actions">
+        {% if hh.primary %}<a href="{{ hh.primary.url | relative_url }}" class="home-hero__btn home-hero__btn--primary">{{ hh.primary.label | escape }}</a>{% endif %}
+        {% if hh.secondary %}<a href="{{ hh.secondary.url | relative_url }}" class="home-hero__btn home-hero__btn--secondary">{{ hh.secondary.label | escape }}</a>{% endif %}
+        {% if hh.link %}<a href="{{ hh.link.url }}" class="home-hero__link"{% if hh.link.url contains "://" %} rel="noopener me"{% endif %}>{{ hh.link.label | escape }} <span aria-hidden="true">&rarr;</span></a>{% endif %}
+      </div>
+      {% if hh.tags %}
+        <ul class="home-hero__tags" aria-label="Topics">
+          {% assign known_tags = site.data.tags | map: "name" %}
+          {% for tag in hh.tags %}
+            {% if known_tags contains tag %}
+              <li><a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag | escape }}</a></li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+    {% if hh.image %}
+      <figure class="home-hero__media">
+        <img src="{{ hh.image | relative_url }}" alt="{{ hh.image_alt | escape }}" width="{{ hh.image_width }}" height="{{ hh.image_height }}" fetchpriority="high">
+        {% if hh.caption %}<figcaption class="home-hero__caption">{{ hh.caption | markdownify | remove: "<p>" | remove: "</p>" | strip }}</figcaption>{% endif %}
+      </figure>
+    {% endif %}
+  </div>
+</section>
