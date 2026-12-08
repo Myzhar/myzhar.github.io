@@ -5,22 +5,32 @@ last_modified_at: 2026-12-08 18:37:54 +01:00
 description: "Robotics and AI lab of Walter Lucetti: hands-on ROS 2 tutorials, stereo vision, NVIDIA Jetson, CUDA and 3D printing, from concept to working hardware."
 excerpt: "Beyond Perception / Beyond Robotics"
 header:
-  overlay_color: "#000"
-  overlay_filter: "0.5"
-  overlay_image: /assets/images/background.jpg
+  # overlay_color only makes the splash layout show a banner: home_hero below replaces it
+  overlay_color: "#0d1117"
   og_image: /assets/images/home-og.png
   og_image_alt: "MyzharBot logo, a drawn tracked robot, next to the title Myzhar & MyzharBot and the tagline Beyond Perception / Beyond Robotics"
-  actions:
-  - label: ":link: Follow Me"
+
+# Home page banner (_includes/home-hero.html)
+home_hero:
+  eyebrow: "Robotics · Computer Vision · AI"
+  title: "Beyond Perception / Beyond Robotics"
+  lead: "Hands-on ROS 2, OpenCV and CUDA tutorials and open source projects by Walter Lucetti, tested on real robots with NVIDIA Jetson."
+  primary:
+    label: "Explore the tutorials"
+    url: "/tutorials/"
+  secondary:
+    label: "See the projects"
+    url: "/projects/"
+  link:
+    label: "Follow me"
     url: "https://linktr.ee/myzhar"
-  - label: ":robot: MyzharBot Project"
-    url: "/projects/myzharbot/"
-  - label: ":turtle: ROS 2 Projects"
-    url: "/projects/ros2/"
-  - label: ":turtle: ROS 2 Tutorials :book:"
-    url: "/tutorials/ros2/"
-  - label: ":eyes: OpenCV Tutorials :book:"
-    url: "/tutorials/opencv/"
+  # Names from _data/tags.yml, each links to its section of /tags/
+  tags: ["ROS 2", "Computer Vision", "OpenCV", "CUDA", "NVIDIA Jetson", "3D Printing"]
+  image: /assets/images/home-hero-myzharbot-v5.jpg
+  image_width: 1086
+  image_height: 1036
+  image_alt: "Four views of MyzharBot v5: front with a ZED stereo camera, both sides, and rear with a ZED camera, a StereoLabs sticker and the power panel"
+  caption: "**MyzharBot v5** · NVIDIA Jetson · 3D printed"
 
 intro:
   - title: "Welcome to my personal lab space!"
