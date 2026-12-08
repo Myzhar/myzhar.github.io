@@ -13,6 +13,30 @@ $monospace: "JetBrains Mono", Monaco, Consolas, "Lucida Console", monospace;
 $global-font-family: $sans-serif;
 $header-font-family: "Space Grotesk", $sans-serif;
 
+/* MyzharBot v5 palette: black body, yellow PLA (sampled from the robot photos ~#f2d96f,
+   pushed a little more saturated), with gradations. Set before the skin import, which
+   only fills the variables that are not set yet. */
+$mz-black: #0f1012;         // masthead, footer, banners
+$mz-graphite: #23262b;      // borders and surfaces on black
+$mz-ink: #1a1c20;           // body text
+$mz-yellow: #f5d547;        // brand yellow: accents on black, buttons
+$mz-yellow-light: #fbe98f;  // highlights on black
+$mz-yellow-pale: #fdf6d8;   // tints on light backgrounds
+$mz-gold: #b08600;          // yellow that stays visible on light backgrounds (bullets, borders)
+$mz-amber: #7a5900;         // yellow family dark enough for text on light backgrounds
+
+$background-color: #f5f4f0;
+$text-color: $mz-ink;
+$muted-text-color: #4a4d53;
+$primary-color: $mz-yellow;
+$focus-color: $mz-gold;
+$link-color: $mz-ink;
+$footer-background-color: $mz-black;
+$masthead-link-color: #e9e9e6;
+$masthead-link-color-hover: $mz-yellow;
+$navicon-link-color-hover: $mz-yellow-light;
+$yiq-contrasted-dark-default: $mz-black;  // text on yellow buttons
+
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
 
@@ -296,7 +320,7 @@ nav.pagination {
     margin-bottom: 0.45em;
     line-height: 1.35;
 
-    &::marker { color: $primary-color; }
+    &::marker { color: $mz-gold; }
 
     a,
     a.active {
@@ -327,7 +351,7 @@ nav.pagination {
 
 /* Bulleted lists in page content: accent-coloured bullets, like the header and sidebar menus */
 .page__content ul > li::marker {
-  color: $primary-color;
+  color: $mz-gold;
 }
 
 /* Self-hosted web fonts (see the font variables at the top) */
@@ -464,13 +488,19 @@ nav.pagination {
   margin-top: 0.5em;
 }
 
-/* Links in text: site blue, darker shade for readable contrast (5:1 on the page background) */
+/* Links in text: dark text with a yellow underline, highlighted on hover */
 .page__content a:not(.btn) {
-  color: #006d96;
+  color: $mz-ink;
+  text-decoration: underline;
+  text-decoration-color: $mz-gold;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 
   &:hover,
   &:focus {
-    color: $primary-color;
+    color: $mz-ink;
+    background-color: $mz-yellow-pale;
+    text-decoration-color: $mz-yellow;
   }
 }
 
@@ -491,6 +521,12 @@ nav.pagination {
 .page__content .toc a,
 .page__content .pagination a {
   color: $link-color;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    background-color: transparent;
+  }
 }
 
 .page__content .video-embed__note a {
@@ -526,16 +562,16 @@ figure img[loading="lazy"] {
   position: relative;
   overflow: hidden;
   margin-bottom: 2em;
-  background-color: #0d1117;
-  color: #e6edf3;
+  background-color: $mz-black;
+  color: #ecebe6;
 
   &::before {
     content: "";
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(90deg, rgba(13, 17, 23, 0.85) 0%, rgba(13, 17, 23, 0.5) 40%, rgba(13, 17, 23, 0) 65%),
-      radial-gradient(ellipse 45% 70% at 75% 50%, rgba(0, 146, 202, 0.2), transparent 70%),
+      linear-gradient(90deg, rgba(15, 16, 18, 0.88) 0%, rgba(15, 16, 18, 0.5) 40%, rgba(15, 16, 18, 0) 65%),
+      radial-gradient(ellipse 45% 70% at 75% 50%, rgba(245, 213, 71, 0.14), transparent 70%),
       url("../images/home-hero-circuit.svg") 85% 50% / cover no-repeat;
     pointer-events: none;
 
@@ -568,7 +604,7 @@ figure img[loading="lazy"] {
   font-size: 0.75em;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #38bdf8;
+  color: $mz-yellow;
 }
 
 .home-hero__title {
@@ -591,7 +627,7 @@ figure img[loading="lazy"] {
   max-width: 36em;
   font-size: 1em;
   line-height: 1.55;
-  color: #aab4bf;
+  color: #b8b6ae;
 
   @media (min-width: 56em) { font-size: 1.1em; }
 }
@@ -616,10 +652,10 @@ figure img[loading="lazy"] {
 
   // &:visited too: the theme's a:visited colour is more specific than a class alone
   &--primary {
-    // Darker than $primary-color so white text reaches 4.5:1 contrast
-    background-color: darken($primary-color, 8%);
-    &, &:visited { color: #fff; }
-    &:hover, &:focus-visible { background-color: darken($primary-color, 14%); color: #fff; }
+    // Yellow with black text (contrast 13:1)
+    background-color: $mz-yellow;
+    &, &:visited { color: $mz-black; }
+    &:hover, &:focus-visible { background-color: $mz-yellow-light; color: $mz-black; }
   }
 
   &--secondary {
@@ -633,7 +669,7 @@ figure img[loading="lazy"] {
   width: 100%;
   text-decoration: none;
 
-  &, &:visited { color: #e6edf3; }
+  &, &:visited { color: #ecebe6; }
 
   @media (min-width: 56em) { width: auto; }
 
@@ -660,9 +696,9 @@ figure img[loading="lazy"] {
     text-decoration: none;
     transition: border-color 0.2s, color 0.2s;
 
-    &, &:visited { color: #cdd6df; }
+    &, &:visited { color: #d8d6cf; }
 
-    &:hover, &:focus-visible { border-color: #38bdf8; color: #fff; }
+    &:hover, &:focus-visible { border-color: $mz-yellow; color: #fff; }
   }
 }
 
@@ -685,7 +721,84 @@ figure img[loading="lazy"] {
   margin-top: 0.8em;
   font-family: $global-font-family;
   font-size: 0.75em;
-  color: #aab4bf;
+  color: #b8b6ae;
 
   strong { color: #fff; }
+}
+
+/* ==========================================================================
+   MyzharBot v5 colours: black header and footer with a yellow edge
+   ========================================================================== */
+.masthead {
+  background-color: $mz-black;
+  border-bottom: 3px solid $mz-yellow;
+}
+
+.greedy-nav,
+.greedy-nav .hidden-links {
+  background: $mz-black;
+}
+
+.greedy-nav .hidden-links {
+  border-color: $mz-graphite;
+
+  &::before { border-color: $mz-graphite transparent; }
+  &::after { border-color: $mz-black transparent; }
+
+  li { border-bottom-color: $mz-graphite; }
+}
+
+.greedy-nav a.site-title,
+.greedy-nav a.site-title:visited {
+  color: #fff;
+}
+
+.greedy-nav .hidden-links a:hover {
+  background: $mz-graphite;
+}
+
+.search__toggle {
+  color: #fff;
+
+  &:hover { color: $mz-yellow; }
+}
+
+.page__footer {
+  border-top: 3px solid $mz-yellow;
+
+  a:hover { color: $mz-yellow; }
+}
+
+/* Theme pieces that put white text on the primary colour: black on yellow instead */
+.pagination li a.current,
+.toc .nav__title {
+  color: $mz-black;
+}
+
+/* Blockquotes, notices and the search page use $primary-color as text or border:
+   keep text readable on the light background */
+.search-content .archive__item-title a { color: $mz-ink; }
+
+/* Logo: the drawing is dark, so it sits on a yellow badge in the black header */
+.greedy-nav .site-logo img {
+  padding: 3px;
+  border-radius: 6px;
+  background-color: $mz-yellow;
+}
+
+/* "Read" buttons of the cards and pages: black with yellow text */
+.btn--info {
+  &, &:visited { color: $mz-yellow; background-color: $mz-black; }
+
+  &:hover, &:focus { color: $mz-black; background-color: $mz-yellow; }
+}
+
+/* Footer on black: light text and yellow icons (the theme colours them dark grey) */
+.page__footer {
+  .fas, .fab, .far, .fal, .svg-inline--fa, i { color: $mz-yellow !important; }
+
+  .archive__item-title a,
+  .archive__item-title a:visited { color: #fff; }
+
+  .page__meta, .archive__item-excerpt, p { color: #b8b6ae; }
 }

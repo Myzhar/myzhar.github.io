@@ -54,21 +54,21 @@ feature_row:
     excerpt: "MyzharBot and other robotics, computer vision, and AI projects. From concept to hardware."
     url: "/projects/"
     btn_label: "Explore"
-    btn_class: "btn--warning"
+    btn_class: "btn--primary"
   - image_path: /assets/images/post_default.jpg
     alt: "Illustration of a glowing brain connected to a robot arm, a processor, a 3D printer and a small robot"
     title: "Tutorials"
     excerpt: "Deep‑dive guides on ROS 2, stereo vision, NVIDIA Jetson, CUDA, 3D printing, and more."
     url: "/tutorials/"
     btn_label: "Learn"
-    btn_class: "btn--info"
+    btn_class: "btn--primary"
   - image_path: /assets/images/events_default.jpg
     alt: "Illustrated portrait of Walter at a Maker Faire stand with MyzharBot v5 and a monitor"
     title: "Events"
     excerpt: "Workshops, conferences, and meetups where you can find Myzhar and the MyzharBot."
     url: "/events/"
     btn_label: "Upcoming"
-    btn_class: "btn--success"
+    btn_class: "btn--primary"
 
 ---
 

@@ -44,13 +44,13 @@ for (x, y, dx) in starts:
 
 out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice">',
        '<defs><filter id="g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs>',
-       '<g fill="none" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round" stroke-opacity="0.16">']
+       '<g fill="none" stroke="#f5d547" stroke-width="2" stroke-linejoin="round" stroke-opacity="0.16">']
 out += [f'<path d="{d}"/>' for d in paths]
-out.append('</g><g fill="#0d1117" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.3">')
+out.append('</g><g fill="#0f1012" stroke="#f5d547" stroke-width="2" stroke-opacity="0.3">')
 out += [f'<circle cx="{x}" cy="{y}" r="5"/>' for x, y in vias]
-out.append('</g><g fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round" stroke-opacity="0.55" filter="url(#g)">')
+out.append('</g><g fill="none" stroke="#f5d547" stroke-width="2.5" stroke-linejoin="round" stroke-opacity="0.55" filter="url(#g)">')
 out += [f'<path d="{d}"/>' for d in hot]
-out.append('</g><g fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-linejoin="round" stroke-opacity="0.6">')
+out.append('</g><g fill="none" stroke="#fbe98f" stroke-width="1.5" stroke-linejoin="round" stroke-opacity="0.6">')
 out += [f'<path d="{d}"/>' for d in hot]
 out.append('</g></svg>')
 open(sys.argv[1], "w").write("\n".join(out) + "\n")
