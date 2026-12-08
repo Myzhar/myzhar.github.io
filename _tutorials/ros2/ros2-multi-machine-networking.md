@@ -26,8 +26,6 @@ categories:
 tags:
   - "ROS 2"
   - "Middleware"
-  - "NVIDIA Jetson"
-  - "Linux"
 ---
 
 ## Introduction
