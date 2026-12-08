@@ -9,7 +9,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/tutorials/opencv-tutorials-banner.svg
   teaser: /assets/images/tutorials/opencv-tutorials-banner.svg
-  og_image: /assets/images/tutorials/opencv-tutorials-banner-og.jpg
+  og_image: /assets/images/tutorials/opencv-tutorials-banner-og.png
   og_image_alt: "OPENCV TUTORIALS title on a dark grid, flanked by detection boxes labelled person, dog, car, cup and laptop"
   actions:
     - label: "<i class='fas fa-globe'></i> Official OpenCV Website"

@@ -63,8 +63,10 @@ header:
 
 - Describe what the image shows, including any title written on it, in at most 150 characters.
 - Social platforms don't show SVG images. When the page image is an SVG, keep it for the page
-  and add a 1200x630 JPG (photos, gradients) or PNG (flat logos) copy as `header.og_image`,
-  saved next to the SVG with an `-og` suffix.
+  and add a 1600x840 PNG copy as `header.og_image`, saved next to the SVG with an `-og` suffix.
+  Use PNG, not JPG: LinkedIn and the others compress the image again, and a JPG source
+  ends up with blurred, fringed text. 1600 px is the largest side `optimize_images.py`
+  leaves alone, and it keeps the text sharp on high-resolution screens.
 
 The "Content checks" workflow (`.github/scripts/check_preview_images.py`) fails on pull
 requests that leave a page without them. Run it locally with
