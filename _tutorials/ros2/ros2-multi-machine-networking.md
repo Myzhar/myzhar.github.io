@@ -62,7 +62,14 @@ By the end of this tutorial you will be able to:
 
 ## How ROS 2 nodes find each other
 
-If you come from ROS 1, you remember `roscore` and the `ROS_MASTER_URI` variable: every node registered with the master, and the master told each node who to connect to. ROS 2 has **no master**. With the DDS middlewares, which are the default, each node finds the others by itself through a process called **discovery**:
+If you come from ROS 1, you remember `roscore` and the `ROS_MASTER_URI` variable: every node registered with the master, and the master told each node who to connect to. On a single machine this is simple, but on a multi-machine system the master becomes the weak point:
+
+- **Every node must reach the master**, and the master must be running before any node starts. Every machine must also be reachable by name or IP from all the others, which is why so many ROS 1 setups depended on `ROS_IP` or `ROS_HOSTNAME`, or on careful `/etc/hosts` files.
+- **The master is a single point of failure.** If the machine running `roscore` crashes or leaves the network, the connections that already exist keep working, but no node can find a new publisher, subscriber or service, and the parameter server, which lives in the master, is gone. A restarted master knows nothing about the nodes that are already running, so in practice you restart the whole system.
+- **A machine that loses the master is isolated**, even if it can still reach the other machines: its nodes cannot register new topics or discover the nodes started after the disconnection.
+- **One master means one system.** Several robots that must share some topics but stay independent require extra packages, such as `multimaster_fkie`, to synchronize multiple masters.
+
+ROS 2 has **no master**. With the DDS middlewares, which are the default, each node finds the others by itself through a process called **discovery**:
 
 1. Every ROS 2 process creates a DDS **participant** (in recent distributions, one per process, shared by all the nodes in it).
 2. When it starts, the participant announces itself by sending small UDP packets to a well-known **multicast** address, `239.255.0.1`, on a port computed from the domain ID (`7400` for domain `0`). It keeps repeating the announcement periodically.
