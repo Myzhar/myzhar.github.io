@@ -1,20 +1,35 @@
 {% comment %}
-  "Featured Tutorials" cards on the home page: the most visited tutorials of the last 30 days,
-  from _data/top_tutorials.yml (updated daily by the "Update top tutorials" workflow).
-  Falls back to `featured_tutorials_fallback` in the page front matter when the data file is missing.
+  "Featured Tutorials" cards on the home page.
+  _data/top_tutorials.yml (updated daily by the "Update top tutorials" workflow) splits the tutorials
+  into three groups by visitors in the last 30 days: `top`, `mid` and `low`. Every tutorial of the
+  groups is rendered as a hidden card, and the script below shows 1 random card from `top`, then 2
+  from `mid` and 2 from `low` at each visit. Without JavaScript, the first cards of each group are shown.
+  When the data file has no groups (missing, or the old ranked list), the first 5 URLs of the list,
+  or of `featured_tutorials_fallback` in the page front matter, are shown instead, with no rotation.
+  Tutorials with `featured: false` in the front matter are never shown.
   Card title: `short_title` from the tutorial front matter, or its `title`.
 {% endcomment %}
-{% assign ft_urls = site.data.top_tutorials | default: page.featured_tutorials_fallback %}
-{% assign ft_limit = include.limit | default: 5 %}
-{% assign ft_count = 0 %}
-<div class="feature__wrapper">
-  {% for ft_url in ft_urls %}
-    {% if ft_count >= ft_limit %}{% break %}{% endif %}
-    {% assign f = site.tutorials | where: "url", ft_url | first %}
-    {% if f == nil %}{% continue %}{% endif %}
-    {% assign ft_count = ft_count | plus: 1 %}
-    {% assign ft_title = f.short_title | default: f.title %}
-    <div class="feature__item">
+{% assign ft_data = site.data.top_tutorials %}
+{% if ft_data.top %}
+  {% assign ft_groups = "top,mid,low" | split: "," %}
+  {% assign ft_picks = "1,2,2" | split: "," %}
+{% else %}
+  {% assign ft_groups = "list" | split: "," %}
+  {% assign ft_picks = "5" | split: "," %}
+  {% assign ft_list = ft_data | default: page.featured_tutorials_fallback %}
+{% endif %}
+<div class="feature__wrapper" id="featured-tutorials-cards">
+  {% for ft_group in ft_groups %}
+    {% assign ft_limit = ft_picks[forloop.index0] | plus: 0 %}
+    {% if ft_group == "list" %}{% assign ft_urls = ft_list %}{% else %}{% assign ft_urls = ft_data[ft_group] %}{% endif %}
+    {% assign ft_count = 0 %}
+    {% for ft_url in ft_urls %}
+      {% assign f = site.tutorials | where: "url", ft_url | first %}
+      {% if f == nil or f.featured == false %}{% continue %}{% endif %}
+      {% if ft_group == "list" and ft_count >= ft_limit %}{% break %}{% endif %}
+      {% assign ft_count = ft_count | plus: 1 %}
+      {% assign ft_title = f.short_title | default: f.title %}
+    <div class="feature__item"{% if ft_group != "list" %} data-ft-group="{{ ft_group }}"{% if ft_count > ft_limit %} hidden{% endif %}{% endif %}>
       <div class="archive__item">
         {% if f.header.teaser %}
           <div class="archive__item-teaser">
@@ -32,5 +47,30 @@
         </div>
       </div>
     </div>
+    {% endfor %}
   {% endfor %}
 </div>
+{% if ft_data.top %}
+<script>
+  // Runs right after the cards are parsed, before the first paint: picks the cards to show at random
+  (function () {
+    var wrap = document.getElementById('featured-tutorials-cards');
+    var picks = [['top', 1], ['mid', 2], ['low', 2]];
+    var all = wrap.querySelectorAll('[data-ft-group]');
+    var shown = [];
+    for (var p = 0; p < picks.length; p++) {
+      var cards = Array.prototype.slice.call(wrap.querySelectorAll('[data-ft-group="' + picks[p][0] + '"]'));
+      for (var i = cards.length - 1; i > 0; i--) {   // Fisher-Yates shuffle
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = cards[i]; cards[i] = cards[j]; cards[j] = t;
+      }
+      shown = shown.concat(cards.slice(0, picks[p][1]));
+    }
+    for (var k = 0; k < all.length; k++) all[k].hidden = true;
+    for (var s = 0; s < shown.length; s++) {
+      shown[s].hidden = false;
+      wrap.appendChild(shown[s]);   // top, then mid, then low
+    }
+  })();
+</script>
+{% endif %}
