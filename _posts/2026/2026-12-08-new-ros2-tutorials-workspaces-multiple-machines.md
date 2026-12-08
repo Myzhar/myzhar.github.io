@@ -1,5 +1,6 @@
 ---
 title: "New ROS 2 Tutorials: Workspaces and Multiple Machines"
+last_modified_at: 2026-12-08 17:38:50 +01:00
 description: "Two new tutorials join my ROS 2 series, on workspaces and on multiple machines, with four surprises I found testing networking on Jazzy and Lyrical."
 excerpt: "How to build your own ROS 2 packages, and how to make nodes on different machines see each other: two new tutorials for the series."
 date: 2026-12-08 17:00:00 +01:00

@@ -1,6 +1,6 @@
 ---
 title: "Robotics and Computer Vision Tutorials"
-last_modified_at: 2026-12-06 23:20:08 +01:00
+last_modified_at: 2026-12-08 17:38:50 +01:00
 description: "Step-by-step, hands-on tutorials on ROS 2, robotics, computer vision, CUDA, NVIDIA Jetson, and AI, written by Walter Lucetti for engineers and curious builders."
 layout: collection
 author: "Walter Lucetti"

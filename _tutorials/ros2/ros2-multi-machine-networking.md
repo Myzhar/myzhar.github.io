@@ -1,7 +1,7 @@
 ---
 title: "ROS 2 on Multiple Machines: ROS_DOMAIN_ID and Discovery"
 date: 2026-12-08 14:20:00 +01:00
-last_modified_at: 2026-12-08 14:20:00 +01:00
+last_modified_at: 2026-12-08 17:38:50 +01:00
 short_title: "ROS 2 on Multiple Machines"
 description: "Nodes on two machines can't see each other? Run ROS 2 on multiple machines: ROS_DOMAIN_ID, discovery, static peers, Zenoh, firewall, Docker, WSL2 and Jetson."
 excerpt: "Why ROS 2 nodes on different machines can't see each other, and how to fix it: domain ID, discovery, networks without multicast, firewall, Docker, WSL2, Jetson."
