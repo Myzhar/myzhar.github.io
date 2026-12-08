@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 820" width="1500" height="820">
+  <defs>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arr-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1500" height="820" fill="#0d1117"/>
+
+  <!-- Title -->
+  <text x="750" y="50" text-anchor="middle" font-family="'Courier New', monospace" font-size="28" font-weight="bold" fill="#e2e8f0">
+    How ROS 2 nodes on different machines find each other
+  </text>
+
+  <!-- ================= PANEL 1: MULTICAST ================= -->
+  <rect x="30" y="90" width="460" height="690" rx="16" fill="#0b2530" stroke="#22d3ee" stroke-width="2.5" filter="url(#glow)"/>
+  <text x="260" y="132" text-anchor="middle" font-family="'Courier New', monospace" font-size="22" font-weight="bold" fill="#67e8f9">1. DDS multicast</text>
+  <text x="260" y="158" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" fill="#a5f3fc">default, zero configuration</text>
+
+  <!-- links -->
+  <line x1="194" y1="300" x2="326" y2="300" stroke="#22d3ee" stroke-width="2" stroke-dasharray="7 6" marker-start="url(#arr-c)" marker-end="url(#arr-c)"/>
+  <line x1="130" y1="330" x2="230" y2="480" stroke="#22d3ee" stroke-width="2" stroke-dasharray="7 6" marker-start="url(#arr-c)" marker-end="url(#arr-c)"/>
+  <line x1="390" y1="330" x2="290" y2="480" stroke="#22d3ee" stroke-width="2" stroke-dasharray="7 6" marker-start="url(#arr-c)" marker-end="url(#arr-c)"/>
+
+  <!-- machines -->
+  <rect x="50" y="265" width="140" height="70" rx="10" fill="#083344" stroke="#22d3ee" stroke-width="2"/>
+  <text x="120" y="296" text-anchor="middle" font-family="'Courier New', monospace" font-size="18" font-weight="bold" fill="#ecfeff">Laptop</text>
+  <text x="120" y="320" text-anchor="middle" font-family="'Courier New', monospace" font-size="14" fill="#a5f3fc">rviz2</text>
+
+  <rect x="330" y="265" width="140" height="70" rx="10" fill="#083344" stroke="#22d3ee" stroke-width="2"/>
+  <text x="400" y="296" text-anchor="middle" font-family="'Courier New', monospace" font-size="18" font-weight="bold" fill="#ecfeff">Robot</text>
+  <text x="400" y="320" text-anchor="middle" font-family="'Courier New', monospace" font-size="14" fill="#a5f3fc">drivers</text>
+
+  <rect x="190" y="485" width="140" height="70" rx="10" fill="#083344" stroke="#22d3ee" stroke-width="2"/>
+  <text x="260" y="516" text-anchor="middle" font-family="'Courier New', monospace" font-size="18" font-weight="bold" fill="#ecfeff">Jetson</text>
+  <text x="260" y="540" text-anchor="middle" font-family="'Courier New', monospace" font-size="14" fill="#a5f3fc">perception</text>
+
+  <text x="260" y="226" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" fill="#67e8f9">UDP 239.255.0.1:7400</text>
+
+  <text x="60" y="628" font-family="'Courier New', monospace" font-size="15" fill="#cffafe">+ nothing to configure</text>
+  <text x="60" y="658" font-family="'Courier New', monospace" font-size="15" fill="#fca5a5">- multicast must work on</text>
+  <text x="78" y="680" font-family="'Courier New', monospace" font-size="15" fill="#fca5a5">the network (Wi-Fi, VPN...)</text>
+  <text x="60" y="710" font-family="'Courier New', monospace" font-size="15" fill="#fca5a5">- traffic grows with the</text>
+  <text x="78" y="732" font-family="'Courier New', monospace" font-size="15" fill="#fca5a5">number of participants</text>
+
+  <!-- ================= PANEL 2: DISCOVERY SERVER ================= -->
+  <rect x="520" y="90" width="460" height="690" rx="16" fill="#2a1f06" stroke="#fbbf24" stroke-width="2.5" filter="url(#glow)"/>
+  <text x="750" y="132" text-anchor="middle" font-family="'Courier New', monospace" font-size="22" font-weight="bold" fill="#fcd34d">2. Discovery Server</text>
+  <text x="750" y="158" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" fill="#fde68a">Fast DDS only</text>
+
+  <!-- server -->
+  <rect x="650" y="190" width="200" height="70" rx="10" fill="#3b2a07" stroke="#fbbf24" stroke-width="2.5"/>
+  <text x="750" y="221" text-anchor="middle" font-family="'Courier New', monospace" font-size="18" font-weight="bold" fill="#fef3c7">Server</text>
+  <text x="750" y="245" text-anchor="middle" font-family="'Courier New', monospace" font-size="14" fill="#fde68a">UDP :11811</text>
+
+  <!-- discovery links -->
+  <line x1="700" y1="262" x2="620" y2="378" stroke="#fbbf24" stroke-width="2.5" marker-start="url(#arr-a)" marker-end="url(#arr-a)"/>
+  <line x1="800" y1="262" x2="880" y2="378" stroke="#fbbf24" stroke-width="2.5" marker-start="url(#arr-a)" marker-end="url(#arr-a)"/>
+  <line x1="750" y1="262" x2="750" y2="488" stroke="#fbbf24" stroke-width="2.5" marker-start="url(#arr-a)" marker-end="url(#arr-a)"/>
+
+  <!-- machines -->
+  <rect x="540" y="380" width="140" height="70" rx="10" fill="#3b2a07" stroke="#fbbf24" stroke-width="2"/>
+  <text x="610" y="411" text-anchor="middle" font-family="'Courier New', monospace" font-size="18" font-weight="bold" fill="#fef3c7">Laptop</text>
+  <text x="610" y="435" text-anchor="middle" font-family="'Courier New', monospace" font-size="14" fill="#fde68a">client</text>
+
+  <rect x="820" y="380" width="140" height="70" rx="10" fill="#3b2a07" stroke="#fbbf24" stroke-width="2"/>
+  <text x="890" y="411" text-anchor="middle" font-family="'Courier New', monospace" font-size="18" font-weight="bold" fill="#fef3c7">Robot</text>
+  <text x="890" y="435" text-anchor="middle" font-family="'Courier New', monospace" font-size="14" fill="#fde68a">client</text>
+
+  <rect x="680" y="490" width="140" height="70" rx="10" fill="#3b2a07" stroke="#fbbf24" stroke-width="2"/>
+  <text x="750" y="521" text-anchor="middle" font-family="'Courier New', monospace" font-size="18" font-weight="bold" fill="#fef3c7">Jetson</text>
+  <text x="750" y="545" text-anchor="middle" font-family="'Courier New', monospace" font-size="14" fill="#fde68a">client</text>
+
+  <!-- data link peer to peer -->
+  <line x1="682" y1="415" x2="818" y2="415" stroke="#e5e7eb" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <text x="750" y="590" text-anchor="middle" font-family="'Courier New', monospace" font-size="14" fill="#e5e7eb">- - - data stays peer-to-peer</text>
+
+  <text x="550" y="628" font-family="'Courier New', monospace" font-size="15" fill="#fef3c7">+ no multicast needed</text>
+  <text x="550" y="652" font-family="'Courier New', monospace" font-size="15" fill="#fef3c7">+ much less discovery traffic</text>
+  <text x="550" y="682" font-family="'Courier New', monospace" font-size="15" fill="#fca5a5">- every machine needs</text>
+  <text x="568" y="704" font-family="'Courier New', monospace" font-size="15" fill="#fca5a5">ROS_DISCOVERY_SERVER</text>
+  <text x="550" y="734" font-family="'Courier New', monospace" font-size="15" fill="#fca5a5">- the server must be running</text>
+
+  <!-- ================= PANEL 3: ZENOH ================= -->
+  <rect x="1010" y="90" width="460" height="690" rx="16" fill="#1e1538" stroke="#a78bfa" stroke-width="2.5" filter="url(#glow)"/>
+  <text x="1240" y="132" text-anchor="middle" font-family="'Courier New', monospace" font-size="22" font-weight="bold" fill="#c4b5fd">3. Zenoh routers</text>
+  <text x="1240" y="158" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" fill="#ddd6fe">rmw_zenoh_cpp</text>
+
+  <!-- machine A with router -->
+  <rect x="1030" y="200" width="190" height="130" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-width="2"/>
+  <text x="1125" y="230" text-anchor="middle" font-family="'Courier New', monospace" font-size="18" font-weight="bold" fill="#f5f3ff">Laptop</text>
+  <rect x="1050" y="250" width="150" height="56" rx="8" fill="#4c1d95" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="1125" y="274" text-anchor="middle" font-family="'Courier New', monospace" font-size="14" font-weight="bold" fill="#f5f3ff">rmw_zenohd</text>
+  <text x="1125" y="294" text-anchor="middle" font-family="'Courier New', monospace" font-size="13" fill="#ddd6fe">TCP :7447</text>
+
+  <!-- machine B with router -->
+  <rect x="1260" y="200" width="190" height="130" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-width="2"/>
+  <text x="1355" y="230" text-anchor="middle" font-family="'Courier New', monospace" font-size="18" font-weight="bold" fill="#f5f3ff">Robot</text>
+  <rect x="1280" y="250" width="150" height="56" rx="8" fill="#4c1d95" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="1355" y="274" text-anchor="middle" font-family="'Courier New', monospace" font-size="14" font-weight="bold" fill="#f5f3ff">rmw_zenohd</text>
+  <text x="1355" y="294" text-anchor="middle" font-family="'Courier New', monospace" font-size="13" fill="#ddd6fe">TCP :7447</text>
+
+  <!-- machine C with router -->
+  <rect x="1145" y="430" width="190" height="130" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-width="2"/>
+  <text x="1240" y="460" text-anchor="middle" font-family="'Courier New', monospace" font-size="18" font-weight="bold" fill="#f5f3ff">Jetson</text>
+  <rect x="1165" y="480" width="150" height="56" rx="8" fill="#4c1d95" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="1240" y="504" text-anchor="middle" font-family="'Courier New', monospace" font-size="14" font-weight="bold" fill="#f5f3ff">rmw_zenohd</text>
+  <text x="1240" y="524" text-anchor="middle" font-family="'Courier New', monospace" font-size="13" fill="#ddd6fe">TCP :7447</text>
+
+  <!-- router links -->
+  <line x1="1202" y1="278" x2="1276" y2="278" stroke="#a78bfa" stroke-width="2.5" marker-end="url(#arr-v)"/>
+  <line x1="1355" y1="308" x2="1275" y2="476" stroke="#a78bfa" stroke-width="2.5" marker-start="url(#arr-v)"/>
+  <text x="1240" y="380" text-anchor="middle" font-family="'Courier New', monospace" font-size="14" fill="#ddd6fe">connect/endpoints</text>
+  <text x="1240" y="400" text-anchor="middle" font-family="'Courier New', monospace" font-size="14" fill="#ddd6fe">set explicitly</text>
+
+  <text x="1040" y="628" font-family="'Courier New', monospace" font-size="15" fill="#f5f3ff">+ TCP, no multicast needed</text>
+  <text x="1040" y="652" font-family="'Courier New', monospace" font-size="15" fill="#f5f3ff">+ works across subnets,</text>
+  <text x="1058" y="674" font-family="'Courier New', monospace" font-size="15" fill="#f5f3ff">VPNs and the internet</text>
+  <text x="1040" y="704" font-family="'Courier New', monospace" font-size="15" fill="#fca5a5">- a router on each machine</text>
+  <text x="1040" y="734" font-family="'Courier New', monospace" font-size="15" fill="#fca5a5">- every node must use Zenoh</text>
+</svg>
