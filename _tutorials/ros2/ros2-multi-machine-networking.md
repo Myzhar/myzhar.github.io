@@ -465,14 +465,16 @@ The topic is there, but no message ever arrives. I reproduced it with a Jazzy ta
 | `--net=host` | Yes | **No** |
 | `--net=host --ipc=host`, container running as `root` | Yes | **No** |
 | `--net=host --ipc=host --user $(id -u):$(id -g)` | Yes | Yes |
+| `--net=host -v /dev/shm:/dev/shm`, container running as `root` | Yes | **No** |
+| `--net=host -v /dev/shm:/dev/shm --user $(id -u):$(id -g)` | Yes | Yes |
 | `--net=host` with `FASTDDS_BUILTIN_TRANSPORTS=UDPv4` | Yes | Yes |
 | Bridge network (default) | Yes | Yes |
 
-The second line surprised me the first time. `--ipc=host` shares `/dev/shm` with the host, but the shared memory files created by Fast DDS are writable only by their owner: when the container runs as `root` and the host nodes run as your user, the host nodes cannot write into the files created by the container. The container must run with the **same user ID** as the nodes on the host.
+The second line surprised me the first time. `--ipc=host` shares `/dev/shm` with the host, but the shared memory files created by Fast DDS are writable only by their owner: when the container runs as `root` and the host nodes run as your user, the host nodes cannot write into the files created by the container. The container must run with the **same user ID** as the nodes on the host. Mounting the host folder with `-v /dev/shm:/dev/shm` behaves exactly the same way, for the same reason.
 
 So you have two solutions:
 
-1. **Share memory properly**: `--net=host --ipc=host` and the same user ID on both sides. You keep the zero-copy performance of shared memory, which matters for big messages like images and point clouds.
+1. **Share memory properly**: `--net=host`, plus either `--ipc=host` or `-v /dev/shm:/dev/shm`, and the same user ID on both sides. `--ipc=host` shares the whole IPC namespace of the host with the container, including System V shared memory and message queues; the volume shares only the `/dev/shm` folder that Fast DDS needs, which keeps the container a bit more isolated. Both also remove the 64 MB limit that Docker applies to the private `/dev/shm` of a container. You keep the zero-copy performance of shared memory, which matters for big messages like images and point clouds.
 2. **Disable shared memory** in the container, and use UDP over the loopback interface instead:
 
    ```bash
@@ -489,6 +491,9 @@ services:
     image: ros:jazzy-ros-base
     network_mode: host
     ipc: host
+    # or, to share only the shared memory folder:
+    # volumes:
+    #   - /dev/shm:/dev/shm
     user: "1000:1000"   # the output of `id -u` and `id -g` on the host
     environment:
       - ROS_DOMAIN_ID=42
