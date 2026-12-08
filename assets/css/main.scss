@@ -12,6 +12,7 @@ $sans-serif-narrow: $sans-serif;
 $monospace: "JetBrains Mono", Monaco, Consolas, "Lucida Console", monospace;
 $global-font-family: $sans-serif;
 $header-font-family: "Space Grotesk", $sans-serif;
+$caption-font-family: $sans-serif;  // the theme default is a serif (Georgia)
 
 /* MyzharBot v5 palette, dark: black body, yellow PLA (sampled from the robot photos ~#f2d96f,
    pushed a little more saturated), with gradations. Set before the skin import, which
@@ -45,6 +46,7 @@ $masthead-link-color-hover: $mz-yellow;
 $navicon-link-color-hover: $mz-yellow-light;
 $base00: #1c1f23;            // code block background, neutral instead of blue-grey
 $yiq-contrasted-dark-default: $mz-black;  // text on yellow buttons
+$bluesky-color: #0a66c8;     // darker than the theme #1083fe, so white text on the share button is readable
 
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
@@ -898,4 +900,24 @@ figure img[loading="lazy"] {
   > :not(.archive__item-teaser) {
     padding-inline: 0.35em;
   }
+}
+
+/* Dark theme readability fixes */
+
+/* Disabled Previous / Next at the start or end of a series: the theme halves
+   the muted colour, almost invisible on the dark background */
+.pagination--pager.disabled {
+  color: #8a8883;
+}
+
+/* Long inline code (paths, API calls) wraps instead of widening the page on phones */
+.page__content :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
+/* Search results: a small teaser, so more than one result fits on screen */
+.search-content .archive__item-teaser {
+  max-width: 320px;
+
+  img { max-height: 180px; object-fit: cover; }
 }

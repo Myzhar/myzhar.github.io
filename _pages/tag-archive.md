@@ -10,8 +10,8 @@ author_profile: true
 classes:
   - wide
   - grid-3
-show_date: true
-read_time: true
+show_date: false
+read_time: false
 header:
   overlay_color: "#000"
   overlay_filter: "0.5"
