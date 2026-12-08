@@ -276,7 +276,7 @@ Now, every time you open a new terminal, your ROS 2 environment will be set up a
 
 {% include figure popup=true image_path="/assets/images/tutorials/install_ros2/ros2-terminal.png" alt="Terminal showing the ROS 2 setup summary: distro jazzy, middleware rmw_fastrtps_cpp, the workspaces, domain ID 0 and the local IP" caption="The ROS 2 Terminal" %}
 
-The meaning of the two environment variables `ROS_DOMAIN_ID` and `RMW_IMPLEMENTATION`, and how to use them effectively in your ROS 2 projects, is explained in detail in two dedicated tutorials: [Understanding the ROS 2 Communication Middleware](/tutorials/ros2/understanding-ros2-middleware/) for `RMW_IMPLEMENTATION`, and [Multi-Machine ROS 2](/tutorials/ros2/ros2-multi-machine-networking/) for `ROS_DOMAIN_ID`.
+The meaning of the two environment variables `ROS_DOMAIN_ID` and `RMW_IMPLEMENTATION`, and how to use them effectively in your ROS 2 projects, is explained in detail in two dedicated tutorials: [Understanding the ROS 2 Communication Middleware](/tutorials/ros2/understanding-ros2-middleware/) for `RMW_IMPLEMENTATION`, and [ROS 2 on Multiple Machines](/tutorials/ros2/ros2-multi-machine-networking/) for `ROS_DOMAIN_ID`.
 
 ## Conclusion
 
