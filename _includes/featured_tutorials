@@ -8,6 +8,9 @@
   or of `featured_tutorials_fallback` in the page front matter, are shown instead, with no rotation.
   Tutorials with `featured: false` in the front matter are never shown.
   Card title: `short_title` from the tutorial front matter, or its `title`.
+  Clicks on a card (image, title or Read button) are counted as GoatCounter events named
+  `featured/<group><tutorial URL>`, e.g. `featured/mid/tutorials/ros2/ros2-lifecycle-nodes/`
+  (`list` instead of the group with no groups). The daily ranking ignores events.
 {% endcomment %}
 {% assign ft_data = site.data.top_tutorials %}
 {% if ft_data.top %}
@@ -29,21 +32,22 @@
       {% if ft_group == "list" and ft_count >= ft_limit %}{% break %}{% endif %}
       {% assign ft_count = ft_count | plus: 1 %}
       {% assign ft_title = f.short_title | default: f.title %}
+      {% capture ft_track %}data-goatcounter-click="featured/{{ ft_group }}{{ f.url }}" data-goatcounter-title="{{ ft_title | strip_html | escape }}"{% endcapture %}
     <div class="feature__item"{% if ft_group != "list" %} data-ft-group="{{ ft_group }}"{% if ft_count > ft_limit %} hidden{% endif %}{% endif %}>
       <div class="archive__item">
         {% if f.header.teaser %}
           <div class="archive__item-teaser">
-            <a href="{{ f.url | relative_url }}" tabindex="-1" aria-hidden="true" style="display: block; height: 100%;">
+            <a href="{{ f.url | relative_url }}" {{ ft_track }} tabindex="-1" aria-hidden="true" style="display: block; height: 100%;">
               <img src="{{ f.header.teaser | relative_url }}" alt="{{ ft_title | strip_html | escape }}" loading="lazy">
             </a>
           </div>
         {% endif %}
         <div class="archive__item-body">
-          <h2 class="archive__item-title"><a href="{{ f.url | relative_url }}" rel="permalink">{{ ft_title }}</a></h2>
+          <h2 class="archive__item-title"><a href="{{ f.url | relative_url }}" {{ ft_track }} rel="permalink">{{ ft_title }}</a></h2>
           {% if f.excerpt %}
             <div class="archive__item-excerpt">{{ f.excerpt | markdownify | strip_html | truncate: 160 }}</div>
           {% endif %}
-          <p><a href="{{ f.url | relative_url }}" class="btn btn--info">Read</a></p>
+          <p><a href="{{ f.url | relative_url }}" {{ ft_track }} class="btn btn--info">Read</a></p>
         </div>
       </div>
     </div>
