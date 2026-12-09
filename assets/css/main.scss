@@ -607,7 +607,7 @@ figure img[loading="lazy"] {
   align-items: center;
 
   @media (min-width: 56em) {
-    grid-template-columns: 1.3fr 0.7fr;
+    grid-template-columns: 1fr 1fr;  // the collage is about 2.3:1, it needs half the width
     gap: 3em;
     padding: 3em 2.5em;
   }
@@ -721,7 +721,7 @@ figure img[loading="lazy"] {
 .home-hero__media {
   position: relative;
   width: 100%;
-  max-width: 30em;
+  max-width: 44em;
   margin: 0 auto;
 
   img {
@@ -730,6 +730,24 @@ figure img[loading="lazy"] {
     height: auto;
     border-radius: 14px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* Collage links: transparent areas over each photo, outlined on hover and keyboard focus */
+.home-hero__frame {
+  position: relative;
+}
+
+.home-hero__hotspot {
+  position: absolute;
+  border-radius: 6px;
+  transition: box-shadow 0.15s ease, background-color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: rgba(245, 213, 71, 0.08);
+    box-shadow: inset 0 0 0 3px $mz-yellow;
+    outline: none;
   }
 }
 

@@ -1,6 +1,7 @@
 {% comment %}
   Home page banner, used instead of the theme hero when the page has a `home_hero` block
-  (see index.md). Text on the left, a photo on the right (below the text on phones).
+  (see index.md). Text on the left, a photo on the right (below the text on phones);
+  optional `image_links` put a link on each part of the photo (positions in % of the image).
   Each tag links to its section of the tags page; tags not in _data/tags.yml are skipped.
   Styles: "Home page banner" in assets/css/main.scss.
 {% endcomment %}
@@ -31,7 +32,10 @@
     </div>
     {% if hh.image %}
       <figure class="home-hero__media">
-        <img src="{{ hh.image | relative_url }}" alt="{{ hh.image_alt | escape }}" width="{{ hh.image_width }}" height="{{ hh.image_height }}" fetchpriority="high">
+        <div class="home-hero__frame">
+          <img src="{{ hh.image | relative_url }}" alt="{{ hh.image_alt | escape }}" width="{{ hh.image_width }}" height="{{ hh.image_height }}" fetchpriority="high">
+          {% for l in hh.image_links %}<a class="home-hero__hotspot" href="{{ l.url | relative_url }}" style="left: {{ l.x }}%; top: {{ l.y }}%; width: {{ l.w }}%; height: {{ l.h }}%;" aria-label="{{ l.label | escape }}" title="{{ l.label | escape }}"></a>{% endfor %}
+        </div>
         {% if hh.caption %}<figcaption class="home-hero__caption">{{ hh.caption | markdownify | remove: "<p>" | remove: "</p>" | strip }}</figcaption>{% endif %}
       </figure>
     {% endif %}
