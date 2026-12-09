@@ -14,7 +14,7 @@ header:
 home_hero:
   eyebrow: "Robotics · Computer Vision · AI"
   title: "Beyond Perception / Beyond Robotics"
-  lead: "Hands-on ROS 2, OpenCV and CUDA tutorials and open source projects by Walter Lucetti, tested on real robots with NVIDIA Jetson."
+  lead: "Hands-on ROS 2, OpenCV and CUDA tutorials and open source projects by Myzhar, tested on real robots with NVIDIA Jetson."
   primary:
     label: "Read my tutorials"
     url: "/tutorials/"
