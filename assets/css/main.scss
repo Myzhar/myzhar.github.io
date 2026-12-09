@@ -736,6 +736,7 @@ figure img[loading="lazy"] {
 /* Collage links: transparent areas over each photo, outlined on hover and keyboard focus */
 .home-hero__frame {
   position: relative;
+  line-height: 0;  // no text line box under the image: the frame must be exactly the image, or the % positions drift
 }
 
 .home-hero__hotspot {
