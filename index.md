@@ -1,7 +1,7 @@
 ---
 layout: splash
 title: "Myzhar & MyzharBot - Robotics, Vision & AI"
-last_modified_at: 2026-12-09 10:51:44 +01:00
+last_modified_at: 2026-12-09 12:52:04 +01:00
 description: "Robotics and AI lab of Walter Lucetti: hands-on ROS 2 tutorials, stereo vision, NVIDIA Jetson, CUDA and 3D printing, from concept to working hardware."
 excerpt: "Beyond Perception / Beyond Robotics"
 header:
