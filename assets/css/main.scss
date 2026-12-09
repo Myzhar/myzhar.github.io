@@ -736,6 +736,9 @@ figure img[loading="lazy"] {
 /* Collage links: transparent areas over each photo, outlined on hover and keyboard focus */
 .home-hero__frame {
   position: relative;
+
+  // the theme gives `figure img` a 1em bottom margin: the frame must be exactly the image, or the % positions drift
+  img { margin-bottom: 0; }
 }
 
 .home-hero__hotspot {
