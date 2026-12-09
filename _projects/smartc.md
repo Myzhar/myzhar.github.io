@@ -107,7 +107,7 @@ I submitted my idea and crossed my fingers. On August 1st, 2017, I received an e
 
 It was not easy to get started with the Lepton3. I ran into a lot of trouble writing stable C/C++ code to acquire thermal images on the BeagleBone Blue, but with the help of previous work done on the former Lepton sensors, and a lot of patience from Jason Kridner (the father of the Beagle board family), I finally reached my goal: a thermal video stream in my hands.
 
-In the end SmarTC won the challenge: FLIR announced it in the news post [Lepton 3/BeagleBone Blue contest winner](https://lepton.flir.com/news-and-updates/lepton-3-beaglebone-blue-contest-winner/){:target="_blank"}, and the project is also listed on the [BeagleBoard.org projects page](https://www.beagleboard.org/projects/smartc-smart-thermal-camera){:target="_blank"}. The full write-up I submitted is on [Hackster.io](https://www.hackster.io/Myzhar/smartc-smart-thermal-camera-477acb){:target="_blank"}.
+In the end SmarTC won the challenge. FLIR announced the winner on its Lepton developer site, lepton.flir.com, which is no longer online; the win is still noted on the project's [BeagleBoard.org projects page](https://www.beagleboard.org/projects/smartc-smart-thermal-camera){:target="_blank"}. The full write-up I submitted is on [Hackster.io](https://www.hackster.io/Myzhar/smartc-smart-thermal-camera-477acb){:target="_blank"}.
 
 ## Talking to the Lepton3
 
