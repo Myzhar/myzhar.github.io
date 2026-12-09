@@ -26,11 +26,18 @@ home_hero:
     url: "https://linktr.ee/myzhar"
   # Names from _data/tags.yml, each links to its section of /tags/
   tags: ["ROS 2", "Computer Vision", "OpenCV", "CUDA", "NVIDIA Jetson", "3D Printing"]
-  image: /assets/images/home-hero-myzharbot-v5.jpg
-  image_width: 1086
-  image_height: 1036
-  image_alt: "Four views of MyzharBot v5: front with a ZED stereo camera, both sides, and rear with a ZED camera, a StereoLabs sticker and the power panel"
-  caption: "**MyzharBot v5** · NVIDIA Jetson · 3D printed"
+  image: /assets/images/home-hero-myzharbot-v1-v5.jpg
+  image_width: 1686
+  image_height: 720
+  image_alt: "The five versions of MyzharBot: v1 to v4 in a 2 by 2 grid on the left, MyzharBot v5 from the rear on the right"
+  # Each part of the collage links to its project page; x, y, w, h in % of the image
+  image_links:
+    - { label: "MyzharBot v1", url: "/projects/myzharbot/myzharbot-v1/", x: 0, y: 0, w: 28.17, h: 49.44 }
+    - { label: "MyzharBot v2", url: "/projects/myzharbot/myzharbot-v2/", x: 28.65, y: 0, w: 28.17, h: 49.44 }
+    - { label: "MyzharBot v3", url: "/projects/myzharbot/myzharbot-v3/", x: 0, y: 50.56, w: 28.17, h: 49.44 }
+    - { label: "MyzharBot v4", url: "/projects/myzharbot/myzharbot-v4/", x: 28.65, y: 50.56, w: 28.17, h: 49.44 }
+    - { label: "MyzharBot v5", url: "/projects/myzharbot/myzharbot-v5/", x: 57.3, y: 0, w: 42.7, h: 100 }
+  caption: "**MyzharBot v1 to v5** · from 2012 to today"
 
 intro:
   - title: "Welcome to my personal lab space!"
