@@ -675,9 +675,10 @@ figure img[loading="lazy"] {
   }
 
   &--secondary {
-    border: 1.5px solid rgba(255, 255, 255, 0.55);
-    &, &:visited { color: #fff; }
-    &:hover, &:focus-visible { border-color: #fff; background-color: rgba(255, 255, 255, 0.08); color: #fff; }
+    // Yellow outline and yellow text on the dark hero: the reverse of the primary button
+    border: 1.5px solid $mz-yellow;
+    &, &:visited { color: $mz-yellow; }
+    &:hover, &:focus-visible { border-color: $mz-yellow-light; background-color: rgba(245, 213, 71, 0.12); color: $mz-yellow-light; }
   }
 }
 
