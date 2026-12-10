@@ -1,6 +1,6 @@
 ---
 title: "Privacy Policy"
-last_modified_at: 2026-12-03 18:55:37 +01:00
+last_modified_at: 2026-12-10 09:59:41 +01:00
 description: "Privacy policy of myzhar.tech: which cookies and services are used, Google Analytics, AdSense and GoatCounter, your rights and how to manage consent."
 permalink: /privacy/
 redirect_from:
