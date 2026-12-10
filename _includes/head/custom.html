@@ -37,46 +37,25 @@
   // 3. Google Tag Manager start event
   dataLayer.push({'gtm.start': new Date().getTime(), 'event': 'gtm.js'});
 
-  // 4. Consent helper for the scripts that Google tags don't cover (Microsoft Clarity).
-  //    Reads the IAB TCF signal written by Google's consent message:
-  //    - gdprApplies false (visitor outside EEA, UK, Switzerland): everything allowed;
-  //    - otherwise analytics needs purposes 1 (store/access information on a device)
-  //      and 8 (measure content performance).
-  //    Without the TCF API (message blocked, e.g. by an ad blocker) nothing is allowed.
-  window.myzharConsent = (function () {
-    var listeners = [], state = { analytics: false };
-
-    function notify() { listeners.forEach(function (cb) { cb(state); }); }
-
-    function read(tcData) {
-      var p = (tcData && tcData.purpose && tcData.purpose.consents) || {};
-      state = { analytics: tcData.gdprApplies === false || (p[1] === true && p[8] === true) };
-      notify();
+  // 4. Reopens Google's consent message so visitors can review or withdraw their choices
+  //    (used by the "Privacy and cookie settings" button in the footer).
+  window.myzharConsent = {
+    showSettings: function () {
+      window.googlefc = window.googlefc || {};
+      window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+      window.googlefc.callbackQueue.push(function () { window.googlefc.showRevocationMessage(); });
     }
+  };
 
-    function hook() {
-      if (typeof window.__tcfapi !== "function") return false;
-      window.__tcfapi("addEventListener", 2, function (tcData, ok) {
-        if (ok && (tcData.eventStatus === "tcloaded" || tcData.eventStatus === "useractioncomplete")) read(tcData);
-      });
-      return true;
+  // Microsoft Clarity was removed in December 2026: drop the cookies it left on returning visitors' devices.
+  // Safe to delete this block after December 2027, when the last _clck cookie has expired.
+  document.cookie.split(";").forEach(function (entry) {
+    var name = entry.split("=")[0].trim();
+    if (name === "_clck" || name === "_clsk") {
+      document.cookie = name + "=; Max-Age=0; path=/";
+      document.cookie = name + "=; Max-Age=0; path=/; domain=" + location.hostname;
     }
-
-    // The TCF API is defined by the AdSense script once it has loaded
-    var tries = 0, timer = setInterval(function () {
-      if (hook() || ++tries > 40) clearInterval(timer);
-    }, 250);
-
-    return {
-      onChange: function (cb) { listeners.push(cb); cb(state); },
-      // Reopens Google's consent message so visitors can review or withdraw their choices
-      showSettings: function () {
-        window.googlefc = window.googlefc || {};
-        window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
-        window.googlefc.callbackQueue.push(function () { window.googlefc.showRevocationMessage(); });
-      }
-    };
-  })();
+  });
 
   // 5. Clean Google's link decoration (_gl=...) out of the address bar, so copied and shared URLs stay clean.
   //    The parameter is only removed after the Google tag has read it (gtag 'get' callback) and the page,
@@ -232,41 +211,5 @@
 }
 </script>
 {% endif %}
-
-<!-- Microsoft Clarity tracking code for https://myzhar.tech/ -->
-<!-- Loaded only when analytics consent is given (or not required), see window.myzharConsent above and /privacy/ -->
-<script>
-    (function () {
-        var CLARITY_ID = "x1tuf2d0al";
-        var loaded = false;
-
-        function loadClarity() {
-            if (loaded) return;
-            loaded = true;
-            (function(c,l,a,r,i,t,y){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
-                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-            })(window, document, "clarity", "script", CLARITY_ID);
-        }
-
-        // Clarity keeps its own first-party cookies, which the consent message does not
-        // know about, so they have to be dropped by hand when consent is withdrawn.
-        function clearClarityCookies() {
-            document.cookie.split(";").forEach(function (entry) {
-                var name = entry.split("=")[0].trim();
-                if (name === "_clck" || name === "_clsk") {
-                    document.cookie = name + "=; Max-Age=0; path=/";
-                    document.cookie = name + "=; Max-Age=0; path=/; domain=" + location.hostname;
-                }
-            });
-        }
-
-        window.myzharConsent.onChange(function (state) {
-            if (state.analytics) loadClarity();
-            else clearClarityCookies();
-        });
-    })();
-</script>
 
 <!-- end custom head snippets -->
