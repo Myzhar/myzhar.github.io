@@ -8,6 +8,22 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
 
+  // 0. Automated browsers (headless scrapers, crawlers, test tools) do not load Google Analytics
+  //    and Google Tag Manager, so they do not inflate GA4 users and bounce rate.
+  //    GA4's built-in filter only drops bots that declare themselves in the user agent.
+  //    The first checks are the same ones GoatCounter uses (assets/js/stats.js).
+  //    AdSense and GoatCounter are not affected by this check.
+  window.myzharIsBot = (function () {
+    var w = window, d = document, n = navigator;
+    if (n.webdriver) return true;                                    // Puppeteer, Playwright, Selenium
+    if (w.callPhantom || w._phantom || w.phantom || w.__nightmare) return true;
+    if (d.__selenium_unwrapped || d.__webdriver_evaluate || d.__driver_evaluate) return true;
+    if (/HeadlessChrome|Chrome-Lighthouse|\bbot\b|bot[\/;)]|adsbot|mediapartners|crawl|spider|slurp|scrap|python|curl|wget|httpclient|java\//i.test(n.userAgent)) return true;
+    if (n.languages !== undefined && n.languages.length === 0) return true; // typical of headless setups
+    if (!screen.width || !screen.height) return true;
+    return false;
+  })();
+
   // 1. Consent defaults.
   //    EEA, UK and Switzerland: everything denied until the visitor answers Google's consent message.
   //    wait_for_update gives the message time to restore a previous choice before tags fire.
@@ -30,12 +46,19 @@
   gtag('set', 'ads_data_redaction', true);
   gtag('set', 'url_passthrough', true);
 
-  // 2. Google tag (GA4)
-  gtag('js', new Date());
-  gtag('config', 'G-PYMBS7K65Z');
-
-  // 3. Google Tag Manager start event
-  dataLayer.push({'gtm.start': new Date().getTime(), 'event': 'gtm.js'});
+  // 2. Google tag (GA4) and 3. Google Tag Manager, loaded only for real browsers (see step 0)
+  if (!window.myzharIsBot) {
+    gtag('js', new Date());
+    gtag('config', 'G-PYMBS7K65Z');
+    dataLayer.push({'gtm.start': new Date().getTime(), 'event': 'gtm.js'});
+    ['https://www.googletagmanager.com/gtag/js?id=G-PYMBS7K65Z',
+     'https://www.googletagmanager.com/gtm.js?id=GTM-WPN5V2NZ'].forEach(function (src) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = src;
+      document.head.appendChild(s);
+    });
+  }
 
   // 4. Reopens Google's consent message so visitors can review or withdraw their choices
   //    (used by the "Privacy and cookie settings" button in the footer).
@@ -76,14 +99,13 @@
     }
     function check() { if (tagRead && pageLoaded) strip(); }
 
-    gtag('get', 'G-PYMBS7K65Z', 'session_id', function () { tagRead = true; check(); });
+    if (window.myzharIsBot) tagRead = true;
+    else gtag('get', 'G-PYMBS7K65Z', 'session_id', function () { tagRead = true; check(); });
     if (document.readyState === "complete") pageLoaded = true;
     else window.addEventListener("load", function () { pageLoaded = true; check(); });
     setTimeout(strip, 8000);
   })();
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PYMBS7K65Z"></script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WPN5V2NZ"></script>
 
 <!-- GoatCounter: cookieless page view counter (no cookies, no personal data), so it does not wait for consent. -->
 <!-- The script is self-hosted (copy of https://gc.zgo.at/count.js) so fewer filter lists block it. -->
