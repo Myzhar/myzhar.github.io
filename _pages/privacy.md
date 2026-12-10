@@ -1,7 +1,7 @@
 ---
 title: "Privacy Policy"
 last_modified_at: 2026-12-03 18:55:37 +01:00
-description: "Privacy policy of myzhar.tech: which cookies and services are used, Google Analytics, AdSense, GoatCounter and Clarity, your rights and how to manage consent."
+description: "Privacy policy of myzhar.tech: which cookies and services are used, Google Analytics, AdSense and GoatCounter, your rights and how to manage consent."
 permalink: /privacy/
 redirect_from:
   - /terms/
@@ -60,7 +60,7 @@ This information is collected through server logs, cookies and similar technolog
 We use cookies and similar technologies to operate and improve the Website, analyze traffic, and display advertising.
 
 - **Necessary cookies:** Required for the Website to function and to store your consent choices.
-- **Analytics cookies:** Help us understand how visitors use the Website (Google Analytics, Microsoft Clarity).
+- **Analytics cookies:** Help us understand how visitors use the Website (Google Analytics).
 - **Advertising cookies:** Used to show ads and measure ad performance (Google AdSense).
 
 **Visitors in the European Economic Area (EEA), the UK and Switzerland** are asked for consent through Google's consent message, a consent management platform certified by Google that uses the IAB Transparency and Consent Framework. Analytics and advertising cookies are only set after you consent, and you can review or withdraw your choices at any time with the “Privacy and cookie settings” link at the bottom of every page.
@@ -79,7 +79,6 @@ The table below lists all third‑party services that the Website may load, what
 | **GitHub asset CDN** (GitHub / Microsoft) | Delivers the emoji images used in articles. | None | No – strictly necessary |
 | **GoatCounter** (Arp242 / goatcounter.com) | Privacy‑friendly page view counter: total visits, pages, referrers, browser, screen size and country. No personal data is stored. | None | No – no cookies or device storage, no personal data |
 | **Google Analytics 4** (Google) | Aggregated traffic and usage statistics. | `_ga`, `_ga_*` (up to 2 years) | Yes – analytics |
-| **Microsoft Clarity** (Microsoft) | Usage analytics, heatmaps and session replay of interactions with pages. | `_clck` (up to 1 year), `_clsk` (1 day) | Yes – analytics |
 | **Google AdSense** (Google) | Displays advertising and measures ad performance. May also contact `doubleclick.net` and related Google ad domains. | `__gads`, `__gpi`, `__eoi` and similar Google advertising cookies (up to 13 months) | Yes – advertising |
 | **YouTube** (Google) | Video playback for embedded videos, in privacy‑enhanced mode (`youtube-nocookie.com`). Videos are **not** loaded until you click Play on an individual video; until then the Website only shows a preview image served from myzhar.tech. | Set by YouTube only once a video is loaded | Only loaded when you click Play |
 | **Google Programmable Search** and **Internet Archive** | Used only on the “page not found” (404) page, to suggest alternative pages and archived versions. | Set by those providers on that page only | Only on the 404 page |
@@ -114,20 +113,6 @@ You can opt out of Google Analytics by:
 - Using the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout)
 - Adjusting your browser’s privacy and cookie settings
 
-## Microsoft Clarity
-
-We use **Microsoft Clarity** to understand how the Website is used, through aggregated usage metrics, heatmaps and session replay.
-
-Clarity may record:
-
-- Pages visited, clicks, scrolling and mouse movement
-- Device, browser and screen information
-- Your IP address (used by Microsoft for approximate location and fraud prevention)
-
-Clarity masks the text you type, and we do not use it to identify individual visitors. In the EEA, the UK and Switzerland, Clarity is only loaded after you consent. Microsoft may use the data it collects in accordance with its own [privacy statement](https://www.microsoft.com/privacy/privacystatement).
-
-You can opt out through the “Privacy and cookie settings” link at the bottom of every page (EEA, UK and Switzerland) or by adjusting your browser’s privacy settings.
-
 ## Google AdSense and advertising
 
 We use **Google AdSense** to display ads on the Website.
@@ -147,7 +132,7 @@ For more information about how Google uses data in ads, see [Google’s advertis
 
 If you are in the EEA, the UK, Switzerland or other regions with similar laws, we process your personal data on the following legal bases:
 
-- **Consent:** For analytics, advertising and other non‑essential cookies or tracking technologies (Google Analytics, Microsoft Clarity, Google AdSense).
+- **Consent:** For analytics, advertising and other non‑essential cookies or tracking technologies (Google Analytics, Google AdSense).
 - **Legitimate interests:** To deliver, secure and maintain the Website (hosting and server logs), to count page views without cookies (GoatCounter), and to answer the emails you send us. Some advertising partners may also rely on legitimate interest for specific purposes; you can object to this in the consent message.
 - **Legal obligations:** To comply with applicable laws and regulations, requests from authorities, or to enforce our rights.
 
@@ -207,7 +192,7 @@ You can manage cookies and tracking in several ways:
 
 - Via Google's consent message, which lets you accept or refuse each purpose and each advertising partner individually. Visitors in the EEA, the UK and Switzerland see it on their first visit and can reopen it at any time to review or withdraw consent: <a href="#" data-privacy-settings>change your privacy and cookie settings</a>.
 - Via your browser settings (block, delete or restrict cookies).
-- For Google Analytics, Microsoft Clarity and Google advertising, using the tools listed in the sections above.
+- For Google Analytics and Google advertising, using the tools listed in the sections above.
 
 Please note that disabling certain cookies may affect the functionality and user experience of the Website.
 
