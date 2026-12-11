@@ -35,7 +35,7 @@
   <!-- ================= TOPIC ================= -->
   <rect x="555" y="235" width="390" height="130" rx="65" fill="#0b2530" stroke="#22d3ee" stroke-width="2.5" filter="url(#glow)"/>
   <text x="750" y="272" text-anchor="middle" font-family="'Courier New', monospace" font-size="14" fill="#67e8f9">TOPIC</text>
-  <text x="750" y="306" text-anchor="middle" font-family="'Courier New', monospace" font-size="26" font-weight="bold" fill="#ecfeff">/temperature</text>
+  <text x="750" y="306" text-anchor="middle" font-family="'Courier New', monospace" font-size="26" font-weight="bold" fill="#ecfeff">/cpu_temperature</text>
   <text x="750" y="338" text-anchor="middle" font-family="'Courier New', monospace" font-size="16" fill="#a5f3fc">sensor_msgs/msg/Temperature</text>
 
   <!-- deliver arrows -->
