@@ -4,7 +4,7 @@ date: 2026-12-12 00:00:00 +01:00
 last_modified_at: 2026-12-12 00:00:00 +01:00
 short_title: "ROS 2 Publisher and Subscriber"
 description: "Write a ROS 2 publisher and subscriber in C++ and Python: nodes, timers, callbacks, CMakeLists.txt and setup.py, and why a subscriber receives nothing."
-excerpt: "Write your first ROS 2 publisher and subscriber in C++ and Python, build them with colcon, test them with ros2 topic, and learn why a subscriber receives nothing."
+excerpt: "Write a ROS 2 publisher and subscriber in C++ and Python that share your CPU temperature, test them with ros2 topic, and learn why a subscriber receives nothing."
 author: "Walter Lucetti"
 index: 1057
 header:
@@ -34,7 +34,7 @@ tags:
 
 Every programming course starts with "hello world", and in ROS 2 the hello world is a **publisher** and a **subscriber**: one node sends messages on a topic, another node receives them. If you have followed this series from the beginning, you may have noticed that we never wrote one. We started the `talker` and `listener` demo nodes in [Starting ROS 2 Nodes](/tutorials/ros2/starting-ros2-nodes/), and in [ROS 2 Workspaces, Packages and colcon Explained](/tutorials/ros2/ros2-workspaces-packages-colcon/) we built two packages whose `hello_node` only prints a line and exits. At the end of that tutorial I promised that writing real nodes would come later. This is that tutorial.
 
-We will write the same two nodes in **C++** and in **Python**, side by side, inside the `my_cpp_pkg` and `my_py_pkg` packages we created last time. Instead of the classic string "Hello World", the publisher simulates a temperature sensor and the subscriber warns you when it gets too hot. It is still a hello world, but it uses a real message type with a timestamp, as a real sensor driver would.
+We will write the same two nodes in **C++** and in **Python**, side by side, inside the `my_cpp_pkg` and `my_py_pkg` packages we created last time. Instead of the classic string "Hello World", the publisher reads the **CPU temperature of your computer** and the subscriber warns you when it gets too hot. It is still a hello world, but not one of those you throw away after reading: as always in this series, the result is usable in a real case. Run the publisher on the computer that is the brain of your robot, a Jetson, a Raspberry Pi or an industrial PC, and any node, on the robot or on your laptop, can monitor its CPU temperature, for example to warn you before a heavy perception pipeline makes it throttle. The nodes publish real data, with a real message type and a timestamp, as a sensor driver would.
 
 By the end of this tutorial you will be able to:
 
@@ -58,7 +58,8 @@ By the end of this tutorial you will be able to:
      --dependencies rclpy std_msgs --node-name hello_node my_py_pkg
    ```
 
-3. **Basic C++ or Python knowledge**: classes, and, for C++, smart pointers and lambda functions. You can follow only the language you use; the two halves of the tutorial are independent.
+3. **A Linux computer that exposes its CPU temperature**: any PC with an Intel or AMD CPU, an NVIDIA Jetson, or a Raspberry Pi. It works inside Docker containers too. Virtual machines usually don't expose the sensors of the host: the publisher then reports an error and publishes nothing, but you can still follow the tutorial and test the subscriber with `ros2 topic pub`, as shown later.
+4. **Basic C++ or Python knowledge**: classes, and, for C++, smart pointers and lambda functions. You can follow only the language you use; the two halves of the tutorial are independent.
 
 ## Topics, publishers and subscribers
 
@@ -106,20 +107,57 @@ Create the file `~/ros2_ws/src/my_cpp_pkg/src/temperature_publisher.cpp`:
 
 ```cpp
 #include <chrono>
-#include <cmath>
+#include <filesystem>
+#include <fstream>
 #include <memory>
+#include <string>
 
 #include "rclcpp/rclcpp.hpp"
 #include "sensor_msgs/msg/temperature.hpp"
 
 using namespace std::chrono_literals;
 
+// Returns the first word of a text file, or an empty string if it cannot be read
+std::string read_word(const std::filesystem::path & file)
+{
+  std::ifstream stream(file);
+  std::string word;
+  stream >> word;
+  return word;
+}
+
+// Returns the file that reports the CPU temperature, or an empty path if there is none
+std::filesystem::path find_cpu_temperature_file()
+{
+  std::error_code error;
+  // Intel and AMD CPUs: the coretemp and k10temp hardware monitoring drivers
+  for (const auto & entry : std::filesystem::directory_iterator("/sys/class/hwmon", error)) {
+    const std::string name = read_word(entry.path() / "name");
+    if (name == "coretemp" || name == "k10temp") {
+      return entry.path() / "temp1_input";
+    }
+  }
+  // NVIDIA Jetson and Raspberry Pi: the cpu-thermal thermal zone
+  for (const auto & entry : std::filesystem::directory_iterator("/sys/class/thermal", error)) {
+    if (read_word(entry.path() / "type") == "cpu-thermal") {
+      return entry.path() / "temp";
+    }
+  }
+  return {};
+}
+
 class TemperaturePublisher : public rclcpp::Node
 {
 public:
   TemperaturePublisher()
-  : Node("temperature_publisher")
+  : Node("temperature_publisher"), temperature_file_(find_cpu_temperature_file())
   {
+    if (temperature_file_.empty()) {
+      RCLCPP_ERROR(get_logger(), "No CPU temperature sensor found");
+    } else {
+      RCLCPP_INFO(get_logger(), "Reading the CPU temperature from %s", temperature_file_.c_str());
+    }
+
     publisher_ = create_publisher<sensor_msgs::msg::Temperature>("temperature", 10);
     timer_ = create_wall_timer(500ms, [this]() {publish_temperature();});
   }
@@ -127,19 +165,27 @@ public:
 private:
   void publish_temperature()
   {
+    // The file contains the temperature in millidegrees Celsius, for example "45875"
+    std::ifstream file(temperature_file_);
+    long millidegrees = 0;
+    if (!(file >> millidegrees)) {
+      RCLCPP_ERROR_THROTTLE(get_logger(), *get_clock(), 5000, "Cannot read the CPU temperature");
+      return;
+    }
+
     sensor_msgs::msg::Temperature msg;
     msg.header.stamp = now();
-    msg.header.frame_id = "temperature_sensor";
-    msg.temperature = 22.0 + 3.0 * std::sin(0.1 * count_++);
+    msg.header.frame_id = "cpu";
+    msg.temperature = millidegrees / 1000.0;
     msg.variance = 0.0;  // 0 means "unknown"
 
-    RCLCPP_INFO(get_logger(), "Publishing: %.2f °C", msg.temperature);
+    RCLCPP_INFO(get_logger(), "Publishing: %.1f °C", msg.temperature);
     publisher_->publish(msg);
   }
 
+  std::filesystem::path temperature_file_;
   rclcpp::Publisher<sensor_msgs::msg::Temperature>::SharedPtr publisher_;
   rclcpp::TimerBase::SharedPtr timer_;
-  size_t count_ = 0;
 };
 
 int main(int argc, char * argv[])
@@ -154,11 +200,17 @@ int main(int argc, char * argv[])
 Let's read it from top to bottom.
 
 - **The message header.** Each message type generates a C++ header, whose name is the type name in *snake_case*: `Temperature` in the `sensor_msgs` package becomes `sensor_msgs/msg/temperature.hpp`, and the C++ type is `sensor_msgs::msg::Temperature`.
-- **The node is a class** that derives from `rclcpp::Node`. The constructor passes the **node name**, `temperature_publisher`, to the base class. Writing nodes as classes is the recommended style: the publishers, timers and state of the node live together as members, and the same class can later become a [composable node](/tutorials/ros2/ros2-node-composition-explained/).
+- **`find_cpu_temperature_file()`** is plain C++, not ROS 2. Linux exposes the hardware sensors as files in two places, and the temperatures are in millidegrees Celsius in both:
+  - On PCs, the CPU driver is in `/sys/class/hwmon`: each `hwmonN` folder has a `name` file with the name of the driver, `coretemp` for Intel CPUs and `k10temp` for AMD CPUs, and a `temp1_input` file with the temperature.
+  - On ARM boards such as the NVIDIA Jetson and the Raspberry Pi, the CPU sensor is a *thermal zone* in `/sys/class/thermal`: each `thermal_zoneN` folder has a `type` file, `cpu-thermal` for the CPU, and a `temp` file with the temperature.
+
+  Run `grep . /sys/class/hwmon/hwmon*/name /sys/class/thermal/thermal_zone*/type` to see the sensors of your computer, each with the folder it comes from; if yours uses another name, add it to the function.
+- **The node is a class** that derives from `rclcpp::Node`. The constructor passes the **node name**, `temperature_publisher`, to the base class, and looks for the temperature file once, at startup. Writing nodes as classes is the recommended style: the publishers, timers and state of the node live together as members, and the same class can later become a [composable node](/tutorials/ros2/ros2-node-composition-explained/).
 - **`create_publisher<sensor_msgs::msg::Temperature>("temperature", 10)`** creates the publisher. The template argument is the message type, the first argument is the topic name, and the second is the **history depth** of the default QoS profile: the publisher keeps the last 10 messages in its queue. The [ROS 2 QoS tutorial](/tutorials/ros2/understanding-ros2-qos/) explains this value and the other QoS policies in detail.
 - **The topic name `temperature` has no leading slash**, so it is a *relative* name: ROS 2 resolves it inside the namespace of the node. Here the node has no namespace, so the full name is `/temperature`; if you start the node in the `/robot1` namespace, it becomes `/robot1/temperature`. That's the mechanism explained in [Understanding ROS 2 Node Names and Namespaces](/tutorials/ros2/understanding-ros2-namespace-node-name/), and the reason why you should almost always use relative names.
 - **`create_wall_timer(500ms, ...)`** calls the lambda function every 500 ms, so the node publishes at 2 Hz. The `500ms` literal comes from `std::chrono_literals`. A wall timer follows the clock of the computer; `create_timer()` follows the clock of the node instead, which makes a difference only when you use simulation time.
-- **`publish_temperature()`** fills a message and publishes it. `now()` returns the current time of the node clock, which becomes the timestamp of the measurement. The temperature is a sine wave between 19 °C and 25 °C, so that the subscriber has something to react to. `RCLCPP_INFO` writes a log line, both on the terminal and on the `/rosout` topic.
+- **`publish_temperature()`** reads the sensor, fills a message and publishes it. `now()` returns the current time of the node clock, which becomes the timestamp of the measurement, and `frame_id` says where it was measured. `RCLCPP_INFO` writes a log line, both on the terminal and on the `/rosout` topic.
+- **When the sensor cannot be read**, the callback publishes nothing and logs an error with `RCLCPP_ERROR_THROTTLE`, at most once every 5000 ms: without the throttle, the same error would fill the terminal twice per second. Publishing nothing is better than publishing a made-up value: a subscriber can't tell a fake 0 °C from a real one.
 - **`publisher_` and `timer_` are members of the class**, not local variables of the constructor. This detail is critical: a publisher or a timer only exists as long as its shared pointer exists. We will see what happens when you forget it in the troubleshooting section.
 - **`main()`** initializes ROS 2 with `rclcpp::init()`, creates the node, and calls `rclcpp::spin()`. Spinning means waiting for events, here the timer, and running the matching callbacks. `spin()` blocks until you press `Ctrl+C`; then `rclcpp::shutdown()` releases the resources.
 
@@ -187,14 +239,14 @@ private:
   void temperature_callback(const sensor_msgs::msg::Temperature & msg)
   {
     if (msg.temperature > max_temperature_) {
-      RCLCPP_WARN(get_logger(), "Too hot: %.2f °C", msg.temperature);
+      RCLCPP_WARN(get_logger(), "Too hot: %.1f °C", msg.temperature);
     } else {
-      RCLCPP_INFO(get_logger(), "Received: %.2f °C", msg.temperature);
+      RCLCPP_INFO(get_logger(), "Received: %.1f °C", msg.temperature);
     }
   }
 
   rclcpp::Subscription<sensor_msgs::msg::Temperature>::SharedPtr subscription_;
-  const double max_temperature_ = 24.0;
+  const double max_temperature_ = 70.0;
 };
 
 int main(int argc, char * argv[])
@@ -212,7 +264,7 @@ The structure is the same as the publisher, with one difference: there is no tim
 - **The callback** is called by `spin()` once for every message received, with the message as argument. Here it receives a `const` reference, the simplest form; `rclcpp` also accepts other signatures, for example a `std::shared_ptr` to the message, or a `std::unique_ptr` when you want to take ownership of it.
 - **`RCLCPP_WARN`** logs at the `WARN` level when the temperature exceeds the threshold, so the line stands out in the terminal.
 
-> :bulb: **TIP**: the threshold of 24 °C is hard-coded, which is never a good idea in a real node. [Configuring a ROS 2 Node Using Parameters](/tutorials/ros2/configure-node-with-parameters/) shows how to turn it into a parameter that you can set from the command line or from a YAML file.
+> :bulb: **TIP**: the threshold of 70 °C is hard-coded, which is never a good idea in a real node. [Configuring a ROS 2 Node Using Parameters](/tutorials/ros2/configure-node-with-parameters/) shows how to turn it into a parameter that you can set from the command line or from a YAML file.
 
 ### Building the C++ nodes
 
@@ -267,9 +319,10 @@ ros2 run my_cpp_pkg temperature_publisher
 ```
 
 ```bash
-[INFO] [1797030104.629883468] [temperature_publisher]: Publishing: 22.00 °C
-[INFO] [1797030105.129849722] [temperature_publisher]: Publishing: 22.30 °C
-[INFO] [1797030105.629878833] [temperature_publisher]: Publishing: 22.60 °C
+[INFO] [1797031959.138378774] [temperature_publisher]: Reading the CPU temperature from /sys/class/hwmon/hwmon3/temp1_input
+[INFO] [1797031959.646974350] [temperature_publisher]: Publishing: 41.0 °C
+[INFO] [1797031960.147127781] [temperature_publisher]: Publishing: 40.8 °C
+[INFO] [1797031960.646818442] [temperature_publisher]: Publishing: 40.5 °C
 [...]
 ```
 
@@ -281,16 +334,14 @@ ros2 run my_cpp_pkg temperature_subscriber
 ```
 
 ```bash
-[INFO] [1797030106.630157543] [temperature_subscriber]: Received: 23.17 °C
-[INFO] [1797030107.130235054] [temperature_subscriber]: Received: 23.44 °C
-[INFO] [1797030107.630131815] [temperature_subscriber]: Received: 23.69 °C
-[INFO] [1797030108.130165325] [temperature_subscriber]: Received: 23.93 °C
-[WARN] [1797030108.630150504] [temperature_subscriber]: Too hot: 24.15 °C
-[WARN] [1797030109.130253506] [temperature_subscriber]: Too hot: 24.35 °C
+[INFO] [1797031961.241168332] [temperature_subscriber]: Received: 40.2 °C
+[INFO] [1797031961.647733692] [temperature_subscriber]: Received: 40.0 °C
+[INFO] [1797031962.147754494] [temperature_subscriber]: Received: 39.9 °C
+[INFO] [1797031962.647644622] [temperature_subscriber]: Received: 39.6 °C
 [...]
 ```
 
-Your first two ROS 2 nodes are talking to each other. Notice that the subscriber does not receive the messages published before it started: with the default QoS settings, a message is delivered only to the subscribers that exist when it is published. Stop both nodes with `Ctrl+C` before moving on to Python.
+Your first two ROS 2 nodes are talking to each other. Notice that the subscriber does not receive the messages published before it started: with the default QoS settings, a message is delivered only to the subscribers that exist when it is published. Unless your CPU is working hard, you will see only `INFO` lines; we will make the subscriber print its warning later, with a fake message. Stop both nodes with `Ctrl+C` before moving on to Python.
 
 ## Writing the nodes in Python
 
@@ -301,7 +352,7 @@ The Python nodes go into the `my_py_pkg` package. The concepts are exactly the s
 Create the file `~/ros2_ws/src/my_py_pkg/my_py_pkg/temperature_publisher.py`:
 
 ```python
-import math
+from pathlib import Path
 
 import rclpy
 from rclpy.executors import ExternalShutdownException
@@ -309,23 +360,65 @@ from rclpy.node import Node
 from sensor_msgs.msg import Temperature
 
 
+def read_word(file):
+    """Return the content of a text file, or an empty string if it cannot be read."""
+    try:
+        return file.read_text().strip()
+    except OSError:
+        return ''
+
+
+def find_cpu_temperature_file():
+    """Return the file that reports the CPU temperature, or None if there is none."""
+    # Intel and AMD CPUs: the coretemp and k10temp hardware monitoring drivers
+    for hwmon in Path('/sys/class/hwmon').glob('hwmon*'):
+        if read_word(hwmon / 'name') in ('coretemp', 'k10temp'):
+            return hwmon / 'temp1_input'
+    # NVIDIA Jetson and Raspberry Pi: the cpu-thermal thermal zone
+    for zone in Path('/sys/class/thermal').glob('thermal_zone*'):
+        if read_word(zone / 'type') == 'cpu-thermal':
+            return zone / 'temp'
+    return None
+
+
 class TemperaturePublisher(Node):
 
     def __init__(self):
         super().__init__('temperature_publisher')
+        self.temperature_file_ = find_cpu_temperature_file()
+        if self.temperature_file_ is None:
+            self.get_logger().error('No CPU temperature sensor found')
+        else:
+            self.get_logger().info(
+                f'Reading the CPU temperature from {self.temperature_file_}')
+
         self.publisher_ = self.create_publisher(Temperature, 'temperature', 10)
         self.timer_ = self.create_timer(0.5, self.publish_temperature)
-        self.count_ = 0
+
+    def read_cpu_temperature(self):
+        """Return the CPU temperature in degrees Celsius, or None if it cannot be read."""
+        if self.temperature_file_ is None:
+            return None
+        try:
+            # The file contains the temperature in millidegrees Celsius, for example "45875"
+            return int(self.temperature_file_.read_text()) / 1000.0
+        except (OSError, ValueError):
+            return None
 
     def publish_temperature(self):
+        temperature = self.read_cpu_temperature()
+        if temperature is None:
+            self.get_logger().error(
+                'Cannot read the CPU temperature', throttle_duration_sec=5.0)
+            return
+
         msg = Temperature()
         msg.header.stamp = self.get_clock().now().to_msg()
-        msg.header.frame_id = 'temperature_sensor'
-        msg.temperature = 22.0 + 3.0 * math.sin(0.1 * self.count_)
+        msg.header.frame_id = 'cpu'
+        msg.temperature = temperature
         msg.variance = 0.0  # 0 means "unknown"
-        self.count_ += 1
 
-        self.get_logger().info(f'Publishing: {msg.temperature:.2f} °C')
+        self.get_logger().info(f'Publishing: {msg.temperature:.1f} °C')
         self.publisher_.publish(msg)
 
 
@@ -348,8 +441,10 @@ if __name__ == '__main__':
 The differences from the C++ version:
 
 - **The message class** is imported from the `msg` module of its package: `from sensor_msgs.msg import Temperature`.
+- **Reading the sensor** uses `pathlib`, and `read_cpu_temperature()` returns `None` when it fails, so that `publish_temperature()` can skip the message.
 - **`create_publisher(Temperature, 'temperature', 10)`** takes the message type as its first argument, instead of a template argument.
 - **`create_timer(0.5, ...)`** takes the period in seconds. Unlike `create_wall_timer()` in C++, it follows the clock of the node.
+- **The throttled error** is a parameter of the logger call: `throttle_duration_sec=5.0`.
 - **The timestamp** needs one more step: `self.get_clock().now()` returns an `rclpy` `Time` object, and `to_msg()` converts it into the `builtin_interfaces/msg/Time` type of the header field.
 - **I use a trailing underscore** for the attributes of the node, to mirror the members of the C++ class. It is only a convention.
 
@@ -376,13 +471,13 @@ class TemperatureSubscriber(Node):
         super().__init__('temperature_subscriber')
         self.subscription_ = self.create_subscription(
             Temperature, 'temperature', self.temperature_callback, 10)
-        self.max_temperature_ = 24.0
+        self.max_temperature_ = 70.0
 
     def temperature_callback(self, msg):
         if msg.temperature > self.max_temperature_:
-            self.get_logger().warning(f'Too hot: {msg.temperature:.2f} °C')
+            self.get_logger().warning(f'Too hot: {msg.temperature:.1f} °C')
         else:
-            self.get_logger().info(f'Received: {msg.temperature:.2f} °C')
+            self.get_logger().info(f'Received: {msg.temperature:.1f} °C')
 
 
 def main(args=None):
@@ -449,9 +544,9 @@ ros2 run my_py_pkg temperature_subscriber
 ```
 
 ```bash
-[INFO] [1797030114.273086416] [temperature_subscriber]: Received: 22.30 °C
-[INFO] [1797030114.750928459] [temperature_subscriber]: Received: 22.60 °C
-[INFO] [1797030115.250874665] [temperature_subscriber]: Received: 22.89 °C
+[INFO] [1797032067.349673229] [temperature_subscriber]: Received: 35.8 °C
+[INFO] [1797032067.788547837] [temperature_subscriber]: Received: 35.8 °C
+[INFO] [1797032068.287485957] [temperature_subscriber]: Received: 35.8 °C
 [...]
 ```
 
@@ -489,10 +584,10 @@ Subscription count: 1
 $ ros2 topic echo --once /temperature
 header:
   stamp:
-    sec: 1797029510
-    nanosec: 800541371
-  frame_id: temperature_sensor
-temperature: 24.89067455625158
+    sec: 1797031966
+    nanosec: 147031897
+  frame_id: cpu
+temperature: 38.5
 variance: 0.0
 ---
 ```
@@ -508,15 +603,15 @@ average rate: 2.000
 Finally, `ros2 topic pub` publishes messages from the command line, which is the fastest way to test a subscriber without its publisher. Stop the publisher and send a single message, written in YAML:
 
 ```bash
-$ ros2 topic pub --once /temperature sensor_msgs/msg/Temperature "{temperature: 30.0}"
+$ ros2 topic pub --once /temperature sensor_msgs/msg/Temperature "{temperature: 90.0}"
 publisher: beginning loop
-publishing #1: sensor_msgs.msg.Temperature(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=0, nanosec=0), frame_id=''), temperature=30.0, variance=0.0)
+publishing #1: sensor_msgs.msg.Temperature(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=0, nanosec=0), frame_id=''), temperature=90.0, variance=0.0)
 ```
 
 The fields you don't specify keep their default value, zero or an empty string. The subscriber reacts immediately:
 
 ```bash
-[WARN] [1797029733.668234087] [temperature_subscriber]: Too hot: 30.00 °C
+[WARN] [1797032075.044068356] [temperature_subscriber]: Too hot: 90.0 °C
 ```
 
 These are only the essential commands. A future tutorial of this series will be dedicated to the command line tools for debugging a ROS 2 system.
@@ -565,7 +660,7 @@ Remember the three conditions of the diagram? Most cases of a silent subscriber 
 
 6. **The subscriber started late.** As we saw, with the default QoS settings a subscriber receives only the messages published after it was discovered by the publisher. A message published once, at startup, is lost for every subscriber that starts later. If late subscribers must receive the last message, the publisher and the subscriber need the `TRANSIENT_LOCAL` durability, explained in the QoS tutorial.
 
-7. **The nodes run on different machines, or in different Docker containers.** Check that they use the same `ROS_DOMAIN_ID` and that discovery works, following the checklist in [ROS 2 on Multiple Machines](/tutorials/ros2/ros2-multi-machine-networking/).
+7. **The nodes run on different machines, or in different Docker containers.** Check that they use the same `ROS_DOMAIN_ID`, that they run the [same ROS 2 distribution](/tutorials/ros2/ros2-multi-machine-networking/#the-same-distribution-on-every-machine), and that discovery works, following the checklist in [ROS 2 on Multiple Machines](/tutorials/ros2/ros2-multi-machine-networking/).
 
 ## Conclusion
 

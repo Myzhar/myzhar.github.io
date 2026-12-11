@@ -78,112 +78,112 @@
     <g class="packet" opacity="0">
       <circle r="13" fill="#fb923c" opacity="0.35"/>
       <circle r="8" fill="#fdba74"/>
-      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#fdba74">22.00 °C</text>
+      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#fdba74">41.0 °C</text>
       <animateMotion path="M 384 300 L 548 300" dur="10.0s" begin="0.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0150;0.0950;1"/>
       <animate attributeName="opacity" dur="10.0s" begin="0.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0000;0.0080;0.0950;0.1050;1"/>
     </g>
     <g class="packet" opacity="0">
       <circle r="13" fill="#22d3ee" opacity="0.35"/>
       <circle r="8" fill="#a5f3fc"/>
-      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">22.00 °C<animate attributeName="opacity" dur="10.0s" begin="0.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
+      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">41.0 °C<animate attributeName="opacity" dur="10.0s" begin="0.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
       <animateMotion path="M 945 280 C 1010 240, 1030 160, 1098 150" dur="10.0s" begin="0.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1050;0.1950;1"/>
       <animate attributeName="opacity" dur="10.0s" begin="0.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1000;0.1080;0.1950;0.2100;1"/>
     </g>
     <g class="packet" opacity="0">
       <circle r="13" fill="#22d3ee" opacity="0.35"/>
       <circle r="8" fill="#a5f3fc"/>
-      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">22.00 °C<animate attributeName="opacity" dur="10.0s" begin="0.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
+      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">41.0 °C<animate attributeName="opacity" dur="10.0s" begin="0.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
       <animateMotion path="M 948 300 L 1098 300" dur="10.0s" begin="0.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1050;0.1950;1"/>
       <animate attributeName="opacity" dur="10.0s" begin="0.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1000;0.1080;0.1950;0.2100;1"/>
     </g>
     <g class="packet" opacity="0">
       <circle r="13" fill="#22d3ee" opacity="0.35"/>
       <circle r="8" fill="#a5f3fc"/>
-      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">22.00 °C<animate attributeName="opacity" dur="10.0s" begin="0.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
+      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">41.0 °C<animate attributeName="opacity" dur="10.0s" begin="0.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
       <animateMotion path="M 945 320 C 1010 360, 1030 440, 1098 450" dur="10.0s" begin="0.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1050;0.1950;1"/>
       <animate attributeName="opacity" dur="10.0s" begin="0.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1000;0.1080;0.1950;0.2100;1"/>
     </g>
     <g class="packet" opacity="0">
       <circle r="13" fill="#fb923c" opacity="0.35"/>
       <circle r="8" fill="#fdba74"/>
-      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#fdba74">22.30 °C</text>
+      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#fdba74">40.8 °C</text>
       <animateMotion path="M 384 300 L 548 300" dur="10.0s" begin="2.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0150;0.0950;1"/>
       <animate attributeName="opacity" dur="10.0s" begin="2.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0000;0.0080;0.0950;0.1050;1"/>
     </g>
     <g class="packet" opacity="0">
       <circle r="13" fill="#22d3ee" opacity="0.35"/>
       <circle r="8" fill="#a5f3fc"/>
-      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">22.30 °C<animate attributeName="opacity" dur="10.0s" begin="2.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
+      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">40.8 °C<animate attributeName="opacity" dur="10.0s" begin="2.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
       <animateMotion path="M 945 280 C 1010 240, 1030 160, 1098 150" dur="10.0s" begin="2.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1050;0.1950;1"/>
       <animate attributeName="opacity" dur="10.0s" begin="2.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1000;0.1080;0.1950;0.2100;1"/>
     </g>
     <g class="packet" opacity="0">
       <circle r="13" fill="#22d3ee" opacity="0.35"/>
       <circle r="8" fill="#a5f3fc"/>
-      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">22.30 °C<animate attributeName="opacity" dur="10.0s" begin="2.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
+      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">40.8 °C<animate attributeName="opacity" dur="10.0s" begin="2.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
       <animateMotion path="M 948 300 L 1098 300" dur="10.0s" begin="2.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1050;0.1950;1"/>
       <animate attributeName="opacity" dur="10.0s" begin="2.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1000;0.1080;0.1950;0.2100;1"/>
     </g>
     <g class="packet" opacity="0">
       <circle r="13" fill="#22d3ee" opacity="0.35"/>
       <circle r="8" fill="#a5f3fc"/>
-      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">22.30 °C<animate attributeName="opacity" dur="10.0s" begin="2.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
+      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">40.8 °C<animate attributeName="opacity" dur="10.0s" begin="2.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
       <animateMotion path="M 945 320 C 1010 360, 1030 440, 1098 450" dur="10.0s" begin="2.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1050;0.1950;1"/>
       <animate attributeName="opacity" dur="10.0s" begin="2.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1000;0.1080;0.1950;0.2100;1"/>
     </g>
     <g class="packet" opacity="0">
       <circle r="13" fill="#fb923c" opacity="0.35"/>
       <circle r="8" fill="#fdba74"/>
-      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#fdba74">22.60 °C</text>
+      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#fdba74">40.5 °C</text>
       <animateMotion path="M 384 300 L 548 300" dur="10.0s" begin="5.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0150;0.0950;1"/>
       <animate attributeName="opacity" dur="10.0s" begin="5.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0000;0.0080;0.0950;0.1050;1"/>
     </g>
     <g class="packet" opacity="0">
       <circle r="13" fill="#22d3ee" opacity="0.35"/>
       <circle r="8" fill="#a5f3fc"/>
-      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">22.60 °C<animate attributeName="opacity" dur="10.0s" begin="5.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
+      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">40.5 °C<animate attributeName="opacity" dur="10.0s" begin="5.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
       <animateMotion path="M 945 280 C 1010 240, 1030 160, 1098 150" dur="10.0s" begin="5.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1050;0.1950;1"/>
       <animate attributeName="opacity" dur="10.0s" begin="5.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1000;0.1080;0.1950;0.2100;1"/>
     </g>
     <g class="packet" opacity="0">
       <circle r="13" fill="#22d3ee" opacity="0.35"/>
       <circle r="8" fill="#a5f3fc"/>
-      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">22.60 °C<animate attributeName="opacity" dur="10.0s" begin="5.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
+      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">40.5 °C<animate attributeName="opacity" dur="10.0s" begin="5.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
       <animateMotion path="M 948 300 L 1098 300" dur="10.0s" begin="5.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1050;0.1950;1"/>
       <animate attributeName="opacity" dur="10.0s" begin="5.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1000;0.1080;0.1950;0.2100;1"/>
     </g>
     <g class="packet" opacity="0">
       <circle r="13" fill="#22d3ee" opacity="0.35"/>
       <circle r="8" fill="#a5f3fc"/>
-      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">22.60 °C<animate attributeName="opacity" dur="10.0s" begin="5.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
+      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">40.5 °C<animate attributeName="opacity" dur="10.0s" begin="5.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
       <animateMotion path="M 945 320 C 1010 360, 1030 440, 1098 450" dur="10.0s" begin="5.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1050;0.1950;1"/>
       <animate attributeName="opacity" dur="10.0s" begin="5.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1000;0.1080;0.1950;0.2100;1"/>
     </g>
     <g class="packet" opacity="0">
       <circle r="13" fill="#fb923c" opacity="0.35"/>
       <circle r="8" fill="#fdba74"/>
-      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#fdba74">22.89 °C</text>
+      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#fdba74">40.2 °C</text>
       <animateMotion path="M 384 300 L 548 300" dur="10.0s" begin="7.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0150;0.0950;1"/>
       <animate attributeName="opacity" dur="10.0s" begin="7.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0000;0.0080;0.0950;0.1050;1"/>
     </g>
     <g class="packet" opacity="0">
       <circle r="13" fill="#22d3ee" opacity="0.35"/>
       <circle r="8" fill="#a5f3fc"/>
-      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">22.89 °C<animate attributeName="opacity" dur="10.0s" begin="7.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
+      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">40.2 °C<animate attributeName="opacity" dur="10.0s" begin="7.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
       <animateMotion path="M 945 280 C 1010 240, 1030 160, 1098 150" dur="10.0s" begin="7.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1050;0.1950;1"/>
       <animate attributeName="opacity" dur="10.0s" begin="7.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1000;0.1080;0.1950;0.2100;1"/>
     </g>
     <g class="packet" opacity="0">
       <circle r="13" fill="#22d3ee" opacity="0.35"/>
       <circle r="8" fill="#a5f3fc"/>
-      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">22.89 °C<animate attributeName="opacity" dur="10.0s" begin="7.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
+      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">40.2 °C<animate attributeName="opacity" dur="10.0s" begin="7.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
       <animateMotion path="M 948 300 L 1098 300" dur="10.0s" begin="7.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1050;0.1950;1"/>
       <animate attributeName="opacity" dur="10.0s" begin="7.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1000;0.1080;0.1950;0.2100;1"/>
     </g>
     <g class="packet" opacity="0">
       <circle r="13" fill="#22d3ee" opacity="0.35"/>
       <circle r="8" fill="#a5f3fc"/>
-      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">22.89 °C<animate attributeName="opacity" dur="10.0s" begin="7.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
+      <text y="-20" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#a5f3fc">40.2 °C<animate attributeName="opacity" dur="10.0s" begin="7.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1300;0.1400;0.1750;0.1850;1"/></text>
       <animateMotion path="M 945 320 C 1010 360, 1030 440, 1098 450" dur="10.0s" begin="7.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1050;0.1950;1"/>
       <animate attributeName="opacity" dur="10.0s" begin="7.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1000;0.1080;0.1950;0.2100;1"/>
     </g>
