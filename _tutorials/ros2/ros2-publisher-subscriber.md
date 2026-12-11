@@ -1,0 +1,677 @@
+---
+title: "Your First ROS 2 Publisher and Subscriber in C++ and Python"
+date: 2026-12-12 00:00:00 +01:00
+last_modified_at: 2026-12-12 00:00:00 +01:00
+short_title: "ROS 2 Publisher and Subscriber"
+description: "Write a ROS 2 publisher and subscriber in C++ and Python: nodes, timers, callbacks, CMakeLists.txt and setup.py, and why a subscriber receives nothing."
+excerpt: "Write your first ROS 2 publisher and subscriber in C++ and Python, build them with colcon, test them with ros2 topic, and learn why a subscriber receives nothing."
+author: "Walter Lucetti"
+index: 1057
+header:
+  overlay_color: "#000"
+  overlay_filter: "0.5"
+  overlay_image: /assets/images/ros2/ros2-publisher-subscriber.jpg
+  teaser: /assets/images/ros2/ros2-publisher-subscriber.jpg
+  og_image_alt: "ROS 2 logo under the title ROS 2 Publisher and Subscriber, with C++ code, a publisher to subscriber link and a ros2 topic echo command"
+  actions:
+    - label: "<i class='fas fa-globe'></i> Official ROS 2 Website"
+      url: "https://www.ros.org/"
+      target: _blank
+    - label: "<i class='fas fa-book'></i> ROS 2 Topics Docs"
+      url: "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Topics.html"
+      target: _blank
+layout: single
+classes: single
+categories:
+  - "Tutorials"
+tags:
+  - "ROS 2"
+  - "C++"
+  - "Python"
+---
+
+## Introduction
+
+Every programming course starts with "hello world", and in ROS 2 the hello world is a **publisher** and a **subscriber**: one node sends messages on a topic, another node receives them. If you have followed this series from the beginning, you may have noticed that we never wrote one. We started the `talker` and `listener` demo nodes in [Starting ROS 2 Nodes](/tutorials/ros2/starting-ros2-nodes/), and in [ROS 2 Workspaces, Packages and colcon Explained](/tutorials/ros2/ros2-workspaces-packages-colcon/) we built two packages whose `hello_node` only prints a line and exits. At the end of that tutorial I promised that writing real nodes would come later. This is that tutorial.
+
+We will write the same two nodes in **C++** and in **Python**, side by side, inside the `my_cpp_pkg` and `my_py_pkg` packages we created last time. Instead of the classic string "Hello World", the publisher simulates a temperature sensor and the subscriber warns you when it gets too hot. It is still a hello world, but it uses a real message type with a timestamp, as a real sensor driver would.
+
+By the end of this tutorial you will be able to:
+
+- Explain what topics, publishers, subscribers and messages are, and how they find each other.
+- Write a publisher and a subscriber node in C++ with `rclcpp`, and in Python with `rclpy`.
+- Register your nodes in `CMakeLists.txt`, `setup.py` and `package.xml`, and build them with colcon.
+- Check what is happening with `ros2 topic list`, `info`, `echo`, `hz` and `pub`.
+- Make a C++ node and a Python node talk to each other.
+- Diagnose the most common reasons why a subscriber receives nothing.
+
+## Prerequisites
+
+1. **ROS 2 installed**, follow my [Installing ROS 2](/tutorials/ros2/installing-ros2/) tutorial if needed. All the code in this tutorial was built, run and checked with the default linters on **Jazzy** and **Lyrical**; where the two distributions behave differently, I point it out.
+2. **A workspace with the two packages** of [ROS 2 Workspaces, Packages and colcon Explained](/tutorials/ros2/ros2-workspaces-packages-colcon/). If you skipped it, these commands create them:
+
+   ```bash
+   mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src
+   ros2 pkg create --build-type ament_cmake --license Apache-2.0 \
+     --dependencies rclcpp std_msgs --node-name hello_node my_cpp_pkg
+   ros2 pkg create --build-type ament_python --license Apache-2.0 \
+     --dependencies rclpy std_msgs --node-name hello_node my_py_pkg
+   ```
+
+3. **Basic C++ or Python knowledge**: classes, and, for C++, smart pointers and lambda functions. You can follow only the language you use; the two halves of the tutorial are independent.
+
+## Topics, publishers and subscribers
+
+A **topic** is a named channel that carries a stream of messages of one type. A node that sends messages on a topic owns a **publisher**; a node that receives them owns a **subscriber** (in the ROS 2 API it is called a *subscription*). The type of the messages, for example `sensor_msgs/msg/Temperature`, is a contract: every publisher and every subscriber of the topic agrees on the fields that a message contains.
+
+The most important property of topics is that **publishers and subscribers never know each other**. The publisher does not send messages "to" a node: it sends them on a topic, and the middleware delivers a copy to every subscriber of that topic. There can be any number of publishers and subscribers on the same topic, in any language, in different processes, or on different machines. You can start and stop them in any order, and you can add a new subscriber, for example `ros2 topic echo`, without touching the publisher.
+
+Click on the diagram below to expand it:
+
+{% include figure popup=true image_path="/assets/images/tutorials/ros2_publisher_subscriber/publisher-topic-subscriber.svg" alt="Animated diagram of a C++ node named temperature_publisher that publishes on the /temperature topic, of type sensor_msgs/msg/Temperature. Each message, carrying a temperature value, travels from the publisher to the topic, which delivers a copy of it to three subscribers: a Python node named temperature_subscriber, the ros2 topic echo command, and any other node. A box lists the three conditions for a subscriber to receive the messages: same topic name, same message type, compatible QoS settings." caption="A publisher sends messages on a topic, and every subscriber of the topic receives a copy, but only if topic name, message type and QoS settings match. The animation is slowed down: the real node publishes two messages per second." %}
+
+The box at the bottom of the diagram is worth remembering now, because it will save you hours later: a subscriber receives the messages only if the **topic name**, the **message type** and the **QoS settings** match. When one of them doesn't, in most cases you get no error at all, just silence. We will come back to this in the troubleshooting section.
+
+### Choosing the message type
+
+Before writing any code, you need to choose the type of the messages. ROS 2 comes with many standard types, grouped in packages: `std_msgs` for the basic types, `geometry_msgs` for points, poses and velocities, `sensor_msgs` for the data of the most common sensors. `ros2 interface show` prints the definition of a type:
+
+```bash
+$ ros2 interface show sensor_msgs/msg/Temperature
+# Single temperature reading.
+
+std_msgs/Header header # timestamp is the time the temperature was measured
+	builtin_interfaces/Time stamp
+		int32 sec
+		uint32 nanosec
+	string frame_id
+                             # frame_id is the location of the temperature reading
+
+float64 temperature          # Measurement of the Temperature in Degrees Celsius.
+
+float64 variance             # 0 is interpreted as variance unknown.
+```
+
+This is the type we will use. Besides the value, it has a `header` with a **timestamp** (when the temperature was measured) and a **frame_id** (where), which almost every sensor message has.
+
+> :pushpin: **Note**: many hello world examples use `std_msgs/msg/String`. Run `ros2 interface show std_msgs/msg/String` and you will see that its own definition says it is deprecated, and recommends creating a semantically meaningful message instead. A type that says what the data is lets every tool, and every colleague, understand the topic without reading your code. Look for a standard type first; when none fits, you can define your own, which is the subject of a future tutorial of this series.
+
+## Writing the nodes in C++
+
+All the C++ code goes into the `my_cpp_pkg` package. We need two new source files, and a few lines in `package.xml` and `CMakeLists.txt`.
+
+### The C++ publisher
+
+Create the file `~/ros2_ws/src/my_cpp_pkg/src/temperature_publisher.cpp`:
+
+```cpp
+#include <chrono>
+#include <cmath>
+#include <memory>
+
+#include "rclcpp/rclcpp.hpp"
+#include "sensor_msgs/msg/temperature.hpp"
+
+using namespace std::chrono_literals;
+
+class TemperaturePublisher : public rclcpp::Node
+{
+public:
+  TemperaturePublisher()
+  : Node("temperature_publisher")
+  {
+    publisher_ = create_publisher<sensor_msgs::msg::Temperature>("temperature", 10);
+    timer_ = create_wall_timer(500ms, [this]() {publish_temperature();});
+  }
+
+private:
+  void publish_temperature()
+  {
+    sensor_msgs::msg::Temperature msg;
+    msg.header.stamp = now();
+    msg.header.frame_id = "temperature_sensor";
+    msg.temperature = 22.0 + 3.0 * std::sin(0.1 * count_++);
+    msg.variance = 0.0;  // 0 means "unknown"
+
+    RCLCPP_INFO(get_logger(), "Publishing: %.2f °C", msg.temperature);
+    publisher_->publish(msg);
+  }
+
+  rclcpp::Publisher<sensor_msgs::msg::Temperature>::SharedPtr publisher_;
+  rclcpp::TimerBase::SharedPtr timer_;
+  size_t count_ = 0;
+};
+
+int main(int argc, char * argv[])
+{
+  rclcpp::init(argc, argv);
+  rclcpp::spin(std::make_shared<TemperaturePublisher>());
+  rclcpp::shutdown();
+  return 0;
+}
+```
+
+Let's read it from top to bottom.
+
+- **The message header.** Each message type generates a C++ header, whose name is the type name in *snake_case*: `Temperature` in the `sensor_msgs` package becomes `sensor_msgs/msg/temperature.hpp`, and the C++ type is `sensor_msgs::msg::Temperature`.
+- **The node is a class** that derives from `rclcpp::Node`. The constructor passes the **node name**, `temperature_publisher`, to the base class. Writing nodes as classes is the recommended style: the publishers, timers and state of the node live together as members, and the same class can later become a [composable node](/tutorials/ros2/ros2-node-composition-explained/).
+- **`create_publisher<sensor_msgs::msg::Temperature>("temperature", 10)`** creates the publisher. The template argument is the message type, the first argument is the topic name, and the second is the **history depth** of the default QoS profile: the publisher keeps the last 10 messages in its queue. The [ROS 2 QoS tutorial](/tutorials/ros2/understanding-ros2-qos/) explains this value and the other QoS policies in detail.
+- **The topic name `temperature` has no leading slash**, so it is a *relative* name: ROS 2 resolves it inside the namespace of the node. Here the node has no namespace, so the full name is `/temperature`; if you start the node in the `/robot1` namespace, it becomes `/robot1/temperature`. That's the mechanism explained in [Understanding ROS 2 Node Names and Namespaces](/tutorials/ros2/understanding-ros2-namespace-node-name/), and the reason why you should almost always use relative names.
+- **`create_wall_timer(500ms, ...)`** calls the lambda function every 500 ms, so the node publishes at 2 Hz. The `500ms` literal comes from `std::chrono_literals`. A wall timer follows the clock of the computer; `create_timer()` follows the clock of the node instead, which makes a difference only when you use simulation time.
+- **`publish_temperature()`** fills a message and publishes it. `now()` returns the current time of the node clock, which becomes the timestamp of the measurement. The temperature is a sine wave between 19 °C and 25 °C, so that the subscriber has something to react to. `RCLCPP_INFO` writes a log line, both on the terminal and on the `/rosout` topic.
+- **`publisher_` and `timer_` are members of the class**, not local variables of the constructor. This detail is critical: a publisher or a timer only exists as long as its shared pointer exists. We will see what happens when you forget it in the troubleshooting section.
+- **`main()`** initializes ROS 2 with `rclcpp::init()`, creates the node, and calls `rclcpp::spin()`. Spinning means waiting for events, here the timer, and running the matching callbacks. `spin()` blocks until you press `Ctrl+C`; then `rclcpp::shutdown()` releases the resources.
+
+### The C++ subscriber
+
+Create the file `~/ros2_ws/src/my_cpp_pkg/src/temperature_subscriber.cpp`:
+
+```cpp
+#include <memory>
+
+#include "rclcpp/rclcpp.hpp"
+#include "sensor_msgs/msg/temperature.hpp"
+
+class TemperatureSubscriber : public rclcpp::Node
+{
+public:
+  TemperatureSubscriber()
+  : Node("temperature_subscriber")
+  {
+    subscription_ = create_subscription<sensor_msgs::msg::Temperature>(
+      "temperature", 10,
+      [this](const sensor_msgs::msg::Temperature & msg) {temperature_callback(msg);});
+  }
+
+private:
+  void temperature_callback(const sensor_msgs::msg::Temperature & msg)
+  {
+    if (msg.temperature > max_temperature_) {
+      RCLCPP_WARN(get_logger(), "Too hot: %.2f °C", msg.temperature);
+    } else {
+      RCLCPP_INFO(get_logger(), "Received: %.2f °C", msg.temperature);
+    }
+  }
+
+  rclcpp::Subscription<sensor_msgs::msg::Temperature>::SharedPtr subscription_;
+  const double max_temperature_ = 24.0;
+};
+
+int main(int argc, char * argv[])
+{
+  rclcpp::init(argc, argv);
+  rclcpp::spin(std::make_shared<TemperatureSubscriber>());
+  rclcpp::shutdown();
+  return 0;
+}
+```
+
+The structure is the same as the publisher, with one difference: there is no timer. A subscriber does nothing on its own; it waits.
+
+- **`create_subscription<sensor_msgs::msg::Temperature>("temperature", 10, callback)`** subscribes to the topic. Topic name and message type must be the same as the publisher's, and `10` is again the history depth: the size of the queue where received messages wait for the callback.
+- **The callback** is called by `spin()` once for every message received, with the message as argument. Here it receives a `const` reference, the simplest form; `rclcpp` also accepts other signatures, for example a `std::shared_ptr` to the message, or a `std::unique_ptr` when you want to take ownership of it.
+- **`RCLCPP_WARN`** logs at the `WARN` level when the temperature exceeds the threshold, so the line stands out in the terminal.
+
+> :bulb: **TIP**: the threshold of 24 °C is hard-coded, which is never a good idea in a real node. [Configuring a ROS 2 Node Using Parameters](/tutorials/ros2/configure-node-with-parameters/) shows how to turn it into a parameter that you can set from the command line or from a YAML file.
+
+### Building the C++ nodes
+
+The code includes `sensor_msgs`, so the package must declare it as a dependency. Add it to `~/ros2_ws/src/my_cpp_pkg/package.xml`, next to the dependencies we added when we created the package:
+
+```xml
+  <depend>rclcpp</depend>
+  <depend>std_msgs</depend>
+  <depend>sensor_msgs</depend>
+```
+
+Then tell CMake how to build and install the two executables. Add these lines to `~/ros2_ws/src/my_cpp_pkg/CMakeLists.txt`, before the `if(BUILD_TESTING)` block:
+
+```cmake
+find_package(sensor_msgs REQUIRED)
+
+add_executable(temperature_publisher src/temperature_publisher.cpp)
+target_link_libraries(temperature_publisher ${rclcpp_TARGETS} ${sensor_msgs_TARGETS})
+
+add_executable(temperature_subscriber src/temperature_subscriber.cpp)
+target_link_libraries(temperature_subscriber ${rclcpp_TARGETS} ${sensor_msgs_TARGETS})
+
+install(TARGETS
+  temperature_publisher
+  temperature_subscriber
+  DESTINATION lib/${PROJECT_NAME})
+```
+
+These are the same rules that `ros2 pkg create` generated for `hello_node`, which we analyzed in the previous tutorial: `find_package()` locates the dependency, `add_executable()` compiles the source file, `target_link_libraries()` links it to `rclcpp` and `sensor_msgs`, and `install()` copies the executables where `ros2 run` looks for them. I use the `target_link_libraries()` form instead of `ament_target_dependencies()` because it works on both Jazzy and Lyrical, as explained in the [note for Lyrical users](/tutorials/ros2/ros2-workspaces-packages-colcon/#a-c-package) of that tutorial.
+
+`sensor_msgs` is part of every ROS 2 installation, so there is nothing to install. With a less common dependency, run `rosdep install --from-paths src --ignore-src -y` from the root of the workspace, as we saw last time. Now build the package:
+
+```bash
+cd ~/ros2_ws
+colcon build --symlink-install --packages-select my_cpp_pkg
+```
+
+```bash
+Starting >>> my_cpp_pkg
+Finished <<< my_cpp_pkg [8.94s]
+
+Summary: 1 package finished [9.06s]
+```
+
+### Running the C++ nodes
+
+Open a new terminal, source the workspace, and start the publisher:
+
+```bash
+source ~/ros2_ws/install/setup.bash
+ros2 run my_cpp_pkg temperature_publisher
+```
+
+```bash
+[INFO] [1797030104.629883468] [temperature_publisher]: Publishing: 22.00 °C
+[INFO] [1797030105.129849722] [temperature_publisher]: Publishing: 22.30 °C
+[INFO] [1797030105.629878833] [temperature_publisher]: Publishing: 22.60 °C
+[...]
+```
+
+In a second terminal, start the subscriber:
+
+```bash
+source ~/ros2_ws/install/setup.bash
+ros2 run my_cpp_pkg temperature_subscriber
+```
+
+```bash
+[INFO] [1797030106.630157543] [temperature_subscriber]: Received: 23.17 °C
+[INFO] [1797030107.130235054] [temperature_subscriber]: Received: 23.44 °C
+[INFO] [1797030107.630131815] [temperature_subscriber]: Received: 23.69 °C
+[INFO] [1797030108.130165325] [temperature_subscriber]: Received: 23.93 °C
+[WARN] [1797030108.630150504] [temperature_subscriber]: Too hot: 24.15 °C
+[WARN] [1797030109.130253506] [temperature_subscriber]: Too hot: 24.35 °C
+[...]
+```
+
+Your first two ROS 2 nodes are talking to each other. Notice that the subscriber does not receive the messages published before it started: with the default QoS settings, a message is delivered only to the subscribers that exist when it is published. Stop both nodes with `Ctrl+C` before moving on to Python.
+
+## Writing the nodes in Python
+
+The Python nodes go into the `my_py_pkg` package. The concepts are exactly the same, so I will focus on what is different.
+
+### The Python publisher
+
+Create the file `~/ros2_ws/src/my_py_pkg/my_py_pkg/temperature_publisher.py`:
+
+```python
+import math
+
+import rclpy
+from rclpy.executors import ExternalShutdownException
+from rclpy.node import Node
+from sensor_msgs.msg import Temperature
+
+
+class TemperaturePublisher(Node):
+
+    def __init__(self):
+        super().__init__('temperature_publisher')
+        self.publisher_ = self.create_publisher(Temperature, 'temperature', 10)
+        self.timer_ = self.create_timer(0.5, self.publish_temperature)
+        self.count_ = 0
+
+    def publish_temperature(self):
+        msg = Temperature()
+        msg.header.stamp = self.get_clock().now().to_msg()
+        msg.header.frame_id = 'temperature_sensor'
+        msg.temperature = 22.0 + 3.0 * math.sin(0.1 * self.count_)
+        msg.variance = 0.0  # 0 means "unknown"
+        self.count_ += 1
+
+        self.get_logger().info(f'Publishing: {msg.temperature:.2f} °C')
+        self.publisher_.publish(msg)
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = TemperaturePublisher()
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
+
+
+if __name__ == '__main__':
+    main()
+```
+
+The differences from the C++ version:
+
+- **The message class** is imported from the `msg` module of its package: `from sensor_msgs.msg import Temperature`.
+- **`create_publisher(Temperature, 'temperature', 10)`** takes the message type as its first argument, instead of a template argument.
+- **`create_timer(0.5, ...)`** takes the period in seconds. Unlike `create_wall_timer()` in C++, it follows the clock of the node.
+- **The timestamp** needs one more step: `self.get_clock().now()` returns an `rclpy` `Time` object, and `to_msg()` converts it into the `builtin_interfaces/msg/Time` type of the header field.
+- **I use a trailing underscore** for the attributes of the node, to mirror the members of the C++ class. It is only a convention.
+
+The `main()` function deserves a closer look, because it is where many Python examples fall short. When you press `Ctrl+C`, ROS 2 shuts down and `rclpy.spin()` raises an exception: without the `try` block, your terminal fills with a traceback that ends with `rclpy.executors.ExternalShutdownException`, even though nothing went wrong. Catching `KeyboardInterrupt` and `ExternalShutdownException` makes the node exit cleanly. In the `finally` block, `rclpy.try_shutdown()` shuts ROS 2 down only if it is still running, while `rclpy.shutdown()` would raise an error after a `Ctrl+C`, because ROS 2 is already shut down at that point.
+
+> :pushpin: **Note for Lyrical users**: in Lyrical, `rclpy.init()` can also be used as a context manager, `with rclpy.init(args=args):`, which shuts ROS 2 down automatically at the end of the block. The demo nodes of Lyrical use it, but it does not exist in Jazzy, where the same code fails with `TypeError: 'NoneType' object does not support the context manager protocol`. The version above works on both distributions.
+>
+> Also, the `rclpy` version shipped with Lyrical at the time of writing (10.0.11) has a bug: when the node is stopped with `SIGTERM` instead of `Ctrl+C`, for example by `docker stop`, `rclpy.spin()` raises an `RCLError` instead of `ExternalShutdownException`, and you get a traceback anyway. It is tracked in [ros2/rclpy#1731](https://github.com/ros2/rclpy/issues/1731){:target="_blank"}. `Ctrl+C` works correctly.
+
+### The Python subscriber
+
+Create the file `~/ros2_ws/src/my_py_pkg/my_py_pkg/temperature_subscriber.py`:
+
+```python
+import rclpy
+from rclpy.executors import ExternalShutdownException
+from rclpy.node import Node
+from sensor_msgs.msg import Temperature
+
+
+class TemperatureSubscriber(Node):
+
+    def __init__(self):
+        super().__init__('temperature_subscriber')
+        self.subscription_ = self.create_subscription(
+            Temperature, 'temperature', self.temperature_callback, 10)
+        self.max_temperature_ = 24.0
+
+    def temperature_callback(self, msg):
+        if msg.temperature > self.max_temperature_:
+            self.get_logger().warning(f'Too hot: {msg.temperature:.2f} °C')
+        else:
+            self.get_logger().info(f'Received: {msg.temperature:.2f} °C')
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = TemperatureSubscriber()
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
+
+
+if __name__ == '__main__':
+    main()
+```
+
+`create_subscription()` takes the message type, the topic name, the callback and the history depth, in this order. Mind the order: in Python the callback comes **before** the depth, while in C++ it comes after.
+
+### Building the Python nodes
+
+Add the dependency to `~/ros2_ws/src/my_py_pkg/package.xml`:
+
+```xml
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <exec_depend>sensor_msgs</exec_depend>
+```
+
+A Python package is not compiled, so it needs `sensor_msgs` only at run time, when the node imports it: that's what `<exec_depend>` means. A `<depend>` would work too, but it says more than is needed.
+
+Then declare the two executables in the `entry_points` section of `~/ros2_ws/src/my_py_pkg/setup.py`:
+
+```python
+    entry_points={
+        'console_scripts': [
+            'hello_node = my_py_pkg.hello_node:main',
+            'temperature_publisher = my_py_pkg.temperature_publisher:main',
+            'temperature_subscriber = my_py_pkg.temperature_subscriber:main',
+        ],
+    },
+```
+
+Each line creates an executable with the name on the left, which calls the `main()` function of the module on the right. As we saw in the previous tutorial, new entry points are created only by `colcon build`, even with `--symlink-install`, so build the package:
+
+```bash
+cd ~/ros2_ws
+colcon build --symlink-install --packages-select my_py_pkg
+```
+
+Thanks to `--symlink-install`, from now on you can edit the two Python files and run them again without rebuilding.
+
+## C++ and Python together
+
+Now the interesting part. Start the **C++ publisher** in one terminal, and the **Python subscriber** in another:
+
+```bash
+ros2 run my_cpp_pkg temperature_publisher
+```
+
+```bash
+ros2 run my_py_pkg temperature_subscriber
+```
+
+```bash
+[INFO] [1797030114.273086416] [temperature_subscriber]: Received: 22.30 °C
+[INFO] [1797030114.750928459] [temperature_subscriber]: Received: 22.60 °C
+[INFO] [1797030115.250874665] [temperature_subscriber]: Received: 22.89 °C
+[...]
+```
+
+It works without any change, and the reverse combination works too. The topic does not care about the language of its endpoints: messages travel through the middleware in a format defined by the message type, not by `rclcpp` or `rclpy`. This is what lets you write the performance-critical nodes of a robot in C++ and the high-level logic in Python, and make them work together.
+
+The same is true for the machine: run the publisher on the robot and the subscriber on your laptop, and it works the same way, as long as the two machines can discover each other. If they can't, [ROS 2 on Multiple Machines](/tutorials/ros2/ros2-multi-machine-networking/) explains why, and how to fix it.
+
+> :pushpin: **Note**: you can also run both subscribers, the C++ one and the Python one, at the same time. They both receive every message, but they have the same node name, and `ros2 node list` warns you: `WARNING: Be aware that there are nodes in the graph that share an exact name, which can have unintended side effects.` Give one of them a different name when you start it, with `--ros-args -r __node:=temperature_subscriber_py`.
+
+## Inspecting topics from the command line
+
+The `ros2 topic` command lets you check what your nodes are doing without writing any code. With the publisher and the subscriber running, open a third terminal.
+
+`ros2 topic list -t` lists the topics and their types. `/parameter_events` and `/rosout` are created automatically by every node:
+
+```bash
+$ ros2 topic list -t
+/parameter_events [rcl_interfaces/msg/ParameterEvent]
+/rosout [rcl_interfaces/msg/Log]
+/temperature [sensor_msgs/msg/Temperature]
+```
+
+`ros2 topic info` shows how many publishers and subscribers the topic has. Add `-v` to see the name, the node and the QoS settings of each one:
+
+```bash
+$ ros2 topic info /temperature
+Type: sensor_msgs/msg/Temperature
+Publisher count: 1
+Subscription count: 1
+```
+
+`ros2 topic echo` subscribes to the topic and prints the messages; `--once` stops after the first one:
+
+```bash
+$ ros2 topic echo --once /temperature
+header:
+  stamp:
+    sec: 1797029510
+    nanosec: 800541371
+  frame_id: temperature_sensor
+temperature: 24.89067455625158
+variance: 0.0
+---
+```
+
+`ros2 topic hz` measures the publishing rate. Here it confirms our 2 Hz timer:
+
+```bash
+$ ros2 topic hz /temperature
+average rate: 2.000
+	min: 0.500s max: 0.500s std dev: 0.00004s window: 5
+```
+
+Finally, `ros2 topic pub` publishes messages from the command line, which is the fastest way to test a subscriber without its publisher. Stop the publisher and send a single message, written in YAML:
+
+```bash
+$ ros2 topic pub --once /temperature sensor_msgs/msg/Temperature "{temperature: 30.0}"
+publisher: beginning loop
+publishing #1: sensor_msgs.msg.Temperature(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=0, nanosec=0), frame_id=''), temperature=30.0, variance=0.0)
+```
+
+The fields you don't specify keep their default value, zero or an empty string. The subscriber reacts immediately:
+
+```bash
+[WARN] [1797029733.668234087] [temperature_subscriber]: Too hot: 30.00 °C
+```
+
+These are only the essential commands. A future tutorial of this series will be dedicated to the command line tools for debugging a ROS 2 system.
+
+## Troubleshooting: "my subscriber receives nothing"
+
+Remember the three conditions of the diagram? Most cases of a silent subscriber break one of them, and almost never with an error message. Go through these checks in order.
+
+1. **The topic names are different.** A typo, a missing namespace, or a leading slash where there shouldn't be one, and the publisher and the subscriber are on two different topics. `ros2 topic list` shows both of them, each with one endpoint. Fix the code, or redirect one of the two with a **remapping**, without recompiling:
+
+   ```bash
+   ros2 run my_cpp_pkg temperature_subscriber --ros-args -r temperature:=room_temperature
+   ```
+
+2. **The message types are different.** Two nodes can use the same topic name with different types, and they simply ignore each other. `ros2 topic list -t` gives it away, because it shows more than one type for the same topic:
+
+   ```bash
+   $ ros2 topic list -t
+   /temperature [sensor_msgs/msg/Temperature, std_msgs/msg/String]
+   ```
+
+3. **The QoS settings are incompatible.** This is the only case where ROS 2 warns you. For example, a publisher that offers `BEST_EFFORT` reliability does not match a subscriber that requests `RELIABLE`, which is the default. The subscriber logs:
+
+   ```bash
+   [WARN] [1797029741.964396780] [temperature_subscriber]: New publisher discovered on topic '/temperature', offering incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY_QOS_POLICY
+   ```
+
+   [ROS 2 QoS Explained](/tutorials/ros2/understanding-ros2-qos/) has the full compatibility tables. Use `ros2 topic info -v` to compare the QoS of the two sides.
+
+4. **C++ only: the subscription, or the publisher, or the timer, is a local variable.** This is the classic C++ mistake:
+
+   ```cpp
+   TemperatureSubscriber()
+   : Node("temperature_subscriber")
+   {
+     // WRONG: the subscription is destroyed at the end of the constructor
+     auto subscription = create_subscription<sensor_msgs::msg::Temperature>(
+       "temperature", 10,
+       [this](const sensor_msgs::msg::Temperature & msg) {temperature_callback(msg);});
+   }
+   ```
+
+   The code compiles and runs without errors, but `create_subscription()` returns a shared pointer, and when the last copy of it goes out of scope, the subscription is destroyed. The callback is never called, and `ros2 topic info` does not count the subscriber. The same happens to a publisher or a timer stored in a local variable. Always store them as members of the class. In Python this mistake does no harm, because the node keeps a reference to everything it creates, but storing them as attributes is still good practice.
+
+5. **The node is not spinning.** Callbacks run only inside `spin()`. If `main()` never reaches it, for example because the constructor of the node waits in a loop for something to happen, timers and subscriptions are created but never serviced.
+
+6. **The subscriber started late.** As we saw, with the default QoS settings a subscriber receives only the messages published after it was discovered by the publisher. A message published once, at startup, is lost for every subscriber that starts later. If late subscribers must receive the last message, the publisher and the subscriber need the `TRANSIENT_LOCAL` durability, explained in the QoS tutorial.
+
+7. **The nodes run on different machines, or in different Docker containers.** Check that they use the same `ROS_DOMAIN_ID` and that discovery works, following the checklist in [ROS 2 on Multiple Machines](/tutorials/ros2/ros2-multi-machine-networking/).
+
+## Conclusion
+
+In this tutorial we wrote the hello world of ROS 2, twice. A **publisher** sends messages on a **topic**, and every **subscriber** of the topic receives a copy, without the two ever knowing each other. In both C++ and Python, a node is a class that creates its publishers, subscriptions and timers in the constructor, and `spin()` runs their callbacks. We registered the executables in `CMakeLists.txt` and `setup.py`, declared the `sensor_msgs` dependency in `package.xml`, and saw that a C++ node and a Python node communicate with no extra effort. Finally, when a subscriber stays silent, check the topic name, the message type and the QoS settings, and in C++ make sure your entities are members of the class.
+
+## Test your knowledge
+
+**1. In the C++ call `create_publisher<sensor_msgs::msg::Temperature>("temperature", 10)`, what does `10` mean?**
+
+- a) The publishing rate, in Hz
+- b) The history depth of the default QoS profile: the publisher keeps the last 10 messages in its queue
+- c) The maximum number of subscribers
+- d) The timeout, in seconds, to wait for a subscriber
+
+<details>
+<summary>Show correct answer</summary>
+<br>
+<strong>b) The history depth of the default QoS profile: the publisher keeps the last 10 messages in its queue</strong><br>
+The publishing rate is decided by your code, in this tutorial by a 500 ms timer. The number of subscribers is never limited by the publisher. The depth is one of the QoS settings, explained in detail in the QoS tutorial.
+</details>
+
+---
+
+**2. In the constructor of a C++ node, you write `auto sub = create_subscription<...>(...)` instead of storing the subscription in a member. What happens?**
+
+- a) A compile error
+- b) The node works normally
+- c) The callback is never called, without any error, because the subscription is destroyed at the end of the constructor
+- d) An exception is thrown at run time
+
+<details>
+<summary>Show correct answer</summary>
+<br>
+<strong>c) The callback is never called, without any error, because the subscription is destroyed at the end of the constructor</strong><br>
+<code>create_subscription()</code> returns a <code>std::shared_ptr</code>. When the local variable goes out of scope, the last copy of the pointer is released and the subscription is destroyed. Publishers and timers behave the same way: always store them as members of the class.
+</details>
+
+---
+
+**3. Which statements about topics are correct? (select all that apply)**
+
+- a) A publisher and its subscribers must be written in the same language
+- b) A topic can have several publishers and several subscribers
+- c) A subscriber receives the messages only if topic name, message type and QoS settings match
+- d) The publisher must be started before the subscriber
+- e) `ros2 topic echo` can be used as a subscriber to test a publisher
+
+<details>
+<summary>Show correct answers</summary>
+<br>
+<strong>b, c, e</strong><br>
+Publishers and subscribers never know each other: they can be any number, in any language (a is wrong), and they can be started in any order (d is wrong). A subscriber started later simply misses the messages published before it was discovered.
+</details>
+
+---
+
+**4. What does `rclcpp::spin(node)` (or `rclpy.spin(node)`) do?**
+
+- a) It starts a new thread for every callback of the node
+- b) It waits for events, such as timers and incoming messages, and runs the matching callbacks, until ROS 2 is shut down
+- c) It publishes all the queued messages once, and returns
+- d) It creates the node and registers it in the ROS 2 graph
+
+<details>
+<summary>Show correct answer</summary>
+<br>
+<strong>b) It waits for events, such as timers and incoming messages, and runs the matching callbacks, until ROS 2 is shut down</strong><br>
+Callbacks run only inside <code>spin()</code>, in the thread that calls it. A node that never spins creates its publishers, subscriptions and timers, but never services them.
+</details>
+
+---
+
+**5. `ros2 topic list -t` prints `/temperature [sensor_msgs/msg/Temperature, std_msgs/msg/String]`. What does it mean?**
+
+- a) Nothing special: a topic can carry messages of several types
+- b) Some nodes use `/temperature` with a different type: endpoints with different types don't communicate
+- c) The QoS settings of the publisher and the subscriber are incompatible
+- d) Two nodes have the same name
+
+<details>
+<summary>Show correct answer</summary>
+<br>
+<strong>b) Some nodes use /temperature with a different type: endpoints with different types don't communicate</strong><br>
+A topic is meant to carry one type. When two types appear, the publishers and subscribers of one type ignore those of the other, without any error. Find the node with the wrong type with <code>ros2 topic info -v /temperature</code>.
+</details>
+
+---
+
+**6. Why does this tutorial use `sensor_msgs/msg/Temperature` instead of the classic `std_msgs/msg/String`? (select all that apply)**
+
+- a) The definition of `std_msgs/msg/String` says it is deprecated, and recommends a semantically meaningful message
+- b) A standard type tells every tool and every developer what the data is
+- c) `sensor_msgs/msg/Temperature` carries a header with a timestamp and a frame ID
+- d) `std_msgs/msg/String` cannot be used from Python
+
+<details>
+<summary>Show correct answers</summary>
+<br>
+<strong>a, b, c</strong><br>
+<code>std_msgs/msg/String</code> works in both C++ and Python (d is wrong), but its own definition marks it as deprecated. A meaningful type with a header documents the data, and the timestamp tells the subscriber when the value was measured.
+</details>
+
+---
+
+## What's next
+
+Your nodes can now talk to each other. The next tutorial of this series looks at what happens under the hood, between `publish()` and the callback: [Understanding the ROS 2 Communication Middleware](/tutorials/ros2/understanding-ros2-middleware/).
+
+**Happy robotics programming!** :robot:

@@ -523,7 +523,7 @@ hello world my_cpp_pkg package
 Hi from my_py_pkg.
 ```
 
-They are not real ROS 2 nodes yet: they print a line and exit, without creating a node or communicating with anything. Writing real nodes is the subject of a future tutorial of this series. What matters now is that the packages are built, installed, and found by ROS 2.
+They are not real ROS 2 nodes yet: they print a line and exit, without creating a node or communicating with anything. Writing real nodes is the subject of the next tutorial of this series, [Your First ROS 2 Publisher and Subscriber](/tutorials/ros2/ros2-publisher-subscriber/). What matters now is that the packages are built, installed, and found by ROS 2.
 
 > :bulb: **TIP**: `ros2 pkg executables <package_name>` lists the executables that `ros2 run` can find in a package. If your node is not in the list, the problem is in the `install()` rule or in the `entry_points`, not in your code.
 >
@@ -670,6 +670,6 @@ colcon must be run from the <strong>root</strong> of the workspace (d is wrong):
 
 ## What's next
 
-The next tutorial of this series will explain how different ROS 2 nodes communicate: [Understanding the ROS 2 Communication Middleware](/tutorials/ros2/understanding-ros2-middleware/).
+The next tutorial of this series turns the two packages into real nodes that talk to each other, in both C++ and Python: [Your First ROS 2 Publisher and Subscriber](/tutorials/ros2/ros2-publisher-subscriber/).
 
 **Happy robotics programming!** :robot:
