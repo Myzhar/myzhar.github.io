@@ -1,5 +1,5 @@
 ---
-title: "NVIDIA® CUDA™ Compute Capability"
+title: "[Tutorial] NVIDIA® GPU CUDA™ Compute Capability"
 last_modified_at: 2026-12-04 19:59:46 +01:00
 short_title: "CUDA Compute Capability"
 date: 2026-01-11 21:21:02 +01:00
