@@ -1,5 +1,5 @@
 ---
-title: "ROS 2 QoS Explained: Why Your Nodes Aren't Talking"
+title: "ROS 2 QoS Profiles and Compatibility Explained"
 last_modified_at: 2026-12-12 20:57:33 +01:00
 short_title: "ROS 2 QoS"
 date: 2026-07-01 21:47:52 +02:00

@@ -1,5 +1,5 @@
 ---
-title: "Understanding ROS 2 Node Names and Namespaces"
+title: "ROS 2 Namespaces and Node Names Explained"
 short_title: "ROS 2 Names and Namespaces"
 excerpt: "Learn how ROS 2 node names and namespaces work, how to rename and remap nodes at launch time, and best practices for organizing multi-robot systems cleanly."
 author: "Walter Lucetti"
@@ -262,6 +262,6 @@ Topic name remapping (e.g., <code>--ros-args -r chatter:=/robot1/chatter</code>)
 
 ## What's next
 
-The next tutorial of this series will explain how to create Python scripts to launch multiple configured nodes with a single command: [ROS 2 Python Launch File Explained](/tutorials/ros2/python-launch-explained/).
+The next tutorial of this series will explain how to create Python scripts to launch multiple configured nodes with a single command: [ROS 2 Python Launch Files and Launch Arguments](/tutorials/ros2/python-launch-explained/).
 
 **Happy robotics programming!** :robot:

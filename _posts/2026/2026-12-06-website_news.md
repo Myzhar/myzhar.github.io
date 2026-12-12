@@ -75,7 +75,7 @@ These pages are new, written for myzhar.tech:
 - [**MyzharBot v5**](/projects/myzharbot/myzharbot-v5/): the current robot. It covers the evolution of the 3D printed tracks, the power control panel, the ultrasonic sensors that see the mirrors and glass walls that stereo cameras and lidars miss, the tests with the Maytronics Dolphin tracks and the experiments I abandoned along the way.
 - [**Maker Faire Rome 2023**](/events/2023/maker-faire-rome-2023/) and [**Maker Faire Rome 2024**](/events/2024/maker-faire-rome-2024/): MyzharBot v5 and v5.1 on show with the Pizza Robotics friends.
 - [**ROSCon Italia 2026**](/events/2026/roscon-italia-2026/) and [**ROSCon Global 2026**](/events/2026/roscon2026/): complete recaps, with photos and the slides of my lightning talk. The recording of the talk is online too, as I wrote in [this post](/posts/roscon2026-recordings/).
-- [**CUDA™ Compute Capability**](/tutorials/cuda/cuda-compute-capability/): now in sync with the NVIDIA® list of December 2026, with notes about CUDA™ 13.
+- [**CUDA Compute Capability of Every NVIDIA GPU (Table)**](/tutorials/cuda/cuda-compute-capability/): now in sync with the NVIDIA® list of December 2026, with notes about CUDA™ 13.
 - The [Electronics](/tutorials/electronics/) and [OpenCV](/tutorials/opencv/) tutorial indexes now suggest a learning path, so you know where to start and what to read next.
 
 ### From my photo archive

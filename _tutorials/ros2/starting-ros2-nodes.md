@@ -32,7 +32,7 @@ In the [first tutorial about ROS 2](/tutorials/ros2/understanding-ros2/), I brie
 
 Before you begin, ensure you have the following:
 
-1. **ROS 2 Installed**: Make sure you have a working installation of ROS 2. You can follow my tutorial on [Installing ROS 2](/tutorials/ros2/installing-ros2/) for guidance.
+1. **ROS 2 Installed**: Make sure you have a working installation of ROS 2. You can follow my tutorial on [Install ROS 2 on Ubuntu: Jazzy, Lyrical and Humble](/tutorials/ros2/installing-ros2/) for guidance.
 2. **Basic Knowledge of ROS 2 Concepts**: Familiarity with ROS 2 concepts such as nodes, topics, and services. You can refer to my introductory tutorial on [Understanding ROS 2](/tutorials/ros2/understanding-ros2/).
 
 ## Starting a ROS 2 Node

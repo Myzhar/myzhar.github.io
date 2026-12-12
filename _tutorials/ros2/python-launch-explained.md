@@ -1,5 +1,5 @@
 ---
-title: "ROS 2 Python launch file explained"
+title: "ROS 2 Python Launch Files and Launch Arguments"
 last_modified_at: 2026-12-04 19:59:46 +01:00
 short_title: "ROS 2 Python Launch Files"
 description: "How to write and use ROS 2 launch files in Python: actions, substitutions, arguments, parameters and including other launch files, with best practices."
@@ -804,6 +804,6 @@ The ROS 2 launch system looks for a function named <code>generate_launch_descrip
 
 ## What's next
 
-The next tutorial of this series explains how to leverage **ROS 2 Composition** to improve the communication performance: [ROS 2 Node Composition Explained](/tutorials/ros2/ros2-node-composition-explained/).
+The next tutorial of this series explains how to leverage **ROS 2 Composition** to improve the communication performance: [ROS 2 Composable Nodes and Component Containers](/tutorials/ros2/ros2-node-composition-explained/).
 
 **Happy robotics programming!** :robot:

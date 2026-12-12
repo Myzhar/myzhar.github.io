@@ -1,5 +1,5 @@
 ---
-title: "ROS 2 Node Composition Explained"
+title: "ROS 2 Composable Nodes and Component Containers"
 last_modified_at: 2026-12-12 20:57:33 +01:00
 excerpt: "Learn how to use ROS 2 node composition to run multiple nodes in a single process, reducing overhead and enabling zero-copy intra-process communication."
 author: "Walter Lucetti"
@@ -46,7 +46,7 @@ By the end of this tutorial you will be able to:
 ## Prerequisites
 
 1. **ROS 2 installed**, follow my [Installing ROS 2](/tutorials/ros2/installing-ros2/) tutorial if needed.
-2. **Familiarity with ROS 2 nodes**, review [Starting ROS 2 Nodes](/tutorials/ros2/starting-ros2-nodes/), [ROS 2 Publisher and Subscriber in C++ and Python](/tutorials/ros2/ros2-publisher-subscriber/) and [ROS 2 Python launch file explained](/tutorials/ros2/python-launch-explained/).
+2. **Familiarity with ROS 2 nodes**, review [Starting ROS 2 Nodes](/tutorials/ros2/starting-ros2-nodes/), [ROS 2 Publisher and Subscriber in C++ and Python](/tutorials/ros2/ros2-publisher-subscriber/) and [ROS 2 Python Launch Files and Launch Arguments](/tutorials/ros2/python-launch-explained/).
 3. **Basic C++ knowledge**, composable nodes are written in C++.
 
 ## What is a Composable Node?
@@ -917,6 +917,6 @@ With dynamic composition the container process starts first and nodes are loaded
 
 ## What's next
 
-The next tutorial of this series dives deep into the concepts of **Lifecycle Nodes**: [Lifecycle (Managed) Nodes](/tutorials/ros2/ros2-lifecycle-nodes/).
+The next tutorial of this series dives deep into the concepts of **Lifecycle Nodes**: [ROS 2 Lifecycle Nodes and the Nav2 Lifecycle Manager](/tutorials/ros2/ros2-lifecycle-nodes/).
 
 **Happy robotics programming!** :robot:
