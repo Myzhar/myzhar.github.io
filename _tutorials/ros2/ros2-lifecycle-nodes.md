@@ -41,6 +41,7 @@ categories:
 tags:
   - "ROS 2"
   - "Lifecycle Nodes"
+  - "Navigation"
 ---
 
 ## Introduction
