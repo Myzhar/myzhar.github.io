@@ -274,3 +274,4 @@ tag_archive:
 
 after_footer_scripts :
   - /assets/js/video-embed.js
+  - /assets/js/toc-scrollspy.js
