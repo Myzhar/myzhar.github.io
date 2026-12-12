@@ -262,6 +262,6 @@ Topic name remapping (e.g., <code>--ros-args -r chatter:=/robot1/chatter</code>)
 
 ## What's next
 
-The next tutorial of this series will explain how to create Python scripts to launch multiple configured nodes with a single command: [ROS 2 Python Launch File Explained](/tutorials/ros2/python-launch-explained/).
+Topics are not the only way nodes talk to each other. The next tutorial of this series explains when a node should send a request and wait for the response, or start a long job and follow its progress: [ROS 2 Services and Actions in C++ and Python](/tutorials/ros2/ros2-services-actions/).
 
 **Happy robotics programming!** :robot:
