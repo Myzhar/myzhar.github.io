@@ -2,8 +2,8 @@
 title: "ROS 2 Services and Actions in C++ and Python"
 date: 2026-12-12 21:00:00 +01:00
 short_title: "ROS 2 Services and Actions"
-description: "ROS 2 services and actions in C++ and Python: service vs action vs topic, when to use each, cancel and feedback, and why a client waits forever."
-excerpt: "Topic, service or action? Learn the difference and when to use each, then write a service and an action, server and client, in C++ and Python with a real CPU stress test."
+description: "ROS 2 services and actions in C++ and Python: service vs action, when to use each, servers and clients, feedback, cancel, and why a client waits forever."
+excerpt: "Topic, service or action? Learn when to use each, then write service and action servers and clients in C++ and Python, with a real CPU stress test."
 author: "Walter Lucetti"
 index: 1085
 header:
@@ -36,7 +36,7 @@ tags:
 
 In [ROS 2 Publisher and Subscriber in C++ and Python](/tutorials/ros2/ros2-publisher-subscriber/) we wrote two nodes that talk through a **topic**: the publisher sends the CPU temperature twice per second, and anyone who is interested listens. Topics are perfect for streams of data, but they can't do everything. A topic has no answer: the publisher never knows if someone received the message, and a subscriber can't ask the publisher for anything.
 
-Very often a node needs to ask another node to **do something**, and to know how it went: "save the map", "calibrate the camera", "is the sensor working?", "drive to the charging station". ROS 2 has two more communication patterns for this: **services** and **actions**. They look similar, both have a client that asks and a server that does the work, and choosing the wrong one is one of the most common design mistakes in ROS 2 systems. So this tutorial starts with the difference between the two, and with simple rules to decide which one to use. Then we write real nodes, in both C++ and Python.
+Very often a node needs to ask another node to **do something**, and to know how it went: "save the map", "calibrate the camera", "is the sensor working?", "drive to the charging station". ROS 2 has two more communication patterns for this: **services** and **actions**. They look similar: both have a client that asks and a server that does the work. Choosing the wrong one is one of the most common design mistakes in ROS 2 systems. So this tutorial starts with the difference between the two, and with simple rules to decide which one to use. Then we write real nodes, in both C++ and Python.
 
 As in the previous tutorial, the example is usable in a real case. We write a **CPU stress test** for the computer of your robot: a node that keeps all the CPU cores busy for a given time, reports the CPU temperature while it runs, and can be stopped at any moment. It offers a service, to check the temperature sensor before starting, and an action, to run the test. A stress test is how you find out whether a Jetson closed in its enclosure, or the industrial PC under the deck, can run your perception pipeline at full load without overheating and slowing down.
 
@@ -101,11 +101,11 @@ You have already used services without knowing it. Every node offers a set of se
 Now imagine a request that takes time: "drive to the kitchen", "move the arm to this pose", "dock to the charger", "run a 30 s stress test". With a service, the client would wait for the whole time without knowing what is happening, and it could not change its mind. An **action** is made for these cases. An **action client** sends a **goal** to an **action server**, and then:
 
 - The server can **accept or reject** the goal, and says so immediately.
-- While it works, the server sends **feedback**: the distance to the kitchen, the elapsed time and the temperature of the CPU.
+- While it works, the server sends **feedback**: the distance to the kitchen, or the elapsed time and the CPU temperature of our stress test.
 - The client can **cancel** the goal at any moment.
 - When the work ends, the server sends the **result**, with the final state of the goal: **succeeded**, **canceled** or **aborted** (the server gave up because of an error).
 
-The type of an action, defined in an `.action` file, has three parts: the goal, the result and the feedback. The best way to understand an action is to look at it working. Here is the sequence of messages of the test that we are going to write, when the client cancels it because the CPU is too hot:
+The type of an action, defined in a `.action` file, has three parts: the goal, the result and the feedback. The best way to understand an action is to look at it working. Here is the sequence of messages of the test that we are going to write, when the client cancels it because the CPU is too hot:
 
 {% include figure popup=true image_path="/assets/images/tutorials/ros2_services_actions/action-goal-feedback-result.svg" alt="Sequence diagram between the action client stress_test_client and the action server cpu_stress_test. The client sends the goal, duration 30 s, with the send_goal service request, and the server answers accepted. The client asks for the result with the get_result service request, whose answer comes at the end. The server, with the CPU under load, publishes feedback on the feedback topic: 0 s 57.6 °C, 1 s 81.4 °C, 2 s 91.5 °C. The client sends a cancel request, above 90 °C, with the cancel_goal service, and the server answers canceling. Finally the server answers the get_result request: CANCELED, max 91.5 °C. A box explains that an action is built on three services, send_goal, get_result and cancel_goal, and two topics, feedback and status, hidden under /stress_test/_action/." caption="The life of a goal: an action is built on three services and two topics." %}
 
@@ -121,14 +121,14 @@ The box at the bottom of the diagram reveals the secret of actions: **an action 
 
 Like services, an action has one server and any number of clients, and the ROS 2 documentation gives the same warning about two servers with the same name.
 
-### Topic, service or action?
+### Topic, service or action? When to use each
 
 This is the core question of the tutorial, so here is everything side by side:
 
 | | Topic | Service | Action |
 | :---- | :---- | :---- | :---- |
 | **Pattern** | publish and subscribe | request and response | goal, feedback and result |
-| **Who receives** | every subscriber | only the client that called | only the client that sent the goal |
+| **Who receives** | every subscriber | only the client that called | the client that sent the goal (feedback and status are topics that any node can read) |
 | **Answer** | none | one response | accepted or rejected, then feedback, then one result |
 | **Duration** | continuous stream | short, milliseconds | long, seconds or minutes |
 | **Progress** | no | no | yes, with feedback |
@@ -146,7 +146,7 @@ To choose, ask these questions in order:
 Two mistakes are worth a specific warning, because I see them often:
 
 - **Polling a value with a service.** A node that calls a `get_temperature` service ten times per second is reinventing a topic, badly: each call costs a request and a response, and every other node that wants the value must poll too. If a value changes over time and more than one node may need it, publish it on a topic. A service is fine to read a value **once**, for example at startup or before starting an operation, as our client does.
-- **Building request and response with two topics.** A node that publishes a command on one topic and waits for the answer on another must match each answer with its request, handle the case of no answer, and gets confused when two clients ask at the same time. Services and actions do all of this for you.
+- **Building request and response with two topics.** A node that publishes a command on one topic and waits for the answer on another must match each answer with its request and handle the case of no answer, and it gets confused when two clients ask at the same time. Services and actions do all of this for you.
 
 ## The example: a CPU stress test
 
@@ -157,11 +157,11 @@ Our server is a single node, `cpu_stress_test`, which offers both patterns. This
 
 The client, `stress_test_client`, does what a careful engineer would do by hand. First it calls the service, to check that the sensor works; then it sends the goal, prints the feedback, and **cancels the goal if the CPU goes above a maximum temperature**. Both the duration of the test and the maximum temperature are parameters of the client.
 
-No standard action type fits a stress test, so we need our own. Custom interfaces will be the subject of a future tutorial of this series, so here I keep it to the minimum we need.
+No standard action type fits a stress test, so we need our own. Custom interfaces will be the subject of a future tutorial of this series: here I keep the interface to the bare minimum.
 
 ## Defining the action interface
 
-Interfaces can't be defined in a Python package, and the convention is to keep them in a dedicated package, which only contains interfaces: every package that uses them depends on this one. Create it in the `src` folder of the workspace, and remove the `include` and `src` folders, which an interface package doesn't need:
+Interfaces can't be generated by an `ament_python` package, because the generator runs from CMake. The convention is to keep them in a dedicated package that contains only interfaces, and every package that uses them depends on it. Create it in the `src` folder of the workspace, and remove the `include` and `src` folders, which an interface package doesn't need:
 
 ```bash
 cd ~/ros2_ws/src
@@ -197,7 +197,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
 )
 ```
 
-`rosidl_generate_interfaces()` generates the C++ headers and the Python module of every interface in the list. In `~/ros2_ws/src/my_interfaces/package.xml`, add the generator and the run time dependency after the `buildtool_depend` line, and declare that the package contains interfaces before the `<export>` tag:
+`rosidl_generate_interfaces()` generates the C++ headers and the Python module of every interface in the list. In `~/ros2_ws/src/my_interfaces/package.xml`, add the generator and the runtime dependency after the `buildtool_depend` line, and declare that the package contains interfaces before the `<export>` tag:
 
 ```xml
   <buildtool_depend>ament_cmake</buildtool_depend>
@@ -219,27 +219,17 @@ colcon build --packages-select my_interfaces
 source install/setup.bash
 ```
 
-`ros2 interface show` confirms that ROS 2 knows the new type:
+`ros2 interface show` confirms that ROS 2 knows the new type: it prints the content of `StressTest.action`, comments included.
 
 ```bash
-$ ros2 interface show my_interfaces/action/StressTest
-# Goal: how long to keep all the CPU cores busy
-float64 duration          # seconds
----
-# Result
-float64 max_temperature   # highest CPU temperature measured, in degrees Celsius
-float64 elapsed           # how long the test actually ran, in seconds
----
-# Feedback
-float64 temperature       # current CPU temperature, in degrees Celsius
-float64 elapsed           # seconds since the test started
+ros2 interface show my_interfaces/action/StressTest
 ```
 
 ## Writing the nodes in C++
 
 The C++ nodes go into the `my_cpp_pkg` package: a server, with the service and the action, and a client.
 
-### The C++ server
+### The C++ service and action server
 
 Create the file `~/ros2_ws/src/my_cpp_pkg/src/cpu_stress_test.cpp`:
 
@@ -512,9 +502,9 @@ It's longer than the nodes of the previous tutorial, so let's go through it in p
 
 **The interface headers.** As for messages, the header file name is the type name in *snake_case*: `StressTest` in the `my_interfaces` package becomes `my_interfaces/action/stress_test.hpp`, and the C++ type is `my_interfaces::action::StressTest`. It contains three nested types, `StressTest::Goal`, `StressTest::Result` and `StressTest::Feedback`. The same applies to services: `std_srvs/srv/trigger.hpp` defines `std_srvs::srv::Trigger`, with `Trigger::Request` and `Trigger::Response`. The `using` declarations at the top only make the names shorter.
 
-**The service** is created with `create_service<std_srvs::srv::Trigger>("check_sensor", callback)`. Like a subscription, it's stored in a member, and its name is relative, so it follows the namespace of the node. The callback receives the request and the response: the request of `Trigger` is empty, so the lambda doesn't even give it a name, and `check_sensor()` only fills the response. When the callback returns, `rclcpp` sends the response to the client. Keep service callbacks short: while one runs, the executor can't do anything else, and the client is waiting.
+**The service** is created with `create_service<std_srvs::srv::Trigger>("check_sensor", callback)`. Like a subscription, it's stored in a member, and its name is relative, so it follows the namespace of the node. The callback receives the request and the response: the request of `Trigger` is empty, so the lambda doesn't even give it a name, and `check_sensor()` only fills the response. When the callback returns, `rclcpp` sends the response to the client. Keep service callbacks short: with the single-threaded executor of `rclcpp::spin()`, while one runs, the executor can't do anything else, and the client is waiting.
 
-**The action server** is created with `rclcpp_action::create_server<StressTest>()`, which needs the node, the name of the action, and **three callbacks**, which decide the fate of each goal:
+**The action server** is created with `rclcpp_action::create_server<StressTest>()`, which needs the node, the name of the action, and **three callbacks** that decide the fate of each goal:
 
 - **`handle_goal()`** is called when a goal arrives, and must decide immediately: `ACCEPT_AND_EXECUTE` or `REJECT`. It's the place to validate the goal. Our server rejects a duration that is negative, zero or longer than 10 minutes, rejects every goal when the temperature can't be read, and rejects a goal while another test is running, because two stress tests at the same time make no sense. `_test_running.exchange(true)` sets the flag and returns its previous value in a single atomic operation, so two goals can never both find it `false`. The first parameter of the callback is the **goal ID**, a unique identifier that the client generates for each goal; we don't need it here.
 - **`handle_cancel()`** is called when a client asks to cancel a goal, and can accept or reject the request. Accepting a cancel request doesn't stop anything by itself: it only marks the goal as *canceling*. Stopping the work is up to the code that executes the goal.
@@ -529,13 +519,13 @@ It's longer than the nodes of the previous tutorial, so let's go through it in p
 
 Every accepted goal must end in exactly one of the three final states, and each of them sends the result to the client. Here the result is useful in all three cases: even a canceled test tells you the maximum temperature it reached.
 
-**The end of the loop, when ROS 2 shuts down.** If you press `Ctrl+C` while a test is running, `rclcpp::ok()` becomes `false` and the loop ends without a final state. The load must stop anyway, and the goal must end: when a goal handle is destroyed without a final state, it tries to cancel the goal and to send the result. With ROS 2 shut down, that fails with an exception thrown in a destructor, and the node dies with `terminate called after throwing an instance of 'std::runtime_error'` and `Asked to publish result for goal that does not exist`. Calling `abort()` sets the final state; it still can't send the result, so we ignore the exception that it throws.
+**The end of the loop, when ROS 2 shuts down.** If you press `Ctrl+C` while a test is running, `rclcpp::ok()` becomes `false` and the loop ends without a final state. The load must stop anyway, and the goal must still get a final state, because a goal handle destroyed without one tries to end the goal and send the result. With ROS 2 shut down, that fails with an exception. On Jazzy, the exception is thrown in a destructor, and the node dies with `terminate called after throwing an instance of 'std::runtime_error'` and `Asked to publish result for goal that does not exist`; Lyrical catches it in the destructor. Calling `abort()` sets the final state explicitly, and works on both. It still can't send the result, so we ignore the exception it throws.
 
-**The load** is plain C++. `start_load()` starts one thread per CPU core, and each thread computes square roots until `_stop_load` becomes `true`. The four independent values keep the core busier than a single one, because the core can compute them in parallel, so the CPU gets hotter. `stop_load()` sets the flag, waits for the threads to end, and clears `_test_running`, so that a new test can start. It is called **before** the final state is set, so the client that receives the result can immediately start a new test.
+**The load** is plain C++. `start_load()` starts one thread per CPU core, and each thread computes square roots until `_stop_load` becomes `true`. The core can compute the four independent values in parallel, so they keep it busier than a single value would, and the CPU gets hotter. `stop_load()` sets the flag, waits for the threads to end, and clears `_test_running`, so that a new test can start. It is called **before** the final state is set, so the client that receives the result can immediately start a new test.
 
-**The test thread** is a member of the class, `_test_thread`, joined before a new test starts and in the destructor. Many examples detach the thread instead, but a detached thread may still be running when the node is destroyed, and access members that don't exist anymore.
+**The test thread**, `_test_thread`, is a member of the class: it is joined before a new test starts, and in the destructor. Many examples detach the thread instead, but a detached thread may still be running when the node is destroyed, and access members that don't exist anymore.
 
-### The C++ client
+### The C++ service and action client
 
 Create the file `~/ros2_ws/src/my_cpp_pkg/src/stress_test_client.cpp`:
 
@@ -709,7 +699,7 @@ This node is different from all the nodes we have written so far: it's not a nod
 
 **`feedback_callback()`** prints the feedback, and when the temperature goes above `max_temperature`, it cancels the goal with `async_cancel_goal(goal_handle)`. The `_cancel_requested` flag avoids sending a new cancel request for every following feedback message. The server stops the load and ends the goal as canceled, and the result tells us the maximum temperature reached.
 
-> :warning: **Warning**: `spin_until_future_complete()` works here because the client node is not spinning anywhere else. **Never call it from a callback** of a node that is spinning, for example to call a service from a timer callback: it throws `std::runtime_error` with `Node '/my_node' has already been added to an executor.`. I explain why, and what to do instead, in the troubleshooting section.
+> :warning: **Warning**: `spin_until_future_complete()` works here because the client node is not spinning anywhere else. **Never call it from a callback** of a node that is spinning, for example to call a service from a timer callback: it throws `std::runtime_error` with the message `Node '/my_node' has already been added to an executor.` I explain why, and what to do instead, in the troubleshooting section.
 
 ### Building the C++ nodes
 
@@ -818,15 +808,15 @@ ros2 run my_cpp_pkg stress_test_client --ros-args -p duration:=10.0 -p max_tempe
 [INFO] [1797108119.158965123] [stress_test_client]: Test completed in 10 s: max temperature 100.4 °C
 ```
 
-The goal succeeded, and the feedback tells an interesting story: the temperature climbs fast and stops at about 100 °C. That's the maximum temperature of this CPU, where it starts reducing its frequency to protect itself. In other words, this laptop can't run all its cores at full speed for more than a few seconds. If it were the computer of a robot, a heavy perception pipeline would run slower than on the bench after a few seconds. This is exactly what a stress test is for, and why you should run one on every new robot computer, inside its real enclosure.
+The goal succeeded, and the feedback tells an interesting story: the temperature climbs fast and stops at about 100 °C. That's the maximum temperature of this CPU, where it starts reducing its frequency to protect itself. In other words, this laptop can't run all its cores at full speed for more than a few seconds. If it were the computer of a robot, a heavy perception pipeline would start running slower after a few seconds, compared with a short test on the bench. This is exactly what a stress test is for, and why you should run one on every new robot computer, inside its real enclosure.
 
 > :pushpin: **Note**: the client is a node like the others, so it reaches the server on any machine of the same ROS 2 network. Run the server on the robot and the client on your laptop, and you test the robot computer from your desk. If they don't see each other, [ROS 2 on Multiple Machines](/tutorials/ros2/ros2-multi-machine-networking/) explains why.
 
 ## Writing the nodes in Python
 
-The Python nodes go into the `my_py_pkg` package. They do exactly the same as the C++ ones, so I focus on what is different, and there are a few important differences on the server side.
+The Python nodes go into the `my_py_pkg` package. They do exactly the same as the C++ ones, so I only explain the differences, and the server side has a few important ones.
 
-### The Python server
+### The Python service and action server
 
 Create the file `~/ros2_ws/src/my_py_pkg/my_py_pkg/cpu_stress_test.py`:
 
@@ -1032,17 +1022,17 @@ The differences from the C++ version:
 
 - **The interfaces are imported** from the `action` and `srv` modules of their packages: `from my_interfaces.action import StressTest` and `from std_srvs.srv import Trigger`.
 - **The service callback** receives the request and the response, fills the response and **returns it**.
-- **`ActionServer()`** takes the callbacks as keyword arguments: `goal_callback` and `cancel_callback` play the same role as in C++, and return `GoalResponse.ACCEPT` or `REJECT`, and `CancelResponse.ACCEPT` or `REJECT`. There is no equivalent of `handle_accepted()`: `rclpy` calls `execute_callback` for every accepted goal.
+- **`ActionServer()`** takes the callbacks as keyword arguments: `goal_callback` and `cancel_callback` play the same role as in C++: the first returns `GoalResponse.ACCEPT` or `REJECT`, the second `CancelResponse.ACCEPT` or `REJECT`. `rclpy` also has a `handle_accepted_callback` argument, the equivalent of `handle_accepted()`, but we don't need it: by default, `rclpy` calls `execute_callback` for every accepted goal.
 - **`execute_callback()`** ends the goal with `goal_handle.succeed()`, `canceled()` or `abort()`, and **returns the result**. If it returns without setting a final state, `rclpy` logs a warning and aborts the goal.
 - **The `_test_running` flag** is protected by a `threading.Lock`, because, as we are about to see, the callbacks of this node can run in parallel.
 
-**The executor and the callback group.** `execute_callback()` runs for the whole test, and it runs in the executor, like every callback. With the default single-threaded executor, the executor would be busy with the test, and the node couldn't run any other callback until the end: it couldn't answer the `check_sensor` service, and it couldn't even receive the cancel request of the test, so the client couldn't stop it. That's why `main()` spins the node with a **`MultiThreadedExecutor`**, which runs callbacks in parallel threads, and why the service and the action server are in a **`ReentrantCallbackGroup`**: a callback group decides which callbacks are allowed to run at the same time, and *reentrant* means "all of them". The C++ server solves the same problem in another way, by running the test in its own thread. Executors and callback groups deserve a tutorial of their own, which is planned for this series; for now, remember the rule: **a callback that blocks the executor blocks the whole node**.
+**The executor and the callback group.** `execute_callback()` runs for the whole test, and it runs in the executor, like every callback. With the default single-threaded executor, the executor would be busy for the whole test, with the same consequence that `handle_accepted()` avoids in C++: no answer to `check_sensor`, and no cancel request, so the client couldn't stop the test. That's why `main()` spins the node with a **`MultiThreadedExecutor`**, which runs callbacks in parallel threads. `rclpy` runs `execute_callback()` as a separate task, outside any callback group, so the executor alone keeps the node responsive during a test. I also put the service and the action server in a **`ReentrantCallbackGroup`**: a callback group decides which callbacks are allowed to run at the same time, and *reentrant* means "all of them", so even a slow service callback couldn't hold back the action server. The C++ server solves the same problem in another way, by running the test in its own thread. Executors and callback groups deserve a tutorial of their own, which is planned for this series; for now, remember the rule: **a callback that blocks the executor blocks the whole node**.
 
-**The load uses processes, not threads.** In Python, the GIL (Global Interpreter Lock) lets only one thread at a time run Python code, so twelve threads computing square roots would keep only one core busy. `multiprocessing` starts one separate Python process per core instead. The `spawn` method starts each process from scratch, which is the safe choice in a program that already runs threads, like a ROS 2 node. The processes are `daemon` processes, so they are terminated if the node exits. And `burn_cpu()` catches `KeyboardInterrupt`, because `Ctrl+C` in the terminal reaches every process, not only the node: without it, each of them would print a traceback.
+**The load uses processes, not threads.** In Python, the GIL (Global Interpreter Lock) lets only one thread at a time run Python code, so one thread per core, twelve on my laptop, would keep only one core busy. `multiprocessing` starts one separate Python process per core instead. The `spawn` method starts each process from scratch, which is the safe choice in a program that already runs threads, like a ROS 2 node. The processes are `daemon` processes, so they are terminated when the node exits normally. If the node is killed with `kill -9` or crashes, they keep running, and you must stop them by hand: their command line doesn't contain the name of the node, so list them with `pgrep -af spawn_main` before stopping them with `pkill -f spawn_main`, which matches every Python process started with the `spawn` method. And `burn_cpu()` catches `KeyboardInterrupt`, because `Ctrl+C` in the terminal reaches every process, not only the node: without it, each of them would print a traceback.
 
 > :pushpin: **Note**: if you stop the Python server with `Ctrl+C` while a test is running, `rclpy` logs a warning, `Goal state not set, assuming aborted`, and a couple of errors, because the goal can't end properly once ROS 2 has shut down. They are harmless: the load processes are stopped, and the node exits.
 
-### The Python client
+### The Python service and action client
 
 Create the file `~/ros2_ws/src/my_py_pkg/my_py_pkg/stress_test_client.py`:
 
@@ -1160,13 +1150,13 @@ The structure is the same as the C++ client:
 
 - **`call_async(request)`** sends the request and returns a future, and `rclpy.spin_until_future_complete(self, future, timeout_sec=5.0)` spins the node until the response arrives. After a timeout, `future.result()` is `None`. `rclpy` also has a blocking `call()`, but the ROS 2 documentation itself recommends against it, because it easily causes deadlocks: more on this in the troubleshooting section.
 - **`ActionClient(self, StressTest, 'stress_test')`** creates the action client, and `send_goal_async(goal, feedback_callback=...)` sends the goal. The future contains the goal handle, whose `accepted` attribute says if the server accepted the goal.
-- **`get_result_async()`** returns a future that contains both the final `status` of the goal, compared with the constants of `action_msgs.msg.GoalStatus`, and the `result`. `action_msgs` is the package that defines the messages and services that actions are built on.
+- **`get_result_async()`** returns a future that contains both the final `status` of the goal and the `result`. The client compares the status with the constants of `action_msgs.msg.GoalStatus`. `action_msgs` is the package that defines the messages and services that actions are built on.
 - **The feedback callback** receives the feedback *message*, which wraps the goal ID and the feedback: the fields we defined are in `feedback_msg.feedback`.
-- **Canceling** needs the goal handle, which the feedback callback doesn't receive in Python, so the node keeps it in `self._goal_handle`. The first feedback message may arrive before the goal handle, when the server publishes it right after accepting the goal, which is why the callback checks that `self._goal_handle` is not `None`.
+- **Canceling** needs the goal handle, which the feedback callback doesn't receive in Python, so the node keeps it in `self._goal_handle`. When the server publishes the first feedback message right after accepting the goal, that message may arrive before the goal handle: that's why the callback checks that `self._goal_handle` is not `None`.
 
 ### Building the Python nodes
 
-Add the run time dependencies to `~/ros2_ws/src/my_py_pkg/package.xml`, after the existing ones:
+Add the runtime dependencies to `~/ros2_ws/src/my_py_pkg/package.xml`, after the existing ones:
 
 ```xml
   <depend>rclpy</depend>
@@ -1297,7 +1287,7 @@ elapsed: 3.000088422
 Goal finished with status: SUCCEEDED
 ```
 
-If you press `Ctrl+C` while the goal is running, `ros2 action send_goal` cancels it before exiting, and the server logs `Cancel request received`. On both Jazzy and Lyrical, the command then prints `Executor is already spinning`: it's an error of the command line tool, but the goal is canceled anyway. Also try an invalid goal, such as `"{duration: 5000.0}"`: the command prints `Goal was rejected.`, and the server log says why.
+If you press `Ctrl+C` while the goal is running, `ros2 action send_goal` cancels it before exiting, and the server logs `Cancel request received`. On both Jazzy and Lyrical, the command then prints `Executor is already spinning`: it's an error of the command-line tool, but the goal is canceled anyway. Also try an invalid goal, such as `"{duration: 5000.0}"`: the command prints `Goal was rejected.`, and the server log says why.
 
 Finally, you can see the services and topics that the action is built on, which are hidden by default:
 
@@ -1313,21 +1303,21 @@ $ ros2 topic list --include-hidden-topics -t | grep _action
 
 > :pushpin: **Note for Lyrical users**: Lyrical adds two subcommands to `ros2 action`: `echo`, which prints the messages of an action, such as its feedback and the status of its goals, and `find`, which lists the actions of a given type. They don't exist in Jazzy.
 
-## Troubleshooting
+## Troubleshooting: "my client waits forever"
 
 Services and actions fail in different ways from topics. These are the problems you will meet most often.
 
-1. **The client waits forever for the server.** `wait_for_service()` returns `false`, or `ros2 service call` prints `waiting for service to become available...` and nothing else. As with topics, the name or the type is different on the two sides: a typo, a missing namespace, or a client that uses another type. A client of the wrong type doesn't get an error, it simply never sees the server: `ros2 service call /check_sensor std_srvs/srv/SetBool` waits forever. Compare the two sides with `ros2 service list -t` and `ros2 action list -t`, and use a remapping, `--ros-args -r check_sensor:=new_name`, to fix the name without rebuilding. Of course, also check that the server is running, and that the two nodes [discover each other](/tutorials/ros2/ros2-multi-machine-networking/).
+1. **The client waits forever for the server.** `wait_for_service()` returns `false`, or `ros2 service call` prints `waiting for service to become available...` and nothing else. As with topics, the usual cause is a name or a type that differs between the two sides: a typo, a missing namespace, or a client that uses another type. A client of the wrong type doesn't get an error; it simply never sees the server: `ros2 service call /check_sensor std_srvs/srv/SetBool` waits forever. Compare the two sides with `ros2 service list -t` and `ros2 action list -t`, and use a remapping, `--ros-args -r check_sensor:=new_name`, to fix the name without rebuilding. Of course, also check that the server is running, and that the two nodes [discover each other](/tutorials/ros2/ros2-multi-machine-networking/).
 
-2. **The server answers late, or doesn't receive the cancel request.** Something is blocking the executor of the server. A service callback that works for a long time, or a Python `execute_callback()` in a node spun by the default single-threaded executor, keeps the executor busy: the other requests wait in the queue. I tried it with the Python server: with the default executor, a `check_sensor` call sent during a 6 s test was answered only at the end of the test, and a cancel request would wait in the same way. Keep service callbacks short, run long work in an action, and in Python use a `MultiThreadedExecutor` with a `ReentrantCallbackGroup`, as our server does.
+2. **The server answers late, or doesn't receive the cancel request.** Something is blocking the executor of the server. A service callback that works for a long time, or a Python `execute_callback()` in a node spun by the default single-threaded executor, keeps the executor busy: the other requests wait in the queue. I tried it with the Python server: with the default executor, a `check_sensor` call sent during a 6 s test was answered only at the end of the test, and a cancel request would wait in the same way. Keep service callbacks short, run long work in an action, and in Python spin the node with a `MultiThreadedExecutor`, and put callbacks that must run at the same time in a `ReentrantCallbackGroup`, as our server does.
 
-3. **Calling a service from a callback freezes the node, or crashes it.** This is the most common service mistake. The response of a service is received by the executor, but the executor is busy running your callback, which waits for the response: a deadlock. In C++, `spin_until_future_complete()` called from a callback detects it and throws `Node '/my_node' has already been added to an executor.`; in Python, the blocking `call()` simply never returns. Inside a callback, send the request with `async_send_request()` or `call_async()` and **don't wait**: process the response in a callback, passed as the second argument of `async_send_request()` in C++, or with `future.add_done_callback()` in Python. The alternative, waiting in a callback with a multi-threaded executor and separate callback groups, is what the planned tutorial on executors will cover.
+3. **Calling a service from a callback freezes the node, or crashes it.** This is the most common service mistake. The response of a service is received by the executor, but the executor is busy running your callback, which waits for the response: a deadlock. In C++, `spin_until_future_complete()` called from a callback detects it and throws `Node '/my_node' has already been added to an executor.`; in Python, the blocking `call()` never returns, or returns `None` after its `timeout_sec`. Inside a callback, send the request with `async_send_request()` or `call_async()` and **don't wait**: process the response in a callback, passed as the second argument of `async_send_request()` in C++, or with `future.add_done_callback()` in Python. The alternative, waiting in a callback with a multi-threaded executor and separate callback groups, is what the planned tutorial on executors will cover.
 
 4. **The goal is rejected.** The server decides which goals to accept, and the client only knows that the goal was rejected, not why. Read the log of the server: a well-written server, like ours, says why it rejected each goal.
 
-5. **The client gets `unknown goal response, ignoring...`, and every feedback message twice.** Two action servers with the same name are running, often a forgotten one in another terminal or in a launch file: both accept the goal, and both run it. `ros2 action info /stress_test` shows `Action servers: 2`. The same happens with services, where `ros2 service info` shows `Services count: 2`: the documentation says it's undefined which server receives the requests. Stop the extra server.
+5. **The client gets `unknown goal response, ignoring...`, and every feedback message twice.** Two action servers with the same name are running, one of them often forgotten in another terminal or in a launch file: both accept the goal, and both run it. `ros2 action info /stress_test` shows `Action servers: 2`. The same happens with services, where `ros2 service info` shows `Services count: 2`. Stop the extra server.
 
-6. **The goal keeps running after the client exits.** If you press `Ctrl+C` on `stress_test_client` during a test, the client exits, but the server continues the test until the end: the server doesn't know that the client is gone, and only an explicit cancel request stops a goal. `ros2 action send_goal` sends this request when you press `Ctrl+C`; our client doesn't, because after `Ctrl+C` ROS 2 is already shut down, and it can't send anything anymore. To cancel a goal of a client that has gone away, call the hidden `cancel_goal` service. A request with an empty goal ID and an empty timestamp cancels **all** the goals of the server:
+6. **The goal keeps running after the client exits.** If you press `Ctrl+C` on `stress_test_client` during a test, the client exits, but the server continues the test until the end: the server doesn't know that the client is gone, and only an explicit cancel request stops a goal. `ros2 action send_goal` sends this request when you press `Ctrl+C`; our client doesn't, because after `Ctrl+C` ROS 2 is already shut down and the client can't send anything anymore. To cancel a goal of a client that has gone away, call the hidden `cancel_goal` service. A request with an empty goal ID and an empty timestamp cancels **all** the goals of the server:
 
    ```bash
    ros2 service call /stress_test/_action/cancel_goal action_msgs/srv/CancelGoal "{}"
@@ -1337,7 +1327,7 @@ Services and actions fail in different ways from topics. These are the problems 
 
 ## Conclusion
 
-In this tutorial we added two communication patterns to the topics of the previous tutorial. A **service** is a request with a response, for short calls whose answer the client needs: it has one server and many clients, and the response goes only to the client that asked. An **action** is a goal that takes time: the server accepts or rejects it, sends **feedback** while it works, can be **canceled**, and ends with a **result** and a final state, succeeded, canceled or aborted. Under the hood, an action is three services and two topics. Use a topic for streams of data, a service for short questions, and an action for long jobs that need progress or cancel. We wrote a server that offers both, and clients in C++ and Python, and saw that the most common problems come from a blocked executor and from waiting for a response inside a callback.
+In this tutorial we added two communication patterns to the topics of the previous tutorial. A **service** is a request with a response, for short calls whose answer the client needs: it has one server and many clients, and the response goes only to the client that asked. An **action** is a goal that takes time: the server accepts or rejects it and sends **feedback** while it works, the client can **cancel** it, and it ends with a **result** and a final state (succeeded, canceled or aborted). Under the hood, an action is three services and two topics. Use a topic for streams of data, a service for short questions, and an action for long jobs that need progress or cancel. We wrote a server that offers both, and clients in C++ and Python, and saw that the most common problems come from a blocked executor and from waiting for a response inside a callback.
 
 ## Test your knowledge
 
@@ -1417,7 +1407,7 @@ ROS 2 doesn't prevent you from starting the second server, so there is no error,
 <summary>Show correct answer</summary>
 <br>
 <strong>b) It throws <code>std::runtime_error</code>, because the node has already been added to an executor</strong><br>
-The node is already spun by the executor that runs the timer callback, and a node can belong to only one executor at a time. In Python, the blocking <code>call()</code> has the same problem, but instead of an exception it waits forever. Inside a callback, send the request asynchronously and process the response in a callback.
+The node is already spun by the executor that runs the timer callback, and a node can belong to only one executor at a time. In Python, the blocking <code>call()</code> has the same problem, but instead of an exception it waits forever, or until its <code>timeout_sec</code>. Inside a callback, send the request asynchronously and process the response in a callback.
 </details>
 
 ---
@@ -1433,7 +1423,7 @@ The node is already spun by the executor that runs the timer callback, and a nod
 <summary>Show correct answer</summary>
 <br>
 <strong>b) The cancel request is processed only after the execute callback has finished, so the job runs for 60 s</strong><br>
-The only thread of the executor is busy running the execute callback, so the cancel request waits in the queue, like any other request to the node. That's why our Python server uses a <code>MultiThreadedExecutor</code> and a <code>ReentrantCallbackGroup</code>.
+The only thread of the executor is busy running the execute callback, so the cancel request waits in the queue, like any other request to the node. That's why our Python server uses a <code>MultiThreadedExecutor</code>.
 </details>
 
 ---
