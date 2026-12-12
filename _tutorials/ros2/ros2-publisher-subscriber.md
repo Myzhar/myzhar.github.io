@@ -1,7 +1,7 @@
 ---
 title: "ROS 2 Publisher and Subscriber in C++ and Python"
 date: 2026-12-12 00:00:00 +01:00
-last_modified_at: 2026-12-12 00:00:00 +01:00
+last_modified_at: 2026-12-12 20:57:33 +01:00
 short_title: "ROS 2 Publisher and Subscriber"
 description: "Write a ROS 2 publisher and subscriber in C++ (rclcpp) and Python (rclpy): timers, callbacks, CMakeLists.txt, setup.py, and why a subscriber receives nothing."
 excerpt: "Write a ROS 2 publisher and subscriber in C++ and Python that share your CPU temperature, test them with ros2 topic, and fix a subscriber that receives nothing."
