@@ -429,6 +429,24 @@ nav.pagination {
   src: url("/assets/fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2");
 }
 
+/* JetBrains Mono draws operators as ligatures by default: "->" becomes an arrow,
+   ">=" a single sign. Show the characters a reader must type instead. */
+code,
+pre,
+kbd,
+samp {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+
+/* Selected text, to copy it: dark text on light yellow, the same in running text, links
+   and code blocks, where each syntax-highlight colour would otherwise stay on the selection. */
+::selection,
+*::selection {
+  color: $mz-black;
+  background-color: $mz-yellow-light;
+}
+
 /* More line spacing for running text: Inter has tall lowercase letters, and lines
    hold about 75 to 85 characters. Headings, menus, cards and code keep the theme's values. */
 .page__content p,

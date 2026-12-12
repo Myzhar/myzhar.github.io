@@ -150,23 +150,23 @@ class TemperaturePublisher : public rclcpp::Node
 {
 public:
   TemperaturePublisher()
-  : Node("temperature_publisher"), temperature_file_(find_cpu_temperature_file())
+  : Node("temperature_publisher"), _temperature_file(find_cpu_temperature_file())
   {
-    if (temperature_file_.empty()) {
+    if (_temperature_file.empty()) {
       RCLCPP_ERROR(get_logger(), "No CPU temperature sensor found");
     } else {
-      RCLCPP_INFO(get_logger(), "Reading the CPU temperature from %s", temperature_file_.c_str());
+      RCLCPP_INFO(get_logger(), "Reading the CPU temperature from %s", _temperature_file.c_str());
     }
 
-    publisher_ = create_publisher<sensor_msgs::msg::Temperature>("cpu_temperature", 10);
-    timer_ = create_wall_timer(500ms, [this]() {publish_temperature();});
+    _publisher = create_publisher<sensor_msgs::msg::Temperature>("cpu_temperature", 10);
+    _timer = create_wall_timer(500ms, [this]() {publish_temperature();});
   }
 
 private:
   void publish_temperature()
   {
     // The file contains the temperature in millidegrees Celsius, for example "45875"
-    std::ifstream file(temperature_file_);
+    std::ifstream file(_temperature_file);
     long millidegrees = 0;
     if (!(file >> millidegrees)) {
       RCLCPP_ERROR_THROTTLE(get_logger(), *get_clock(), 5000, "Cannot read the CPU temperature");
@@ -180,12 +180,12 @@ private:
     msg.variance = 0.0;  // 0 means "unknown"
 
     RCLCPP_INFO(get_logger(), "Publishing: %.1f °C", msg.temperature);
-    publisher_->publish(msg);
+    _publisher->publish(msg);
   }
 
-  std::filesystem::path temperature_file_;
-  rclcpp::Publisher<sensor_msgs::msg::Temperature>::SharedPtr publisher_;
-  rclcpp::TimerBase::SharedPtr timer_;
+  std::filesystem::path _temperature_file;
+  rclcpp::Publisher<sensor_msgs::msg::Temperature>::SharedPtr _publisher;
+  rclcpp::TimerBase::SharedPtr _timer;
 };
 
 int main(int argc, char * argv[])
@@ -211,8 +211,17 @@ Let's read it from top to bottom.
 - **`create_wall_timer(500ms, ...)`** calls the lambda function every 500 ms, so the node publishes at 2 Hz. The `500ms` literal comes from `std::chrono_literals`. A wall timer follows the clock of the computer; `create_timer()` follows the clock of the node instead, which makes a difference only when you use simulation time.
 - **`publish_temperature()`** reads the sensor, fills a message and publishes it. `now()` returns the current time of the node clock, which becomes the timestamp of the measurement, and `frame_id` says where it was measured. `RCLCPP_INFO` writes a log line, both on the terminal and on the `/rosout` topic.
 - **When the sensor cannot be read**, the callback publishes nothing and logs an error with `RCLCPP_ERROR_THROTTLE`, at most once every 5000 ms: without the throttle, the same error would fill the terminal twice per second. Publishing nothing is better than publishing a made-up value: a subscriber can't tell a fake 0 °C from a real one.
-- **`publisher_` and `timer_` are members of the class**, not local variables of the constructor. This detail is critical: a publisher or a timer only exists as long as its shared pointer exists. We will see what happens when you forget it in the troubleshooting section.
+- **`_publisher` and `_timer` are members of the class**, not local variables of the constructor. This detail is critical: a publisher or a timer only exists as long as its shared pointer exists. We will see what happens when you forget it in the troubleshooting section.
 - **`main()`** initializes ROS 2 with `rclcpp::init()`, creates the node, and calls `rclcpp::spin()`. Spinning means waiting for events, here the timer, and running the matching callbacks. `spin()` blocks until you press `Ctrl+C`; then `rclcpp::shutdown()` releases the resources.
+
+> :bulb: **TIP**: why a lambda, and not `publish_temperature` directly? A member function can't be called without an object, so you can't pass it alone as a callback: it must be tied to `this`. Many examples, including the older official ROS 2 tutorials, do it with `std::bind`, from the `<functional>` header:
+>
+> ```cpp
+> _timer = create_wall_timer(
+>   500ms, std::bind(&TemperaturePublisher::publish_temperature, this));
+> ```
+>
+> It works, but a lambda that captures `this` is the form preferred in modern C++: it is easier to read, and when something doesn't match, the compiler gives clearer errors. The difference is even more visible in the subscriber that we write next: with `std::bind`, its callback needs a placeholder for the message, `std::bind(&TemperatureSubscriber::temperature_callback, this, std::placeholders::_1)`, while the lambda simply names its parameter. In Python none of this is needed: `self.publish_temperature` is a *bound method*, which already carries `self`, so you can pass it directly.
 
 ### The C++ subscriber
 
@@ -230,7 +239,7 @@ public:
   TemperatureSubscriber()
   : Node("temperature_subscriber")
   {
-    subscription_ = create_subscription<sensor_msgs::msg::Temperature>(
+    _subscription = create_subscription<sensor_msgs::msg::Temperature>(
       "cpu_temperature", 10,
       [this](const sensor_msgs::msg::Temperature & msg) {temperature_callback(msg);});
   }
@@ -238,15 +247,15 @@ public:
 private:
   void temperature_callback(const sensor_msgs::msg::Temperature & msg)
   {
-    if (msg.temperature > max_temperature_) {
+    if (msg.temperature > _max_temperature) {
       RCLCPP_WARN(get_logger(), "Too hot: %.1f °C", msg.temperature);
     } else {
       RCLCPP_INFO(get_logger(), "Received: %.1f °C", msg.temperature);
     }
   }
 
-  rclcpp::Subscription<sensor_msgs::msg::Temperature>::SharedPtr subscription_;
-  const double max_temperature_ = 70.0;
+  rclcpp::Subscription<sensor_msgs::msg::Temperature>::SharedPtr _subscription;
+  const double _max_temperature = 70.0;
 };
 
 int main(int argc, char * argv[])
@@ -385,23 +394,23 @@ class TemperaturePublisher(Node):
 
     def __init__(self):
         super().__init__('temperature_publisher')
-        self.temperature_file_ = find_cpu_temperature_file()
-        if self.temperature_file_ is None:
+        self._temperature_file = find_cpu_temperature_file()
+        if self._temperature_file is None:
             self.get_logger().error('No CPU temperature sensor found')
         else:
             self.get_logger().info(
-                f'Reading the CPU temperature from {self.temperature_file_}')
+                f'Reading the CPU temperature from {self._temperature_file}')
 
-        self.publisher_ = self.create_publisher(Temperature, 'cpu_temperature', 10)
-        self.timer_ = self.create_timer(0.5, self.publish_temperature)
+        self._publisher = self.create_publisher(Temperature, 'cpu_temperature', 10)
+        self._timer = self.create_timer(0.5, self.publish_temperature)
 
     def read_cpu_temperature(self):
         """Return the CPU temperature in degrees Celsius, or None if it cannot be read."""
-        if self.temperature_file_ is None:
+        if self._temperature_file is None:
             return None
         try:
             # The file contains the temperature in millidegrees Celsius, for example "45875"
-            return int(self.temperature_file_.read_text()) / 1000.0
+            return int(self._temperature_file.read_text()) / 1000.0
         except (OSError, ValueError):
             return None
 
@@ -419,7 +428,7 @@ class TemperaturePublisher(Node):
         msg.variance = 0.0  # 0 means "unknown"
 
         self.get_logger().info(f'Publishing: {msg.temperature:.1f} °C')
-        self.publisher_.publish(msg)
+        self._publisher.publish(msg)
 
 
 def main(args=None):
@@ -446,7 +455,7 @@ The differences from the C++ version:
 - **`create_timer(0.5, ...)`** takes the period in seconds. Unlike `create_wall_timer()` in C++, it follows the clock of the node.
 - **The throttled error** is a parameter of the logger call: `throttle_duration_sec=5.0`.
 - **The timestamp** needs one more step: `self.get_clock().now()` returns an `rclpy` `Time` object, and `to_msg()` converts it into the `builtin_interfaces/msg/Time` type of the header field.
-- **I use a trailing underscore** for the attributes of the node, to mirror the members of the C++ class. It is only a convention.
+- **The attributes of the node start with an underscore**, like the members of the C++ class. In Python, a leading underscore is the convention for attributes that are internal to a class. In C++ it is only a naming style, and a safe one as long as the underscore is followed by a lowercase letter: names that start with an underscore and an uppercase letter are reserved for the compiler and the standard library.
 
 The `main()` function deserves a closer look, because it is where many Python examples fall short. When you press `Ctrl+C`, ROS 2 shuts down and `rclpy.spin()` raises an exception: without the `try` block, your terminal fills with a traceback that ends with `rclpy.executors.ExternalShutdownException`, even though nothing went wrong. Catching `KeyboardInterrupt` and `ExternalShutdownException` makes the node exit cleanly. In the `finally` block, `rclpy.try_shutdown()` shuts ROS 2 down only if it is still running, while `rclpy.shutdown()` would raise an error after a `Ctrl+C`, because ROS 2 is already shut down at that point.
 
@@ -469,12 +478,12 @@ class TemperatureSubscriber(Node):
 
     def __init__(self):
         super().__init__('temperature_subscriber')
-        self.subscription_ = self.create_subscription(
+        self._subscription = self.create_subscription(
             Temperature, 'cpu_temperature', self.temperature_callback, 10)
-        self.max_temperature_ = 70.0
+        self._max_temperature = 70.0
 
     def temperature_callback(self, msg):
-        if msg.temperature > self.max_temperature_:
+        if msg.temperature > self._max_temperature:
             self.get_logger().warning(f'Too hot: {msg.temperature:.1f} °C')
         else:
             self.get_logger().info(f'Received: {msg.temperature:.1f} °C')
