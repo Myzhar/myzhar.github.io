@@ -941,5 +941,5 @@ Happy building!
 - [Installing cuDNN on Linux](https://docs.nvidia.com/deeplearning/cudnn/installation/latest/linux.html){:target="_blank"}
 - [NumPy 2 migration guide](https://numpy.org/doc/stable/numpy_2_0_migration_guide.html){:target="_blank"}, for the ABI rules behind [Part 2.3](#23-the-numpy-2-trap-specific-to-ubuntu-2404)
 - [ONNX Runtime CUDA execution provider](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html){:target="_blank"}, for the `ENGINE_ORT` version requirements
-- [NVIDIA® CUDA™ Compute Capability](/tutorials/cuda/cuda-compute-capability/), for the `CUDA_ARCH_BIN` value
-- [Detecting Everyday Objects with YOLO, OpenCV DNN and CUDA](/tutorials/opencv/yolo-object-detection-cuda/), the tutorial this build exists to serve
+- [CUDA Compute Capability of Every NVIDIA GPU (Table)](/tutorials/cuda/cuda-compute-capability/), for the `CUDA_ARCH_BIN` value
+- [YOLO Object Detection with OpenCV DNN, ONNX and CUDA](/tutorials/opencv/yolo-object-detection-cuda/), the tutorial this build exists to serve

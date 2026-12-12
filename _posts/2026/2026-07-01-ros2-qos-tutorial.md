@@ -26,7 +26,7 @@ tags:
   - "QoS"
 ---
 
-New tutorial out today: **[ROS 2 QoS: Why Your Nodes Aren't Talking (and How to Fix It)](/tutorials/ros2/understanding-ros2-qos/)**.
+New tutorial out today: **[ROS 2 QoS Profiles and Compatibility Explained](/tutorials/ros2/understanding-ros2-qos/)**.
 
 I decided to write this one because of my day job. As Head of Support at StereoLabs, I've lost count of how many tickets I've opened, read, or answered that all boiled down to the same thing: "I can see the topic in `ros2 topic list`, I can `echo` nothing, and I have no idea why." The customer is convinced the camera driver is broken. It almost never is. What's broken is the *contract* between the two ends of the conversation, and that contract is Quality of Service.
 

@@ -1,5 +1,5 @@
 ---
-title: "ROS 2 Lifecycle Nodes: Why, What and How"
+title: "ROS 2 Lifecycle Nodes and the Nav2 Lifecycle Manager"
 last_modified_at: 2026-12-06 23:20:08 +01:00
 short_title: "ROS 2 Lifecycle Nodes"
 description: "The ROS 2 lifecycle state machine from first principles: states, transitions, the callbacks to implement, and how Nav2's Lifecycle Manager uses them."
@@ -41,6 +41,7 @@ categories:
 tags:
   - "ROS 2"
   - "Lifecycle Nodes"
+  - "Navigation"
 ---
 
 ## Introduction
@@ -66,7 +67,7 @@ By the end of this tutorial you will be able to:
 
 1. **ROS 2 installed**, follow my [Installing ROS 2](/tutorials/ros2/installing-ros2/) tutorial if needed.
 2. **Familiarity with ROS 2 nodes**, review [Starting ROS 2 Nodes](/tutorials/ros2/starting-ros2-nodes/).
-3. **Familiarity with ROS 2 Node Composition**, review [ROS 2 Node Composition Explained](/tutorials/ros2/ros2-node-composition-explained/).
+3. **Familiarity with ROS 2 Node Composition**, review [ROS 2 Composable Nodes and Component Containers](/tutorials/ros2/ros2-node-composition-explained/).
 4. **Basic C++ knowledge**, lifecycle nodes are written in C++ (`rclcpp_lifecycle`).
 
 ## The Problem With Unmanaged Nodes
@@ -638,6 +639,6 @@ Every lifecycle node exposes these four services automatically. <code>set_parame
 
 ## What's next
 
-The next tutorial of this series tackles one of the most underrated, and most frequently misunderstood, topics in ROS 2, the one behind countless "my nodes won't talk to each other" headaches: [ROS 2 QoS Explained: Why Your Nodes Aren't Talking](/tutorials/ros2/understanding-ros2-qos/).
+The next tutorial of this series tackles one of the most underrated, and most frequently misunderstood, topics in ROS 2, the one behind countless "my nodes won't talk to each other" headaches: [ROS 2 QoS Profiles and Compatibility Explained](/tutorials/ros2/understanding-ros2-qos/).
 
 **Happy robotics programming!** :robot:

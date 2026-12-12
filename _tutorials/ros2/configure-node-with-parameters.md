@@ -1,5 +1,5 @@
 ---
-title: "Configuring a ROS 2 Node Using Parameters"
+title: "ROS 2 Parameters: YAML Files and Dynamic Reconfigure"
 last_modified_at: 2026-12-04 19:59:46 +01:00
 short_title: "ROS 2 Node Parameters"
 date: 2026-02-14 17:45:07 +01:00
@@ -340,6 +340,6 @@ ROS 2 parameters are strongly typed. If the new value is incompatible with the d
 
 ## What's next
 
-The next tutorial of this series explains important concepts such as **Namespace** and **Node Name**: [Understanding ROS 2 Node Names and Namespaces](/tutorials/ros2/understanding-ros2-namespace-node-name/).
+The next tutorial of this series explains important concepts such as **Namespace** and **Node Name**: [ROS 2 Namespaces and Node Names Explained](/tutorials/ros2/understanding-ros2-namespace-node-name/).
 
 **Happy robotics programming!** :robot:

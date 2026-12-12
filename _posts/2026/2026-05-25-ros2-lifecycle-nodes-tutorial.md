@@ -26,7 +26,7 @@ tags:
   - "Lifecycle Nodes"
 ---
 
-New tutorial out tonight: **[Lifecycle (Managed) Nodes: why, what, and how](/tutorials/ros2/ros2-lifecycle-nodes/)**.
+New tutorial out tonight: **[ROS 2 Lifecycle Nodes and the Nav2 Lifecycle Manager](/tutorials/ros2/ros2-lifecycle-nodes/)**.
 
 I’ve had this one sitting on my to-do list for quite a while, and for a very good reason. Lifecycle nodes are one of those topics that you can technically ignore when you're first learning ROS 2, right up until the day a hardware conflict or a race condition crashes your robot in a way you can't explain. At that point, you usually find yourself wishing someone had forced you to learn about managed nodes weeks earlier. 
 

@@ -1,5 +1,5 @@
 ---
-title: "Understanding the ROS 2 Communication Middleware"
+title: "ROS 2 Middleware Explained: DDS, Zenoh and RMW"
 last_modified_at: 2026-12-04 19:59:46 +01:00
 short_title: "ROS 2 Middleware"
 date: 2026-02-12 23:42:55 +01:00
@@ -466,6 +466,6 @@ If you switch <code>RMW_IMPLEMENTATION</code> while the daemon is running, CLI t
 
 ## What's next
 
-The next tutorial of this series explains how to configure a node without touching its code: [Configuring a ROS 2 Node Using Parameters](/tutorials/ros2/configure-node-with-parameters/).
+The next tutorial of this series explains how to configure a node without touching its code: [ROS 2 Parameters: YAML Files and Dynamic Reconfigure](/tutorials/ros2/configure-node-with-parameters/).
 
 **Happy robotics programming!** :robot:

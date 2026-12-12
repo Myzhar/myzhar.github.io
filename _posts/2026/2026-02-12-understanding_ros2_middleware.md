@@ -25,7 +25,7 @@ tags:
   - "Middleware"
 ---
 
-I’m thrilled to announce a brand-new addition to my ROS 2 tutorial series: [**Understanding the ROS 2 Communication Middleware**](/tutorials/ros2/understanding-ros2-middleware/)!
+I’m thrilled to announce a brand-new addition to my ROS 2 tutorial series: [**ROS 2 Middleware Explained: DDS, Zenoh and RMW**](/tutorials/ros2/understanding-ros2-middleware/)!
 
 When I first started migrating MyzharBot from ROS 1 to ROS 2, one of the biggest "culture shocks" I experienced was the total absence of a central `ROS Master`. In the old days, I just took it for granted that everything worked because the Master was there to coordinate the handshake between nodes. When I moved to ROS 2, I realized that everything is decentralized, and it all relies on a complex layer called the middleware.
 

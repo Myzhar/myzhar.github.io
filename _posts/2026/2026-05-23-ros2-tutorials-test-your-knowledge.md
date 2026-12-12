@@ -60,13 +60,13 @@ No score, no time limit, just you and the material. If you find yourself unsure 
 The section is already live in every published ROS 2 tutorial:
 
 - [Understanding ROS 2](/tutorials/ros2/understanding-ros2/)
-- [Installing ROS 2](/tutorials/ros2/installing-ros2/)
+- [Install ROS 2 on Ubuntu: Jazzy, Lyrical and Humble](/tutorials/ros2/installing-ros2/)
 - [Starting ROS 2 Nodes](/tutorials/ros2/starting-ros2-nodes/)
-- [Understanding the ROS 2 Communication Middleware](/tutorials/ros2/understanding-ros2-middleware/)
-- [Configuring a ROS 2 Node Using Parameters](/tutorials/ros2/configure-node-with-parameters/)
-- [Understanding ROS 2 Node Names and Namespaces](/tutorials/ros2/understanding-ros2-namespace-node-name/)
-- [ROS 2 Python Launch File Explained](/tutorials/ros2/python-launch-explained/)
-- [ROS 2 Node Composition Explained](/tutorials/ros2/ros2-node-composition-explained/)
+- [ROS 2 Middleware Explained: DDS, Zenoh and RMW](/tutorials/ros2/understanding-ros2-middleware/)
+- [ROS 2 Parameters: YAML Files and Dynamic Reconfigure](/tutorials/ros2/configure-node-with-parameters/)
+- [ROS 2 Namespaces and Node Names Explained](/tutorials/ros2/understanding-ros2-namespace-node-name/)
+- [ROS 2 Python Launch Files and Launch Arguments](/tutorials/ros2/python-launch-explained/)
+- [ROS 2 Composable Nodes and Component Containers](/tutorials/ros2/ros2-node-composition-explained/)
 
 Scroll to the bottom of any of these pages to find it.
 

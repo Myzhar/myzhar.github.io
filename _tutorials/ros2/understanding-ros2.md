@@ -237,6 +237,6 @@ Humble Hawksbill (EOL 05/2027), Jazzy Jalisco (EOL 05/2029), and Lyrical Luth (E
 
 ## What's next
 
-The next tutorial in this series will guide you through installing ROS 2 and laying the foundations for controlling your robot: [Installing ROS 2](/tutorials/ros2/installing-ros2/).
+The next tutorial in this series will guide you through installing ROS 2 and laying the foundations for controlling your robot: [Install ROS 2 on Ubuntu: Jazzy, Lyrical and Humble](/tutorials/ros2/installing-ros2/).
 
 **Happy robotics programming!** :robot:

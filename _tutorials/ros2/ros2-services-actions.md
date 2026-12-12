@@ -63,7 +63,7 @@ By the end of this tutorial you will be able to:
    ```
 
 3. **How to write a node**, from [ROS 2 Publisher and Subscriber in C++ and Python](/tutorials/ros2/ros2-publisher-subscriber/): node classes, callbacks and `spin()`. I don't repeat those explanations here. We also reuse its code to read the CPU temperature, so the same note applies: you need a Linux computer that exposes its CPU temperature (a PC with an Intel or AMD CPU, an NVIDIA Jetson or a Raspberry Pi). In a virtual machine, the server rejects every test, which is a good way to see a rejection.
-4. **Parameters**: the client reads its settings from two parameters, as explained in [Configuring a ROS 2 Node Using Parameters](/tutorials/ros2/configure-node-with-parameters/).
+4. **Parameters**: the client reads its settings from two parameters, as explained in [ROS 2 Parameters: YAML Files and Dynamic Reconfigure](/tutorials/ros2/configure-node-with-parameters/).
 
 > :warning: **Caution**: a stress test makes the CPU hot on purpose. Modern CPUs protect themselves by reducing their frequency when they reach their maximum temperature, so you won't damage a computer with a working cooling system. Still, don't leave a long test unattended on a board with no heatsink, or on a robot whose cooling you haven't checked yet: that is what the test is for.
 
@@ -1456,6 +1456,6 @@ The server doesn't track its clients: only a cancel request stops a goal. <code>
 
 ## What's next
 
-Your nodes can now publish data, answer requests, and run long jobs. The next tutorial of this series shows how to start many configured nodes with a single command: [ROS 2 Python Launch File Explained](/tutorials/ros2/python-launch-explained/).
+Your nodes can now publish data, answer requests, and run long jobs. The next tutorial of this series shows how to start many configured nodes with a single command: [ROS 2 Python Launch Files and Launch Arguments](/tutorials/ros2/python-launch-explained/).
 
 **Happy robotics programming!** :robot:

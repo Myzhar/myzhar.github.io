@@ -1,5 +1,5 @@
 ---
-title: "Object Detection with YOLO, OpenCV DNN and CUDA"
+title: "YOLO Object Detection with OpenCV DNN, ONNX and CUDA"
 last_modified_at: 2026-12-04 19:59:46 +01:00
 short_title: "YOLO with OpenCV and CUDA"
 description: "Run a COCO-trained YOLO model in real time with OpenCV DNN and CUDA: complete Python and C++ code, letterbox and output decoding, and OpenCV 5 pitfalls."
@@ -1337,5 +1337,5 @@ Happy detecting!
 - [COCO dataset](https://cocodataset.org/){:target="_blank"}
 - [opencv/opencv#26566](https://github.com/opencv/opencv/issues/26566){:target="_blank"}, the YOLO11 + CUDA fusion bug, fixed by [PR #27326](https://github.com/opencv/opencv/pull/27326){:target="_blank"} in OpenCV 4.12.0
 - [Installing OpenCV 5 with CUDA and DNN Support on Ubuntu 24.04](/tutorials/opencv/installing-opencv5-cuda-ubuntu/), the full build and verification walkthrough
-- [NVIDIA® CUDA™ Compute Capability](/tutorials/cuda/cuda-compute-capability/), for the `CUDA_ARCH_BIN` value you need
+- [CUDA Compute Capability of Every NVIDIA GPU (Table)](/tutorials/cuda/cuda-compute-capability/), for the `CUDA_ARCH_BIN` value you need
 - [**Myzhar/tutorial-opencv-yolo**](https://github.com/Myzhar/tutorial-opencv-yolo){: target="_blank"}, the complete source code for this tutorial
