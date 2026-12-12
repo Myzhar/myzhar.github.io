@@ -3,7 +3,8 @@
   (see index.md). Text on the left, a photo on the right (below the text on phones);
   optional `image_links` put a link on each part of the photo (positions in % of the image).
   Each tag links to its section of the tags page; tags not in _data/tags.yml are skipped.
-  Styles: "Home page banner" in assets/css/main.scss.
+  Styles: "Home page banner" in assets/css/main.scss; the circuit glow around the mouse
+  pointer: assets/js/home-hero-glow.js.
 {% endcomment %}
 {% assign hh = page.home_hero %}
 <section class="home-hero">
@@ -41,3 +42,4 @@
     {% endif %}
   </div>
 </section>
+<script src="{{ '/assets/js/home-hero-glow.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

@@ -612,10 +612,37 @@ figure img[loading="lazy"] {
     // Wide screens: traces on both sides; phones show the right-hand traces
     @media (min-width: 56em) { background-position: 0 0, 0 0, center; }
   }
+
+  // Traces glow around the mouse pointer: a lit copy of the circuit, positioned like the one
+  // above, shown through a circle that assets/js/home-hero-glow.js moves (--glow-x, --glow-y)
+  // and adds .is-glowing to. The second mask dims the glow behind the text, as the gradient
+  // above dims the traces. Mouse only: touch screens never download the image.
+  @media (hover: hover) and (pointer: fine) {
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("../images/home-hero-circuit-glow.svg") 85% 50% / cover no-repeat;
+      $glow-spot: radial-gradient(circle 170px at var(--glow-x, -500px) var(--glow-y, -500px), #000 0%, rgba(0, 0, 0, 0.45) 50%, transparent 100%);
+      $glow-dim: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.8) 40%, #000 65%);
+      -webkit-mask-image: $glow-spot, $glow-dim;
+      -webkit-mask-composite: source-in;
+      mask-image: $glow-spot, $glow-dim;
+      mask-composite: intersect;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+
+      @media (min-width: 56em) { background-position: center; }
+    }
+
+    &.is-glowing::after { opacity: 1; }
+  }
 }
 
 .home-hero__inner {
   position: relative;
+  z-index: 1;  // above the glow layer (.home-hero::after)
   max-width: 1280px;
   margin: 0 auto;
   padding: 2em 1em;
