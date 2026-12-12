@@ -399,8 +399,8 @@
   - "/projects/ros2/ldrobot-lidar-ros2/"
 "/tutorials/cuda/cuda-compute-capability/":
   - "/events/2016/gtc-2016/"
-  - "/projects/myzharbot/myzharbot-v3/"
   - "/events/2015/gtc-2015/"
+  - "/projects/myzharbot/myzharbot-v3/"
   - "/projects/myzharbot/myzharbot-v4/"
   - "/tutorials/opencv/installing-opencv5-cuda-ubuntu/"
   - "/tutorials/opencv/yolo-object-detection-cuda/"
@@ -656,8 +656,8 @@
   - "/tutorials/ros2/understanding-ros2-middleware/"
   - "/tutorials/ros2/ros2-publisher-subscriber/"
   - "/tutorials/ros2/ros2-workspaces-packages-colcon/"
-  - "/tutorials/ros2/python-launch-explained/"
   - "/tutorials/ros2/ros2-lifecycle-nodes/"
+  - "/tutorials/ros2/python-launch-explained/"
   - "/tutorials/ros2/understanding-ros2-qos/"
   - "/tutorials/ros2/ros2-node-composition-explained/"
 "/tutorials/ros2/understanding-ros2-qos/":
