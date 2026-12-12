@@ -11,7 +11,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/ros2-services-actions.jpg
   teaser: /assets/images/ros2/ros2-services-actions.jpg
-  og_image_alt: "ROS 2 logo under the title ROS 2 Services and Actions, with C++ code, a client and server exchanging goal and feedback, and a ros2 action command"
+  og_image_alt: "ROS 2 logo above the title ROS 2 Services and Actions in C++ and Python in glowing purple, with request, response, goal and feedback"
   actions:
     - label: "<i class='fas fa-globe'></i> Official ROS 2 Website"
       url: "https://www.ros.org/"

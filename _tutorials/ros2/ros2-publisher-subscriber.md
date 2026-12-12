@@ -12,7 +12,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/ros2-publisher-subscriber.jpg
   teaser: /assets/images/ros2/ros2-publisher-subscriber.jpg
-  og_image_alt: "ROS 2 logo under the title ROS 2 Publisher and Subscriber, with C++ code, a publisher to subscriber link and a ros2 topic echo command"
+  og_image_alt: "ROS 2 logo above the title ROS 2 Publisher and Subscriber in C++ and Python in glowing orange, with a publisher feeding two subscribers"
   actions:
     - label: "<i class='fas fa-globe'></i> Official ROS 2 Website"
       url: "https://www.ros.org/"

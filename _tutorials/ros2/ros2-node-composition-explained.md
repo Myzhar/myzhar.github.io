@@ -10,7 +10,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/ros2-node-composition-explained.jpg
   teaser: /assets/images/ros2/ros2-node-composition-explained.jpg
-  og_image_alt: "Diagram of Node A, B and C feeding a Component Container, next to the title ROS 2 Node Composition Explained"
+  og_image_alt: "ROS 2 logo above the title ROS 2 Composable Nodes and Component Containers in glowing green, with two components in one container"
   actions:
     - label: "<i class='fas fa-globe'></i> Official ROS 2 Website"
       url: "https://www.ros.org/"

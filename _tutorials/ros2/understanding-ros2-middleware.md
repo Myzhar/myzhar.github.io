@@ -11,7 +11,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/understanding-ros2-middleware.jpg
   teaser: /assets/images/ros2/understanding-ros2-middleware.jpg
-  og_image_alt: "Orange neon title Understanding the ROS 2 Communication middleware above a circuit-style ROS 2 logo"
+  og_image_alt: "ROS 2 logo above the title ROS 2 Middleware Explained: DDS, Zenoh and RMW in glowing red, with the rclcpp, rcl, rmw and DDS layer stack"
   actions:
     - label: "<i class='fas fa-globe'></i> Official ROS 2 Website"
       url: "https://www.ros.org/"
