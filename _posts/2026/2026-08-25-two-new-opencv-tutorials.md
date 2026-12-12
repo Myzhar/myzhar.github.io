@@ -57,7 +57,7 @@ There is also a section on **when not to do any of this**, which I think matters
 
 ## Running YOLO on it
 
-The second tutorial, [**Detecting Everyday Objects with YOLO, OpenCV DNN and CUDA**](/tutorials/opencv/yolo-object-detection-cuda/), is what you do with the build once you have it.
+The second tutorial, [**YOLO Object Detection with OpenCV DNN, ONNX and CUDA**](/tutorials/opencv/yolo-object-detection-cuda/), is what you do with the build once you have it.
 
 The premise is that OpenCV can run YOLO by itself. The `dnn` module loads an ONNX file, runs it on your GPU, and hands you back a tensor. No PyTorch at runtime, no two gigabytes of wheels on your robot's Jetson™, and no Python at all if you would rather not have it. The catch is that OpenCV gives you a *tensor*, not a list of objects, and everything between raw pixels and "there is a dog at (312, 48, 190, 240)" is your job.
 

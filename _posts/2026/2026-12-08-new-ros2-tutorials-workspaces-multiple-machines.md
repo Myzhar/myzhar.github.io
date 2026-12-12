@@ -41,7 +41,7 @@ Then it creates a C++ package and a Python package with `ros2 pkg create` and wa
 
 ## ROS 2 on Multiple Machines
 
-[**ROS 2 on Multiple Machines: ROS_DOMAIN_ID and Discovery**](/tutorials/ros2/ros2-multi-machine-networking/) starts where most robots end up sooner or later: the drivers on the robot, perception on a Jetson, RViz on a laptop, and `ros2 topic list` showing nothing. It keeps the promise I made in [Installing ROS 2](/tutorials/ros2/installing-ros2/) to explain `ROS_DOMAIN_ID`, and then goes much further. It shows how discovery works without a master and how to limit or extend it with `ROS_AUTOMATIC_DISCOVERY_RANGE` and `ROS_STATIC_PEERS`. When multicast doesn't work, it covers three ways out: static peers, the Fast DDS Discovery Server and Zenoh.
+[**ROS 2 on Multiple Machines: ROS_DOMAIN_ID and Discovery**](/tutorials/ros2/ros2-multi-machine-networking/) starts where most robots end up sooner or later: the drivers on the robot, perception on a Jetson, RViz on a laptop, and `ros2 topic list` showing nothing. It keeps the promise I made in [Install ROS 2 on Ubuntu: Jazzy, Lyrical and Humble](/tutorials/ros2/installing-ros2/) to explain `ROS_DOMAIN_ID`, and then goes much further. It shows how discovery works without a master and how to limit or extend it with `ROS_AUTOMATIC_DISCOVERY_RANGE` and `ROS_STATIC_PEERS`. When multicast doesn't work, it covers three ways out: static peers, the Fast DDS Discovery Server and Zenoh.
 
 The second half is about the traps that live outside your nodes: the firewall, machines with several network interfaces, Docker shared memory, WSL2 behind NAT, and mixed distributions on Jetson.
 

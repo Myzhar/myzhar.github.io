@@ -208,7 +208,7 @@ Let's read it from top to bottom.
   Run `grep . /sys/class/hwmon/hwmon*/name /sys/class/thermal/thermal_zone*/type` to see the sensors of your computer, each with the folder it comes from; if yours uses another name, add it to the function.
 - **The node is a class** that derives from `rclcpp::Node`. The constructor passes the **node name**, `temperature_publisher`, to the base class, and looks for the temperature file once, at startup. Writing nodes as classes is the recommended style: the publishers, timers and state of the node live together as members, and the same class can later become a [composable node](/tutorials/ros2/ros2-node-composition-explained/).
 - **`create_publisher<sensor_msgs::msg::Temperature>("cpu_temperature", 10)`** creates the publisher. The template argument is the message type, the first argument is the topic name, and the second is the **history depth** of the default QoS profile: the publisher keeps the last 10 messages in its queue. The [ROS 2 QoS tutorial](/tutorials/ros2/understanding-ros2-qos/) explains this value and the other QoS policies in detail.
-- **The topic name `cpu_temperature` has no leading slash**, so it is a *relative* name: ROS 2 resolves it inside the namespace of the node. Here the node has no namespace, so the full name is `/cpu_temperature`; if you start the node in the `/robot1` namespace, it becomes `/robot1/cpu_temperature`. Relative names let you run the same node in several namespaces without changing the code, which is why you should almost always use them. [Understanding ROS 2 Node Names and Namespaces](/tutorials/ros2/understanding-ros2-namespace-node-name/) explains the mechanism.
+- **The topic name `cpu_temperature` has no leading slash**, so it is a *relative* name: ROS 2 resolves it inside the namespace of the node. Here the node has no namespace, so the full name is `/cpu_temperature`; if you start the node in the `/robot1` namespace, it becomes `/robot1/cpu_temperature`. Relative names let you run the same node in several namespaces without changing the code, which is why you should almost always use them. [ROS 2 Namespaces and Node Names Explained](/tutorials/ros2/understanding-ros2-namespace-node-name/) explains the mechanism.
 - **`create_wall_timer(500ms, ...)`** calls the lambda function, the timer **callback**, every 500 ms, so the node publishes at 2 Hz. The `500ms` literal comes from `std::chrono_literals`. A wall timer uses the steady clock of the computer, which never jumps; `create_timer()` uses the clock of the node instead, which follows the simulation time when `use_sim_time` is set.
 - **`publish_temperature()`** reads the sensor, fills a message and publishes it. `now()` returns the current time of the node clock, which becomes the timestamp of the measurement, and `frame_id` says where it was measured. `RCLCPP_INFO` writes a log line, both on the terminal and on the `/rosout` topic.
 - **When the sensor cannot be read**, the callback publishes nothing and logs an error with `RCLCPP_ERROR_THROTTLE`, at most once every 5000 ms: without the throttle, the same error would fill the terminal twice per second. Publishing nothing is better than publishing a made-up value: a subscriber can't tell a fake 0 °C from a real one.
@@ -274,7 +274,7 @@ The structure is the same as the publisher's, with one difference: there is no t
 - **The callback** is called by `spin()` once for every message received, with the message as its argument. Here it receives a `const` reference, the simplest form; `rclcpp` also accepts other signatures, for example a `std::shared_ptr` to the message, or a `std::unique_ptr` when you want to take ownership of it.
 - **`RCLCPP_WARN`** logs at the `WARN` level when the temperature exceeds the threshold, so the line stands out in the terminal.
 
-> :bulb: **TIP**: the threshold of 70 °C is hard-coded, which is never a good idea in a real node. [Configuring a ROS 2 Node Using Parameters](/tutorials/ros2/configure-node-with-parameters/) shows how to turn it into a parameter that you can set from the command line or from a YAML file.
+> :bulb: **TIP**: the threshold of 70 °C is hard-coded, which is never a good idea in a real node. [ROS 2 Parameters: YAML Files and Dynamic Reconfigure](/tutorials/ros2/configure-node-with-parameters/) shows how to turn it into a parameter that you can set from the command line or from a YAML file.
 
 ### Building the C++ nodes
 
@@ -649,7 +649,7 @@ Remember the three conditions of the diagram? Most silent subscribers break one 
    [WARN] [1797029741.964396780] [temperature_subscriber]: New publisher discovered on topic '/cpu_temperature', offering incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY_QOS_POLICY
    ```
 
-   [ROS 2 QoS Explained](/tutorials/ros2/understanding-ros2-qos/) has the full compatibility tables. Use `ros2 topic info -v` to compare the QoS of the two sides.
+   [ROS 2 QoS Profiles and Compatibility Explained](/tutorials/ros2/understanding-ros2-qos/) has the full compatibility tables. Use `ros2 topic info -v` to compare the QoS of the two sides.
 
 4. **C++ only: the subscription, or the publisher, or the timer, is a local variable.** This is the classic C++ mistake:
 
@@ -777,6 +777,6 @@ A topic is meant to carry one type. When two types appear, the publishers and su
 
 ## What's next
 
-Your nodes can now talk to each other. The next tutorial in this series looks at what happens under the hood, between `publish()` and the callback: [Understanding the ROS 2 Communication Middleware](/tutorials/ros2/understanding-ros2-middleware/).
+Your nodes can now talk to each other. The next tutorial in this series looks at what happens under the hood, between `publish()` and the callback: [ROS 2 Middleware Explained: DDS, Zenoh and RMW](/tutorials/ros2/understanding-ros2-middleware/).
 
 **Happy robotics programming!** :robot:

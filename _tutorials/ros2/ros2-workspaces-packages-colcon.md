@@ -31,7 +31,7 @@ tags:
 
 ## Introduction
 
-If you have followed this series from the beginning, you have already met a ROS 2 package twice. In [Installing ROS 2](/tutorials/ros2/installing-ros2/) we created an empty workspace with `colcon build`, and in [Starting ROS 2 Nodes](/tutorials/ros2/starting-ros2-nodes/) we created a small package just to host a launch file. Both times I asked you to type a few commands and trust me, and I promised a dedicated tutorial on packages. This is that tutorial.
+If you have followed this series from the beginning, you have already met a ROS 2 package twice. In [Install ROS 2 on Ubuntu: Jazzy, Lyrical and Humble](/tutorials/ros2/installing-ros2/) we created an empty workspace with `colcon build`, and in [Starting ROS 2 Nodes](/tutorials/ros2/starting-ros2-nodes/) we created a small package just to host a launch file. Both times I asked you to type a few commands and trust me, and I promised a dedicated tutorial on packages. This is that tutorial.
 
 There is a good reason to stop and look at these concepts properly. The error message I see most often from people who are new to ROS 2 is not a crash or a compiler error, it is this one:
 

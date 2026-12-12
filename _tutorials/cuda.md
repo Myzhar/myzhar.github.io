@@ -29,9 +29,9 @@ These tutorials are aimed at developers who want to understand what their GPU is
 
 ## A structured learning path
 
-**1. Understanding your hardware.** Start with [NVIDIA CUDA Compute Capability](/tutorials/cuda/cuda-compute-capability/), which explains what Compute Capability actually measures, why it determines which CUDA features, data types, and tensor core operations are available on your specific GPU, and how to look it up before you build anything that depends on it.
+**1. Understanding your hardware.** Start with [CUDA Compute Capability of Every NVIDIA GPU (Table)](/tutorials/cuda/cuda-compute-capability/), which explains what Compute Capability actually measures, why it determines which CUDA features, data types, and tensor core operations are available on your specific GPU, and how to look it up before you build anything that depends on it.
 
-**2. Applying it to a real pipeline.** [Detecting Everyday Objects with YOLO, OpenCV DNN and CUDA](/tutorials/opencv/yolo-object-detection-cuda/) puts that hardware knowledge to work: it covers building OpenCV with the CUDA DNN backend, verifying that the GPU path is actually used instead of silently falling back to the CPU, and running a COCO-trained YOLO model in real time from Python or C++.
+**2. Applying it to a real pipeline.** [YOLO Object Detection with OpenCV DNN, ONNX and CUDA](/tutorials/opencv/yolo-object-detection-cuda/) puts that hardware knowledge to work: it covers building OpenCV with the CUDA DNN backend, verifying that the GPU path is actually used instead of silently falling back to the CPU, and running a COCO-trained YOLO model in real time from Python or C++.
 
 **3. What's next.** Future additions will dig deeper into CUDA programming itself (kernels, memory hierarchies, and streams), so bookmark this page and check back as the series grows.
 
@@ -45,8 +45,8 @@ Most CUDA content online is either a dense low-level programming guide or a one-
 
 |  | Tutorial | Description |
 | :----: | :------: | :---------- |
-| [![NVIDIA CUDA Compute Capability](/assets/images/tutorials/compute_capability/geforce-rtx-50series-nv-sfg-thumbnail-1920x1080.jpeg)](/tutorials/cuda/cuda-compute-capability/) | [**[Tutorial] NVIDIA® GPU CUDA™ Compute Capability**](/tutorials/cuda/cuda-compute-capability/) | An overview of CUDA Compute Capability and its importance in GPU programming, helping you understand which GPU features are available on your hardware. |
-| [![Object detection with YOLO, OpenCV and CUDA](/assets/images/tutorials/yolo_opencv_cuda/yolo-opencv-cuda-banner.svg)](/tutorials/opencv/yolo-object-detection-cuda/) | [**Detecting Everyday Objects with YOLO, OpenCV DNN and CUDA**](/tutorials/opencv/yolo-object-detection-cuda/) | Put the GPU to work on real-time object detection: build OpenCV with the CUDA DNN backend, verify it is actually being used, and run a COCO-trained YOLO model from Python or C++. |
+| [![NVIDIA CUDA Compute Capability](/assets/images/tutorials/compute_capability/geforce-rtx-50series-nv-sfg-thumbnail-1920x1080.jpeg)](/tutorials/cuda/cuda-compute-capability/) | [**CUDA Compute Capability of Every NVIDIA GPU (Table)**](/tutorials/cuda/cuda-compute-capability/) | An overview of CUDA Compute Capability and its importance in GPU programming, helping you understand which GPU features are available on your hardware. |
+| [![Object detection with YOLO, OpenCV and CUDA](/assets/images/tutorials/yolo_opencv_cuda/yolo-opencv-cuda-banner.svg)](/tutorials/opencv/yolo-object-detection-cuda/) | [**YOLO Object Detection with OpenCV DNN, ONNX and CUDA**](/tutorials/opencv/yolo-object-detection-cuda/) | Put the GPU to work on real-time object detection: build OpenCV with the CUDA DNN backend, verify it is actually being used, and run a COCO-trained YOLO model from Python or C++. |
 {: style="table-layout: fixed;" }
 
 <style>

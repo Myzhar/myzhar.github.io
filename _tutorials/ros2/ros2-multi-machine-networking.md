@@ -41,7 +41,7 @@ $ ros2 topic list
 
 Nothing. No error, no warning, just the two topics that every node creates. I receive this question in support tickets almost every week, and it comes in many flavors: "it works with the cable but not on Wi-Fi", "I see the topics but `ros2 topic echo` prints nothing", "it works on the host but not in Docker", "my laptop runs WSL2 and cannot see the robot".
 
-In [Installing ROS 2](/tutorials/ros2/installing-ros2/) I promised to explain the `ROS_DOMAIN_ID` environment variable that we put in `~/.ros2_config.bash`. This is that tutorial. `ROS_DOMAIN_ID` is only the starting point, though: to make multiple machines work together reliably, you need to understand how ROS 2 nodes find each other, and what can get in the way.
+In [Install ROS 2 on Ubuntu: Jazzy, Lyrical and Humble](/tutorials/ros2/installing-ros2/) I promised to explain the `ROS_DOMAIN_ID` environment variable that we put in `~/.ros2_config.bash`. This is that tutorial. `ROS_DOMAIN_ID` is only the starting point, though: to make multiple machines work together reliably, you need to understand how ROS 2 nodes find each other, and what can get in the way.
 
 By the end of this tutorial you will be able to:
 
@@ -55,7 +55,7 @@ By the end of this tutorial you will be able to:
 ## Prerequisites
 
 1. **ROS 2 installed** on every machine; follow my [Installing ROS 2](/tutorials/ros2/installing-ros2/) tutorial if needed. Every ROS 2 command in this tutorial was tested on **Jazzy** and **Lyrical**; where the two distributions behave differently, I point it out. The platform-specific steps for WSL2, Wi-Fi and Jetson come from the official documentation and from my experience.
-2. **The ROS 2 middleware basics**: what an RMW is and how to switch it with `RMW_IMPLEMENTATION`. Review [Understanding the ROS 2 Communication Middleware](/tutorials/ros2/understanding-ros2-middleware/) if needed.
+2. **The ROS 2 middleware basics**: what an RMW is and how to switch it with `RMW_IMPLEMENTATION`. Review [ROS 2 Middleware Explained: DDS, Zenoh and RMW](/tutorials/ros2/understanding-ros2-middleware/) if needed.
 3. **Two machines on the same network**, or two Docker containers if you want to experiment on a single computer. That's how I ran most of the tests for this tutorial: every container on a Docker bridge network has its own IP address, so for ROS 2 it is a separate machine.
 4. **Basic networking**: IP addresses, subnets, and the idea of a UDP port.
 
