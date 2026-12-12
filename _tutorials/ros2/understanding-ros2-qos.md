@@ -86,7 +86,7 @@ These two control the **outgoing/incoming message queue**, what to keep when mes
 - **History**
   - `KEEP_LAST`: keep only the last *N* messages, where *N* is the **depth**. Old messages are dropped. This is the common, bounded-memory choice.
   - `KEEP_ALL`: keep *every* message, up to the resource limits configured in the underlying middleware. Depth is ignored.
-- **Depth**: the size of the queue, the *N* used by `KEEP_LAST`. A depth of `1` means "only ever the latest message matters"; a depth of `10` is the typical default.
+- **Depth**: the size of the queue, the *N* used by `KEEP_LAST`. A depth of `1` means "only ever the latest message matters"; a depth of `10` is the typical default. It is the `10` you pass to `create_publisher()` and `create_subscription()` in [Your First ROS 2 Publisher and Subscriber](/tutorials/ros2/ros2-publisher-subscriber/).
 
 A good rule of thumb: high-rate sensor data → `KEEP_LAST` with a small depth (1–5). Sporadic but critical commands → `KEEP_LAST` with a depth large enough to absorb bursts.
 

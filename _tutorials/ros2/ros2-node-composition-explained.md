@@ -46,7 +46,7 @@ By the end of this tutorial you will be able to:
 ## Prerequisites
 
 1. **ROS 2 installed**, follow my [Installing ROS 2](/tutorials/ros2/installing-ros2/) tutorial if needed.
-2. **Familiarity with ROS 2 nodes**, review [Starting ROS 2 Nodes](/tutorials/ros2/starting-ros2-nodes/) and [ROS 2 Python launch file explained](/tutorials/ros2/python-launch-explained/).
+2. **Familiarity with ROS 2 nodes**, review [Starting ROS 2 Nodes](/tutorials/ros2/starting-ros2-nodes/), [Your First ROS 2 Publisher and Subscriber](/tutorials/ros2/ros2-publisher-subscriber/) and [ROS 2 Python launch file explained](/tutorials/ros2/python-launch-explained/).
 3. **Basic C++ knowledge**, composable nodes are written in C++.
 
 ## What is a Composable Node?

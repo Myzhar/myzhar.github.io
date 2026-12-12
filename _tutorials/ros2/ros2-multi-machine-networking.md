@@ -723,6 +723,6 @@ The Jazzy talker publishes <code>std_msgs/msg/String</code>, while the Lyrical l
 
 ## What's next
 
-The next tutorial in this series will finally cover the "hello world" of ROS 2: **writing your first publisher and subscriber**, in both C++ and Python, inside the packages you learned to create in [ROS 2 Workspaces, Packages and colcon Explained](/tutorials/ros2/ros2-workspaces-packages-colcon/). Now that your nodes can also talk across machines, you will be able to run the publisher on one computer and the subscriber on another. **Stay tuned**.
+If you haven't written your own nodes yet, the "hello world" of ROS 2 is waiting for you: [Your First ROS 2 Publisher and Subscriber](/tutorials/ros2/ros2-publisher-subscriber/), in both C++ and Python, inside the packages you learned to create in [ROS 2 Workspaces, Packages and colcon Explained](/tutorials/ros2/ros2-workspaces-packages-colcon/). Now that your nodes can also talk across machines, you can run the publisher on one computer and the subscriber on another.
 
 **Happy robotics programming!** :robot:
