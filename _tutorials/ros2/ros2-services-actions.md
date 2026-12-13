@@ -62,7 +62,7 @@ By the end of this tutorial you will be able to:
      --dependencies rclpy std_msgs --node-name hello_node my_py_pkg
    ```
 
-3. **How to write a node**, from [ROS 2 Publisher and Subscriber in C++ and Python](/tutorials/ros2/ros2-publisher-subscriber/): node classes, callbacks and `spin()`. I don't repeat those explanations here. We also reuse its code to read the CPU temperature, so the same note applies: you need a Linux computer that exposes its CPU temperature (a PC with an Intel or AMD CPU, an NVIDIA Jetson or a Raspberry Pi). In a virtual machine, the server rejects every test, which is a good way to see a rejection.
+3. **How to write a node**, from [ROS 2 Publisher and Subscriber in C++ and Python](/tutorials/ros2/ros2-publisher-subscriber/): node classes, callbacks and `spin()`. I don't repeat those explanations here. We also reuse its code to read the CPU temperature, so the same note applies: you need a Linux computer that exposes its CPU temperature (a PC with an Intel or AMD CPU, an NVIDIA® Jetson or a Raspberry Pi). In a virtual machine, the server rejects every test, which is a good way to see a rejection.
 4. **Parameters**: the client reads its settings from two parameters, as explained in [ROS 2 Parameters: YAML Files and Dynamic Reconfigure](/tutorials/ros2/configure-node-with-parameters/).
 
 > :warning: **Caution**: a stress test makes the CPU hot on purpose. Modern CPUs protect themselves by reducing their frequency when they reach their maximum temperature, so you won't damage a computer with a working cooling system. Still, don't leave a long test unattended on a board with no heatsink, or on a robot whose cooling you haven't checked yet: that is what the test is for.
