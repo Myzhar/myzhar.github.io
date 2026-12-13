@@ -54,7 +54,7 @@
       <animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2033;0.2183;0.3167;0.3317;1"/>
     </g>
     <rect x="1100" y="245" width="360" height="150" rx="14" fill="#22d3ee" stroke="#a5f3fc" stroke-width="3" opacity="0">
-      <animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;0.3;0;0" keyTimes="0;0.3167;0.3667;0.4333;1"/>
+      <animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;0.32;0;0" keyTimes="0;0.4250;0.4583;0.5333;1"/>
     </rect>
     <g opacity="0">
       <circle r="13" fill="#c084fc" opacity="0.35"/>
@@ -71,7 +71,13 @@
       <animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5450;0.5600;0.7167;0.7317;1"/>
     </g>
     <rect x="40" y="130" width="360" height="110" rx="14" fill="#fb923c" stroke="#fdba74" stroke-width="3" opacity="0">
-      <animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;0.25;0;0" keyTimes="0;0.7167;0.7667;0.8333;1"/>
+      <animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;0.32;0;0" keyTimes="0;0.0250;0.0583;0.1333;1"/>
+    </rect>
+    <rect x="1093" y="238" width="374" height="164" rx="20" fill="none" stroke="#a5f3fc" stroke-width="4" filter="url(#glow)" opacity="0">
+      <animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0.0000;0.3083;0.3367;0.4417;1.0000"/>
+    </rect>
+    <rect x="33" y="123" width="374" height="124" rx="20" fill="none" stroke="#fed7aa" stroke-width="4" filter="url(#glow)" opacity="0">
+      <animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0.0000;0.7083;0.7367;0.8417;1.0000"/>
     </rect>
   </g>
   <rect x="40" y="560" width="1420" height="170" rx="14" fill="#111827" stroke="#334155" stroke-width="2"/>
