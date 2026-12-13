@@ -1,6 +1,7 @@
 ---
 title: "OpenCV Computer Vision Tutorials"
 last_modified_at: 2026-12-04 19:59:46 +01:00
+description: "Practical OpenCV tutorials for computer vision and deep learning: build OpenCV 5 with CUDA, run YOLO with the DNN module, track objects with a Kalman filter."
 excerpt: "Practical OpenCV tutorials on computer vision and deep learning inference, from the DNN module to GPU-accelerated real-time pipelines."
 author: "Walter Lucetti"
 index: 4000

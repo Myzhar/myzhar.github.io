@@ -2,6 +2,7 @@
 title: "Starting ROS 2 Nodes"
 last_modified_at: 2026-12-06 23:20:08 +01:00
 date: 2026-01-31 21:16:14 +01:00
+description: "How to start ROS 2 nodes with ros2 run and ros2 launch, stop them cleanly, and organize Python launch files in your own package, step by step."
 excerpt: "Step-by-step guide to starting ROS 2 nodes with ros2 run and ros2 launch, stopping them cleanly, and organizing Python launch files in a package."
 author: "Walter Lucetti"
 index: 1050
