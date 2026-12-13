@@ -3,7 +3,7 @@ title: "ROS 2 QoS Profiles and Compatibility Explained"
 last_modified_at: 2026-12-12 20:57:33 +01:00
 short_title: "ROS 2 QoS"
 date: 2026-07-01 21:47:52 +02:00
-description: "ROS 2 Quality of Service explained: every QoS policy, publisher and subscriber compatibility, and how to tune QoS with parameters and QoS overrides."
+description: "Why ROS 2 nodes don't connect: every QoS policy, the compatibility rules between publishers and subscribers, and how to fix them with qos_overrides."
 excerpt: "ROS 2 Quality of Service in depth: every QoS policy, publisher/subscriber compatibility tables, and how to tune QoS with node parameters and qos_overrides."
 author: "Walter Lucetti"
 index: 1120

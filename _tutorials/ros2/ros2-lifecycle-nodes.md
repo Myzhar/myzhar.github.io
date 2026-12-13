@@ -2,7 +2,7 @@
 title: "ROS 2 Lifecycle Nodes and the Nav2 Lifecycle Manager"
 last_modified_at: 2026-12-06 23:20:08 +01:00
 short_title: "ROS 2 Lifecycle Nodes"
-description: "The ROS 2 lifecycle state machine from first principles: states, transitions, the callbacks to implement, and how Nav2's Lifecycle Manager uses them."
+description: "ROS 2 lifecycle (managed) nodes: every state and transition, the callbacks to implement, and how the Nav2 Lifecycle Manager brings nodes up and down."
 excerpt: "The ROS 2 lifecycle state machine from first principles: states, transitions, the callbacks to implement, and how Nav2 and real drivers use it."
 author: "Walter Lucetti"
 index: 1110
