@@ -630,6 +630,8 @@ figure img[loading="lazy"] {
   // above, shown through a circle that assets/js/home-hero-glow.js moves (--glow-x, --glow-y)
   // and adds .is-glowing to. The second mask dims the glow behind the text, as the gradient
   // above dims the traces. Mouse only: touch screens never download the image.
+  // The glow image also hides the word MYZHAR in traces, wired to the others: the unlit image
+  // has no copy of it, so it only shows under the glow.
   @media (hover: hover) and (pointer: fine) {
     &::after {
       content: "";
