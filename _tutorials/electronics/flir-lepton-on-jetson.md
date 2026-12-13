@@ -3,6 +3,7 @@ title: "FLIR Lepton3 Thermal Camera on NVIDIA® Jetson"
 last_modified_at: 2026-12-05 15:56:50 +01:00
 short_title: "FLIR Lepton 3 on Jetson"
 date: 2026-01-14 20:24:23 +01:00
+description: "Connect a FLIR Lepton3 thermal camera to an NVIDIA Jetson: SPI and I2C wiring, enabling SPI with Jetson-IO, the SPI buffer size, a C++ library and OpenCV demo."
 excerpt: "A comprehensive step-by-step guide to interfacing a FLIR® Lepton3 thermal camera with NVIDIA® Jetson™ platforms."
 author: "Walter Lucetti"
 index: 2010

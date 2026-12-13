@@ -2,6 +2,7 @@
 title: "Understanding ROS 2"
 last_modified_at: 2026-12-04 19:59:46 +01:00
 date: 2026-01-25 00:15:08 +01:00
+description: "What is ROS 2? Why it was redesigned from ROS 1, its key features and distributions, and how nodes, topics, services and actions work together in a robot."
 excerpt: "A clear overview of ROS 2: why it was redesigned from ROS 1, its key concepts, nodes, topics, services, and actions, and when to choose it for your robot."
 author: "Walter Lucetti"
 index: 1030

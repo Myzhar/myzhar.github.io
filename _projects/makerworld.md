@@ -1,6 +1,7 @@
 ---
 title: "3D Printing Projects"
 last_modified_at: 2026-12-04 19:59:46 +01:00
+description: "3D printing projects I designed and tested myself, published on MakerWorld: calibration tests for filaments and inserts, robotics parts and household fixes."
 excerpt: "3D printable designs I modeled and tested myself, published on MakerWorld: printer calibration tools, robotics parts and household fixes."
 author: "Walter Lucetti"
 index: 3000
