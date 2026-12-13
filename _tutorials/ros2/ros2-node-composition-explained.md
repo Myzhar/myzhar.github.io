@@ -27,6 +27,7 @@ tags:
   - "ROS 2"
   - "Middleware"
   - "Node Composition"
+  - "C++"
 ---
 
 ## Introduction
