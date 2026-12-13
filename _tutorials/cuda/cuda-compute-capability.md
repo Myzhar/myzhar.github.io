@@ -1,9 +1,10 @@
 ---
 title: "CUDA Compute Capability of Every NVIDIA GPU (Table)"
-last_modified_at: 2026-12-12 22:23:34 +01:00
+last_modified_at: 2026-12-13 22:22:08 +01:00
 short_title: "CUDA Compute Capability"
 date: 2026-01-11 21:21:02 +01:00
 excerpt: "Understand CUDA Compute Capability: how to find it for your NVIDIA GPU, why it matters when compiling CUDA code, and a reference table for all GPU generations."
+description: "Compute capability of every NVIDIA GPU, from GeForce RTX 50 to Jetson Thor and the oldest Tesla: full table, how to find yours, and the -gencode fix."
 author: "Walter Lucetti"
 index: 3010
 header:
@@ -27,6 +28,27 @@ tags:
 
 {: .notice--info}
 **Last update:** December 4, 2026, synced with the [official NVIDIA® CUDA™ GPUs list](https://developer.nvidia.com/cuda/gpus){: target="_blank"} and its [legacy GPUs list](https://developer.nvidia.com/cuda/gpus/legacy){: target="_blank"}.
+
+## Compute Capability of Popular NVIDIA® GPUs
+
+The most searched GPUs at a glance. Every other GPU is in the [full table below](#compute-capability-overview).
+
+| GPU | Compute Capability |
+| --- | ------------------ |
+| NVIDIA® DGX Spark (GB10) | 12.1 |
+| GeForce RTX 5090, 5080, 5070, 5060 (RTX 50 series) | 12.0 |
+| Jetson™ AGX Thor | 11.0 |
+| NVIDIA® B200, GB200 | 10.0 |
+| NVIDIA® H100, H200 | 9.0 |
+| GeForce RTX 4090, 4080, 4070, 4060 (RTX 40 series) | 8.9 |
+| NVIDIA® L4, L40S | 8.9 |
+| Jetson™ AGX Orin, Orin NX, Orin Nano | 8.7 |
+| GeForce RTX 3090, 3080, 3070, 3060 (RTX 30 series) | 8.6 |
+| NVIDIA® A100 | 8.0 |
+| GeForce RTX 2080, 2070, 2060 (RTX 20 series), NVIDIA® T4 | 7.5 |
+| Jetson™ AGX Xavier, Xavier NX | 7.2 |
+| GeForce GTX 1080, 1070, 1060 (GTX 10 series) | 6.1 |
+| Jetson™ Nano | 5.3 |
 
 ## Understanding CUDA™ Compute Capability
 
