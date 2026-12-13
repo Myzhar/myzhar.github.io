@@ -9,6 +9,7 @@ top:
   - "/tutorials/ros2/ros2-workspaces-packages-colcon/"
   - "/tutorials/ros2/understanding-ros2-qos/"
 mid:
+  - "/tutorials/electronics/exponential-weighted-average/"
   - "/tutorials/opencv/opencv-kalman-ball-tracker/"
   - "/tutorials/ros2/configure-node-with-parameters/"
   - "/tutorials/ros2/ros2-lifecycle-nodes/"
@@ -16,10 +17,10 @@ mid:
   - "/tutorials/ros2/understanding-ros2-middleware/"
   - "/tutorials/ros2/understanding-ros2-namespace-node-name/"
 low:
-  - "/tutorials/electronics/exponential-weighted-average/"
   - "/tutorials/electronics/flir-lepton-on-jetson/"
   - "/tutorials/electronics/ultrasonic-bumper-board/"
   - "/tutorials/ros2/installing-ros2/"
   - "/tutorials/ros2/python-launch-explained/"
+  - "/tutorials/ros2/ros2-publisher-subscriber/"
   - "/tutorials/ros2/starting-ros2-nodes/"
   - "/tutorials/ros2/understanding-ros2/"
