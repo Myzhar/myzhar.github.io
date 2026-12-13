@@ -1,7 +1,7 @@
 ---
 title: "ROS 2 Publisher and Subscriber in C++ and Python"
 date: 2026-12-12 00:00:00 +01:00
-last_modified_at: 2026-12-12 20:57:33 +01:00
+last_modified_at: 2026-12-13 18:04:47 +01:00
 short_title: "ROS 2 Publisher and Subscriber"
 description: "Write a ROS 2 publisher and subscriber in C++ (rclcpp) and Python (rclpy): timers, callbacks, CMakeLists.txt, setup.py, and why a subscriber receives nothing."
 excerpt: "Write a ROS 2 publisher and subscriber in C++ and Python that share your CPU temperature, test them with ros2 topic, and fix a subscriber that receives nothing."
@@ -43,6 +43,7 @@ By the end of this tutorial you will be able to:
 - Register your nodes in `CMakeLists.txt`, `setup.py` and `package.xml`, and build them with colcon.
 - Check what is happening with `ros2 topic list`, `info`, `echo`, `hz` and `pub`.
 - Make a C++ node and a Python node talk to each other.
+- Make a publisher skip its work when nobody subscribes to its topic.
 - Diagnose the most common reasons why a subscriber receives nothing.
 
 ## Prerequisites
@@ -626,6 +627,56 @@ The fields you don't specify keep their default value, zero or an empty string. 
 
 These are only the essential commands. A future tutorial in this series will be dedicated to the command-line tools for debugging a ROS 2 system.
 
+## Publishing only when someone is listening
+
+Our publisher reads the sensor and publishes twice per second, even when no node subscribes to the topic. For a CPU temperature this costs almost nothing, but many publishers do heavy work to create each message: an object detector runs a neural network on every camera frame, a depth node computes a point cloud, a visual odometry node extracts and tracks features. If nobody subscribes to the result, all that CPU and GPU time is wasted, the processor heats up, and on a battery-powered robot the mission gets shorter.
+
+A publisher knows how many subscriptions it is connected to: `get_subscription_count()` returns their number. Check it at the start of the timer callback, and skip all the work when nobody is listening. In the C++ publisher, add four lines at the top of `publish_temperature()`:
+
+```cpp
+  void publish_temperature()
+  {
+    // Nobody is listening: don't read the sensor, don't publish
+    if (_publisher->get_subscription_count() == 0) {
+      return;
+    }
+
+    // The file contains the temperature in millidegrees Celsius, for example "45875"
+    std::ifstream file(_temperature_file);
+    // [...] the rest is unchanged
+```
+
+The Python version is the same, at the top of `publish_temperature()`:
+
+```python
+    def publish_temperature(self):
+        # Nobody is listening: don't read the sensor, don't publish
+        if self._publisher.get_subscription_count() == 0:
+            return
+
+        temperature = self.read_cpu_temperature()
+        # [...] the rest is unchanged
+```
+
+Rebuild the C++ package with `colcon build --packages-select my_cpp_pkg`; the Python file needs no rebuild, thanks to `--symlink-install`. Then start the publisher alone: it prints the path of the sensor, and then nothing. In a second terminal, start a subscriber, for example `ros2 topic echo /cpu_temperature`, and the publisher wakes up. Stop `ros2 topic echo` with `Ctrl+C`, and it goes quiet again. Look at the timestamps: four seconds pass between the first line and the second, before `ros2 topic echo` starts, and after the last line the publisher stays silent until the next subscriber arrives:
+
+```bash
+[INFO] [1797180901.938683093] [temperature_publisher]: Reading the CPU temperature from /sys/class/hwmon/hwmon3/temp1_input
+[INFO] [1797180905.940855749] [temperature_publisher]: Publishing: 65.8 °C
+[INFO] [1797180906.440858893] [temperature_publisher]: Publishing: 65.5 °C
+[INFO] [1797180906.940893537] [temperature_publisher]: Publishing: 65.2 °C
+[INFO] [1797180907.441067316] [temperature_publisher]: Publishing: 65.4 °C
+```
+
+A few things to keep in mind:
+
+- **Put the check before the heavy work**, not just before `publish()`. Publishing a message that nobody receives is already cheap: the saving comes from skipping the sensor reading, the inference, or the image processing that produces it.
+- **Every subscription counts**, including the debugging tools: `ros2 topic echo`, `ros2 topic hz`, `ros2 bag record` and RViz all wake up the processing while they run.
+- **Only connected subscriptions count.** A subscription with incompatible QoS settings is not counted, and wouldn't receive the messages anyway.
+- **Don't use it for messages that must wait for late subscribers.** With `TRANSIENT_LOCAL` durability, the publisher keeps its last messages for the subscribers that start later: if it never publishes, there is nothing to keep.
+
+> :bulb: **TIP**: checking the count in the timer callback is the simplest solution, but the timer still wakes up twice per second. When starting the work is itself expensive, for example opening a camera or loading a neural network on the GPU, you can react to subscriptions instead: a publisher can register a *matched* event callback, which ROS 2 calls every time a subscription connects or disconnects, with the current number of subscriptions. In C++ it is the `event_callbacks.matched_callback` field of the `rclcpp::PublisherOptions` passed to `create_publisher()`; in Python it is `PublisherEventCallbacks(matched=...)`, from `rclpy.event_handler`, passed as the `event_callbacks` argument. Start the work when the count goes from 0 to 1, and stop it when it goes back to 0.
+
 ## Troubleshooting: "my subscriber receives nothing"
 
 Remember the three conditions of the diagram? Most silent subscribers break one of them, usually without any error message. Go through these checks in order.
@@ -674,7 +725,7 @@ Remember the three conditions of the diagram? Most silent subscribers break one 
 
 ## Conclusion
 
-In this tutorial we wrote the hello world of ROS 2, twice. A **publisher** sends messages on a **topic**, and every **subscriber** of the topic receives a copy, without the two ever knowing each other. In both C++ and Python, a node is a class that creates its publishers, subscriptions and timers in the constructor, and `spin()` runs their callbacks. We registered the executables in `CMakeLists.txt` and `setup.py`, declared the `sensor_msgs` dependency in `package.xml`, and saw that a C++ node and a Python node communicate with no extra effort. Finally, when a subscriber stays silent, check the topic name, the message type and the QoS settings, and in C++ make sure your publishers, subscriptions and timers are members of the class. Topics are one way: when a node must ask another node to do something and know how it went, it needs a service or an action, explained in [ROS 2 Services and Actions in C++ and Python](/tutorials/ros2/ros2-services-actions/).
+In this tutorial we wrote the hello world of ROS 2, twice. A **publisher** sends messages on a **topic**, and every **subscriber** of the topic receives a copy, without the two ever knowing each other. In both C++ and Python, a node is a class that creates its publishers, subscriptions and timers in the constructor, and `spin()` runs their callbacks. We registered the executables in `CMakeLists.txt` and `setup.py`, declared the `sensor_msgs` dependency in `package.xml`, and saw that a C++ node and a Python node communicate with no extra effort. With `get_subscription_count()`, a publisher can skip its work, and save CPU, GPU and energy, when nobody is listening. Finally, when a subscriber stays silent, check the topic name, the message type and the QoS settings, and in C++ make sure your publishers, subscriptions and timers are members of the class. Topics are one way: when a node must ask another node to do something and know how it went, it needs a service or an action, explained in [ROS 2 Services and Actions in C++ and Python](/tutorials/ros2/ros2-services-actions/).
 
 ## Test your knowledge
 
@@ -771,6 +822,22 @@ A topic is meant to carry one type. When two types appear, the publishers and su
 <br>
 <strong>a, b, c</strong><br>
 <code>std_msgs/msg/String</code> works in both C++ and Python (d is wrong), but its own definition marks it as deprecated. A meaningful type with a header documents the data, and the timestamp tells the subscriber when the value was measured.
+</details>
+
+---
+
+**7. A node runs an object detector on every camera frame and publishes the detections. How do you avoid running the detector when no node uses the detections?**
+
+- a) Publish with a history depth of 0
+- b) At the start of the callback, check the publisher's `get_subscription_count()`, and skip the detection when it is 0
+- c) Nothing to do: ROS 2 doesn't call the callback when the topic has no subscribers
+- d) Call `publish()` anyway: a message with no subscribers is never processed
+
+<details>
+<summary>Show correct answer</summary>
+<br>
+<strong>b) At the start of the callback, check the publisher's <code>get_subscription_count()</code>, and skip the detection when it is 0</strong><br>
+ROS 2 keeps calling the timer or camera callback whatever the number of subscribers (c is wrong). The expensive part is the detection that creates the message, not <code>publish()</code> itself (d is wrong), so the check must come before it. Remember that debugging tools such as <code>ros2 topic echo</code> count as subscribers too.
 </details>
 
 ---
