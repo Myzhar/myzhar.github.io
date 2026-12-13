@@ -10,7 +10,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/starting-ros2-nodes.jpg
   teaser: /assets/images/ros2/starting-ros2-nodes.jpg
-  og_image_alt: "Glowing title Starting ROS 2 Nodes and ROS 2 logo over talker and listener Hello World log lines"
+  og_image_alt: "ROS 2 logo above the title Starting ROS 2 Nodes in glowing cyan, with talker and listener terminals and a ros2 launch command"
   actions:
     - label: "<i class='fas fa-globe'></i> Official ROS 2 Website"
       url: "https://www.ros.org/"

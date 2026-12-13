@@ -12,7 +12,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/ros2-publisher-subscriber.jpg
   teaser: /assets/images/ros2/ros2-publisher-subscriber.jpg
-  og_image_alt: "ROS 2 logo under the title ROS 2 Publisher and Subscriber, with C++ code, a publisher to subscriber link and a ros2 topic echo command"
+  og_image_alt: "ROS 2 logo above the title ROS 2 Publisher and Subscriber in C++ and Python in glowing orange, with a publisher feeding two subscribers"
   actions:
     - label: "<i class='fas fa-globe'></i> Official ROS 2 Website"
       url: "https://www.ros.org/"
@@ -59,7 +59,7 @@ By the end of this tutorial you will be able to:
      --dependencies rclpy std_msgs --node-name hello_node my_py_pkg
    ```
 
-3. **A Linux computer that exposes its CPU temperature**: any PC with an Intel or AMD CPU, an NVIDIA Jetson, or a Raspberry Pi. It works inside Docker containers on a Linux host too. Virtual machines, including WSL2 and Docker Desktop on Windows and macOS, usually don't expose the sensors of the host: the publisher then reports an error and publishes nothing, but you can still follow the tutorial and test the subscriber with `ros2 topic pub`, as shown later.
+3. **A Linux computer that exposes its CPU temperature**: any PC with an Intel or AMD CPU, an NVIDIA® Jetson, or a Raspberry Pi. It works inside Docker containers on a Linux host too. Virtual machines, including WSL2 and Docker Desktop on Windows and macOS, usually don't expose the sensors of the host: the publisher then reports an error and publishes nothing, but you can still follow the tutorial and test the subscriber with `ros2 topic pub`, as shown later.
 4. **Basic C++ or Python knowledge**: classes, and, for C++, smart pointers and lambda functions. You can follow only the language you use; the two halves of the tutorial are independent.
 
 ## Topics, publishers and subscribers
@@ -204,7 +204,7 @@ Let's read it from top to bottom.
 - **The message include file.** Each message type generates a C++ header file, whose name is the type name in *snake_case*: `Temperature` in the `sensor_msgs` package becomes `sensor_msgs/msg/temperature.hpp`, and the C++ type is `sensor_msgs::msg::Temperature`.
 - **`find_cpu_temperature_file()`** is plain C++, not ROS 2. Linux exposes the hardware sensors as files in two places, and the temperatures are in millidegrees Celsius in both:
   - On PCs, the CPU driver is in `/sys/class/hwmon`: each `hwmonN` folder has a `name` file with the name of the driver, `coretemp` for Intel CPUs and `k10temp` for AMD CPUs, and a `temp1_input` file with the temperature. On AMD, `temp1` is the *Tctl* value used for fan control: on some older Ryzen and Threadripper models it is 10 to 27 °C higher than the real temperature, which the driver then reports in `temp2_input`, labeled `Tdie`.
-  - On ARM boards such as the NVIDIA Jetson and the Raspberry Pi, the CPU sensor is a *thermal zone* in `/sys/class/thermal`: each `thermal_zoneN` folder has a `type` file, `cpu-thermal` for the CPU on Raspberry Pi and recent Jetsons (Orin and newer), `CPU-therm` on older Jetsons, and a `temp` file with the temperature.
+  - On ARM boards such as the NVIDIA® Jetson and the Raspberry Pi, the CPU sensor is a *thermal zone* in `/sys/class/thermal`: each `thermal_zoneN` folder has a `type` file, `cpu-thermal` for the CPU on Raspberry Pi and recent Jetsons (Orin and newer), `CPU-therm` on older Jetsons, and a `temp` file with the temperature.
 
   Run `grep . /sys/class/hwmon/hwmon*/name /sys/class/thermal/thermal_zone*/type` to see the sensors of your computer, each with the folder it comes from; if yours uses another name, add it to the function.
 - **The node is a class** that derives from `rclcpp::Node`. The constructor passes the **node name**, `temperature_publisher`, to the base class, and looks for the temperature file once, at startup. Writing nodes as classes is the recommended style: the publishers, timers and state of the node live together as members, and the same class can later become a [composable node](/tutorials/ros2/ros2-node-composition-explained/).
@@ -725,7 +725,7 @@ Remember the three conditions of the diagram? Most silent subscribers break one 
 
 ## Conclusion
 
-In this tutorial we wrote the hello world of ROS 2, twice. A **publisher** sends messages on a **topic**, and every **subscriber** of the topic receives a copy, without the two ever knowing each other. In both C++ and Python, a node is a class that creates its publishers, subscriptions and timers in the constructor, and `spin()` runs their callbacks. We registered the executables in `CMakeLists.txt` and `setup.py`, declared the `sensor_msgs` dependency in `package.xml`, and saw that a C++ node and a Python node communicate with no extra effort. With `get_subscription_count()`, a publisher can skip its work, and save CPU, GPU and energy, when nobody is listening. Finally, when a subscriber stays silent, check the topic name, the message type and the QoS settings, and in C++ make sure your publishers, subscriptions and timers are members of the class.
+In this tutorial we wrote the hello world of ROS 2, twice. A **publisher** sends messages on a **topic**, and every **subscriber** of the topic receives a copy, without the two ever knowing each other. In both C++ and Python, a node is a class that creates its publishers, subscriptions and timers in the constructor, and `spin()` runs their callbacks. We registered the executables in `CMakeLists.txt` and `setup.py`, declared the `sensor_msgs` dependency in `package.xml`, and saw that a C++ node and a Python node communicate with no extra effort. With `get_subscription_count()`, a publisher can skip its work, and save CPU, GPU and energy, when nobody is listening. Finally, when a subscriber stays silent, check the topic name, the message type and the QoS settings, and in C++ make sure your publishers, subscriptions and timers are members of the class. Topics are one-way: when a node must ask another node to do something and know how it went, it needs a service or an action, explained in [ROS 2 Services and Actions in C++ and Python](/tutorials/ros2/ros2-services-actions/).
 
 ## Test your knowledge
 

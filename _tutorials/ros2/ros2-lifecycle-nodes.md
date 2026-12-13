@@ -12,7 +12,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/ros2-lifecycle-nodes.jpg
   teaser: /assets/images/ros2/ros2-lifecycle-nodes.jpg
-  og_image_alt: "ROS 2 Lifecycle Nodes title with the ROS 2 logo over a faint state diagram: Unconfigured, Inactive, Active, Finalized"
+  og_image_alt: "ROS 2 logo above the title ROS 2 Lifecycle Nodes and the Nav2 Lifecycle Manager in glowing indigo, with the lifecycle state machine"
   actions:
     - label: "<i class='fas fa-globe'></i> Official ROS 2 Website"
       url: "https://www.ros.org/"

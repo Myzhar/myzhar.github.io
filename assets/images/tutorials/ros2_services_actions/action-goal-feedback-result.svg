@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1060" width="1500" height="1060">
+  <defs>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#fb923c"/></marker>
+    <marker id="arr-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#c084fc"/></marker>
+    <marker id="arr-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#22d3ee"/></marker>
+  </defs>
+  <rect width="1500" height="1060" fill="#0d1117"/>
+  <text x="750" y="52" text-anchor="middle" font-family="'Courier New', monospace" font-size="28" font-weight="bold" fill="#e2e8f0">An action: a goal, feedback while it runs, a result at the end</text>
+  <rect x="120" y="90" width="360" height="100" rx="14" fill="#2a1606" stroke="#fb923c" stroke-width="2.5" filter="url(#glow)"/>
+  <text x="300" y="126" text-anchor="middle" font-family="'Courier New', monospace" font-size="14" fill="#fdba74">ACTION CLIENT</text>
+  <text x="300" y="160" text-anchor="middle" font-family="'Courier New', monospace" font-size="21" font-weight="bold" fill="#fff7ed">stress_test_client</text>
+  <rect x="1020" y="90" width="360" height="100" rx="14" fill="#0b2530" stroke="#22d3ee" stroke-width="2.5" filter="url(#glow)"/>
+  <text x="1200" y="126" text-anchor="middle" font-family="'Courier New', monospace" font-size="14" fill="#67e8f9">ACTION SERVER</text>
+  <text x="1200" y="160" text-anchor="middle" font-family="'Courier New', monospace" font-size="21" font-weight="bold" fill="#ecfeff">cpu_stress_test</text>
+  <line x1="300" y1="192" x2="300" y2="860" stroke="#475569" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="1200" y1="192" x2="1200" y2="860" stroke="#475569" stroke-width="2" stroke-dasharray="6 6"/>
+  <rect x="1190" y="320" width="20" height="470" rx="4" fill="#164e63" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="1222" y="560" font-family="'Courier New', monospace" font-size="15" fill="#67e8f9">CPU under load</text>
+  <line x1="304" y1="250" x2="1186" y2="250" stroke="#fb923c" stroke-width="3" marker-end="url(#arr-o)"/>
+  <text x="750" y="238" text-anchor="middle" font-family="'Courier New', monospace" font-size="17" font-weight="bold" fill="#fb923c">goal: duration 30 s</text>
+  <text x="320" y="274" text-anchor="start" font-family="'Courier New', monospace" font-size="14" fill="#94a3b8">send_goal service: request</text>
+  <line x1="1188" y1="320" x2="306" y2="320" stroke="#c084fc" stroke-width="3" marker-end="url(#arr-v)"/>
+  <text x="750" y="308" text-anchor="middle" font-family="'Courier New', monospace" font-size="17" font-weight="bold" fill="#c084fc">accepted</text>
+  <text x="1180" y="344" text-anchor="end" font-family="'Courier New', monospace" font-size="14" fill="#94a3b8">send_goal service: response</text>
+  <line x1="304" y1="390" x2="1186" y2="390" stroke="#fb923c" stroke-width="3" marker-end="url(#arr-o)"/>
+  <text x="750" y="378" text-anchor="middle" font-family="'Courier New', monospace" font-size="17" font-weight="bold" fill="#fb923c">result, please (the answer comes at the end)</text>
+  <text x="320" y="414" text-anchor="start" font-family="'Courier New', monospace" font-size="14" fill="#94a3b8">get_result service: request</text>
+  <line x1="1188" y1="460" x2="306" y2="460" stroke="#22d3ee" stroke-width="3" stroke-dasharray="10 6" marker-end="url(#arr-c)"/>
+  <text x="750" y="448" text-anchor="middle" font-family="'Courier New', monospace" font-size="17" font-weight="bold" fill="#22d3ee">feedback: 0 s, 57.6 °C</text>
+  <text x="1180" y="484" text-anchor="end" font-family="'Courier New', monospace" font-size="14" fill="#94a3b8">feedback topic</text>
+  <line x1="1188" y1="520" x2="306" y2="520" stroke="#22d3ee" stroke-width="3" stroke-dasharray="10 6" marker-end="url(#arr-c)"/>
+  <text x="750" y="508" text-anchor="middle" font-family="'Courier New', monospace" font-size="17" font-weight="bold" fill="#22d3ee">feedback: 1 s, 81.4 °C</text>
+  <text x="1180" y="544" text-anchor="end" font-family="'Courier New', monospace" font-size="14" fill="#94a3b8">feedback topic</text>
+  <line x1="1188" y1="580" x2="306" y2="580" stroke="#22d3ee" stroke-width="3" stroke-dasharray="10 6" marker-end="url(#arr-c)"/>
+  <text x="750" y="568" text-anchor="middle" font-family="'Courier New', monospace" font-size="17" font-weight="bold" fill="#22d3ee">feedback: 2 s, 91.5 °C</text>
+  <text x="1180" y="604" text-anchor="end" font-family="'Courier New', monospace" font-size="14" fill="#94a3b8">feedback topic</text>
+  <line x1="304" y1="660" x2="1186" y2="660" stroke="#fb923c" stroke-width="3" marker-end="url(#arr-o)"/>
+  <text x="750" y="648" text-anchor="middle" font-family="'Courier New', monospace" font-size="17" font-weight="bold" fill="#fb923c">cancel: above 90 °C!</text>
+  <text x="320" y="684" text-anchor="start" font-family="'Courier New', monospace" font-size="14" fill="#94a3b8">cancel_goal service: request</text>
+  <line x1="1188" y1="730" x2="306" y2="730" stroke="#c084fc" stroke-width="3" marker-end="url(#arr-v)"/>
+  <text x="750" y="718" text-anchor="middle" font-family="'Courier New', monospace" font-size="17" font-weight="bold" fill="#c084fc">canceling</text>
+  <text x="1180" y="754" text-anchor="end" font-family="'Courier New', monospace" font-size="14" fill="#94a3b8">cancel_goal service: response</text>
+  <line x1="1188" y1="810" x2="306" y2="810" stroke="#c084fc" stroke-width="3" marker-end="url(#arr-v)"/>
+  <text x="750" y="798" text-anchor="middle" font-family="'Courier New', monospace" font-size="17" font-weight="bold" fill="#c084fc">result: CANCELED, max 91.5 °C</text>
+  <text x="1180" y="834" text-anchor="end" font-family="'Courier New', monospace" font-size="14" fill="#94a3b8">get_result service: response</text>
+  <text x="280" y="560" text-anchor="end" font-family="'Courier New', monospace" font-size="15" fill="#fdba74">waits for the</text>
+  <text x="280" y="580" text-anchor="end" font-family="'Courier New', monospace" font-size="15" fill="#fdba74">result, shows</text>
+  <text x="280" y="600" text-anchor="end" font-family="'Courier New', monospace" font-size="15" fill="#fdba74">the feedback</text>
+  <style>@media (prefers-reduced-motion: reduce) { .anim { display: none; } }</style>
+  <g class="anim">
+    <rect x="1190" y="320" width="20" height="470" rx="4" fill="#f87171" stroke="#fecaca" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;0.35;0.9;0.9;0;0" keyTimes="0.0000;0.1917;0.3083;0.5833;0.7833;0.8333;1.0000"/>
+    </rect>
+    <line x1="304" y1="250" x2="1186" y2="250" stroke="#fdba74" stroke-width="7" stroke-linecap="round" opacity="0">
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0.0000;0.0208;0.0333;0.1000;0.1250;1.0000"/>
+    </line>
+    <g opacity="0">
+      <circle r="13" fill="#fb923c" opacity="0.35"/>
+      <circle r="8" fill="#fdba74"/>
+      <animateMotion path="M 304 250 L 1186 250" dur="12.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.0250;0.1000;1.0000"/>
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.0225;0.0300;0.1000;0.1075;1.0000"/>
+    </g>
+    <line x1="1188" y1="320" x2="306" y2="320" stroke="#e9d5ff" stroke-width="7" stroke-linecap="round" opacity="0">
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0.0000;0.1125;0.1250;0.1917;0.2167;1.0000"/>
+    </line>
+    <g opacity="0">
+      <circle r="13" fill="#c084fc" opacity="0.35"/>
+      <circle r="8" fill="#e9d5ff"/>
+      <animateMotion path="M 1188 320 L 306 320" dur="12.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.1167;0.1917;1.0000"/>
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.1142;0.1217;0.1917;0.1992;1.0000"/>
+    </g>
+    <line x1="304" y1="390" x2="1186" y2="390" stroke="#fdba74" stroke-width="7" stroke-linecap="round" opacity="0">
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0.0000;0.2042;0.2167;0.2833;0.3083;1.0000"/>
+    </line>
+    <g opacity="0">
+      <circle r="13" fill="#fb923c" opacity="0.35"/>
+      <circle r="8" fill="#fdba74"/>
+      <animateMotion path="M 304 390 L 1186 390" dur="12.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.2083;0.2833;1.0000"/>
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.2058;0.2133;0.2833;0.2908;1.0000"/>
+    </g>
+    <line x1="1188" y1="460" x2="306" y2="460" stroke="#a5f3fc" stroke-width="7" stroke-linecap="round" opacity="0">
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0.0000;0.3042;0.3167;0.3833;0.4083;1.0000"/>
+    </line>
+    <g opacity="0">
+      <circle r="13" fill="#22d3ee" opacity="0.35"/>
+      <circle r="8" fill="#a5f3fc"/>
+      <animateMotion path="M 1188 460 L 306 460" dur="12.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.3083;0.3833;1.0000"/>
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.3058;0.3133;0.3833;0.3908;1.0000"/>
+    </g>
+    <line x1="1188" y1="520" x2="306" y2="520" stroke="#a5f3fc" stroke-width="7" stroke-linecap="round" opacity="0">
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0.0000;0.4042;0.4167;0.4833;0.5083;1.0000"/>
+    </line>
+    <g opacity="0">
+      <circle r="13" fill="#22d3ee" opacity="0.35"/>
+      <circle r="8" fill="#a5f3fc"/>
+      <animateMotion path="M 1188 520 L 306 520" dur="12.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.4083;0.4833;1.0000"/>
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.4058;0.4133;0.4833;0.4908;1.0000"/>
+    </g>
+    <line x1="1188" y1="580" x2="306" y2="580" stroke="#a5f3fc" stroke-width="7" stroke-linecap="round" opacity="0">
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0.0000;0.5042;0.5167;0.5833;0.6083;1.0000"/>
+    </line>
+    <g opacity="0">
+      <circle r="13" fill="#22d3ee" opacity="0.35"/>
+      <circle r="8" fill="#a5f3fc"/>
+      <animateMotion path="M 1188 580 L 306 580" dur="12.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.5083;0.5833;1.0000"/>
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.5058;0.5133;0.5833;0.5908;1.0000"/>
+    </g>
+    <line x1="304" y1="660" x2="1186" y2="660" stroke="#fdba74" stroke-width="7" stroke-linecap="round" opacity="0">
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0.0000;0.6042;0.6167;0.6833;0.7083;1.0000"/>
+    </line>
+    <g opacity="0">
+      <circle r="13" fill="#fb923c" opacity="0.35"/>
+      <circle r="8" fill="#fdba74"/>
+      <animateMotion path="M 304 660 L 1186 660" dur="12.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.6083;0.6833;1.0000"/>
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.6058;0.6133;0.6833;0.6908;1.0000"/>
+    </g>
+    <line x1="1188" y1="730" x2="306" y2="730" stroke="#e9d5ff" stroke-width="7" stroke-linecap="round" opacity="0">
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0.0000;0.6958;0.7083;0.7750;0.8000;1.0000"/>
+    </line>
+    <g opacity="0">
+      <circle r="13" fill="#c084fc" opacity="0.35"/>
+      <circle r="8" fill="#e9d5ff"/>
+      <animateMotion path="M 1188 730 L 306 730" dur="12.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.7000;0.7750;1.0000"/>
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.6975;0.7050;0.7750;0.7825;1.0000"/>
+    </g>
+    <line x1="1188" y1="810" x2="306" y2="810" stroke="#e9d5ff" stroke-width="7" stroke-linecap="round" opacity="0">
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0.0000;0.7958;0.8083;0.8750;0.9000;1.0000"/>
+    </line>
+    <g opacity="0">
+      <circle r="13" fill="#c084fc" opacity="0.35"/>
+      <circle r="8" fill="#e9d5ff"/>
+      <animateMotion path="M 1188 810 L 306 810" dur="12.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.8000;0.8750;1.0000"/>
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.7975;0.8050;0.8750;0.8825;1.0000"/>
+    </g>
+    <rect x="120" y="90" width="360" height="100" rx="14" fill="#fb923c" stroke="#fdba74" stroke-width="3" opacity="0">
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;0.32;0;0;0.32;0;0;0.32;0;0" keyTimes="0.0000;0.0208;0.0375;0.0750;0.2042;0.2208;0.2583;0.6042;0.6208;0.6583;1.0000"/>
+    </rect>
+    <rect x="1020" y="90" width="360" height="100" rx="14" fill="#22d3ee" stroke="#a5f3fc" stroke-width="3" opacity="0">
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;0.32;0;0;0.32;0;0;0.32;0;0;0.32;0;0;0.32;0;0;0.32;0;0" keyTimes="0.0000;0.1125;0.1292;0.1667;0.3042;0.3208;0.3583;0.4042;0.4208;0.4583;0.5042;0.5208;0.5583;0.6958;0.7125;0.7500;0.7958;0.8125;0.8500;1.0000"/>
+    </rect>
+    <rect x="1013" y="83" width="374" height="114" rx="20" fill="none" stroke="#a5f3fc" stroke-width="4" filter="url(#glow)" opacity="0">
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;1;0;0;1;0;0;1;0;0" keyTimes="0.0000;0.0958;0.1100;0.1625;0.2792;0.2933;0.3458;0.6792;0.6933;0.7458;1.0000"/>
+    </rect>
+    <rect x="113" y="83" width="374" height="114" rx="20" fill="none" stroke="#fed7aa" stroke-width="4" filter="url(#glow)" opacity="0">
+      <animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" values="0;0;1;0;0;1;0;0;1;0;0;1;0;0;1;0;0;1;0;0" keyTimes="0.0000;0.1875;0.2017;0.2542;0.3792;0.3933;0.4458;0.4792;0.4933;0.5458;0.5792;0.5933;0.6458;0.7708;0.7850;0.8375;0.8708;0.8850;0.9375;1.0000"/>
+    </rect>
+  </g>
+  <rect x="40" y="890" width="1420" height="140" rx="14" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <text x="80" y="932" font-family="'Courier New', monospace" font-size="20" font-weight="bold" fill="#e2e8f0">An action is built on 3 services and 2 topics, hidden under /stress_test/_action/:</text>
+  <text x="80" y="972" font-family="'Courier New', monospace" font-size="19" fill="#fdba74">services: send_goal, get_result, cancel_goal</text>
+  <text x="80" y="1006" font-family="'Courier New', monospace" font-size="19" fill="#67e8f9">topics: feedback, status (the state of every goal)</text>
+  <line x1="880" y1="966" x2="950" y2="966" stroke="#fb923c" stroke-width="3" marker-end="url(#arr-o)"/>
+  <text x="965" y="972" font-family="'Courier New', monospace" font-size="17" fill="#cbd5e1">service request</text>
+  <line x1="1170" y1="966" x2="1240" y2="966" stroke="#c084fc" stroke-width="3" marker-end="url(#arr-v)"/>
+  <text x="1255" y="972" font-family="'Courier New', monospace" font-size="17" fill="#cbd5e1">response</text>
+  <line x1="880" y1="1000" x2="950" y2="1000" stroke="#22d3ee" stroke-width="3" stroke-dasharray="10 6" marker-end="url(#arr-c)"/>
+  <text x="965" y="1006" font-family="'Courier New', monospace" font-size="17" fill="#cbd5e1">topic message</text>
+</svg>

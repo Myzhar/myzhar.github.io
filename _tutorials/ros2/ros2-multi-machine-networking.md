@@ -12,7 +12,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/ros2-multi-machine-networking.jpg
   teaser: /assets/images/ros2/ros2-multi-machine-networking.jpg
-  og_image_alt: "ROS 2 logo with the title Multi-Machine ROS 2: Domain ID and Discovery, env variables and a laptop-robot link"
+  og_image_alt: "ROS 2 logo above the title ROS 2 on Multiple Machines: ROS_DOMAIN_ID and Discovery in glowing sky blue, with a laptop linked to a robot"
   actions:
     - label: "<i class='fas fa-globe'></i> Official ROS 2 Website"
       url: "https://www.ros.org/"

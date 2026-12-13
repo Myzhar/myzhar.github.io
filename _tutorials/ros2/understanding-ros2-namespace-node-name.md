@@ -10,7 +10,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/understanding-ros2-node-names-namespaces.jpg
   teaser: /assets/images/ros2/understanding-ros2-node-names-namespaces.jpg
-  og_image_alt: "ROS 2 logo with Python launch code and the title Understanding Node Names and Namespaces"
+  og_image_alt: "ROS 2 logo above the title ROS 2 Namespaces and Node Names Explained in glowing yellow, with a /robot1 and /robot2 namespace tree"
   actions:
     - label: "<i class='fas fa-globe'></i> Official ROS 2 Website"
       url: "https://www.ros.org/"
@@ -262,6 +262,6 @@ Topic name remapping (e.g., <code>--ros-args -r chatter:=/robot1/chatter</code>)
 
 ## What's next
 
-The next tutorial of this series will explain how to create Python scripts to launch multiple configured nodes with a single command: [ROS 2 Python Launch Files and Launch Arguments](/tutorials/ros2/python-launch-explained/).
+Topics are not the only way nodes talk to each other. The next tutorial of this series explains when a node should send a request and wait for the response, or start a long job and follow its progress: [ROS 2 Services and Actions in C++ and Python](/tutorials/ros2/ros2-services-actions/).
 
 **Happy robotics programming!** :robot:

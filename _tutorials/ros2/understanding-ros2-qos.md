@@ -12,7 +12,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/understanding-ros2-qos.jpg
   teaser: /assets/images/ros2/understanding-ros2-qos.jpg
-  og_image_alt: "ROS 2 QoS (Quality of Service): why your nodes don't talk, with a publisher and a subscriber"
+  og_image_alt: "ROS 2 logo above the title ROS 2 QoS Profiles and Compatibility Explained in glowing teal, with offered and requested QoS tables"
   actions:
     - label: "<i class='fas fa-globe'></i> Official ROS 2 Website"
       url: "https://www.ros.org/"
@@ -442,6 +442,6 @@ QoS is immutable after an endpoint is created, so (d) is wrong: overrides are ap
 
 ## What's next
 
-The next tutorial of this series will cover **Services** and **Actions**: how request/reply and long-running goal-based communication differ from topics, and when to reach for each. **Stay tuned**.
+QoS is not only about topics: services and actions use QoS settings too, and [ROS 2 Services and Actions in C++ and Python](/tutorials/ros2/ros2-services-actions/) explains how request/reply and long-running goal-based communication differ from topics, and when to reach for each. The next tutorial of this series takes your nodes beyond a single computer: [ROS 2 on Multiple Machines: ROS_DOMAIN_ID and Discovery](/tutorials/ros2/ros2-multi-machine-networking/).
 
 **Happy robotics programming!** :robot:
