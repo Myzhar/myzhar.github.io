@@ -1,7 +1,7 @@
 ---
 title: "Website News: MyzharBot History, New Tutorials and Past Events"
 last_modified_at: 2026-12-06 22:39:24 +01:00
-excerpt: "A roundup of everything new on myzhar.tech: the pages brought back from my old website myzhar.com, from the MyzharBot history to SmarTC, four tutorials and eight past events, plus new pages about MyzharBot v5, recent events, almost 200 photos from my archive and a few improvements under the hood."
+excerpt: "Back from myzhar.com: the MyzharBot history, SmarTC, four tutorials and eight past events. New: MyzharBot v5, recent events and almost 200 photos."
 description: "What's new on myzhar.tech: MyzharBot v1 to v5, SmarTC, restored tutorials, events from 2014 to 2026 and almost 200 photos from my archive."
 date: 2026-12-06 22:00:00 +01:00
 permalink: /posts/website-news-december-2026/
