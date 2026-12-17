@@ -32,7 +32,6 @@ tags:
 
 <!--
 DRAFT, not published (published: false). Still to do before the PR:
-- header image /assets/images/ros2/ros2-custom-interfaces.jpg (and teaser)
 - build and run every snippet on Jazzy and Lyrical, then replace the "TODO: output" blocks with the real terminal output
 - verify: the exact error when a bounded string is too long in C++ (publish) and in Python (assignment)
 - verify: ros2 interface proto output format
