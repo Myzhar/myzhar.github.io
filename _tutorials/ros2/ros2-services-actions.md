@@ -1446,6 +1446,6 @@ The server doesn't track its clients: only a cancel request stops a goal. <code>
 
 ## What's next
 
-Your nodes can now publish data, answer requests, and run long jobs. The next tutorial of this series shows how to start many configured nodes with a single command: [ROS 2 Python Launch Files and Launch Arguments](/tutorials/ros2/python-launch-explained/).
+Your nodes can now publish data, answer requests, and run long jobs. The next tutorial of this series shows how to define your own messages, services and actions, like the `StressTest` action that we wrote here, with every field type that they can use: [ROS 2 Custom Messages, Services and Actions](/tutorials/ros2/ros2-custom-interfaces/).
 
 **Happy robotics programming!** :robot:

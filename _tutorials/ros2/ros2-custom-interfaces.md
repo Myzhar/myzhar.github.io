@@ -32,11 +32,7 @@ tags:
 
 <!--
 DRAFT, not published (published: false). Still to do before the PR:
-- build and run every snippet on Jazzy and Lyrical, then replace the "TODO: output" blocks with the real terminal output
-- verify: the exact error when a bounded string is too long in C++ (publish) and in Python (assignment)
-- verify: ros2 interface proto output format
-- add the row to the series index (_tutorials/ros2.md) and update the learning path text
-- update "What's next" of ros2-services-actions.md to point here, and this page's "What's next" when tutorial 6 exists
+- update this page's "What's next" when tutorial 6 exists
 -->
 
 ## Introduction
@@ -127,7 +123,16 @@ builtin_interfaces/Time stamp
 string frame_id
 ```
 
-`ros2 interface proto` is handy when you call a service or publish a message from the command line: it prints all the fields with their default values, ready to edit.
+`ros2 interface proto` is handy when you call a service or publish a message from the command line: it prints all the fields with their default values, in YAML between double quotes, ready to paste into a command and edit:
+
+```bash
+$ ros2 interface proto std_msgs/msg/Header
+"stamp:
+  sec: 0
+  nanosec: 0
+frame_id: ''
+"
+```
 
 ## Anatomy of an interface file
 
@@ -173,7 +178,7 @@ These are all the built-in types, with the type that they become in C++ and in P
 
 A few things are worth knowing about them.
 
-- **Python checks the values, C++ doesn't.** Python has a single `int` type and a single `float` type, so the generated code checks every assignment: `msg.core_count = 70000` raises an `AssertionError` that tells you the valid range of a `uint16`. In C++, the same assignment compiles, maybe with a warning, and silently wraps the value to 4464. Choose types that hold every value that your data can take.
+- **By default, neither C++ nor Python checks the values.** In C++, `msg.core_count = 70000` compiles, at most with a warning, and silently wraps the value to 4464, which is what the subscribers receive. On Jazzy and Lyrical, Python does the same: the generated code can check every assignment, but the checks are disabled by default, for speed. Enable them while you develop by setting the environment variable `ROS_PYTHON_CHECK_FIELDS=1`: the same assignment then raises `AssertionError: The 'core_count' field must be an unsigned integer in [0, 65535]`. Either way, choose types that hold every value that your data can take.
 - **`byte` and `char` are both 8-bit unsigned values in C++**. Use `byte`, or arrays of `uint8`, for raw binary data. `char` is a leftover from ROS 1: despite its name, it isn't a character, and in Python it's a plain `int`. To send text, use `string`.
 - **`string` versus `wstring`**: `string` holds UTF-8 text, so it can already contain any character, accents and emoji included. You almost never need `wstring`.
 - **`float32` or `float64`?** Use `float64` for values that need precision, like positions, times and anything you integrate; `float32` for large arrays where precision matters less than size, like point clouds or per-core loads. Floating point fields can hold `NaN` and infinity, which many standard types use to say "unknown" or "out of range": if you do the same, write it in the comment.
@@ -208,10 +213,10 @@ string<=10[<=5] up_to_five_strings_up_to_ten_characters_each
 How to choose:
 
 - **Unbounded arrays** are the normal choice: the core loads of a CPU, the points of a path, the detections of an image. The number of elements is sent with the data.
-- **Fixed size arrays** are for data whose size never changes and is part of its meaning: the 9 elements of a 3×3 covariance matrix (`float64[9] covariance` in `sensor_msgs/msg/Imu`), the 4 corners of a rectangle. In Python, assigning a list of the wrong length raises an error.
+- **Fixed size arrays** are for data whose size never changes and is part of its meaning: the 9 elements of a 3×3 covariance matrix (`float64[9] covariance` in `sensor_msgs/msg/Imu`), the 4 corners of a rectangle. Python checks the length only when `ROS_PYTHON_CHECK_FIELDS=1` is set.
 - **Bounded arrays and strings** say that the data can't be longer than a limit. They matter mostly for real-time and embedded systems, like micro-ROS on a microcontroller, where all the memory must be allocated in advance: a bound lets the middleware size the buffers. On a normal computer, they are rarely needed.
 
-> :warning: **WARNING**: Python checks the bound when you assign the field. C++ doesn't check it when you assign, because a bounded string is a plain `std::string`: the error comes later, when the message is serialized for publishing. <!-- TODO: verify and quote the exact C++ error on Jazzy -->
+> :warning: **WARNING**: by default, nothing enforces the bounds. With Fast DDS, the default middleware of Jazzy and Lyrical, a C++ or Python node publishes 65 characters in a `string<=64` field without any error, and the subscribers receive all 65. A bounded string is a plain `std::string` in C++, and Python checks the bound only when `ROS_PYTHON_CHECK_FIELDS=1` is set, with `AssertionError: The 'message' field must be string value not longer than 64`. A bound is a promise that your code must keep.
 
 In Python, arrays of numbers aren't plain lists, for speed. You can still assign a list, which is converted for you, and use the field like a list: `len()`, indexing, `for` loops, `max()` all work.
 
@@ -461,11 +466,39 @@ ros2 interface package my_interfaces
 ros2 interface show my_interfaces/srv/SetCpuLimits
 ```
 
-```text
-TODO: output of ros2 interface package and ros2 interface show
+```bash
+$ ros2 interface package my_interfaces
+my_interfaces/srv/SetCpuLimits
+my_interfaces/action/StressTest
+my_interfaces/msg/CpuStatus
+
+$ ros2 interface show my_interfaces/srv/SetCpuLimits
+# Changes the temperature thresholds of the CPU status levels
+
+# Request: the new thresholds, in degrees Celsius
+float64 warn_temperature 70.0    # from this temperature, the level is LEVEL_WARN
+float64 error_temperature 85.0   # from this temperature, the level is LEVEL_ERROR
+---
+# Response
+bool success          # false if the thresholds are not valid, and nothing changed
+string message        # why the request failed, or a confirmation
+CpuStatus status      # the last CPU status, with its level computed with the current thresholds
+	uint8 LEVEL_OK=0
+	uint8 LEVEL_WARN=1
+	uint8 LEVEL_ERROR=2
+	std_msgs/Header header     #
+		builtin_interfaces/Time stamp
+			int32 sec
+			uint32 nanosec
+		string frame_id
+	uint16 core_count          #
+	float32[] core_load        #
+	float64 temperature        #
+	uint8 level 0              #
+	string<=64 message         #
 ```
 
-`ros2 interface show` expands the nested `CpuStatus` inside the response, and the `Header` inside it, with all the comments.
+`ros2 interface show` expands the nested `CpuStatus` inside the response, and the `Header` inside it, but it removes their comments, leaving a bare `#`: only the comments of the type that you asked for are printed. Add `--all-comments` to see the comments of the nested types too, or `--no-comments` to see only the structure.
 
 ## The C++ publisher and service server
 
@@ -710,7 +743,29 @@ ros2 topic echo /cpu_status
 ```
 
 ```text
-TODO: output of ros2 topic echo /cpu_status
+header:
+  stamp:
+    sec: 1797539193
+    nanosec: 835593613
+  frame_id: cpu
+core_count: 12
+core_load:
+- 28.431371688842773
+- 18.085105895996094
+- 17.346939086914062
+- 12.121212005615234
+- 12.371133804321289
+- 8.08080768585205
+- 19.191919326782227
+- 8.0
+- 15.306122779846191
+- 9.0
+- 26.26262664794922
+- 38.38383865356445
+temperature: 39.625
+level: 0
+message: OK
+---
 ```
 
 `ros2 topic echo` knows how to print our type because it reads its definition from the installed `my_interfaces` package. That's why the terminal must source the workspace: without it, the command reports that the type can't be found. Add `--once` to print a single message, or `--field core_load` to print only one field.
@@ -770,7 +825,7 @@ if __name__ == '__main__':
 - **`from my_interfaces.msg import CpuStatus`**: in Python, each kind is a module of the package, and the type is a class of the module, with its original *CamelCase* name.
 - **The constants are class attributes**: `CpuStatus.LEVEL_ERROR`.
 - **`msg.core_load` is an `array.array`**, but `max()` works on it as on a list. `default=0.0` handles the first message, whose array is empty.
-- **`Time.from_msg(msg.header.stamp)`** converts the `builtin_interfaces/Time` of the header into a time of the node clock; subtracting it from `now()` gives a `Duration`, whose `nanoseconds` we convert to milliseconds. On a single computer the age is a fraction of a millisecond. When the publisher runs on another computer, it also contains the difference between the two clocks, which is why the clocks of a multi-machine system must be synchronized, as explained in [ROS 2 on Multiple Machines: ROS_DOMAIN_ID and Discovery](/tutorials/ros2/ros2-multi-machine-networking/).
+- **`Time.from_msg(msg.header.stamp)`** converts the `builtin_interfaces/Time` of the header into a time of the node clock; subtracting it from `now()` gives a `Duration`, whose `nanoseconds` we convert to milliseconds. On a single computer the age is about a millisecond: the time to serialize the message, deliver it, and call the Python callback. When the publisher runs on another computer, it also contains the difference between the two clocks, which is why the clocks of a multi-machine system must be synchronized, as explained in [ROS 2 on Multiple Machines: ROS_DOMAIN_ID and Discovery](/tutorials/ros2/ros2-multi-machine-networking/).
 
 `my_py_pkg` also depends on `my_interfaces` since the previous tutorial. Declare the new executable in the `entry_points` of `~/ros2_ws/src/my_py_pkg/setup.py`:
 
@@ -794,22 +849,35 @@ ros2 run my_py_pkg cpu_status_monitor
 ```
 
 ```text
-TODO: output of the monitor
+[INFO] [1797539667.442317986] [cpu_status_monitor]: OK: 46.2 °C, busiest of 12 cores at 54 %, measured 1.4 ms ago
+[INFO] [1797539668.391304809] [cpu_status_monitor]: OK: 45.4 °C, busiest of 12 cores at 17 %, measured 1.2 ms ago
+[INFO] [1797539669.391681455] [cpu_status_monitor]: OK: 44.5 °C, busiest of 12 cores at 19 %, measured 1.4 ms ago
+[INFO] [1797539670.391934053] [cpu_status_monitor]: OK: 43.8 °C, busiest of 12 cores at 13 %, measured 1.5 ms ago
 ```
 
 ## Calling the service with default values
 
-The `SetCpuLimits` request has default values, so a client can send only the thresholds that it wants to change. Lower the warning threshold to see the monitor switch to warnings, without touching the error threshold:
+The `SetCpuLimits` request has default values, so a client can send only the thresholds that it wants to change. Lower the warning threshold below the temperature of your CPU, to see the monitor switch to warnings, without touching the error threshold. 30 °C is low enough for almost every computer:
 
 ```bash
-ros2 service call /set_cpu_limits my_interfaces/srv/SetCpuLimits "{warn_temperature: 40.0}"
+ros2 service call /set_cpu_limits my_interfaces/srv/SetCpuLimits "{warn_temperature: 30.0}"
 ```
 
 ```text
-TODO: output of ros2 service call, with the nested status in the response
+requester: making request: my_interfaces.srv.SetCpuLimits_Request(warn_temperature=30.0, error_temperature=85.0)
+
+response:
+my_interfaces.srv.SetCpuLimits_Response(success=True, message='Thresholds updated', status=my_interfaces.msg.CpuStatus(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=1797539671, nanosec=388517423), frame_id='cpu'), core_count=12, core_load=[16.32653045654297, 8.247422218322754, 6.060606002807617, 2.0, 5.0, 2.97029709815979, 7.0, 0.0, 5.0505051612854, 2.0, 23.46938705444336, 42.85714340209961], temperature=43.125, level=1, message='CPU hot'))
 ```
 
-The request contains `error_temperature: 85.0`, the default value of the definition, even if we didn't write it. The response contains the nested `CpuStatus`, header included, with the level computed with the new thresholds. Now send invalid thresholds:
+The request contains `error_temperature=85.0`, the default value of the definition, even if we didn't write it. The response contains the nested `CpuStatus`, header included, with the level computed with the new thresholds: `level=1`, which is `LEVEL_WARN`. From the next message, the monitor logs warnings:
+
+```text
+[WARN] [1797539672.391194187] [cpu_status_monitor]: CPU hot: 42.5 °C, busiest of 12 cores at 70 %, measured 1.3 ms ago
+[WARN] [1797539673.391753394] [cpu_status_monitor]: CPU hot: 42.0 °C, busiest of 12 cores at 20 %, measured 1.4 ms ago
+```
+
+Now send invalid thresholds:
 
 ```bash
 ros2 service call /set_cpu_limits my_interfaces/srv/SetCpuLimits "{warn_temperature: 90.0}"
@@ -817,7 +885,7 @@ ros2 service call /set_cpu_limits my_interfaces/srv/SetCpuLimits "{warn_temperat
 
 The server answers with `success: false`, because 90 °C is not lower than the default error threshold of 85 °C. Without defaults, the missing `error_temperature` would be 0, and every request that sets only the warning threshold would fail: defaults make a service easier to use, and safer.
 
-> :bulb: **TIP**: `ros2 interface proto my_interfaces/srv/SetCpuLimits` prints the request with its default values, ready to copy into the `ros2 service call` command.
+> :bulb: **TIP**: `ros2 interface proto my_interfaces/srv/SetCpuLimits` prints the request with its default values, between double quotes, ready to paste into the `ros2 service call` command and edit.
 
 ## Custom actions
 
@@ -846,31 +914,55 @@ When colcon builds `my_interfaces`, the single line `rosidl_generate_interfaces(
 
 ### 1. From .msg to .idl: the adapter
 
-ROS 2 doesn't really use the `.msg`, `.srv` and `.action` formats internally. The first tool, `rosidl_adapter`, translates each file into **IDL**, the Interface Definition Language of the OMG standard that DDS is built on. You find the result in the `build` folder of the workspace, at `build/my_interfaces/rosidl_adapter/my_interfaces/msg/CpuStatus.idl`. Abridged, our message becomes:
+ROS 2 doesn't really use the `.msg`, `.srv` and `.action` formats internally. The first tool, `rosidl_adapter`, translates each file into **IDL**, the Interface Definition Language of the OMG standard that DDS is built on. You find the result in the `build` folder of the workspace, at `build/my_interfaces/rosidl_adapter/my_interfaces/msg/CpuStatus.idl`. Our message becomes:
 
 ```idl
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from my_interfaces/msg/CpuStatus.msg
+// generated code does not contain a copyright notice
+
 #include "std_msgs/msg/Header.idl"
 
 module my_interfaces {
   module msg {
     module CpuStatus_Constants {
+      @verbatim (language="comment", text=
+        "Severity levels")
       const uint8 LEVEL_OK = 0;
       const uint8 LEVEL_WARN = 1;
       const uint8 LEVEL_ERROR = 2;
     };
+    @verbatim (language="comment", text=
+      "Status of the CPU of the robot computer")
     struct CpuStatus {
+      @verbatim (language="comment", text=
+        "time of the measurement; frame_id is \"cpu\"")
       std_msgs::msg::Header header;
+
+      @verbatim (language="comment", text=
+        "number of online CPU cores")
       uint16 core_count;
+
+      @verbatim (language="comment", text=
+        "load of each core, from 0.0 to 100.0 percent; empty in the first message")
       sequence<float> core_load;
+
+      @verbatim (language="comment", text=
+        "CPU temperature, in degrees Celsius; NaN if it can't be read")
       double temperature;
+
+      @verbatim (language="comment", text=
+        "one of the LEVEL_* constants")
       @default (value=0)
       uint8 level;
+
+      @verbatim (language="comment", text=
+        "short description of the level, for humans")
       string<64> message;
     };
   };
 };
 ```
-<!-- TODO: replace with the real generated file, comments (@verbatim annotations) included -->
 
 The translation shows the meaning of the ROS types: `float32` and `float64` are the `float` and `double` of IDL, an unbounded array is a `sequence`, a bounded array is a `sequence<T, N>`, a bounded string is a `string<N>`, default values become `@default` annotations, the comments become `@verbatim` annotations, and the constants move to a separate module. A service becomes two structures, `SetCpuLimits_Request` and `SetCpuLimits_Response`, and an action becomes several structures and services. You can also write `.idl` files by hand and list them in `rosidl_generate_interfaces()`: they give access to a few features that the `.msg` format lacks, but `.msg` files are simpler, and they are what everybody reads.
 
@@ -887,7 +979,7 @@ Each generator is a separate package that registers itself with rosidl. The `ros
 - **`rosidl_generator_py`** generates the Python class, in `_cpu_status.py`, and a small **C extension** that converts a Python message to the C structure and back. Python messages don't travel as Python objects: when you publish, `rclpy` converts the message to its C structure, field by field, and `rcl` publishes that. This conversion is part of the reason why large messages, like images and point clouds, are much slower in Python than in C++.
 - **`rosidl_generator_type_description`** (Iron and newer) generates a JSON description of each type, and a **type hash** computed from it, a string that starts with `RIHS01_`. Two definitions with the same name but a different content have different hashes.
 
-The generated files end up in the `install` folder: the C++ headers under `install/my_interfaces/include/my_interfaces/`, the Python modules under `install/my_interfaces/lib/python3.X/site-packages/my_interfaces/`, and the original `.msg`, the `.idl` and the JSON description under `install/my_interfaces/share/my_interfaces/`. Opening `cpu_status__struct.hpp` or `_cpu_status.py` once is the best way to understand what your definition turns into.
+The generated files end up in the `install` folder: the C++ headers under `install/my_interfaces/include/my_interfaces/my_interfaces/`, the Python modules under `install/my_interfaces/lib/python3.X/site-packages/my_interfaces/`, and the original `.msg`, the `.idl` and the JSON description under `install/my_interfaces/share/my_interfaces/`. Opening `cpu_status__struct.hpp` or `_cpu_status.py` once is the best way to understand what your definition turns into.
 
 ### 4. The type supports: from the code to bytes
 
@@ -906,12 +998,34 @@ When the C++ node calls `_publisher->publish(msg)`:
 2. The RMW implementation serializes the structure into CDR, using the type support, and hands the bytes to the middleware. In DDS, the topic type is called `my_interfaces::msg::dds_::CpuStatus_`.
 3. On the other side, the middleware delivers the bytes to the Python node, where the C type support deserializes them into a C structure, and the C extension generated by `rosidl_generator_py` converts it into a `CpuStatus` Python object, which is passed to the callback.
 
-This is also why both sides must be built from the same definition: the bytes on the wire carry the values, not the names or the types of the fields. If the publisher writes a `uint16` where the subscriber expects a `float32`, the subscriber reads garbage. Since Iron, nodes also announce the type hash of each topic during discovery, and `ros2 topic info -v` shows it, so a mismatch can be detected instead of producing wrong data.
-<!-- TODO: verify how Jazzy reports a type hash mismatch (log message, or publisher and subscriber silently not matched), and show the ros2 topic info -v output -->
+This is also why both sides must be built from the same definition: the bytes on the wire carry the values, not the names or the types of the fields. If the publisher writes a `uint16` where the subscriber expects a `float32`, the subscriber reads garbage. Since Iron, nodes also announce the type hash of each topic during discovery, and `ros2 topic info -v` shows it. But on Jazzy and Lyrical with Fast DDS, a different hash doesn't stop anything, and nothing is logged: the publisher and the subscriber match, and the subscriber reads the bytes with its own layout. To try it, I changed `core_count` to `uint32` in a copy of the workspace, and ran the Python monitor from the copy: it kept running without any warning (the values even looked right, by luck of the alignment of the fields), and only the hashes show that the definitions differ:
+
+```text
+$ ros2 topic info -v /cpu_status
+Type: my_interfaces/msg/CpuStatus
+
+Publisher count: 1
+
+Node name: cpu_status_publisher
+Node namespace: /
+Topic type: my_interfaces/msg/CpuStatus
+Topic type hash: RIHS01_c233daa70ab2a2f49f308fcd31f875fb1aa2e36b13a15efc63b3eda289448403
+Endpoint type: PUBLISHER
+...
+
+Subscription count: 1
+
+Node name: cpu_status_monitor
+Node namespace: /
+Topic type: my_interfaces/msg/CpuStatus
+Topic type hash: RIHS01_1933c5c17f362436e43bff95f976956c872ecbf88bb505435397b9b5bb8d7393
+Endpoint type: SUBSCRIPTION
+...
+```
 
 ## Troubleshooting
 
-**"The passed message type is invalid" or "package 'my_interfaces' not found"**, from `ros2 topic echo`, `ros2 service call` or a Python node. The terminal doesn't know the type: source the workspace with `source ~/ros2_ws/install/setup.bash`, in every terminal. If you just added the type, build `my_interfaces` again.
+**"The passed message type is invalid", "Unknown package 'my_interfaces'" or "No module named 'my_interfaces'"**, from `ros2 topic echo`, `ros2 service call`, `ros2 interface show` or a Python node. The terminal doesn't know the type: source the workspace with `source ~/ros2_ws/install/setup.bash`, in every terminal. If you just added the type, build `my_interfaces` again.
 
 **`fatal error: my_interfaces/msg/cpu_status.hpp: No such file or directory`**, when building a C++ package. Check the name of the include: the file name is the type name in *snake_case*, `CpuStatus` becomes `cpu_status.hpp`. Then check that the package has `find_package(my_interfaces REQUIRED)` and links `${my_interfaces_TARGETS}` in `CMakeLists.txt`, and `<depend>my_interfaces</depend>` in `package.xml`.
 
@@ -919,9 +1033,9 @@ This is also why both sides must be built from the same definition: the bytes on
 
 **You changed a definition, but the nodes still see the old one.** Interfaces are compiled: after changing a `.msg`, `.srv` or `.action` file, build `my_interfaces` again, and then **every package that uses it**, because their C++ code was compiled with the old headers. The simplest way is to build the whole workspace. In a running system, restart every node that uses the type.
 
-**Two nodes use the same type, but they don't communicate.** Both must use code generated from the same definition. If one computer, or a Docker container, has an older version of `my_interfaces`, the two definitions have the same name but a different content, and the middleware can't match them, or can't read the data. Build the same version of the interface package everywhere. `ros2 topic info -v /cpu_status` shows the type of each publisher and subscriber.
+**Two nodes use the same type, but the data is wrong, or they don't communicate.** Both must use code generated from the same definition. If one computer, or a Docker container, has an older version of `my_interfaces`, the two definitions have the same name but a different content: depending on the middleware, the nodes don't match, or, as with Fast DDS, they match and the subscriber reads the data with the wrong layout. Compare the `Topic type hash` lines of `ros2 topic info -v /cpu_status`: different hashes mean different definitions. Build the same version of the interface package everywhere.
 
-**`AssertionError` in Python when assigning a field.** The value doesn't fit the type of the field: a negative number in an unsigned field, a number out of range, a string longer than its bound, a list of the wrong length for a fixed size array, or a value of the wrong type, like an `int` for a `string`. The error message says which field and what it accepts. The same mistakes in C++ compile, and give wrong data at run time.
+**`AssertionError` in Python when assigning a field.** You enabled the checks with `ROS_PYTHON_CHECK_FIELDS=1`, and the value doesn't fit the type of the field: a negative number in an unsigned field, a number out of range, a string longer than its bound, a list of the wrong length for a fixed size array, or a value of the wrong type, like an `int` for a `string`. The error message says which field and what it accepts. Without the checks, the same mistakes give wrong data, or fail only when the node publishes: a `float` in an integer field even stops the Python process with a failed C assertion. In C++, they compile, and give wrong data at run time.
 
 ## Conclusion
 
