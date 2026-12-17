@@ -358,6 +358,66 @@ def art_services(a):
            24, a.c["light"], "middle")
 
 
+def art_interfaces(a):
+    # three interface files: a message, a service and an action
+    files = [
+        ("CpuStatus.msg", ".msg", [
+            "uint8 LEVEL_WARN=1",
+            "std_msgs/Header header",
+            "uint16 core_count",
+            "float32[] core_load",
+            "float64 temperature",
+            "uint8 level 0",
+            "string<=64 message"]),
+        ("SetCpuLimits.srv", ".srv", [
+            "float64 warn_temperature 70.0",
+            "float64 error_temperature 85.0",
+            "---",
+            "bool success",
+            "string message",
+            "CpuStatus status"]),
+        ("StressTest.action", ".action", [
+            "float64 duration",
+            "---",
+            "float64 max_temperature",
+            "float64 elapsed",
+            "---",
+            "float64 temperature",
+            "float64 elapsed"]),
+    ]
+    w, h, gap, y = 480, 380, 40, 486
+    x0 = (W - 3 * w - 2 * gap) / 2
+    for i, (name, ext, lines) in enumerate(files):
+        x = x0 + i * (w + gap)
+        f = 46  # folded corner
+        a.add(f'<path d="M {x} {y} L {x + w - f} {y} L {x + w} {y + f} '
+              f'L {x + w} {y + h} L {x} {y + h} Z" fill="{a.c["accent"]}" '
+              f'fill-opacity="0.08" stroke="{a.c["accent"]}" '
+              f'stroke-width="3" stroke-linejoin="round"/>')
+        a.add(f'<path d="M {x + w - f} {y} L {x + w - f} {y + f} '
+              f'L {x + w} {y + f}" fill="{a.c["accent"]}" fill-opacity="0.25" '
+              f'stroke="{a.c["accent"]}" stroke-width="3" '
+              f'stroke-linejoin="round"/>')
+        a.text(x + 26, y + 40, name, 26, a.c["white"], font=TITLE_FONT,
+               weight="bold")
+        a.add(f'<line x1="{x}" y1="{y + 62}" x2="{x + w}" y2="{y + 62}" '
+              f'stroke="{a.c["accent"]}" stroke-width="2" opacity="0.6"/>')
+        ly = y + 104
+        for ln in lines:
+            if ln == "---":
+                a.add(f'<line x1="{x + 26}" y1="{ly - 14}" x2="{x + w - 26}" '
+                      f'y2="{ly - 14}" stroke="{a.c["accent"]}" '
+                      f'stroke-width="2" stroke-dasharray="10 8"/>')
+                ly += 30
+                continue
+            a.text(x + 26, ly, ln, 23, a.c["light"])
+            ly += 38
+        # file type badge in the bottom right corner
+        bw = text_width(ext, 30) + 36
+        a.box(x + w - bw - 20, y + h - 66, bw, 48, ext, 30, rx=24,
+              fill_op=0.22, font=TITLE_FONT, label_fill=a.c["white"])
+
+
 def art_launch(a):
     code = ["def generate_launch_description():",
             "    namespace = LaunchConfiguration('namespace')",
@@ -503,6 +563,8 @@ TUTORIALS = [
      ["ROS 2 Namespaces and", "Node Names Explained"], art_namespaces),
     ("ros2-services-actions", 278,
      ["ROS 2 Services and Actions", "in C++ and Python"], art_services),
+    ("ros2-custom-interfaces", 66,
+     ["ROS 2 Custom Messages,", "Services and Actions"], art_interfaces),
     ("python-launch-explained", 333,
      ["ROS 2 Python Launch Files", "and Launch Arguments"], art_launch),
     ("ros2-node-composition-explained", 140,
