@@ -1,5 +1,6 @@
 ---
 title: "ROS 2 Custom Messages, Services and Actions"
+last_modified_at: 2026-12-18 00:19:30 +01:00
 date: 2026-12-17 21:30:00 +01:00
 
 short_title: "ROS 2 Custom Interfaces"

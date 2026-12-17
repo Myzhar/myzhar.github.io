@@ -1,5 +1,6 @@
 ---
 title: "ROS 2 Services and Actions in C++ and Python"
+last_modified_at: 2026-12-18 00:19:30 +01:00
 date: 2026-12-12 21:00:00 +01:00
 short_title: "ROS 2 Services and Actions"
 description: "ROS 2 services and actions in C++ and Python: service vs action, when to use each, servers and clients, feedback, cancel, and why a client waits forever."
