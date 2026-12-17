@@ -325,6 +325,8 @@ Add a header to every message that carries a measurement. By convention it's the
 - replay a bag file and process the data at the right times;
 - transform the data with TF2 at the time of the measurement, which matters on a moving robot.
 
+> :bulb: **Tip**: why are there both `Pose` and `PoseStamped`? The plain types of `geometry_msgs`, like `Point`, `Pose`, `Twist` or `Transform`, have no header: they are building blocks, made to be nested in other messages. Each one has a `Stamped` twin that wraps it with a header, for when it travels alone on a topic: `PoseStamped` is just a `header` plus a `pose` field. Keeping the two apart avoids repeating the header where it isn't needed: `PoseArray` has one header for all its `Pose` elements, measured at the same time in the same frame, while `nav_msgs/Path` is an array of `PoseStamped`, because each pose of a path has its own time. Types that always carry a measurement, like `sensor_msgs/Image` or `sensor_msgs/Imu`, have a header but no suffix: there is no plain twin to tell them apart from. Follow the same convention for your own types: when you publish a plain type on a topic, prefer its `Stamped` version, so that subscribers know when and where the data was measured.
+
 > :pushpin: **Note**: if you come from ROS 1, note that the `Header` of ROS 2 no longer has a `seq` field. The middleware has its own sequence numbers, and a counter in every message was rarely useful.
 
 Filling the header takes two lines. In C++, inside a node:
