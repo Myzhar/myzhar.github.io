@@ -7,3 +7,7 @@ analytics:
 
 sass:
   style: expanded
+
+# Show drafts (published: false) and future-dated pages when serving locally
+future: true
+unpublished: true
