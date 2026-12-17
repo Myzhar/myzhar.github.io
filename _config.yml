@@ -276,3 +276,4 @@ after_footer_scripts :
   - /assets/js/video-embed.js
   - /assets/js/toc-scrollspy.js
   - /assets/js/quiz-tracking.js
+  - /assets/js/back-to-top.js
