@@ -1076,3 +1076,64 @@ figure img[loading="lazy"] {
 
   &:hover, &:focus { color: $mz-black; background-color: $mz-yellow; }
 }
+
+/* "Back to top" button (assets/js/back-to-top.js): round, dark with a yellow arrow, in the
+   bottom right corner; it fades in once the reader has scrolled down one window height.
+   Not named .back-to-top: the theme already styles that class (a text link). */
+.scroll-top {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 15;  // above the page content, below the masthead (20)
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: $mz-yellow;
+  background-color: rgba(31, 34, 38, 0.92);  // $mz-surface, a little see-through
+  border: 1.5px solid $mz-graphite;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.5rem);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s,
+    color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+  &.is--visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: $mz-black;
+    background-color: $mz-yellow;
+    border-color: $mz-yellow;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $mz-yellow-light;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+    transition: none;
+  }
+
+  @media print {
+    display: none;
+  }
+}
+
+// The sticky table of contents reaches down to the bottom of the window: end it above the
+// button, so the button never covers its last entries (theme value: calc(100vh - 7em))
+@media (min-width: 64em) {
+  .sidebar__right.sticky .toc .toc__menu { max-height: calc(100vh - 7em - 4.5rem); }
+}
