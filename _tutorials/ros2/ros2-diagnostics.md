@@ -35,7 +35,7 @@ A robot is a collection of devices and programs that fail in many small ways: a 
 
 ROS 2 has a standard answer to this question: **diagnostics**. Every node that drives a device, or does important work, reports its health on a single topic, `/diagnostics`, with a simple status (OK, WARN or ERROR), a short message, and a list of values. An aggregator node collects all the reports, groups them by subsystem, and computes the health of the whole robot. A GUI, `rqt_robot_monitor`, shows it all in a tree, with green, yellow and red icons.
 
-Many drivers already publish diagnostics: the [ZED ROS 2 Wrapper](https://github.com/stereolabs/zed-ros2-wrapper) that I maintain at [StereoLabs](https://www.stereolabs.com/), for example, publishes diagnostics with the frame rate, the processing time and the temperature of the camera.
+Many drivers already publish diagnostics: the [ZED ROS 2 Wrapper](https://github.com/stereolabs/zed-ros2-wrapper) that I maintain at [StereoLabs](https://www.stereolabs.com/), for example, publishes diagnostics with the frame rate, the processing time, the temperature of the camera, and other useful details to check the status of the device and the node.
 
 In [ROS 2 Custom Messages, Services and Actions](/tutorials/ros2/ros2-custom-interfaces/) we wrote a `CpuStatus` message with OK, WARN and ERROR levels, and I noted that it overlaps with the standard diagnostics. In this tutorial we connect the two: we add standard diagnostics to the C++ node of that tutorial, write a small diagnostic node in Python, group everything with the aggregator, and watch the result in `rqt_robot_monitor`.
 
@@ -674,6 +674,8 @@ Between groups, the rule is different. If the disk monitor had its own analyzer,
 Turning silence into a status is the most useful feature of the aggregator, and the reason to run it even on a small robot: a node that crashes, or hangs in a callback, stops publishing its diagnostics, and the aggregator makes that visible. On the raw `/diagnostics` topic, a crashed node simply disappears.
 
 ### Diagnostics in Foxglove
+
+> :pushpin: **Note**: [Foxglove](https://foxglove.dev/){:target="_blank"} is a visualization and debugging tool for robotics data, an alternative to RViz2 and the rqt tools. It runs as a desktop app or in the browser, connects to a live robot or opens recorded bag files, and shows the data in panels that you arrange freely: images, plots, 3D views, logs and more. It needs a free account.
 
 Foxglove has two panels for diagnostics, **Diagnostics – Summary** and **Diagnostics – Detail**. To use them on a live robot, install and start the Foxglove bridge, then open a **Foxglove WebSocket** connection to `ws://localhost:8765`, or to the address of the robot:
 
