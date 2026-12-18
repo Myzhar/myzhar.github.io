@@ -294,7 +294,7 @@ I did not want to publish untested code, so I verified both implementations agai
 * the `double` version matches the NumPy implementation of the bias corrected EWA within 5·10<sup>-13</sup>, the `float` version within 0.001 counts;
 * the fixed-point version matches a bit-exact Python model on every sample, and stays within 0.61 counts of the equivalent floating-point EWA;
 * the fixed-point version was also run with *k* = 1, 8 and 15 on full-scale 16-bit inputs (constant 65535, a 0 to 65535 step, uniform random values) to check that the accumulator never overflows and that a constant input converges exactly to its value;
-* the usage examples above compile as shown (with a stub `readSensor()`), and the `double` class was run on 200000 random samples to check the long-term behaviour of the *α<sup>t</sup>* term.
+* the usage examples above compile as shown (with a stub `readSensor()`), and the `double` class was run on 200000 random samples to check the long-term behavior of the *α<sup>t</sup>* term.
 
 ## Conclusions
 

@@ -60,7 +60,7 @@ By the end you will be able to:
 - Configure OpenCV 5.0.0 with the DNN CUDA backend, and read the CMake summary well enough to know it worked before spending an hour compiling.
 - Avoid the NumPy 2 ABI trap that Ubuntu 24.04 sets for you specifically.
 - Prove, in five escalating checks, that inference is running on the GPU rather than politely pretending to.
-- Survive the OpenCV 5 API reorganisation that hits the moment you compile your first program against it.
+- Survive the OpenCV 5 API reorganization that hits the moment you compile your first program against it.
 
 ## Three things people mean by "OpenCV with CUDA"
 
@@ -518,7 +518,7 @@ sudo mkswap /swapfile && sudo swapon /swapfile
 
 The configure command above deliberately used `/opt/opencv-5.0.0` rather than `/usr/local`. This is the single best habit in this whole tutorial:
 
-- Nothing gets mixed with Ubuntu's or ROS 2's OpenCV, so nothing you already depend on changes behaviour.
+- Nothing gets mixed with Ubuntu's or ROS 2's OpenCV, so nothing you already depend on changes behavior.
 - Uninstalling is `sudo rm -rf /opt/opencv-5.0.0`, with no manifest hunting.
 - You can keep 5.0.0 and 5.1.0 side by side and switch a project between them with one CMake variable.
 

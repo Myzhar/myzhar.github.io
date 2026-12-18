@@ -45,9 +45,9 @@ tags:
 
 There is a particular kind of frustration that comes with wanting object detection in a project. You install PyTorch. Then CUDA-enabled PyTorch. Then a specific `torchvision`. Then a package that pins `numpy<2`. Two gigabytes of wheels later, your robot's Jetson has no disk space left, and all you actually wanted was to know whether there is a **person** in front of the camera.
 
-The alternative is much simpler than most people realise: **OpenCV can run YOLO by itself**. The `dnn` module loads an ONNX file, runs it on your NVIDIA® GPU through its CUDA backend, and hands you back a tensor. No PyTorch at runtime. No Python at runtime, if you do not want it. One dependency you almost certainly already have.
+The alternative is much simpler than most people realize: **OpenCV can run YOLO by itself**. The `dnn` module loads an ONNX file, runs it on your NVIDIA® GPU through its CUDA backend, and hands you back a tensor. No PyTorch at runtime. No Python at runtime, if you do not want it. One dependency you almost certainly already have.
 
-The catch is that OpenCV gives you a *tensor*, not a list of objects. Everything between "raw pixels" and "there is a dog at (312, 48, 190, 240)" is your job: the letterbox, the normalisation, the transposition, the confidence filtering, the non-maximum suppression, and the mapping back into the original frame. Get any one of those wrong and you get boxes that are subtly shifted, or objects that vanish near the image border, or a wall of duplicates.
+The catch is that OpenCV gives you a *tensor*, not a list of objects. Everything between "raw pixels" and "there is a dog at (312, 48, 190, 240)" is your job: the letterbox, the normalization, the transposition, the confidence filtering, the non-maximum suppression, and the mapping back into the original frame. Get any one of those wrong and you get boxes that are subtly shifted, or objects that vanish near the image border, or a wall of duplicates.
 
 This tutorial walks through every one of those steps, in Python and in C++, with the maths spelled out. It also covers the part that most guides skip: **how to make sure the inference actually runs on the GPU**, which on OpenCV 5 is no longer the default and announces itself with nothing more than two easily-missed warning lines.
 
@@ -60,7 +60,7 @@ By the end of this tutorial you will be able to:
 - Build OpenCV with the CUDA DNN backend, and *verify* that it is being used.
 - Explain the shape `1 x 84 x 8400` and decode it correctly.
 - Write a complete real-time detector in Python **and** in C++.
-- Recognise the handful of failure modes that produce "almost working" detections.
+- Recognize the handful of failure modes that produce "almost working" detections.
 
 {: .notice--info}
 **All the code on this page is available on GitHub**, ready to clone and run:
@@ -133,7 +133,7 @@ For everyday indoor use on a desktop GPU, **YOLO11s** is the sweet spot: `n` mis
 
 > :pushpin: **Note on YOLO26**: Ultralytics released [YOLO26](https://docs.ultralytics.com/models/yolo26){:target="_blank"} in January 2026, and it is genuinely better on paper. But its default head is **NMS-free and end-to-end**: it emits a `(1, 300, 6)` tensor of *already-suppressed* detections rather than the `(1, 84, 8400)` candidate grid we decode below. That is a nice simplification, but the decode is different, and the CUDA backend's coverage of its operator set is not something I would rely on yet. If you try it, open the ONNX file in [Netron](https://netron.app/){:target="_blank"} and confirm the output layout before writing any parsing code; do not assume it is `(x1, y1, x2, y2, conf, class_id)` just because that is the usual convention.
 
-> :warning: **Read this before you ship anything.** Ultralytics YOLO models and code are released under **AGPL-3.0** or a paid Enterprise licence. AGPL is a strong copyleft licence with a network clause: if you deploy a product that uses these weights, you may be required to release your own source. For a hobby project or internal research this is a non-issue. For a commercial product it very much is one. If AGPL does not work for you, [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX){:target="_blank"} is **Apache-2.0**, is COCO-trained, and is explicitly supported by OpenCV's DNN module, and the pipeline below works for it too, with a different pre-processing normalisation and an output layout that includes an objectness column.
+> :warning: **Read this before you ship anything.** Ultralytics YOLO models and code are released under **AGPL-3.0** or a paid Enterprise license. AGPL is a strong copyleft license with a network clause: if you deploy a product that uses these weights, you may be required to release your own source. For a hobby project or internal research this is a non-issue. For a commercial product it very much is one. If AGPL does not work for you, [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX){:target="_blank"} is **Apache-2.0**, is COCO-trained, and is explicitly supported by OpenCV's DNN module, and the pipeline below works for it too, with a different pre-processing normalization and an output layout that includes an objectness column.
 
 ### Exporting the model to ONNX
 
@@ -380,7 +380,7 @@ resized = cv2.resize(frame, (640, 640))   # DON'T
 
 This squashes a 16:9 frame into a square. Every person becomes short and wide, every bottle becomes a stubby cylinder, shapes the network has never seen in training. Accuracy drops noticeably, and it drops *most* on the classes with distinctive aspect ratios, which is to say most of the useful ones.
 
-The correct operation is a **letterbox**: scale by a single factor that fits the longest side, then pad the remainder with a constant colour.
+The correct operation is a **letterbox**: scale by a single factor that fits the longest side, then pad the remainder with a constant color.
 
 {% include figure popup=true image_path="/assets/images/tutorials/yolo_opencv_cuda/yolo-letterbox.svg" alt="Letterbox preprocessing: uniform scaling of a 1280x720 frame to 640x360, then symmetric padding to 640x640" caption="A 1280x720 frame letterboxed to 640x640. The scale factor is uniform, so nothing is distorted; the leftover 280 rows are split evenly into two 140-pixel grey bands." %}
 
@@ -1266,7 +1266,7 @@ FP16 is the first thing to try, because it is a one-line change and it costs alm
 inference_ms = net.getPerfProfile()[0] / cv2.getTickFrequency() * 1000.0
 ```
 
-Compare that number with your end-to-end loop time. The gap is your pre- and post-processing plus the two PCIe transfers, and on a fast GPU with a small model that gap can easily be *larger* than the inference itself. If it is, stop optimising the network; optimise the Python.
+Compare that number with your end-to-end loop time. The gap is your pre- and post-processing plus the two PCIe transfers, and on a fast GPU with a small model that gap can easily be *larger* than the inference itself. If it is, stop optimizing the network; optimize the Python.
 
 > :pushpin: **Note**: With the CUDA backend, the per-layer breakdown from `getPerfProfile(timings)` is not always populated, because layers get fused and executed asynchronously. The total is reliable; treat the per-layer numbers with suspicion.
 
@@ -1300,7 +1300,7 @@ The failure modes here are unusually deceptive, because most of them produce out
 | Overlapping objects of different classes disappear                                                                     | Class-agnostic `NMSBoxes`                                                          | Use `NMSBoxesBatched`                                                                                                        |
 | Dozens of `CUDA backend will fallback to the CPU implementation for the layer ...`                                     | Export used an opset with operators the CUDA backend lacks                         | Re-export with `opset=12 simplify=True`                                                                                      |
 | `Can't create layer ... of type ...` at load time                                                                      | Exported with `nms=True` or `dynamic=True`                                         | Re-export with both off                                                                                                      |
-| Detections stop at the frame edges                                                                                     | Boxes clipped away because the object is half out of frame                         | Expected behaviour of the clip; lower the confidence threshold if it matters                                                 |
+| Detections stop at the frame edges                                                                                     | Boxes clipped away because the object is half out of frame                         | Expected behavior of the clip; lower the confidence threshold if it matters                                                 |
 | Build picks the wrong OpenCV                                                                                           | System `libopencv-dev` shadows your `/usr/local` build                             | `-D OpenCV_DIR=/usr/local/lib/cmake/opencv4`                                                                                 |
 
 ## When to stop using OpenCV DNN
