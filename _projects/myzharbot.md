@@ -32,7 +32,9 @@ I designed [MyzharBot v1](/projects/myzharbot/myzharbot-v1/) from scratch as a t
 
 For every version I document the mechanical design, the electronics and sensors I chose and why, the software stack running on board, and the specific problems I hit and how I solved them, rather than just showing a finished robot driving around. If you're building your own robotic platform and want to study sensor fusion or autonomous navigation on real hardware, I hope these writeups save you some of the trial and error I went through myself.
 
-|  | Version | Description |
+<!-- markdownlint-disable MD055 MD056 -->
+
+| | Version | Description |
 | :----: | :------: | :---------- |
 | [![MyzharBot v1](/assets/images/projects/myzharbot/v1/MyzharBot-v1.0.jpg)](/projects/myzharbot/myzharbot-v1/) | [**MyzharBot v1**](/projects/myzharbot/myzharbot-v1/) | The first version of MyzharBot, a tracked robot platform built from scratch to study sensor fusion for autonomous navigation. |
 | [![MyzharBot v2](/assets/images/projects/myzharbot/v2/MyzharBot-v2.0.jpg)](/projects/myzharbot/myzharbot-v2/) | [**MyzharBot v2**](/projects/myzharbot/myzharbot-v2/) | First steps toward autonomous navigation, with improved hardware and early autonomous capabilities. |
@@ -40,6 +42,8 @@ For every version I document the mechanical design, the electronics and sensors 
 | [![MyzharBot v4](/assets/images/projects/myzharbot/v4/MyzharBot-v4.1.jpg)](/projects/myzharbot/myzharbot-v4/) | [**MyzharBot v4**](/projects/myzharbot/myzharbot-v4/) | The version with too many mechanical problems to be really usable. The lessons learned went straight into v5. |
 | [![MyzharBot v5](/assets/images/projects/myzharbot/v5/makerfaire-2024-robot.jpg)](/projects/myzharbot/myzharbot-v5/) | [**MyzharBot v5**](/projects/myzharbot/myzharbot-v5/) | The current version, in development. The 3D printable parts of the two tracks are already [on MakerWorld](https://makerworld.com/en/models/44175-myzharbot-v5-tracks){: target="_blank"}. |
 {: style="table-layout: fixed;" }
+
+<!-- markdownlint-enable MD055 MD056 -->
 
 <style>
   table th:nth-child(1), table td:nth-child(1) { width: 20%; }

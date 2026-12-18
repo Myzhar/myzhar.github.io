@@ -31,8 +31,6 @@ tags:
   - "Releases"
 ---
 
-
-
 It's out! **ROS 2 Lyrical Luth** has officially landed, and I have to say: this is the release I've been looking forward to for a while. It's the twelfth ROS 2 distribution and a brand new **Long-Term Support (LTS)** release, supported until **May 2031**.
 
 {% include figure popup=true image_path="/assets/images/ros2/ros2-lyrical-luth-release.jpg" alt="ROS 2 Lyrical Luth release artwork: a turtle dressed as a medieval bard playing a lute among jellyfish" max_width="300px" %}
@@ -116,12 +114,12 @@ For anyone doing serious performance work:
 
 ## Supported platforms
 
-| Tier | Platform |
-|------|----------|
-| 1 | Ubuntu 26.04 amd64 / arm64 |
-| 1 | Windows 11 (VS 2022) amd64 |
-| 2 | RHEL 10 amd64 |
-| 3 | Ubuntu 24.04, macOS, Debian Trixie, OpenEmbedded |
+| Tier | Platform                                         |
+| ---- | ------------------------------------------------ |
+| 1    | Ubuntu 26.04 amd64 / arm64                       |
+| 1    | Windows 11 (VS 2022) amd64                       |
+| 2    | RHEL 10 amd64                                    |
+| 3    | Ubuntu 24.04, macOS, Debian Trixie, OpenEmbedded |
 
 ---
 

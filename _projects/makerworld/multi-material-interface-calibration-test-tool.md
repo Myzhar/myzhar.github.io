@@ -74,21 +74,21 @@ These are the best settings I found with **PLA** as the main material and **PETG
 
 ### Advanced
 
-| Setting | Value | Why |
-| --- | --- | --- |
-| Support wall loops | 0 | No walls around the supports |
-| Top Z distance | 0.1 mm | With 0, the nozzle smears the contact layer onto the interface: rough surface and hard removal |
-| Bottom Z distance | 0 mm | Unlike the top, this can be 0 |
-| Base pattern | Rectilinear | Easy removal |
-| Base pattern spacing | 2 mm | Easy removal |
-| Pattern angle | 0° | Not critical |
-| Top interface layers | 2 | 1 is too thin to remove; 3 or more removes more easily but needs more filament swaps |
-| Bottom interface layers | 2 | Same as the top |
-| Interface pattern | Grid | Breaks away cleanly and leaves a smooth surface |
-| Top interface spacing | 0 mm | Dense grid, smooth surface on the object |
-| Normal support expansion | 0.8 mm | The interface stands further off the object, easier to remove |
-| Support/object XY distance | 0.3 mm | Clear gap between object and support |
-| Support/object first layer gap | 0.3 mm | Lower it to 0.1 mm to use the first support layer as a brim if you have first-layer adhesion issues |
+| Setting                        | Value       | Why                                                                                                 |
+| ------------------------------ | ----------- | --------------------------------------------------------------------------------------------------- |
+| Support wall loops             | 0           | No walls around the supports                                                                        |
+| Top Z distance                 | 0.1 mm      | With 0, the nozzle smears the contact layer onto the interface: rough surface and hard removal      |
+| Bottom Z distance              | 0 mm        | Unlike the top, this can be 0                                                                       |
+| Base pattern                   | Rectilinear | Easy removal                                                                                        |
+| Base pattern spacing           | 2 mm        | Easy removal                                                                                        |
+| Pattern angle                  | 0°          | Not critical                                                                                        |
+| Top interface layers           | 2           | 1 is too thin to remove; 3 or more removes more easily but needs more filament swaps                |
+| Bottom interface layers        | 2           | Same as the top                                                                                     |
+| Interface pattern              | Grid        | Breaks away cleanly and leaves a smooth surface                                                     |
+| Top interface spacing          | 0 mm        | Dense grid, smooth surface on the object                                                            |
+| Normal support expansion       | 0.8 mm      | The interface stands further off the object, easier to remove                                       |
+| Support/object XY distance     | 0.3 mm      | Clear gap between object and support                                                                |
+| Support/object first layer gap | 0.3 mm      | Lower it to 0.1 mm to use the first support layer as a brim if you have first-layer adhesion issues |
 
 {% include figure popup=true image_path="/assets/images/projects/makerworld/multi-material-interface-calibration-test-tool/inline-5.jpg" alt="Smooth underside of the PLA overhang after removing the interface, printed with a 0.1 mm top Z distance" %}
 

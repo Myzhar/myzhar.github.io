@@ -47,6 +47,7 @@ tags:
 
 A single test print that checks bed adhesion, flow, wall quality, overhangs, small perimeters, dimensional accuracy and layer adhesion in one go. I designed it to tune my 3D printer for **ASA** and **ABS**, and it works just as well for other filaments. It is still the first thing I print whenever a new spool or a new printer needs dialing in.
 
+<!-- markdownlint-disable-next-line MD036 -->
 **Version history**
 
 - *v2 (2024/02/25):* axis labels and a new overhang test on the top faces.
@@ -90,16 +91,16 @@ The two cylinders on top check the small perimeter settings.
 
 Measure the printed part with a caliper and compare it with the nominal values:
 
-| Feature | Nominal size |
-| --- | ---: |
-| Base width | 80 mm |
-| Second base width | 50 mm |
-| Square column width | 15 mm |
-| Sphere diameter | 30 mm |
-| First cylinder diameter | 10 mm |
-| Second cylinder diameter | 5 mm |
-| Hole diameter | 3 mm |
-| Hole wall | 1 mm |
+| Feature                  | Nominal size |
+| ------------------------ | -----------: |
+| Base width               | 80 mm        |
+| Second base width        | 50 mm        |
+| Square column width      | 15 mm        |
+| Sphere diameter          | 30 mm        |
+| First cylinder diameter  | 10 mm        |
+| Second cylinder diameter | 5 mm         |
+| Hole diameter            | 3 mm         |
+| Hole wall                | 1 mm         |
 
 {% include figure popup=true image_path="/assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/inline-8.jpg" alt="Validating the precision" caption="Validating the precision" %}
 

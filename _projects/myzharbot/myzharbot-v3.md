@@ -606,15 +606,15 @@ The main bases fit completely inside the track supports, and four aluminium bars
 
 ### The components
 
-| Group | Components |
-| --- | --- |
-| Chassis | Laser-cut 5 mm chassis; 4 aluminium square bars (2 long, 2 short) with Lynxmotion 4-40 screws and washers; M3 spacers, bolts, nuts and washers; M4 screws to fix the motors |
-| Tracks | 3 sets of Lynxmotion 3" wide track (21 links each, for two tracks of 30 links), Lynxmotion 9-tooth and 6-tooth sprockets, HUB-13 passive idler hubs, 8 mm motor hubs |
-| Motors | 2 Micromotors e192-12-18 gearmotors with CUI AMT102-V quadrature encoders; motor driver: the Katodo RoboPonte-MD, replaceable by two miniIBT H-bridges |
-| Sensors | Asus Xtion Pro Live, SoftKinetic DepthSense DS325, ST iNemo-M1 Discovery 9-DoF IMU |
-| Brains | NVIDIA® Jetson™ TK1; optional PandaBoard ES, Cubieboard2 or BeagleBone Black; Katodo RoboController v2 motor board, connected to the main board through an RS232-UART converter |
-| Connectivity | Intel Dual Band Wireless-AC 7260 mini PCIe card with 2 antennas for the Jetson™ TK1, FT232RL USB-to-TTL adapter |
-| Power | Turnigy 5000 mAh 4S 30C LiPo battery in a silicone protector, IMAX B6 charger, programmable DCDC-USB converter for a stable supply to the main board, the [power distribution board](/projects/myzharbot/myzharbot-v1/#the-mickey-mouse-power-filter), 3 XL4015 DC-DC step-down converters, 5.5 mm gold connectors |
+| Group        | Components                                                                                                                                                                                                                                                                                                         |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Chassis      | Laser-cut 5 mm chassis; 4 aluminium square bars (2 long, 2 short) with Lynxmotion 4-40 screws and washers; M3 spacers, bolts, nuts and washers; M4 screws to fix the motors                                                                                                                                        |
+| Tracks       | 3 sets of Lynxmotion 3" wide track (21 links each, for two tracks of 30 links), Lynxmotion 9-tooth and 6-tooth sprockets, HUB-13 passive idler hubs, 8 mm motor hubs                                                                                                                                               |
+| Motors       | 2 Micromotors e192-12-18 gearmotors with CUI AMT102-V quadrature encoders; motor driver: the Katodo RoboPonte-MD, replaceable by two miniIBT H-bridges                                                                                                                                                             |
+| Sensors      | Asus Xtion Pro Live, SoftKinetic DepthSense DS325, ST iNemo-M1 Discovery 9-DoF IMU                                                                                                                                                                                                                                 |
+| Brains       | NVIDIA® Jetson™ TK1; optional PandaBoard ES, Cubieboard2 or BeagleBone Black; Katodo RoboController v2 motor board, connected to the main board through an RS232-UART converter                                                                                                                                    |
+| Connectivity | Intel Dual Band Wireless-AC 7260 mini PCIe card with 2 antennas for the Jetson™ TK1, FT232RL USB-to-TTL adapter                                                                                                                                                                                                    |
+| Power        | Turnigy 5000 mAh 4S 30C LiPo battery in a silicone protector, IMAX B6 charger, programmable DCDC-USB converter for a stable supply to the main board, the [power distribution board](/projects/myzharbot/myzharbot-v1/#the-mickey-mouse-power-filter), 3 XL4015 DC-DC step-down converters, 5.5 mm gold connectors |
 
 ## Videos
 
@@ -642,4 +642,3 @@ A couple of videos from the MyzharBot v3 era:
 A few memorable moments from the MyzharBot-v3 era: building the robot, developing, showcase at Maker Faire Rome 2014, and GTC 2015.
 
 {% include gallery id="gallery_myzharbot_v3" %}
-

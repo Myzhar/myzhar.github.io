@@ -40,9 +40,9 @@ Today, that circle is finally closing in a way I never could have predicted. I�
 
 Stereo vision and 3D lasers have been the two defining passions of my technical life for decades. When I add Robotics and AI into that mix, I see a future where these technologies don't just coexist, but truly fuse together to create the next generation of autonomous machines. It genuinely feels like destiny. I’m still processing the sheer scale of the possibilities, but the excitement far outweighs the nerves.
 
-I've always believed that to solve the hardest problems in robotics, you need to use the best tools available, regardless of whether they are based on light reflection or image disparity. Now, I have the opportunity to work at the intersection of both. 
+I've always believed that to solve the hardest problems in robotics, you need to use the best tools available, regardless of whether they are based on light reflection or image disparity. Now, I have the opportunity to work at the intersection of both.
 
-I’m incredibly eager to see what I can contribute to this new chapter. My journey from that tilting 2D laser in 2003 to the cutting-edge digital LiDAR and stereo cameras of 2026 has been long, but I feel like I'm exactly where I'm supposed to be. 
+I’m incredibly eager to see what I can contribute to this new chapter. My journey from that tilting 2D laser in 2003 to the cutting-edge digital LiDAR and stereo cameras of 2026 has been long, but I feel like I'm exactly where I'm supposed to be.
 
 The horizon for autonomous systems is wider than ever, and I'm ready to get back to work.
 

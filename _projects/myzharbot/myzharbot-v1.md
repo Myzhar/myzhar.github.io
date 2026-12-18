@@ -93,15 +93,15 @@ I wanted a robot that could run on every type of floor, and tracks looked like t
 
 ## Mechanics in numbers
 
-| MyzharBot v1 | |
-| --- | --- |
-| Chassis | laser cut, with a single horizontal base |
-| Tracks | two tracks, 7 cm wide |
-| Size | about 40 × 40 cm |
-| Weight | 4 to 5 kg |
-| Battery | 4S LiPo |
-| Motors | [Micromotors e192-12-18](https://www.micromotors.eu/motoriduttori/serie-e192/) gearmotors |
-| Encoders | [AMT102-V](https://www.sameskydevices.com/product/motion-and-control/rotary-encoders/incremental/modular/amt102-v) quadrature encoders on the motor shafts |
+| MyzharBot v1 |                                                                                                                                                            |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chassis      | laser cut, with a single horizontal base                                                                                                                   |
+| Tracks       | two tracks, 7 cm wide                                                                                                                                      |
+| Size         | about 40 × 40 cm                                                                                                                                           |
+| Weight       | 4 to 5 kg                                                                                                                                                  |
+| Battery      | 4S LiPo                                                                                                                                                    |
+| Motors       | [Micromotors e192-12-18](https://www.micromotors.eu/motoriduttori/serie-e192/) gearmotors                                                                  |
+| Encoders     | [AMT102-V](https://www.sameskydevices.com/product/motion-and-control/rotary-encoders/incremental/modular/amt102-v) quadrature encoders on the motor shafts |
 
 The tracks were driven by the same Micromotors gearmotors that I still use today, and the speed and position feedback came from the same AMT102-V encoders used in the latest versions of MyzharBot.
 
@@ -115,11 +115,11 @@ The filter was born to solve a real problem. The first high-level brain of the r
 
 Electrically, it is a third-order **CLC (Pi) low-pass filter** placed between the battery and the control electronics, while the motors take their power straight from the battery:
 
-| Stage | Components |
-| --- | --- |
-| Input capacitors | 1000 µF 63 V electrolytic, in parallel with 0.1 µF |
-| Series inductor | [Coilcraft PCV-2-473-10L](https://www.coilcraft.com/en-us/products/power/unshielded-inductors/radial-lead/pcv/pcv-2/){:target="_blank"}, 47 µH, 9.6 A |
-| Output capacitors | 1000 µF 63 V electrolytic, in parallel with 0.1 µF |
+| Stage             | Components                                                                                                                                            |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Input capacitors  | 1000 µF 63 V electrolytic, in parallel with 0.1 µF                                                                                                    |
+| Series inductor   | [Coilcraft PCV-2-473-10L](https://www.coilcraft.com/en-us/products/power/unshielded-inductors/radial-lead/pcv/pcv-2/){:target="_blank"}, 47 µH, 9.6 A |
+| Output capacitors | 1000 µF 63 V electrolytic, in parallel with 0.1 µF                                                                                                    |
 
 The big electrolytics absorb the energy of the spikes, the small capacitors take care of the high frequency noise, and the inductor blocks the current ripple between the two sides. With 47 µH and 1000 µF the LC corner frequency is about 0.7 kHz; above it, a third-order filter attenuates the noise by 60 dB per decade. The filter was sized for a continuous current up to 10 A, enough for all the logic modules of the robot.
 
@@ -129,13 +129,13 @@ To see how the filter really behaves, I simulated it in Python with the real com
 
 The key numbers of the LC section:
 
-| Parameter | Value |
-| --- | --- |
-| Corner frequency, f₀ = 1 / (2π√LC) | 734 Hz |
-| Characteristic impedance, Z₀ = √(L/C) | 0.22 Ω |
-| Resonance peak (1 A to 10 A load) | +10 dB to +7 dB, around 700 Hz |
-| Attenuation at 10 kHz / 20 kHz / 100 kHz | −39 dB / −45 dB / −59 dB |
-| DC voltage drop at 10 A (inductor DCR) | 0.2 V |
+| Parameter                                | Value                          |
+| ---------------------------------------- | ------------------------------ |
+| Corner frequency, f₀ = 1 / (2π√LC)       | 734 Hz                         |
+| Characteristic impedance, Z₀ = √(L/C)    | 0.22 Ω                         |
+| Resonance peak (1 A to 10 A load)        | +10 dB to +7 dB, around 700 Hz |
+| Attenuation at 10 kHz / 20 kHz / 100 kHz | −39 dB / −45 dB / −59 dB       |
+| DC voltage drop at 10 A (inductor DCR)   | 0.2 V                          |
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v1/mickey-mouse-filter-bode.png" alt="Bode plot of the Mickey-Mouse filter for 1 A, 5 A and 10 A loads: flat to 300 Hz, a resonance peak of +7 to +10 dB near 700 Hz, then a roll-off that reaches about -59 dB at 100 kHz" caption="Frequency response for three load currents. The dashed line is the ideal third-order slope of −60 dB per decade." %}
 

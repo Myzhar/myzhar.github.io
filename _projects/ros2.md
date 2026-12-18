@@ -36,11 +36,15 @@ All packages target current ROS 2 LTS distributions on Ubuntu and follow Lifecyc
 
 Low-cost 2D lidars are common in hobbyist and educational robots, but the drivers and odometry algorithms available for them are often unmaintained, tied to ROS 1, or missing the Lifecycle and composition support that a modern Nav2 stack expects. These projects exist to close that gap: they are maintained, benchmarked, and kept current with ROS 2 best practices, so you can spend your time building the rest of your robot instead of patching a sensor driver.
 
-|  | Project | Description |
+<!-- markdownlint-disable MD055 MD056 -->
+
+| | Project | Description |
 | :----: | :------: | :---------- |
 | [![LD Lidar ROS 2 Driver](/assets/images/projects/ldrobot-lidar-ros2/teaser.jpg)](/projects/ros2/ldrobot-lidar-ros2/) | [**LD Lidar ROS 2 Driver**](/projects/ros2/ldrobot-lidar-ros2/) | ROS 2 driver for LDRobot LD19/LD06 DToF 2D lidars, built on Nav2 Lifecycle nodes with full robot integration support, SLAM Toolbox compatibility, and benchmarking tools. |
 | [![YALIO](/assets/images/projects/yalio/yalio-odometry.png)](/projects/ros2/yalio/) | [**YALIO, Yet Another Lidar ICP Odometry**](/projects/ros2/yalio/) | ROS 2 lidar odometry for low-cost 2D sensors, using Point-to-Line ICP scan matching in a lifecycle-managed composable component. |
 {: style="table-layout: fixed;" }
+
+<!-- markdownlint-enable MD055 MD056 -->
 
 <style>
   table th:nth-child(1), table td:nth-child(1) { width: 20%; }

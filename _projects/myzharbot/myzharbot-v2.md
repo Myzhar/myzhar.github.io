@@ -304,4 +304,3 @@ Development continued for nearly two years until mid-2014, when I transitioned t
 ## Photos
 
 {% include gallery id="gallery_v2" %}
-

@@ -561,14 +561,14 @@ The final layout, from the model in Onshape to the two red tracks with their mot
 
 In 2021 the project started from a few fixed points:
 
-| Part | Choice |
-| --- | --- |
-| Chassis | Fully 3D printed, with metal inserts for robustness and TPU dampers |
-| Main processor | [NVIDIA® Jetson™ Xavier NX](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/){:target="_blank"}, later replaced (see below) |
-| Main sensor | [ZED 2](https://www.stereolabs.com/){:target="_blank"} stereo camera, for 2D and 3D vision |
-| Motors | Two [Micromotors e192-12-18](https://www.micromotors.eu/motoriduttori/serie-e192/){:target="_blank"} gearmotors |
-| Motor driver | [Sabertooth 2x32](https://www.dimensionengineering.com/products/sabertooth2x32){:target="_blank"} dual 32 A driver, with a [Kangaroo x2](https://www.dimensionengineering.com/products/kangaroo){:target="_blank"} motion controller |
-| Encoders | Two [AMT102-V](https://www.sameskydevices.com/product/motion-and-control/rotary-encoders/incremental/modular/amt102-v){:target="_blank"} quadrature encoders, for velocity control and wheel odometry |
+| Part           | Choice                                                                                                                                                                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Chassis        | Fully 3D printed, with metal inserts for robustness and TPU dampers                                                                                                                                                                  |
+| Main processor | [NVIDIA® Jetson™ Xavier NX](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/){:target="_blank"}, later replaced (see below)                                                                                        |
+| Main sensor    | [ZED 2](https://www.stereolabs.com/){:target="_blank"} stereo camera, for 2D and 3D vision                                                                                                                                           |
+| Motors         | Two [Micromotors e192-12-18](https://www.micromotors.eu/motoriduttori/serie-e192/){:target="_blank"} gearmotors                                                                                                                      |
+| Motor driver   | [Sabertooth 2x32](https://www.dimensionengineering.com/products/sabertooth2x32){:target="_blank"} dual 32 A driver, with a [Kangaroo x2](https://www.dimensionengineering.com/products/kangaroo){:target="_blank"} motion controller |
+| Encoders       | Two [AMT102-V](https://www.sameskydevices.com/product/motion-and-control/rotary-encoders/incremental/modular/amt102-v){:target="_blank"} quadrature encoders, for velocity control and wheel odometry                                |
 
 After the motor driver problems of v4, the Sabertooth offers plenty of current headroom, and the Kangaroo closes the speed loop on the encoders, so the Jetson only has to send speed commands.
 
@@ -697,12 +697,12 @@ This is work in progress: these are the first fitting tests, from November 2026.
 
 Every part of MyzharBot v5 is 3D printed, and the printers grew together with the robot:
 
-| Period | Printer |
-| --- | --- |
-| 2019 to 2023 | [Creality Ender 3](https://www.creality.com/products/ender-3-3d-printer){:target="_blank"}, strongly modified |
-| From 2023, just before Maker Faire Rome 2023 | [Bambu Lab P1S](https://eu.store.bambulab.com/products/p1s){:target="_blank"} |
-| Since March 2026 | [Bambu Lab P2S](https://bambulab.com/en/p2s){:target="_blank"} |
-| Probably in 2027 | [Bambu Lab X2D](https://bambulab.com/en/x2d){:target="_blank"} |
+| Period                                       | Printer                                                                                                       |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| 2019 to 2023                                 | [Creality Ender 3](https://www.creality.com/products/ender-3-3d-printer){:target="_blank"}, strongly modified |
+| From 2023, just before Maker Faire Rome 2023 | [Bambu Lab P1S](https://eu.store.bambulab.com/products/p1s){:target="_blank"}                                 |
+| Since March 2026                             | [Bambu Lab P2S](https://bambulab.com/en/p2s){:target="_blank"}                                                |
+| Probably in 2027                             | [Bambu Lab X2D](https://bambulab.com/en/x2d){:target="_blank"}                                                |
 
 The X2D would bring a dual nozzle and a heated chamber, for better prints with technical materials like the ABS-GF of the new black parts.
 
@@ -724,13 +724,13 @@ The P2S arrived on 23 March 2026, and it now works with three AMS HT units.
 
 Before settling on the current choices, I tried a different configuration. These experiments did not make it into the robot:
 
-| Part | Experiment |
-| --- | --- |
-| Main processor | NVIDIA® Jetson™ TX2 on an Auvidea J120 carrier board |
-| Main sensor | First-generation ZED stereo camera |
-| Motors | Two Keda KD 53-30 190 KV brushless outrunners |
-| Motor controller | ODrive v3.4 48 V |
-| Battery | 6S 5000 mAh LiPo |
+| Part             | Experiment                                           |
+| ---------------- | ---------------------------------------------------- |
+| Main processor   | NVIDIA® Jetson™ TX2 on an Auvidea J120 carrier board |
+| Main sensor      | First-generation ZED stereo camera                   |
+| Motors           | Two Keda KD 53-30 190 KV brushless outrunners        |
+| Motor controller | ODrive v3.4 48 V                                     |
+| Battery          | 6S 5000 mAh LiPo                                     |
 
 {% include gallery id="gallery_abandoned" caption="The brushless experiment: ODrive v3.4 and Keda KD 53-30 outrunners, 2018" %}
 
