@@ -1,0 +1,62 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "ignorePaths": [
+    "_site/**",
+    "assets/**",
+    "Gemfile.lock",
+    "node_modules/**"
+  ],
+  "languageSettings": [
+    {
+      "languageId": "markdown",
+      "ignoreRegExpList": [
+        "fencedCodeBlock",
+        "inlineCode",
+        "liquidTag",
+        "htmlCodeTag"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "name": "fencedCodeBlock",
+      "pattern": "/^\\s*(`{3,}|~{3,})[\\s\\S]*?^\\s*\\1/gm",
+      "description": "Code blocks: commands, source code and terminal output"
+    },
+    {
+      "name": "inlineCode",
+      "pattern": "/`[^`\\n]+`/g",
+      "description": "Inline code: topic names, API names, file paths"
+    },
+    {
+      "name": "liquidTag",
+      "pattern": "/\\{%[\\s\\S]*?%\\}/g",
+      "description": "Jekyll Liquid tags, e.g. include figure and comment"
+    },
+    {
+      "name": "htmlCodeTag",
+      "pattern": "/<code>[\\s\\S]*?<\\/code>/g",
+      "description": "Code in the HTML of the quiz answers"
+    }
+  ],
+  "words": [
+    "ament",
+    "colcon",
+    "Foxglove",
+    "Jazzy",
+    "Jetson",
+    "lidar",
+    "lidars",
+    "Lucetti",
+    "Lyrical",
+    "Myzhar",
+    "rclcpp",
+    "rclpy",
+    "rosdep",
+    "rqt",
+    "rviz",
+    "StereoLabs",
+    "Zenoh"
+  ]
+}

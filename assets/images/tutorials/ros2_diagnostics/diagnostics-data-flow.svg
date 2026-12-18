@@ -123,7 +123,7 @@
   <rect x="1190" y="597" width="280" height="80" rx="14"
         fill="#241a3d" stroke="#a78bfa" stroke-width="2.5"/>
   <g font-family="'Courier New', monospace" text-anchor="middle">
-    <text x="1330" y="632" font-size="19" font-weight="bold" fill="#ede9fe">watchdog node</text>
+    <text x="1330" y="632" font-size="19" font-weight="bold" fill="#ede9fe">supervisor node</text>
     <text x="1330" y="658" font-size="15" fill="#c4b5fd">worst level of the robot</text>
   </g>
 
