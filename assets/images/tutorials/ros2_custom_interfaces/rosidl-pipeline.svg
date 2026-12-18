@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 750" width="1500" height="750">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#cbd5e1"/>
+    </marker>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1500" height="750" fill="#0d1117"/>
+  <text x="750" y="50" font-family="'Courier New', monospace" font-size="28" font-weight="bold" text-anchor="middle" fill="#e2e8f0">rosidl: from CpuStatus.msg to code and libraries</text>
+  <text x="165" y="98" font-family="'Courier New', monospace" font-size="16" text-anchor="middle" fill="#94a3b8">you write</text>
+  <text x="450" y="98" font-family="'Courier New', monospace" font-size="16" text-anchor="middle" fill="#94a3b8">1. adapter</text>
+  <text x="710" y="98" font-family="'Courier New', monospace" font-size="16" text-anchor="middle" fill="#94a3b8">2. parser</text>
+  <text x="1030" y="98" font-family="'Courier New', monospace" font-size="16" text-anchor="middle" fill="#94a3b8">3. generators</text>
+  <text x="1360" y="98" font-family="'Courier New', monospace" font-size="16" text-anchor="middle" fill="#94a3b8">install/my_interfaces/</text>
+  <text x="1030" y="432" font-family="'Courier New', monospace" font-size="16" text-anchor="middle" fill="#94a3b8">4. type supports</text>
+  <rect x="30" y="300" width="270" height="170" rx="14" fill="#0f2a1c" stroke="#22c55e" stroke-width="2.5" filter="url(#glow)"/>
+  <text x="45" y="336" font-family="'Courier New', monospace" font-size="20" font-weight="bold" fill="#dcfce7">my_interfaces/</text>
+  <text x="45" y="375" font-family="'Courier New', monospace" font-size="16" fill="#bbf7d0">msg/CpuStatus.msg</text>
+  <text x="45" y="405" font-family="'Courier New', monospace" font-size="16" fill="#bbf7d0">srv/SetCpuLimits.srv</text>
+  <text x="45" y="435" font-family="'Courier New', monospace" font-size="16" fill="#bbf7d0">action/StressTest.action</text>
+  <line x1="300" y1="385" x2="336" y2="385" stroke="#cbd5e1" stroke-width="2.5" marker-end="url(#arr)"/>
+  <rect x="340" y="310" width="220" height="150" rx="14" fill="#0f1f3a" stroke="#3b82f6" stroke-width="2.5" filter="url(#glow)"/>
+  <text x="450" y="350" font-family="'Courier New', monospace" font-size="19" font-weight="bold" text-anchor="middle" fill="#dbeafe">rosidl_adapter</text>
+  <text x="450" y="390" font-family="'Courier New', monospace" font-size="15" text-anchor="middle" fill="#bfdbfe">.msg/.srv/.action</text>
+  <text x="450" y="414" font-family="'Courier New', monospace" font-size="15" text-anchor="middle" fill="#bfdbfe">↓</text>
+  <text x="450" y="438" font-family="'Courier New', monospace" font-size="15" text-anchor="middle" fill="#bfdbfe">CpuStatus.idl ...</text>
+  <line x1="560" y1="385" x2="596" y2="385" stroke="#cbd5e1" stroke-width="2.5" marker-end="url(#arr)"/>
+  <rect x="600" y="310" width="220" height="150" rx="14" fill="#0f1f3a" stroke="#3b82f6" stroke-width="2.5" filter="url(#glow)"/>
+  <text x="710" y="350" font-family="'Courier New', monospace" font-size="19" font-weight="bold" text-anchor="middle" fill="#dbeafe">rosidl_parser</text>
+  <text x="710" y="390" font-family="'Courier New', monospace" font-size="15" text-anchor="middle" fill="#bfdbfe">fields, types,</text>
+  <text x="710" y="414" font-family="'Courier New', monospace" font-size="15" text-anchor="middle" fill="#bfdbfe">bounds, defaults,</text>
+  <text x="710" y="438" font-family="'Courier New', monospace" font-size="15" text-anchor="middle" fill="#bfdbfe">constants</text>
+  <rect x="880" y="120" width="300" height="62" rx="14" fill="#241a3d" stroke="#a78bfa" stroke-width="2.5"/>
+  <text x="895" y="146" font-family="'Courier New', monospace" font-size="17" font-weight="bold" fill="#ede9fe">C structures</text>
+  <text x="895" y="169" font-family="'Courier New', monospace" font-size="13" fill="#c4b5fd">rosidl_generator_c</text>
+  <rect x="880" y="192" width="300" height="62" rx="14" fill="#241a3d" stroke="#a78bfa" stroke-width="2.5"/>
+  <text x="895" y="218" font-family="'Courier New', monospace" font-size="17" font-weight="bold" fill="#ede9fe">C++ headers</text>
+  <text x="895" y="241" font-family="'Courier New', monospace" font-size="13" fill="#c4b5fd">rosidl_generator_cpp</text>
+  <rect x="880" y="264" width="300" height="62" rx="14" fill="#241a3d" stroke="#a78bfa" stroke-width="2.5"/>
+  <text x="895" y="290" font-family="'Courier New', monospace" font-size="17" font-weight="bold" fill="#ede9fe">Python class + C ext.</text>
+  <text x="895" y="313" font-family="'Courier New', monospace" font-size="13" fill="#c4b5fd">rosidl_generator_py</text>
+  <rect x="880" y="336" width="300" height="62" rx="14" fill="#241a3d" stroke="#a78bfa" stroke-width="2.5"/>
+  <text x="895" y="362" font-family="'Courier New', monospace" font-size="17" font-weight="bold" fill="#ede9fe">JSON + type hash</text>
+  <text x="895" y="385" font-family="'Courier New', monospace" font-size="13" fill="#c4b5fd">rosidl_generator_type_description</text>
+  <rect x="880" y="445" width="300" height="62" rx="14" fill="#082f35" stroke="#22d3ee" stroke-width="2.5"/>
+  <text x="895" y="471" font-family="'Courier New', monospace" font-size="17" font-weight="bold" fill="#cffafe">static: CDR code</text>
+  <text x="895" y="494" font-family="'Courier New', monospace" font-size="13" fill="#67e8f9">rosidl_typesupport_fastrtps_c/cpp</text>
+  <rect x="880" y="517" width="300" height="62" rx="14" fill="#082f35" stroke="#22d3ee" stroke-width="2.5"/>
+  <text x="895" y="543" font-family="'Courier New', monospace" font-size="17" font-weight="bold" fill="#cffafe">introspection tables</text>
+  <text x="895" y="566" font-family="'Courier New', monospace" font-size="13" fill="#67e8f9">rosidl_typesupport_introspection_*</text>
+  <rect x="880" y="589" width="300" height="62" rx="14" fill="#082f35" stroke="#22d3ee" stroke-width="2.5"/>
+  <text x="895" y="615" font-family="'Courier New', monospace" font-size="17" font-weight="bold" fill="#cffafe">dispatcher</text>
+  <text x="895" y="638" font-family="'Courier New', monospace" font-size="13" fill="#67e8f9">rosidl_typesupport_c/cpp</text>
+  <line x1="820" y1="385" x2="876" y2="151.0" stroke="#cbd5e1" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="820" y1="385" x2="876" y2="223.0" stroke="#cbd5e1" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="820" y1="385" x2="876" y2="295.0" stroke="#cbd5e1" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="820" y1="385" x2="876" y2="367.0" stroke="#cbd5e1" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="820" y1="385" x2="876" y2="476.0" stroke="#cbd5e1" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="820" y1="385" x2="876" y2="548.0" stroke="#cbd5e1" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="820" y1="385" x2="876" y2="620.0" stroke="#cbd5e1" stroke-width="2.5" marker-end="url(#arr)"/>
+  <rect x="1250" y="120" width="220" height="134" rx="14" fill="#3b2a07" stroke="#fbbf24" stroke-width="2.5" filter="url(#glow)"/>
+  <text x="1265" y="147" font-family="'Courier New', monospace" font-size="18" font-weight="bold" fill="#fde68a">include/</text>
+  <text x="1265" y="170" font-family="'Courier New', monospace" font-size="14" fill="#fcd34d">C and C++</text>
+  <text x="1265" y="192" font-family="'Courier New', monospace" font-size="14" fill="#fcd34d">headers</text>
+  <rect x="1250" y="266" width="220" height="62" rx="14" fill="#3b2a07" stroke="#fbbf24" stroke-width="2.5" filter="url(#glow)"/>
+  <text x="1265" y="293" font-family="'Courier New', monospace" font-size="18" font-weight="bold" fill="#fde68a">site-packages/</text>
+  <text x="1265" y="316" font-family="'Courier New', monospace" font-size="14" fill="#fcd34d">Python modules</text>
+  <rect x="1250" y="338" width="220" height="62" rx="14" fill="#3b2a07" stroke="#fbbf24" stroke-width="2.5" filter="url(#glow)"/>
+  <text x="1265" y="365" font-family="'Courier New', monospace" font-size="18" font-weight="bold" fill="#fde68a">share/</text>
+  <text x="1265" y="388" font-family="'Courier New', monospace" font-size="14" fill="#fcd34d">.msg  .idl  .json</text>
+  <rect x="1250" y="445" width="220" height="206" rx="14" fill="#3b2a07" stroke="#fbbf24" stroke-width="2.5" filter="url(#glow)"/>
+  <text x="1265" y="472" font-family="'Courier New', monospace" font-size="18" font-weight="bold" fill="#fde68a">lib/</text>
+  <text x="1265" y="495" font-family="'Courier New', monospace" font-size="14" fill="#fcd34d">shared libraries:</text>
+  <text x="1265" y="517" font-family="'Courier New', monospace" font-size="14" fill="#fcd34d">C structures and</text>
+  <text x="1265" y="539" font-family="'Courier New', monospace" font-size="14" fill="#fcd34d">type supports</text>
+  <line x1="1180" y1="151.0" x2="1246" y2="165" stroke="#cbd5e1" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="1180" y1="223.0" x2="1246" y2="215" stroke="#cbd5e1" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="1180" y1="295.0" x2="1246" y2="297" stroke="#cbd5e1" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="1180" y1="367.0" x2="1246" y2="369" stroke="#cbd5e1" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="1180" y1="476.0" x2="1246" y2="476" stroke="#cbd5e1" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="1180" y1="548.0" x2="1246" y2="548" stroke="#cbd5e1" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="1180" y1="620.0" x2="1246" y2="620" stroke="#cbd5e1" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="750" y="705" font-family="'Courier New', monospace" font-size="17" text-anchor="middle" fill="#94a3b8">colcon build → rosidl_generate_interfaces() in CMakeLists.txt runs every stage</text>
+  <style>@media (prefers-reduced-motion: reduce) { .anim { display: none; } }</style>
+  <g class="anim">
+    <g opacity="0">
+      <circle r="12" fill="#22c55e" opacity="0.35"/>
+      <circle r="7" fill="#86efac"/>
+      <animateMotion path="M 300 385 L 336 385" dur="10.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.0400;0.0900;1.0000"/>
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.0350;0.0450;0.0900;0.1000;1.0000"/>
+    </g>
+    <rect x="340" y="310" width="220" height="150" rx="14" fill="#3b82f6" opacity="0">
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;0.22;0.22;0;0" keyTimes="0.0000;0.0900;0.1150;0.1650;0.1900;1.0000"/>
+    </rect>
+    <g opacity="0">
+      <circle r="12" fill="#fbbf24" opacity="0.35"/>
+      <circle r="7" fill="#fde68a"/>
+      <animateMotion path="M 560 385 L 596 385" dur="10.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.1800;0.2300;1.0000"/>
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.1750;0.1850;0.2300;0.2400;1.0000"/>
+    </g>
+    <rect x="600" y="310" width="220" height="150" rx="14" fill="#3b82f6" opacity="0">
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;0.22;0.22;0;0" keyTimes="0.0000;0.2300;0.2550;0.3050;0.3300;1.0000"/>
+    </rect>
+    <g opacity="0">
+      <circle r="12" fill="#fbbf24" opacity="0.35"/>
+      <circle r="7" fill="#fde68a"/>
+      <animateMotion path="M 820 385 L 876 151.0" dur="10.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.3200;0.3900;1.0000"/>
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.3150;0.3250;0.3900;0.4000;1.0000"/>
+    </g>
+    <g opacity="0">
+      <circle r="12" fill="#fbbf24" opacity="0.35"/>
+      <circle r="7" fill="#fde68a"/>
+      <animateMotion path="M 820 385 L 876 223.0" dur="10.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.3280;0.3980;1.0000"/>
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.3230;0.3330;0.3980;0.4080;1.0000"/>
+    </g>
+    <g opacity="0">
+      <circle r="12" fill="#fbbf24" opacity="0.35"/>
+      <circle r="7" fill="#fde68a"/>
+      <animateMotion path="M 820 385 L 876 295.0" dur="10.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.3360;0.4060;1.0000"/>
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.3310;0.3410;0.4060;0.4160;1.0000"/>
+    </g>
+    <g opacity="0">
+      <circle r="12" fill="#fbbf24" opacity="0.35"/>
+      <circle r="7" fill="#fde68a"/>
+      <animateMotion path="M 820 385 L 876 367.0" dur="10.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.3440;0.4140;1.0000"/>
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.3390;0.3490;0.4140;0.4240;1.0000"/>
+    </g>
+    <g opacity="0">
+      <circle r="12" fill="#fbbf24" opacity="0.35"/>
+      <circle r="7" fill="#fde68a"/>
+      <animateMotion path="M 820 385 L 876 476.0" dur="10.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.3520;0.4220;1.0000"/>
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.3470;0.3570;0.4220;0.4320;1.0000"/>
+    </g>
+    <g opacity="0">
+      <circle r="12" fill="#fbbf24" opacity="0.35"/>
+      <circle r="7" fill="#fde68a"/>
+      <animateMotion path="M 820 385 L 876 548.0" dur="10.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.3600;0.4300;1.0000"/>
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.3550;0.3650;0.4300;0.4400;1.0000"/>
+    </g>
+    <g opacity="0">
+      <circle r="12" fill="#fbbf24" opacity="0.35"/>
+      <circle r="7" fill="#fde68a"/>
+      <animateMotion path="M 820 385 L 876 620.0" dur="10.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.3680;0.4380;1.0000"/>
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.3630;0.3730;0.4380;0.4480;1.0000"/>
+    </g>
+    <rect x="880" y="120" width="300" height="62" rx="14" fill="#a78bfa" opacity="0">
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;0.25;0.25;0;0" keyTimes="0.0000;0.3900;0.4150;0.4950;0.5200;1.0000"/>
+    </rect>
+    <rect x="880" y="192" width="300" height="62" rx="14" fill="#a78bfa" opacity="0">
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;0.25;0.25;0;0" keyTimes="0.0000;0.3980;0.4230;0.5030;0.5280;1.0000"/>
+    </rect>
+    <rect x="880" y="264" width="300" height="62" rx="14" fill="#a78bfa" opacity="0">
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;0.25;0.25;0;0" keyTimes="0.0000;0.4060;0.4310;0.5110;0.5360;1.0000"/>
+    </rect>
+    <rect x="880" y="336" width="300" height="62" rx="14" fill="#a78bfa" opacity="0">
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;0.25;0.25;0;0" keyTimes="0.0000;0.4140;0.4390;0.5190;0.5440;1.0000"/>
+    </rect>
+    <rect x="880" y="445" width="300" height="62" rx="14" fill="#22d3ee" opacity="0">
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;0.22;0.22;0;0" keyTimes="0.0000;0.4200;0.4450;0.5250;0.5500;1.0000"/>
+    </rect>
+    <rect x="880" y="517" width="300" height="62" rx="14" fill="#22d3ee" opacity="0">
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;0.22;0.22;0;0" keyTimes="0.0000;0.4280;0.4530;0.5330;0.5580;1.0000"/>
+    </rect>
+    <rect x="880" y="589" width="300" height="62" rx="14" fill="#22d3ee" opacity="0">
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;0.22;0.22;0;0" keyTimes="0.0000;0.4360;0.4610;0.5410;0.5660;1.0000"/>
+    </rect>
+    <g opacity="0">
+      <circle r="12" fill="#fbbf24" opacity="0.35"/>
+      <circle r="7" fill="#fde68a"/>
+      <animateMotion path="M 1180 151.0 L 1246 165" dur="10.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.5300;0.5900;1.0000"/>
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.5250;0.5350;0.5900;0.6000;1.0000"/>
+    </g>
+    <g opacity="0">
+      <circle r="12" fill="#fbbf24" opacity="0.35"/>
+      <circle r="7" fill="#fde68a"/>
+      <animateMotion path="M 1180 223.0 L 1246 215" dur="10.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.5380;0.5980;1.0000"/>
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.5330;0.5430;0.5980;0.6080;1.0000"/>
+    </g>
+    <g opacity="0">
+      <circle r="12" fill="#fbbf24" opacity="0.35"/>
+      <circle r="7" fill="#fde68a"/>
+      <animateMotion path="M 1180 295.0 L 1246 297" dur="10.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.5460;0.6060;1.0000"/>
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.5410;0.5510;0.6060;0.6160;1.0000"/>
+    </g>
+    <g opacity="0">
+      <circle r="12" fill="#fbbf24" opacity="0.35"/>
+      <circle r="7" fill="#fde68a"/>
+      <animateMotion path="M 1180 367.0 L 1246 369" dur="10.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.5540;0.6140;1.0000"/>
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.5490;0.5590;0.6140;0.6240;1.0000"/>
+    </g>
+    <g opacity="0">
+      <circle r="12" fill="#fbbf24" opacity="0.35"/>
+      <circle r="7" fill="#fde68a"/>
+      <animateMotion path="M 1180 476.0 L 1246 476" dur="10.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.5620;0.6220;1.0000"/>
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.5570;0.5670;0.6220;0.6320;1.0000"/>
+    </g>
+    <g opacity="0">
+      <circle r="12" fill="#fbbf24" opacity="0.35"/>
+      <circle r="7" fill="#fde68a"/>
+      <animateMotion path="M 1180 548.0 L 1246 548" dur="10.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.5700;0.6300;1.0000"/>
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.5650;0.5750;0.6300;0.6400;1.0000"/>
+    </g>
+    <g opacity="0">
+      <circle r="12" fill="#fbbf24" opacity="0.35"/>
+      <circle r="7" fill="#fde68a"/>
+      <animateMotion path="M 1180 620.0 L 1246 620" dur="10.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.5780;0.6380;1.0000"/>
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.5730;0.5830;0.6380;0.6480;1.0000"/>
+    </g>
+    <rect x="1250" y="120" width="220" height="134" rx="14" fill="#fbbf24" opacity="0">
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;0.2;0.2;0;0" keyTimes="0.0000;0.5900;0.6150;0.8350;0.8600;1.0000"/>
+    </rect>
+    <rect x="1250" y="266" width="220" height="62" rx="14" fill="#fbbf24" opacity="0">
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;0.2;0.2;0;0" keyTimes="0.0000;0.6000;0.6250;0.8350;0.8600;1.0000"/>
+    </rect>
+    <rect x="1250" y="338" width="220" height="62" rx="14" fill="#fbbf24" opacity="0">
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;0.2;0.2;0;0" keyTimes="0.0000;0.6100;0.6350;0.8350;0.8600;1.0000"/>
+    </rect>
+    <rect x="1250" y="445" width="220" height="206" rx="14" fill="#fbbf24" opacity="0">
+      <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;0.2;0.2;0;0" keyTimes="0.0000;0.6200;0.6450;0.8350;0.8600;1.0000"/>
+    </rect>
+  </g>
+</svg>

@@ -137,7 +137,7 @@ Includes the core bringup and adds a Nav2 `lifecycle_manager` node that handles 
 ros2 launch ldlidar_node ldlidar_with_mgr.launch.py
 ```
 
-### Interactive visualisation in RViz2
+### Interactive visualization in RViz2
 
 Starts the node, the lifecycle manager, and a pre-configured RViz2 instance showing the 2D laser scan. Useful for quick bring-up and sensor validation:
 
@@ -161,22 +161,22 @@ ros2 launch ldlidar_node ldlidar_slam.launch.py
 
 All parameters are loaded from [`ldlidar.yaml`](https://github.com/Myzhar/ldrobot-lidar-ros2/blob/main/ldlidar_node/params/ldlidar.yaml){: target="_blank"} and can be edited before launching.
 
-| Parameter | Description |
-| --- | --- |
-| `general.debug_mode` | Enable verbose debug logging |
-| `comm.serial_port` | Serial port path (e.g. `/dev/ldlidar`) |
-| `comm.baudrate` | Serial port baud rate |
-| `comm.timeout_msec` | Serial communication timeout in ms |
-| `lidar.model` | Sensor model: `LDLiDAR_LD06`, `LDLiDAR_LD19`, `LDLiDAR_STL27L` |
-| `lidar.rot_verse` | Rotation direction: `CW` (upside-down mount) or `CCW` |
-| `lidar.units` | Distance units: `M`, `CM`, or `MM` |
-| `lidar.frame_id` | TF frame name for the lidar link |
-| `lidar.bins` | Scan size: `0` = dynamic (matches rotation speed), fixed value for SLAM Toolbox compatibility |
-| `lidar.range_min` | Minimum valid scan distance |
-| `lidar.range_max` | Maximum valid scan distance |
-| `lidar.enable_angle_crop` | Enable angular field-of-view cropping |
-| `lidar.angle_crop_min` | Start angle of the cropped region (degrees) |
-| `lidar.angle_crop_max` | End angle of the cropped region (degrees) |
+| Parameter                 | Description                                                                                   |
+| ------------------------- | --------------------------------------------------------------------------------------------- |
+| `general.debug_mode`      | Enable verbose debug logging                                                                  |
+| `comm.serial_port`        | Serial port path (e.g. `/dev/ldlidar`)                                                        |
+| `comm.baudrate`           | Serial port baud rate                                                                         |
+| `comm.timeout_msec`       | Serial communication timeout in ms                                                            |
+| `lidar.model`             | Sensor model: `LDLiDAR_LD06`, `LDLiDAR_LD19`, `LDLiDAR_STL27L`                                |
+| `lidar.rot_verse`         | Rotation direction: `CW` (upside-down mount) or `CCW`                                         |
+| `lidar.units`             | Distance units: `M`, `CM`, or `MM`                                                            |
+| `lidar.frame_id`          | TF frame name for the lidar link                                                              |
+| `lidar.bins`              | Scan size: `0` = dynamic (matches rotation speed), fixed value for SLAM Toolbox compatibility |
+| `lidar.range_min`         | Minimum valid scan distance                                                                   |
+| `lidar.range_max`         | Maximum valid scan distance                                                                   |
+| `lidar.enable_angle_crop` | Enable angular field-of-view cropping                                                         |
+| `lidar.angle_crop_min`    | Start angle of the cropped region (degrees)                                                   |
+| `lidar.angle_crop_max`    | End angle of the cropped region (degrees)                                                     |
 
 > :bulb: **Tip for SLAM Toolbox**: set `lidar.bins` to a fixed value (e.g. `455`) to keep a constant number of scan points per revolution, which is required for SLAM Toolbox compatibility.
 
@@ -192,7 +192,7 @@ The STEP and STL files exported from the model are also included in the [`3d_mod
 
 {% include figure popup=true image_path="/assets/images/projects/ldrobot-lidar-ros2/ld19_3d_mount.jpg" alt="LD19 mounted on its 3D-printed support" caption="The LD19 sensor sitting on its 3D-printed mount, with the CP210x USB adapter board visible in the foreground." %}
 
-> :bulb: [Here](https://cad.onshape.com/documents/40fcb88eb6de4606b1b1d8ff/w/455c5d0bc08102377dab4448/e/3b8b783e54150826bc9fcfa2?renderMode=0&uiState=6a05a961cbc86a6a355bf9fc) you can find the Onshape project of the 3D printable magnetic mount.
+> :bulb: [The Onshape project of the 3D printable magnetic mount](https://cad.onshape.com/documents/40fcb88eb6de4606b1b1d8ff/w/455c5d0bc08102377dab4448/e/3b8b783e54150826bc9fcfa2?renderMode=0&uiState=6a05a961cbc86a6a355bf9fc) is available, if you want to print or modify it.
 
 ## Nav2 Integration
 
@@ -212,7 +212,7 @@ The key integration points are:
 
 {% include video id="mbKwmK3Yjus" provider="youtube" %}
 
-*LD19 lifecycle node bring-up and live scan visualisation in RViz2.*
+*LD19 lifecycle node bring-up and live scan visualization in RViz2.*
 
 {% include video id="zyggXjW6cDo" provider="youtube" %}
 
@@ -268,11 +268,8 @@ Typical results on a mid-range x86_64 laptop show a mean frame rate of **~10 fps
 +--------------------------------------------------------------------------------------------+
 ```
 
-
 ---
 
 What started as a weekend hack to get a Kickstarter lidar talking to ROS 2 ended up as a full-featured driver that I've been running on MyzharBot ever since. If it saves you the same headache it saved me, that's exactly why I published it.
 
 Happy robotics programming! 🤖
-
-

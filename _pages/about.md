@@ -80,4 +80,5 @@ By publishing my work openly, I aim to:
 
 If you're interested in robots that truly *see* and interact with the world, this is where you can follow my journey, and, hopefully, build along with me.
 
+<!-- markdownlint-disable-next-line MD036 -->
 *Myzhar*

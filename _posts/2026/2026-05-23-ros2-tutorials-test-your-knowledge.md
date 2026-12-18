@@ -31,7 +31,7 @@ One of the main goals I set for this tutorial series was to make each entry a ge
 
 That's why I'm excited to announce that I've added a **"Test Your Knowledge"** section at the end of every ROS 2 tutorial on the site.
 
-I didn't want these to be boring, academic tests. I've personally designed each quiz to be a short set of multiple-choice questions that target the specific ideas that I've seen trip people up, including the mistakes I made myself during my first few months with ROS 2. 
+I didn't want these to be boring, academic tests. I've personally designed each quiz to be a short set of multiple-choice questions that target the specific ideas that I've seen trip people up, including the mistakes I made myself during my first few months with ROS 2.
 
 ## What it looks like
 
@@ -74,6 +74,6 @@ Scroll to the bottom of any of these pages to find it.
 
 This is a bit of an experiment for me. I'm genuinely curious if you find these quizzes useful. Do the questions hit the right difficulty level? Do they actually help you feel more confident about the material? I'm always looking for ways to make my site a better resource for the community, and I'd love to hear your thoughts on how I can improve this format.
 
-If you have any feedback, please drop me a message at **info@myzhar.com** or reach out through my contact page. I read every single message I get, and I'm always happy to chat about robotics.
+If you have any feedback, please drop me a message at **<info@myzhar.com>** or reach out through my contact page. I read every single message I get, and I'm always happy to chat about robotics.
 
 Happy robotics programming! 🤖

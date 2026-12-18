@@ -79,6 +79,8 @@ feature_row:
 
 ---
 
+<!-- markdownlint-disable MD033 -->
+
 <div class="home-intro">
 {% include feature_row id="intro" %}
 </div>

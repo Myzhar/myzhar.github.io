@@ -45,6 +45,6 @@ Inside the tutorial, I don't just list dry technical features. I share the hands
 
 If you’ve ever wondered why your nodes aren't discovering each other or which vendor is "best" for your specific hardware platform, this guide is for you. I’ve put a lot of work into making these concepts accessible, as I truly believe that understanding the "wire" is just as important as writing the code.
 
-Dive in, experiment with the different RMW options, and as always... 
+Dive in, experiment with the different RMW options, and as always...
 
 Happy robotics programming! 🤖

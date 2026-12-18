@@ -263,7 +263,7 @@ Use this container when:
 - Some nodes perform blocking calls (network I/O, sensor reads) that would stall a single-threaded container.
 - You want to exploit multi-core hardware without splitting nodes into separate processes.
 
-> :bulb: **Tip**: use `rclcpp::CallbackGroup` with `MutuallyExclusive` or `Reentrant` policies to control which callbacks are allowed to run concurrently within a node. Learn more [here](https://docs.ros.org/en/jazzy/How-To-Guides/Using-callback-groups.html){:target="_blank"}.
+> :bulb: **Tip**: use `rclcpp::CallbackGroup` with `MutuallyExclusive` or `Reentrant` policies to control which callbacks are allowed to run concurrently within a node. Learn more in the [ROS 2 guide to callback groups](https://docs.ros.org/en/jazzy/How-To-Guides/Using-callback-groups.html){:target="_blank"}.
 
 ### `component_container_isolated`, per-component thread
 
@@ -790,11 +790,11 @@ sub_ = create_subscription<std_msgs::msg::String>(
 
 Not all DDS middleware implementations expose the loaned messages API. The table below summarizes the status for Humble and Jazzy:
 
-| RMW package          | Middleware         | Humble (Humble Hawksbill) | Jazzy (Jazzy Jalisco) | Notes |
-| -------------------- | ------------------ | ------------------------- | --------------------- | --- |
-| `rmw_iceoryx_cpp`    | Eclipse iceoryx    | Yes (built from source)   | Yes (built from source) | Full zero-copy via shared memory; the reference implementation for loans in ROS 2 |
-| `rmw_fastrtps_cpp`   | eProsima Fast DDS  | Yes (fixed-size/POD types, data sharing) | Yes (fixed-size/POD types, data sharing) | Loans require plain (bounded) message types and Fast DDS data-sharing; see the rmw_fastrtps "Enable Zero Copy Data Sharing" docs |
-| `rmw_cyclonedds_cpp` | Eclipse CycloneDDS | No                        | No                    | CycloneDDS does not implement the loan API; zero-copy between processes requires pairing it with iceoryx via the `CycloneDDS + iceoryx` integration |
+| RMW package          | Middleware         | Humble (Humble Hawksbill)                | Jazzy (Jazzy Jalisco)                    | Notes                                                                                                                                               |
+| -------------------- | ------------------ | ---------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `rmw_iceoryx_cpp`    | Eclipse iceoryx    | Yes (built from source)                  | Yes (built from source)                  | Full zero-copy via shared memory; the reference implementation for loans in ROS 2                                                                   |
+| `rmw_fastrtps_cpp`   | eProsima Fast DDS  | Yes (fixed-size/POD types, data sharing) | Yes (fixed-size/POD types, data sharing) | Loans require plain (bounded) message types and Fast DDS data-sharing; see the rmw_fastrtps "Enable Zero Copy Data Sharing" docs                    |
+| `rmw_cyclonedds_cpp` | Eclipse CycloneDDS | No                                       | No                                       | CycloneDDS does not implement the loan API; zero-copy between processes requires pairing it with iceoryx via the `CycloneDDS + iceoryx` integration |
 
 `rmw_fastrtps_cpp` is the default RMW in both Humble and Jazzy, and it can already loan plain (bounded) message types. For zero-copy with any message type, `rmw_iceoryx_cpp` is the reference implementation. It is not released as a binary package, so build it from source in your workspace ([ros2/rmw_iceoryx](https://github.com/ros2/rmw_iceoryx){: target="_blank"}); the iceoryx core libraries, including `iox-roudi`, are available as `ros-jazzy-iceoryx-posh`:
 

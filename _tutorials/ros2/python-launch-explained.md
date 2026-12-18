@@ -673,11 +673,11 @@ ros2 launch my_package multi_webcam.launch.py cam_names:=[front,rear,left,right]
 
 produces four independent camera nodes:
 
-| Node path | Device |
-| --- | --- |
+| Node path       | Device        |
+| --------------- | ------------- |
 | `/front/camera` | `/dev/video0` |
-| `/rear/camera` | `/dev/video1` |
-| `/left/camera` | `/dev/video2` |
+| `/rear/camera`  | `/dev/video1` |
+| `/left/camera`  | `/dev/video2` |
 | `/right/camera` | `/dev/video3` |
 
 Each node publishes its image stream under its own namespace, e.g. `/front/camera/image_raw`, `/rear/camera/image_raw`, and so on, keeping all topics neatly separated without any manual remapping.

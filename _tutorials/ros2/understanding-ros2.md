@@ -87,20 +87,20 @@ ROS 2 follows a distribution model similar to that of Linux distributions, with 
 
 At the time of writing, the ROS 2 distros are:
 
-| Distribution Name      | Release Date  | Notes             | Logo                                                                   |
-|------------------------|---------------|-------------------|------------------------------------------------------------------------|
-| Ardent Apalone         | December 2017 | EOL 12/2018       | ![Ardent Logo](/assets/images/ros2/distributions/ardent-small.png)     |
-| Bouncy Bolson          | July 2018     | EOL 07/2019       | ![Bouncy Logo](/assets/images/ros2/distributions/bouncy-small.png)     |
-| Crystal Clemmys        | December 2018 | EOL 12/2019       | ![Crystal Logo](/assets/images/ros2/distributions/crystal-small.png)   |
-| Dashing Diademata      | May 2019      | LTS - EOL 05/2021 | ![Dashing Logo](/assets/images/ros2/distributions/dashing-small.png)   |
-| Eloquent Elusor        | November 2019 | EOL 11/2020       | ![Eloquent Logo](/assets/images/ros2/distributions/eloquent-small.png) |
-| Foxy Fitzroy           | June 2020     | LTS - EOL 06/2023 | ![Foxy Logo](/assets/images/ros2/distributions/foxy-small.png)         |
-| Galactic Geochelone    | May 2021      | EOL 12/2022       | ![Galactic Logo](/assets/images/ros2/distributions/galactic-small.png) |
-| **Humble Hawksbill**   | May 2022      | LTS - EOL 05/2027 | ![Humble Logo](/assets/images/ros2/distributions/humble-small.png)     |
-| Iron Irwini            | May 2023      | EOL 12/2024       | ![Iron Logo](/assets/images/ros2/distributions/iron-small.png)         |
-| **Jazzy Jalisco**      | May 2024      | LTS - EOL 05/2029 | ![Jazzy Logo](/assets/images/ros2/distributions/jazzy-small.png)       |
-| Kilted Kaiju           | May 2025      | EOL 11/2026       | ![Kilted Logo](/assets/images/ros2/distributions/kilted-small.png)     |
-| **Lyrical Luth**       | May 2026      | LTS - EOL 05/2031 | TBD                                                                    |
+| Distribution Name | Release Date | Notes | Logo |
+| ------------------------ | --------------- | ------------------- | ------------------------------------------------------------------------ |
+| Ardent Apalone | December 2017 | EOL 12/2018 | ![Ardent Logo](/assets/images/ros2/distributions/ardent-small.png) |
+| Bouncy Bolson | July 2018 | EOL 07/2019 | ![Bouncy Logo](/assets/images/ros2/distributions/bouncy-small.png) |
+| Crystal Clemmys | December 2018 | EOL 12/2019 | ![Crystal Logo](/assets/images/ros2/distributions/crystal-small.png) |
+| Dashing Diademata | May 2019 | LTS - EOL 05/2021 | ![Dashing Logo](/assets/images/ros2/distributions/dashing-small.png) |
+| Eloquent Elusor | November 2019 | EOL 11/2020 | ![Eloquent Logo](/assets/images/ros2/distributions/eloquent-small.png) |
+| Foxy Fitzroy | June 2020 | LTS - EOL 06/2023 | ![Foxy Logo](/assets/images/ros2/distributions/foxy-small.png) |
+| Galactic Geochelone | May 2021 | EOL 12/2022 | ![Galactic Logo](/assets/images/ros2/distributions/galactic-small.png) |
+| **Humble Hawksbill** | May 2022 | LTS - EOL 05/2027 | ![Humble Logo](/assets/images/ros2/distributions/humble-small.png) |
+| Iron Irwini | May 2023 | EOL 12/2024 | ![Iron Logo](/assets/images/ros2/distributions/iron-small.png) |
+| **Jazzy Jalisco** | May 2024 | LTS - EOL 05/2029 | ![Jazzy Logo](/assets/images/ros2/distributions/jazzy-small.png) |
+| Kilted Kaiju | May 2025 | EOL 11/2026 | ![Kilted Logo](/assets/images/ros2/distributions/kilted-small.png) |
+| **Lyrical Luth** | May 2026 | LTS - EOL 05/2031 | TBD |
 
 For details on upcoming features, see the [roadmap](https://docs.ros.org/en/rolling/The-ROS2-Project/Roadmap.html).
 

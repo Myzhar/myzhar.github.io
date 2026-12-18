@@ -25,7 +25,7 @@ tags:
   - "NVIDIA Jetson"
   - "Thermal Imaging"
 
-gallery: 
+gallery:
   - url: /assets/images/tutorials/flir_jetson/breadboard.jpg
     image_path: /assets/images/tutorials/flir_jetson/breadboard.jpg
     alt: "FLIR Lepton3 breadboard assembly on Jetson Nano"
@@ -62,6 +62,6 @@ Whether you're a hobbyist looking to add a new dimension to your robot's percept
 
 {% include gallery id="gallery" %}
 
-I'm always keen to hear about the amazing things you build with these tools. So, do not hesitate to [follow the tutorial](/tutorials/electronics/flir-lepton-on-jetson/) and share your feedback or any cool projects you're working on. 
+I'm always keen to hear about the amazing things you build with these tools. So, do not hesitate to [follow the tutorial](/tutorials/electronics/flir-lepton-on-jetson/) and share your feedback or any cool projects you're working on.
 
 Happy coding and thermal imaging!

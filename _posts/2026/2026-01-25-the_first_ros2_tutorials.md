@@ -37,8 +37,8 @@ The first two tutorials I've released today lay that groundwork:
 
 My goal with this website has always been to share the "lessons learned" from my own lab. As I migrate MyzharBot’s entire software stack to ROS 2 Humble and Jazzy, I’ll be taking the specific challenges I face, like managing lifecycle nodes or optimizing GPU perception, and turning them into more tutorials for this section. I truly believe that by sharing these foundational pieces, I can help you bridge the gap between having a cool idea and actually having a working, robust robot.
 
-I’m committed to making this a living resource, so I’ll be releasing new tutorials regularly. I’d love to hear what you think of these first two! If there's a specific concept you're struggling with or a piece of hardware you're trying to integrate, reach out and let me know. 
+I’m committed to making this a living resource, so I’ll be releasing new tutorials regularly. I’d love to hear what you think of these first two! If there's a specific concept you're struggling with or a piece of hardware you're trying to integrate, reach out and let me know.
 
-I hope you enjoy these first steps into the world of ROS 2. 
+I hope you enjoy these first steps into the world of ROS 2.
 
 Happy robotics programming! 🤖

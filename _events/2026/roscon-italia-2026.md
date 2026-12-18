@@ -43,9 +43,9 @@ On November 3, 2026, I was in Bologna for [ROSCon Italia 2026](https://roscon.ro
 
 ## Why I was there
 
-I attended as a visitor for [StereoLabs](https://www.stereolabs.com), but for me this event was also a reunion. **[Raffaello Bonghi](https://rnext.it/){:target="_blank"}**, one of the organisers, is an old friend: we share a passion for robotics and are both part of **Pizza Robotics**, a group of Italian robotics enthusiasts. **Giovanni Di Dio Bruno**, another member of the group, was there too, as a speaker for Arduino.
+I attended as a visitor for [StereoLabs](https://www.stereolabs.com), but for me this event was also a reunion. **[Raffaello Bonghi](https://rnext.it/){:target="_blank"}**, one of the organizers, is an old friend: we share a passion for robotics and are both part of **Pizza Robotics**, a group of Italian robotics enthusiasts. **Giovanni Di Dio Bruno**, another member of the group, was there too, as a speaker for Arduino.
 
-And there was a nice jump back in time: **Mirko Ferrati**, one of the main organisers, worked on his bachelor thesis back in 2011, when I was working for Rekno and the Centro Gustavo Stefanini. Fifteen years later, we met again at the first Italian ROSCon, both still working with robots.
+And there was a nice jump back in time: **Mirko Ferrati**, one of the main organizers, worked on his bachelor thesis back in 2011, when I was working for Rekno and the Centro Gustavo Stefanini. Fifteen years later, we met again at the first Italian ROSCon, both still working with robots.
 
 ## The first Italian ROSCon, and an unexpected success
 
@@ -64,7 +64,7 @@ Sponsors included companies like NTT DATA, Reply, Bosch Rexroth, Arduino, Siemen
 
 ## The Pac-Man Rule
 
-One slide of the opening wasn't technical at all. The organisers reminded everyone of the **Pac-Man Rule**: when you talk in a group during the breaks, always leave a gap in the circle, so that newcomers can step in and join the conversation. A simple habit that says a lot about the ROS community: open and inclusive by design.
+One slide of the opening wasn't technical at all. The organizers reminded everyone of the **Pac-Man Rule**: when you talk in a group during the breaks, always leave a gap in the circle, so that newcomers can step in and join the conversation. A simple habit that says a lot about the ROS community: open and inclusive by design.
 
 {% include figure popup=true image_path="/assets/images/events/ROSConItalia2026/roscon-italia-2026-pacman-rule.jpg" alt="The Pac-Man Rule slide" caption="The Pac-Man Rule: leave a gap in the circle for newcomers" %}
 
@@ -79,7 +79,6 @@ The program covered the whole path from research to deployment. These are the th
 The program also included field robotics for agriculture, with a team presenting the robot they built for the Field Robot Event 2026 and what it takes to make a robot work among real crops instead of on a lab floor.
 
 {% include figure popup=true image_path="/assets/images/events/ROSConItalia2026/roscon-italia-2026-mobile-manipulator-architecture.jpg" alt="Hardware and software architecture of an outdoor mobile manipulator" caption="Hardware and software architecture of an outdoor mobile manipulator" %}
-
 
 ## Robots in the hall
 

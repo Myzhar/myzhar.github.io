@@ -135,7 +135,7 @@ The compact form factor makes it ideal for embedded applications and mobile devi
 
 The FLIR® Lepton3 module requires a breakout board for connectivity, when not integrated into a device. I use the GroupGets FLIR breakout board v1.4, which is no longer available. The [PureThermal Breakout Board](https://groupgets.com/products/purethermal-breakout-board) is a suitable alternative.
 
-The breakout board provides all required voltages, I²C pull-ups, and clock signals, simplifying integration. 
+The breakout board provides all required voltages, I²C pull-ups, and clock signals, simplifying integration.
 
 Recent boards include a VSYNC signal for improved frame synchronization.
 
@@ -150,15 +150,15 @@ The following diagram shows the connections between the FLIR® Lepton3 breakout 
 The following table shows connections for the NVIDIA® Jetson™ Nano development kit. Other Jetson™ models with a 40-pin GPIO header (e.g., Jetson™ Orin Nano, Jetson™ AGX Orin) use similar connections but may have different pin assignments. Consult your specific model's pinout documentation.
 
 | FLIR Lepton3 Pin | Signal | Jetson™ Pin | Jetson™ GPIO | Wire Color |
-|------------------|--------|------------|-------------|------------|
-| 1                | CS     | 24         | SPI1-CS0    | Green      |
-| 2                | MOSI   | N.C.       | N.C.        | -          |
-| 3                | MISO   | 21         | SPI1-MISO   | Yellow     |
-| 4                | CLK    | 23         | SPI1-CLK    | White      |
-| 5                | GND    | 6          | GND         | Black      |
-| 6                | VIN    | 1          | 3V3         | Red        |
-| 7                | SDA    | 27         | I2C1-SDA    | Orange     |
-| 8                | SCL    | 28         | I2C1-SCL    | Brown      |
+| ---------------- | ------ | ----------- | ------------ | ---------- |
+| 1                | CS     | 24          | SPI1-CS0     | Green      |
+| 2                | MOSI   | N.C.        | N.C.         | -          |
+| 3                | MISO   | 21          | SPI1-MISO    | Yellow     |
+| 4                | CLK    | 23          | SPI1-CLK     | White      |
+| 5                | GND    | 6           | GND          | Black      |
+| 6                | VIN    | 1           | 3V3          | Red        |
+| 7                | SDA    | 27          | I2C1-SDA     | Orange     |
+| 8                | SCL    | 28          | I2C1-SCL     | Brown      |
 
 {% include figure popup=true image_path="/assets/images/tutorials/flir_jetson/connections.jpg" alt="Close-up of the colored jumper wires plugged into the Jetson Nano 40-pin expansion header" caption="Wiring on Carrier Board" %}
 
@@ -321,12 +321,12 @@ The top-level CMake project builds `qt_check_fever` only when both Qt5 and the Z
 
 The interface is simple. It displays the RGB image of the ZED 2 and, when a person's face is detected, draws the colorized thermal data over it:
 
-| Color  | Temperature range  | Meaning                                  |
-|--------|--------------------|------------------------------------------|
+| Color  | Temperature range      | Meaning                                 |
+| ------ | ---------------------- | --------------------------------------- |
 | Gray   | outside [34.5°C, 42°C] | not in the human body temperature range |
-| Green  | below 37°C         | normal                                   |
-| Orange | [37°C, 37.5°C)     | warning                                  |
-| Red    | 37.5°C and above   | alarm (fever threshold)                  |
+| Green  | below 37°C             | normal                                  |
+| Orange | [37°C, 37.5°C)         | warning                                 |
+| Red    | 37.5°C and above       | alarm (fever threshold)                 |
 
 The faces of the tracked people are highlighted by a bounding box that shows their mean measured temperature and their distance from the camera. Above the live view, the application shows the temperature and distance of the nearest person, together with a clear alarm status.
 

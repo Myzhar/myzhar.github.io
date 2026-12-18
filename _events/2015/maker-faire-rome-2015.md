@@ -43,7 +43,7 @@ From 16 to 18 October 2015, [MyzharBot v4](/projects/myzharbot/myzharbot-v4/) ma
 
 ## A faire inside the university
 
-2015 was the third edition of Maker Faire Rome, and the first one inside the historic campus of Sapienza University, after the Palazzo dei Congressi in 2013 and the Auditorium Parco della Musica in 2014. More than 600 exhibitors from all over the world filled the university buildings and avenues, and the organisers aimed to beat the 90,000 visitors of the previous year. Hosting the faire in a university was a strong message: the projects of makers, students and researchers side by side, from the first prototype to the finished product.
+2015 was the third edition of Maker Faire Rome, and the first one inside the historic campus of Sapienza University, after the Palazzo dei Congressi in 2013 and the Auditorium Parco della Musica in 2014. More than 600 exhibitors from all over the world filled the university buildings and avenues, and the organizers aimed to beat the 90,000 visitors of the previous year. Hosting the faire in a university was a strong message: the projects of makers, students and researchers side by side, from the first prototype to the finished product.
 
 ## Demonstrating uNav
 

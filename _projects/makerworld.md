@@ -66,7 +66,9 @@ Every design in this collection is something I modeled and printed myself, to so
 
 These five have a full page on this site, with the design reasoning, the test procedure and the settings I use.
 
-|  | Design | Description |
+<!-- markdownlint-disable MD055 MD056 -->
+
+| | Design | Description |
 | :----: | :------ | :---------- |
 | [![ABS ASA stress test and calibration](/assets/images/projects/makerworld/abs-asa-stress-test-and-calibration/teaser.jpg)](/projects/makerworld/abs-asa-stress-test-and-calibration/) | [**ABS ASA stress test and calibration**](/projects/makerworld/abs-asa-stress-test-and-calibration/) | One print to check adhesion, flow, walls, overhangs, dimensions and layer adhesion when tuning ASA, ABS and other filaments. |
 | [![Test and calibration for brass threaded inserts](/assets/images/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/teaser.jpg)](/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/) | [**Test and calibration for brass threaded inserts**](/projects/makerworld/test-and-calibration-for-brass-threaded-inserts/) | Find the right hole diameter for M2, M2.5 and M3 heat-set brass inserts. |
@@ -75,9 +77,13 @@ These five have a full page on this site, with the design reasoning, the test pr
 | [![Dual-Suction Phone Holder for Padel Recording](/assets/images/projects/makerworld/dual-suction-phone-holder-for-padel-recording/teaser.jpg)](/projects/makerworld/dual-suction-phone-holder-for-padel-recording/) | [**Dual-Suction Phone Holder for Padel Recording**](/projects/makerworld/dual-suction-phone-holder-for-padel-recording/) | A dual suction cup holder to film padel matches from the court glass. |
 {: style="table-layout: fixed;" }
 
+<!-- markdownlint-enable MD055 MD056 -->
+
 ## Printer upgrades and tools
 
-|  | Design | Description |
+<!-- markdownlint-disable MD055 MD056 -->
+
+| | Design | Description |
 | :----: | :------ | :---------- |
 | [![YACC - Ultimate Calibration Cube](/assets/images/projects/makerworld/yacc-ultimate-calibration-cube/teaser.jpg)](https://makerworld.com/en/models/417976-yacc-ultimate-calibration-cube){: target="_blank"} | [**YACC - Ultimate Calibration Cube**](https://makerworld.com/en/models/417976-yacc-ultimate-calibration-cube){: target="_blank"} | A calibration cube that checks several printer settings in a single small print. |
 | [![PTFE Tube Guide for AMS-HT](/assets/images/projects/makerworld/ptfe-tube-guide-for-ams-ht/teaser.jpg)](https://makerworld.com/en/models/2592477-ptfe-tube-guide-for-ams-ht){: target="_blank"} | [**PTFE Tube Guide for AMS-HT**](https://makerworld.com/en/models/2592477-ptfe-tube-guide-for-ams-ht){: target="_blank"} | Keeps the PTFE tube from bending too sharply when the AMS-HT sits on top of the printer. |
@@ -87,11 +93,15 @@ These five have a full page on this site, with the design reasoning, the test pr
 | [![3D Printed Knob with M3 Brass Inserts](/assets/images/projects/makerworld/3d-printed-knob-with-m3-brass-inserts/teaser.jpg)](https://makerworld.com/en/models/672797-3d-printed-knob-with-m3-brass-inserts){: target="_blank"} | [**3D Printed Knob with M3 Brass Inserts**](https://makerworld.com/en/models/672797-3d-printed-knob-with-m3-brass-inserts){: target="_blank"} | A sturdy knob that mounts on M3 screws through a heat-set brass insert. |
 {: style="table-layout: fixed;" }
 
+<!-- markdownlint-enable MD055 MD056 -->
+
 ## Robotics and camera hardware
 
 Parts that come from my robotics work, for [MyzharBot](/projects/myzharbot/), sensors and cameras.
 
-|  | Design | Description |
+<!-- markdownlint-disable MD055 MD056 -->
+
+| | Design | Description |
 | :----: | :------ | :---------- |
 | [![MyzharBot v5 - tracks](/assets/images/projects/makerworld/myzharbot-v5-tracks/teaser.jpg)](https://makerworld.com/en/models/44175-myzharbot-v5-tracks){: target="_blank"} | [**MyzharBot v5 - tracks**](https://makerworld.com/en/models/44175-myzharbot-v5-tracks){: target="_blank"} | All the printed parts for the two tracks of [MyzharBot v5](/projects/myzharbot/). |
 | [![Flir Lepton3 Breakout case](/assets/images/projects/makerworld/flir-lepton3-breakout-case/teaser.jpg)](https://makerworld.com/en/models/44186-flir-lepton3-breakout-case){: target="_blank"} | [**Flir Lepton3 Breakout case**](https://makerworld.com/en/models/44186-flir-lepton3-breakout-case){: target="_blank"} | Case for the GroupGets FLIR Lepton breakout board, to handle the Lepton 3 thermal sensor safely. |
@@ -106,9 +116,13 @@ Parts that come from my robotics work, for [MyzharBot](/projects/myzharbot/), se
 | [![Yi Home Dome Camera - Upside Down support](/assets/images/projects/makerworld/yi-home-dome-camera-upside-down-support/teaser.jpg)](https://makerworld.com/en/models/44188-yi-home-dome-camera-upside-down-support){: target="_blank"} | [**Yi Home Dome Camera - Upside Down support**](https://makerworld.com/en/models/44188-yi-home-dome-camera-upside-down-support){: target="_blank"} | Upside-down mount for the Yi Home Dome camera, for a top view from the corner of a piece of furniture. |
 {: style="table-layout: fixed;" }
 
+<!-- markdownlint-enable MD055 MD056 -->
+
 ## Home and everyday objects
 
-|  | Design | Description |
+<!-- markdownlint-disable MD055 MD056 -->
+
+| | Design | Description |
 | :----: | :------ | :---------- |
 | [![Radiator hook](/assets/images/projects/makerworld/radiator-hook/teaser.jpg)](https://makerworld.com/en/models/195917-radiator-hook){: target="_blank"} | [**Radiator hook**](https://makerworld.com/en/models/195917-radiator-hook){: target="_blank"} | Clip-on hook for towels on radiators with 24 mm tubes. Print it in PETG, ABS or ASA, never PLA. |
 | [![Replacement Shelf Pin](/assets/images/projects/makerworld/replacement-shelf-pin/teaser.jpg)](https://makerworld.com/en/models/1977853-replacement-shelf-pin){: target="_blank"} | [**Replacement Shelf Pin**](https://makerworld.com/en/models/1977853-replacement-shelf-pin){: target="_blank"} | Replacement pin that stops a floating shelf from sliding when the cabinet door opens. |
@@ -131,6 +145,8 @@ Parts that come from my robotics work, for [MyzharBot](/projects/myzharbot/), se
 | [![Padel racket keychain v2](/assets/images/projects/makerworld/padel-racket-keychain-v2/teaser.jpg)](https://makerworld.com/en/models/221460-padel-racket-keychain-v2){: target="_blank"} | [**Padel racket keychain v2**](https://makerworld.com/en/models/221460-padel-racket-keychain-v2){: target="_blank"} | Improved padel racket keychain, with larger holes and a round handle. |
 | [![Dragon keychain or pendant](/assets/images/projects/makerworld/dragon-keychain-or-pendant/teaser.jpg)](https://makerworld.com/en/models/206428-dragon-keychain-or-pendant){: target="_blank"} | [**Dragon keychain or pendant**](https://makerworld.com/en/models/206428-dragon-keychain-or-pendant){: target="_blank"} | A dragon keychain or pendant, based on a pendant that is special to me. |
 {: style="table-layout: fixed;" }
+
+<!-- markdownlint-enable MD055 MD056 -->
 
 ## Using these designs
 

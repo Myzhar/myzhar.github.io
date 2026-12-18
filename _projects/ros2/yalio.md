@@ -32,7 +32,7 @@ tags:
 
 The core of the project is a **Point-to-Line Iterative Closest Point (PL-ICP)** scan matcher. Unlike basic point-to-point matching, PL-ICP takes the local geometry of walls and corners into account, making it a better fit for the structured indoor environments in which small mobile robots usually operate.
 
-{% include figure popup=true image_path="/assets/images/projects/yalio/yalio-odometry.png" alt="YALIO lidar odometry visualisation" caption="YALIO estimates robot motion by matching consecutive 2D lidar scans." %}
+{% include figure popup=true image_path="/assets/images/projects/yalio/yalio-odometry.png" alt="YALIO lidar odometry visualization" caption="YALIO estimates robot motion by matching consecutive 2D lidar scans." %}
 
 YALIO deliberately focuses on one job: estimating relative motion from lidar data. It is not a full SLAM system, so drift will accumulate over time; for global localization and mapping it can be paired with a SLAM back-end. The resulting odometry is also a practical replacement for the static or simulated motion estimates often used in early robot bring-up.
 
@@ -40,7 +40,7 @@ YALIO deliberately focuses on one job: estimating relative motion from lidar dat
 
 The repository is split into three ROS 2 packages:
 
-- **`yalio_lib`** is a pure C++ PL-ICP library with no ROS dependency. It is unit-tested with gtest and vendors `nanoflann` for nearest-neighbour searches.
+- **`yalio_lib`** is a pure C++ PL-ICP library with no ROS dependency. It is unit-tested with gtest and vendors `nanoflann` for nearest-neighbor searches.
 - **`yalio_component`** is a `nav2_util::LifecycleNode` composable component that wraps the matcher and exposes the ROS 2 interfaces.
 - **`yalio`** provides launch files, YAML configuration, and RViz2 configuration for bringing the component up in a robot system.
 
@@ -52,7 +52,7 @@ The component is loaded into a multi-threaded `component_container_mt`, with int
 
 YALIO is not merely compatible with ROS 2 lifecycle nodes: lifecycle management is central to how it runs safely on a robot. The odometry component inherits from `nav2_util::LifecycleNode` and only subscribes to lidar scans once it has been explicitly activated. This prevents it from producing partial estimates while its parameters, TF interfaces, and internal state are still being prepared.
 
-The lifecycle transitions map directly to useful robot-system behaviour:
+The lifecycle transitions map directly to useful robot-system behavior:
 
 - **Configure:** reads the frame, preprocessing, keyframe, and ICP parameters; creates the inactive odometry publisher, TF broadcaster, and reset interfaces; then clears the matcher state. See [`on_configure()`](https://github.com/Myzhar/yalio-ros2/blob/main/yalio_component/src/yalio_component.cpp#L72-L107){: target="_blank"}.
 - **Activate:** activates the publisher and creates the `scan` subscription, so ICP processing begins only in the `ACTIVE` state. It also creates the Nav2 lifecycle-manager bond. See [`on_activate()`](https://github.com/Myzhar/yalio-ros2/blob/main/yalio_component/src/yalio_component.cpp#L109-L134){: target="_blank"}.
@@ -81,8 +81,8 @@ The following short video provides a broader visual introduction to the same mat
 
 The PL-ICP matcher repeats the following four steps until the estimated correction is smaller than the configured translation and rotation tolerances:
 
-1. **Find geometric correspondences.** A KD-tree finds nearby points in the fixed reference cloud. For each accepted point, YALIO fits a line to its nearest reference neighbours and uses that line's normal rather than treating the neighbour as an isolated point. See the [local-line fit](https://github.com/Myzhar/yalio-ros2/blob/main/yalio_lib/src/plicp.cpp#L46-L75){: target="_blank"} and [correspondence search](https://github.com/Myzhar/yalio-ros2/blob/main/yalio_lib/src/plicp.cpp#L91-L138){: target="_blank"}.
-2. **Reject weak matches.** Correspondences beyond `icp.max_corr_dist` are gated out; the optional `icp.trim_ratio` retains only the lowest-residual matches. This reduces the impact of moving objects, scan outliers, and incorrect nearest neighbours. See [gating and trimmed rejection](https://github.com/Myzhar/yalio-ros2/blob/main/yalio_lib/src/plicp.cpp#L114-L150){: target="_blank"}.
+1. **Find geometric correspondences.** A KD-tree finds nearby points in the fixed reference cloud. For each accepted point, YALIO fits a line to its nearest reference neighbors and uses that line's normal rather than treating the neighbor as an isolated point. See the [local-line fit](https://github.com/Myzhar/yalio-ros2/blob/main/yalio_lib/src/plicp.cpp#L46-L75){: target="_blank"} and [correspondence search](https://github.com/Myzhar/yalio-ros2/blob/main/yalio_lib/src/plicp.cpp#L91-L138){: target="_blank"}.
+2. **Reject weak matches.** Correspondences beyond `icp.max_corr_dist` are gated out; the optional `icp.trim_ratio` retains only the lowest-residual matches. This reduces the impact of moving objects, scan outliers, and incorrect nearest neighbors. See [gating and trimmed rejection](https://github.com/Myzhar/yalio-ros2/blob/main/yalio_lib/src/plicp.cpp#L114-L150){: target="_blank"}.
 3. **Solve a small motion update.** For each remaining point, the error is its signed distance along the local line normal. YALIO linearizes that error with respect to planar translation and yaw, accumulates the 3×3 normal equations, and solves them with Gauss–Newton. See the [point-to-line least-squares step](https://github.com/Myzhar/yalio-ros2/blob/main/yalio_lib/src/plicp.cpp#L152-L187){: target="_blank"}.
 4. **Check convergence and quantify confidence.** Once the correction is sufficiently small, the transform is accepted. The final Hessian and residual variance produce the pose covariance, so poorly constrained scenes naturally report greater uncertainty. See the [convergence check](https://github.com/Myzhar/yalio-ros2/blob/main/yalio_lib/src/plicp.cpp#L193-L200){: target="_blank"} and [covariance estimate](https://github.com/Myzhar/yalio-ros2/blob/main/yalio_lib/src/plicp.cpp#L202-L220){: target="_blank"}.
 
@@ -101,7 +101,7 @@ colcon build --symlink-install --cmake-args=-DCMAKE_BUILD_TYPE=Release
 source install/local_setup.bash
 ```
 
-YALIO targets ROS 2 **Humble** and **Jazzy**. Its ROS dependencies, including `nav2_util` and `nav2_lifecycle_manager`, are resolved through `rosdep`; the `nanoflann` nearest-neighbour library is already included in the repository.
+YALIO targets ROS 2 **Humble** and **Jazzy**. Its ROS dependencies, including `nav2_util` and `nav2_lifecycle_manager`, are resolved through `rosdep`; the `nanoflann` nearest-neighbor library is already included in the repository.
 
 ## Launch Files and Lifecycle
 

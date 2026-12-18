@@ -78,7 +78,6 @@ The team benchmarked the new engine against ONNX Runtime on an Intel Core i9-149
 
 {% include figure popup=true image_path="/assets/images/opencv5/opencv5-benchmarks.png" alt="CPU inference latency benchmark: OpenCV 5 DNN vs ONNX Runtime across lightweight, mid-weight, and heavy models" caption="CPU inference latency across lightweight, mid-weight, and heavy models. OpenCV 5 DNN vs. ONNX Runtime; lower is better." max_width="400px" %}
 
-
 ## New data types and core improvements
 
 OpenCV 5 adds **native FP16 (`cv::hfloat`) and BF16 (`cv::bfloat`) support**, which is long overdue. Working with neural network outputs in deep learning pipelines has always required manual conversion steps; having these types first-class in `cv::Mat` makes the whole thing significantly cleaner.

@@ -87,12 +87,12 @@ If you followed the installation tutorial, you already have one. After adding tw
 
 Each of the four folders has a precise role:
 
-| Folder | Who creates it | What it contains |
-|--------|----------------|------------------|
-| `src` | **You** | The source code of your packages: your own code, or repositories cloned with `git`. This is the only folder you edit and the only one you put under version control. |
-| `build` | `colcon` | Intermediate build files: CMake caches, object files, Python build artifacts. One subfolder per package. |
-| `install` | `colcon` | The result of the build: executables, libraries, launch files, configuration files, and the `setup.bash` scripts you source. This is what ROS 2 uses at run time. |
-| `log` | `colcon` | The logs of every `colcon` invocation. When a build fails and the terminal output scrolled away, the full compiler output is here. |
+| Folder    | Who creates it | What it contains                                                                                                                                                     |
+| --------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src`     | **You**        | The source code of your packages: your own code, or repositories cloned with `git`. This is the only folder you edit and the only one you put under version control. |
+| `build`   | `colcon`       | Intermediate build files: CMake caches, object files, Python build artifacts. One subfolder per package.                                                             |
+| `install` | `colcon`       | The result of the build: executables, libraries, launch files, configuration files, and the `setup.bash` scripts you source. This is what ROS 2 uses at run time.    |
+| `log`     | `colcon`       | The logs of every `colcon` invocation. When a build fails and the terminal output scrolled away, the full compiler output is here.                                   |
 
 > :pushpin: **Note**: `build`, `install` and `log` are generated and can be deleted at any time with `rm -rf build install log`. The next `colcon build` recreates them from `src`. This "clean build" is the first thing to try when a build behaves strangely, for example after renaming a package or moving it between workspaces.
 
@@ -120,12 +120,12 @@ A stack can have more than two layers. For example, you can have the distributio
 
 "Sourcing" a workspace means running its setup script inside your current shell with the `source` command. The script does not start anything; it only sets **environment variables** that tell ROS 2 tools where to find packages. The most important ones are:
 
-| Variable | Used by |
-|----------|---------|
-| `AMENT_PREFIX_PATH` | `ros2 run`, `ros2 launch`, `ros2 pkg`: the list of install prefixes searched for packages, in order |
-| `CMAKE_PREFIX_PATH` | CMake, to find the C++ packages installed in your overlays when building other packages |
-| `PYTHONPATH` | Python, to import modules such as `rclpy` or your own packages |
-| `COLCON_PREFIX_PATH` | colcon, to know which workspaces are already part of the environment |
+| Variable             | Used by                                                                                             |
+| -------------------- | --------------------------------------------------------------------------------------------------- |
+| `AMENT_PREFIX_PATH`  | `ros2 run`, `ros2 launch`, `ros2 pkg`: the list of install prefixes searched for packages, in order |
+| `CMAKE_PREFIX_PATH`  | CMake, to find the C++ packages installed in your overlays when building other packages             |
+| `PYTHONPATH`         | Python, to import modules such as `rclpy` or your own packages                                      |
+| `COLCON_PREFIX_PATH` | colcon, to know which workspaces are already part of the environment                                |
 
 You can see the effect yourself. After sourcing both layers of the example above:
 
@@ -209,11 +209,11 @@ The **package name** is the `<name>` tag in `package.xml`, not the name of the f
 
 The `build_type` declared in `package.xml` tells colcon how to build the package. You will meet three of them:
 
-| Build type | Language | Build files | Use it for |
-|------------|----------|-------------|------------|
-| `ament_cmake` | C++ (also C, and message definitions) | `CMakeLists.txt` + `package.xml` | C++ nodes and libraries, and packages of custom interfaces |
-| `ament_python` | Python | `setup.py` + `setup.cfg` + `package.xml` | Pure Python nodes |
-| `cmake` | Any | `CMakeLists.txt` + `package.xml` | Plain CMake projects that are not ROS 2 specific |
+| Build type     | Language                              | Build files                              | Use it for                                                 |
+| -------------- | ------------------------------------- | ---------------------------------------- | ---------------------------------------------------------- |
+| `ament_cmake`  | C++ (also C, and message definitions) | `CMakeLists.txt` + `package.xml`         | C++ nodes and libraries, and packages of custom interfaces |
+| `ament_python` | Python                                | `setup.py` + `setup.cfg` + `package.xml` | Pure Python nodes                                          |
+| `cmake`        | Any                                   | `CMakeLists.txt` + `package.xml`         | Plain CMake projects that are not ROS 2 specific           |
 
 > :pushpin: **Note**: a package that contains custom messages, services or actions must be an `ament_cmake` package, even if all your nodes are written in Python. Interface generation is driven by CMake. We will see this in detail in a future tutorial of this series dedicated to custom interfaces.
 
@@ -406,13 +406,13 @@ Both packages have a `package.xml`. This is the C++ one:
 
 `package.xml` follows the format defined in [REP 149](https://ros.org/reps/rep-0149.html){:target="_blank"}. Before you publish a package, replace the `TODO` description and check the maintainer email. The most important part is the list of **dependencies**, because both colcon and rosdep read it:
 
-| Tag | Meaning |
-|-----|---------|
-| `<buildtool_depend>` | A tool needed to build the package, for example `ament_cmake` |
-| `<build_depend>` | Needed only at build time, for example a header-only library |
-| `<exec_depend>` | Needed only at run time, for example a package whose launch file you include, or a Python module you import |
-| `<depend>` | Shortcut for build + build export + exec dependency. The right choice for most C++ dependencies such as `rclcpp` |
-| `<test_depend>` | Needed only to run the tests |
+| Tag                  | Meaning                                                                                                          |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `<buildtool_depend>` | A tool needed to build the package, for example `ament_cmake`                                                    |
+| `<build_depend>`     | Needed only at build time, for example a header-only library                                                     |
+| `<exec_depend>`      | Needed only at run time, for example a package whose launch file you include, or a Python module you import      |
+| `<depend>`           | Shortcut for build + build export + exec dependency. The right choice for most C++ dependencies such as `rclcpp` |
+| `<test_depend>`      | Needed only to run the tests                                                                                     |
 
 Keep `package.xml` complete and accurate. colcon uses it to decide the build order of the packages in a workspace, and `rosdep` uses it to install what is missing. A dependency that is used in the code but not declared in `package.xml` may build fine on your machine, where it happens to be installed, and fail everywhere else.
 
@@ -474,18 +474,18 @@ I use `--symlink-install` in every development workspace. The only time I don't 
 
 ### The colcon options you will use every day
 
-| Command | What it does |
-|---------|--------------|
-| `colcon build --packages-select my_cpp_pkg` | Builds only the listed packages. Fast, but you must make sure their dependencies are already built |
-| `colcon build --packages-up-to my_cpp_pkg` | Builds the package **and all its dependencies** in the workspace |
-| `colcon build --packages-skip my_py_pkg` | Builds everything except the listed packages |
+| Command                                                | What it does                                                                                                                                       |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `colcon build --packages-select my_cpp_pkg`            | Builds only the listed packages. Fast, but you must make sure their dependencies are already built                                                 |
+| `colcon build --packages-up-to my_cpp_pkg`             | Builds the package **and all its dependencies** in the workspace                                                                                   |
+| `colcon build --packages-skip my_py_pkg`               | Builds everything except the listed packages                                                                                                       |
 | `colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release` | Passes options to CMake. `Release` enables compiler optimizations: without a build type, C++ code is compiled without them and can run much slower |
-| `colcon build --parallel-workers 2` | Limits the number of packages built in parallel. Essential on boards with little RAM, like the Raspberry Pi or the Jetson Orin Nano |
-| `colcon build --event-handlers console_direct+` | Prints the full output of the compiler in the terminal, instead of only the summary |
-| `colcon build --continue-on-error` | Keeps building the packages that do not depend on a failed one |
-| `colcon list` | Lists the packages found in the workspace and their build type |
-| `colcon graph` | Shows the dependency graph between the packages of the workspace |
-| `colcon test` / `colcon test-result --verbose` | Runs the tests of the packages and shows the results |
+| `colcon build --parallel-workers 2`                    | Limits the number of packages built in parallel. Essential on boards with little RAM, like the Raspberry Pi or the Jetson Orin Nano                |
+| `colcon build --event-handlers console_direct+`        | Prints the full output of the compiler in the terminal, instead of only the summary                                                                |
+| `colcon build --continue-on-error`                     | Keeps building the packages that do not depend on a failed one                                                                                     |
+| `colcon list`                                          | Lists the packages found in the workspace and their build type                                                                                     |
+| `colcon graph`                                         | Shows the dependency graph between the packages of the workspace                                                                                   |
+| `colcon test` / `colcon test-result --verbose`         | Runs the tests of the packages and shows the results                                                                                               |
 
 > :bulb: **TIP**: build in one terminal and run your nodes in another. The official ROS 2 documentation recommends not to source an overlay in the same terminal where you build it, because building in an environment where that same overlay is already sourced can produce confusing results. My routine is one terminal dedicated to `colcon build`, and the others for running and testing.
 

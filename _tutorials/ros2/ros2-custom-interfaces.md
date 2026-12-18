@@ -59,11 +59,11 @@ By the end of this tutorial you will be able to:
 
 In ROS 2, **interface** is the general name for the types that nodes exchange. There are three kinds, each defined in a plain text file with its own extension and folder:
 
-| Kind | File | Folder | Content |
-|---|---|---|---|
-| Message | `.msg` | `msg/` | A list of fields, sent on a topic |
-| Service | `.srv` | `srv/` | A request and a response, separated by `---` |
-| Action | `.action` | `action/` | A goal, a result and feedback, separated by `---` |
+| Kind    | File      | Folder    | Content                                           |
+| ------- | --------- | --------- | ------------------------------------------------- |
+| Message | `.msg`    | `msg/`    | A list of fields, sent on a topic                 |
+| Service | `.srv`    | `srv/`    | A request and a response, separated by `---`      |
+| Action  | `.action` | `action/` | A goal, a result and feedback, separated by `---` |
 
 At build time, the `rosidl` tool chain reads these files and generates the code for every supported language: a C++ header, a Python module, and the type support that the middleware needs to serialize the data. You never write that code; you write the definition, and the build does the rest. This is also why two nodes written in different languages can talk to each other: both use code generated from the same definition.
 
@@ -73,15 +73,15 @@ Every interface has a full name made of three parts: the **package**, the **kind
 
 Before writing a new interface, check whether a standard one already fits. Standard types are understood by tools like RViz, `ros2 bag` and Foxglove, and by the nodes of other people, without any extra work. The most useful packages are part of every ROS 2 installation:
 
-| Package | What it contains | Examples |
-|---|---|---|
-| `std_msgs` | The `Header` and a few basic types | `Header`, `ColorRGBA` |
-| `builtin_interfaces` | Time and duration | `Time`, `Duration` |
-| `geometry_msgs` | Points, poses, velocities, transforms | `Point`, `PoseStamped`, `Twist`, `TransformStamped` |
-| `sensor_msgs` | Data of common sensors | `Image`, `PointCloud2`, `Imu`, `LaserScan`, `Temperature`, `BatteryState` |
-| `nav_msgs` | Navigation | `Odometry`, `Path`, `OccupancyGrid` |
-| `diagnostic_msgs` | Health of hardware and software | `DiagnosticArray`, `DiagnosticStatus` |
-| `std_srvs` | Simple services | `Trigger`, `SetBool`, `Empty` |
+| Package              | What it contains                      | Examples                                                                  |
+| -------------------- | ------------------------------------- | ------------------------------------------------------------------------- |
+| `std_msgs`           | The `Header` and a few basic types    | `Header`, `ColorRGBA`                                                     |
+| `builtin_interfaces` | Time and duration                     | `Time`, `Duration`                                                        |
+| `geometry_msgs`      | Points, poses, velocities, transforms | `Point`, `PoseStamped`, `Twist`, `TransformStamped`                       |
+| `sensor_msgs`        | Data of common sensors                | `Image`, `PointCloud2`, `Imu`, `LaserScan`, `Temperature`, `BatteryState` |
+| `nav_msgs`           | Navigation                            | `Odometry`, `Path`, `OccupancyGrid`                                       |
+| `diagnostic_msgs`    | Health of hardware and software       | `DiagnosticArray`, `DiagnosticStatus`                                     |
+| `std_srvs`           | Simple services                       | `Trigger`, `SetBool`, `Empty`                                             |
 
 > :pushpin: **Note**: the basic types of `std_msgs`, like `std_msgs/msg/Float64` and `std_msgs/msg/String`, are deprecated as message types for real topics: a `Float64` tells nothing about what the number is. Use them only for quick tests.
 
@@ -154,23 +154,23 @@ Let's see them all.
 
 These are all the built-in types, with the type that they become in C++ and in Python:
 
-| Type | C++ | Python | Values |
-|---|---|---|---|
-| `bool` | `bool` | `bool` | `true` or `false` |
-| `byte` | `unsigned char` | `bytes` (length 1) | one byte of raw data |
-| `char` | `uint8_t` | `int` | 0 to 255 |
-| `int8` | `int8_t` | `int` | -128 to 127 |
-| `uint8` | `uint8_t` | `int` | 0 to 255 |
-| `int16` | `int16_t` | `int` | -32,768 to 32,767 |
-| `uint16` | `uint16_t` | `int` | 0 to 65,535 |
-| `int32` | `int32_t` | `int` | about ±2.1 billion |
-| `uint32` | `uint32_t` | `int` | 0 to about 4.3 billion |
-| `int64` | `int64_t` | `int` | about ±9.2 × 10<sup>18</sup> |
-| `uint64` | `uint64_t` | `int` | 0 to about 1.8 × 10<sup>19</sup> |
-| `float32` | `float` | `float` | single precision, about 7 significant digits |
-| `float64` | `double` | `float` | double precision, about 15 significant digits |
-| `string` | `std::string` | `str` | text, UTF-8 |
-| `wstring` | `std::u16string` | `str` | text, UTF-16 |
+| Type      | C++              | Python             | Values                                        |
+| --------- | ---------------- | ------------------ | --------------------------------------------- |
+| `bool`    | `bool`           | `bool`             | `true` or `false`                             |
+| `byte`    | `unsigned char`  | `bytes` (length 1) | one byte of raw data                          |
+| `char`    | `uint8_t`        | `int`              | 0 to 255                                      |
+| `int8`    | `int8_t`         | `int`              | -128 to 127                                   |
+| `uint8`   | `uint8_t`        | `int`              | 0 to 255                                      |
+| `int16`   | `int16_t`        | `int`              | -32,768 to 32,767                             |
+| `uint16`  | `uint16_t`       | `int`              | 0 to 65,535                                   |
+| `int32`   | `int32_t`        | `int`              | about ±2.1 billion                            |
+| `uint32`  | `uint32_t`       | `int`              | 0 to about 4.3 billion                        |
+| `int64`   | `int64_t`        | `int`              | about ±9.2 × 10<sup>18</sup>                  |
+| `uint64`  | `uint64_t`       | `int`              | 0 to about 1.8 × 10<sup>19</sup>              |
+| `float32` | `float`          | `float`            | single precision, about 7 significant digits  |
+| `float64` | `double`         | `float`            | double precision, about 15 significant digits |
+| `string`  | `std::string`    | `str`              | text, UTF-8                                   |
+| `wstring` | `std::u16string` | `str`              | text, UTF-16                                  |
 
 A few things are worth knowing about them.
 
@@ -184,12 +184,12 @@ A few things are worth knowing about them.
 
 Every built-in type, and every nested type, can be used as an array. There are three kinds of arrays, and strings can be bounded too:
 
-| Syntax | Kind | C++ | Python |
-|---|---|---|---|
-| `float32[]` | Unbounded array: any length | `std::vector<float>` | `array.array` for numbers, `list` for the others |
-| `float32[4]` | Fixed-size array: exactly 4 elements | `std::array<float, 4>` | `numpy.ndarray` for numbers, `list` for the others |
-| `float32[<=4]` | Bounded array: up to 4 elements | `rosidl_runtime_cpp::BoundedVector<float, 4>` | `array.array` for numbers, `list` for the others |
-| `string<=32` | Bounded string: up to 32 characters (bytes in C++, so fewer if they aren't ASCII) | `std::string` | `str` |
+| Syntax         | Kind                                                                              | C++                                           | Python                                             |
+| -------------- | --------------------------------------------------------------------------------- | --------------------------------------------- | -------------------------------------------------- |
+| `float32[]`    | Unbounded array: any length                                                       | `std::vector<float>`                          | `array.array` for numbers, `list` for the others   |
+| `float32[4]`   | Fixed-size array: exactly 4 elements                                              | `std::array<float, 4>`                        | `numpy.ndarray` for numbers, `list` for the others |
+| `float32[<=4]` | Bounded array: up to 4 elements                                                   | `rosidl_runtime_cpp::BoundedVector<float, 4>` | `array.array` for numbers, `list` for the others   |
+| `string<=32`   | Bounded string: up to 32 characters (bytes in C++, so fewer if they aren't ASCII) | `std::string`                                 | `str`                                              |
 
 You can combine them: `string<=32[<=8]` is an array of up to 8 strings, each of up to 32 characters. This example shows every combination:
 
@@ -904,7 +904,7 @@ With this definition, `builtin_interfaces` would go in the `DEPENDENCIES` of `ro
 
 When colcon builds `my_interfaces`, the single line `rosidl_generate_interfaces()` starts a chain of tools called **rosidl** (ROS Interface Definition Language). It runs in four stages.
 
-{% comment %}TODO: diagram of the pipeline: .msg/.srv/.action -> rosidl_adapter -> .idl -> rosidl_parser -> generators (C, C++, Python, type description) and type supports -> libraries and modules in install/{% endcomment %}
+{% include figure popup=true image_path="/assets/images/tutorials/ros2_custom_interfaces/rosidl-pipeline.svg" alt="The rosidl pipeline: the .msg, .srv and .action files of my_interfaces go through rosidl_adapter, which writes .idl files, and rosidl_parser; the C, C++, Python and type description generators and the static, introspection and dispatcher type supports produce the headers in include/, the Python modules in site-packages/, the JSON descriptions in share/ and the shared libraries in lib/ of the install folder" caption="What rosidl_generate_interfaces() runs when colcon builds an interface package: each definition goes through the adapter and the parser, then every generator and type support writes its part of the install folder." %}
 
 ### 1. From .msg to .idl: the adapter
 
@@ -992,9 +992,14 @@ When the C++ node calls `_publisher->publish(msg)`:
 2. The RMW implementation serializes the structure into CDR, using the type support, and hands the bytes to the middleware. In DDS, the topic type is called `my_interfaces::msg::dds_::CpuStatus_`.
 3. On the other side, the middleware delivers the bytes to the Python node, where the C type support deserializes them into a C structure, and the C extension generated by `rosidl_generator_py` converts it into a `CpuStatus` Python object, which is passed to the callback.
 
-This is also why both sides must be built from the same definition: the bytes on the wire carry the values, not the names or the types of the fields. If the publisher writes a `uint16` where the subscriber expects a `float32`, the subscriber reads garbage.
+This is also why both sides must be built from the same definition: the bytes on the wire carry the values, not the names or the types of the fields. If the publisher writes a `uint16` where the subscriber expects a `float32`, the subscriber reads garbage, or, as we'll see, receives nothing at all.
 
-Since Iron, nodes also announce the type hash of each topic during discovery, and `ros2 topic info -v` shows it. On Jazzy and Lyrical with Fast DDS, though, a different hash blocks nothing and logs nothing: the two nodes match, and the subscriber reads the bytes with its own layout. To try it, I changed `core_count` to `uint32` in a copy of the workspace and ran the Python monitor from that copy. It kept running without any warning, and the values even looked right, by luck of the alignment of the fields. Only the hashes showed that the definitions differed:
+Since Iron, nodes also announce the type hash of each topic during discovery, and `ros2 topic info -v` shows it. With Fast DDS, a different hash produces no warning, but what happens depends on the distribution. To try it, I changed `core_count` to `uint32` in a copy of the workspace and ran the Python monitor from that copy, with the C++ publisher of the original workspace:
+
+- On **Jazzy**, the two nodes match, and the subscriber reads the bytes with its own layout. The monitor kept running without any warning, and the values even looked right, by luck of the alignment of the fields.
+- On **Lyrical**, the monitor received no message at all, still without any warning on either side.
+
+Either way, no log tells you what's wrong. Only the hashes, the same on both distributions, show that the definitions differ:
 
 ```text
 $ ros2 topic info -v /cpu_status
@@ -1138,7 +1143,6 @@ The C++ node was compiled with the old generated headers, so it still uses the o
 
 ## What's next
 
-{% comment %}TODO: link the executors and callback groups tutorial (6) when it is published{% endcomment %}
-Your nodes can now exchange data with types that say exactly what the data is. The next tutorial in this series shows how to start many configured nodes with a single command: [ROS 2 Python Launch Files and Launch Arguments](/tutorials/ros2/python-launch-explained/).
+Your nodes can now exchange data with types that say exactly what the data is. Our `CpuStatus` message has its own OK, WARN and ERROR levels, but ROS 2 already has a standard way for every node to report its health: the next tutorial, [ROS 2 Diagnostics: Monitor the Health of Your Robot](/tutorials/ros2/ros2-diagnostics/), adds it to the `cpu_status_publisher` node and shows the whole robot in one window.
 
 **Happy robotics programming!** :robot:

@@ -43,11 +43,15 @@ Tutorials in this series target Linux (Ubuntu is the reference platform) with a 
 
 Most CUDA content online is either a dense low-level programming guide or a one-line "just install CUDA" instruction that skips the part where GPU features vary wildly between hardware generations, and inference silently falls back to the CPU when a single build flag is wrong. This series bridges that gap, explaining what your hardware can actually do before showing you how to exploit it in a real, working pipeline.
 
-|  | Tutorial | Description |
+<!-- markdownlint-disable MD055 MD056 -->
+
+| | Tutorial | Description |
 | :----: | :------: | :---------- |
 | [![NVIDIA CUDA Compute Capability](/assets/images/tutorials/compute_capability/geforce-rtx-50series-nv-sfg-thumbnail-1920x1080.jpeg)](/tutorials/cuda/cuda-compute-capability/) | [**CUDA Compute Capability of Every NVIDIA GPU (Table)**](/tutorials/cuda/cuda-compute-capability/) | An overview of CUDA Compute Capability and its importance in GPU programming, helping you understand which GPU features are available on your hardware. |
 | [![Object detection with YOLO, OpenCV and CUDA](/assets/images/tutorials/yolo_opencv_cuda/yolo-opencv-cuda-banner.svg)](/tutorials/opencv/yolo-object-detection-cuda/) | [**YOLO Object Detection with OpenCV DNN, ONNX and CUDA**](/tutorials/opencv/yolo-object-detection-cuda/) | Put the GPU to work on real-time object detection: build OpenCV with the CUDA DNN backend, verify it is actually being used, and run a COCO-trained YOLO model from Python or C++. |
 {: style="table-layout: fixed;" }
+
+<!-- markdownlint-enable MD055 MD056 -->
 
 <style>
   table th:nth-child(1), table td:nth-child(1) { width: 20%; }

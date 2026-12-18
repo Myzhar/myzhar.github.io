@@ -45,9 +45,9 @@ tags:
 
 There is a particular kind of frustration that comes with wanting object detection in a project. You install PyTorch. Then CUDA-enabled PyTorch. Then a specific `torchvision`. Then a package that pins `numpy<2`. Two gigabytes of wheels later, your robot's Jetson has no disk space left, and all you actually wanted was to know whether there is a **person** in front of the camera.
 
-The alternative is much simpler than most people realise: **OpenCV can run YOLO by itself**. The `dnn` module loads an ONNX file, runs it on your NVIDIA® GPU through its CUDA backend, and hands you back a tensor. No PyTorch at runtime. No Python at runtime, if you do not want it. One dependency you almost certainly already have.
+The alternative is much simpler than most people realize: **OpenCV can run YOLO by itself**. The `dnn` module loads an ONNX file, runs it on your NVIDIA® GPU through its CUDA backend, and hands you back a tensor. No PyTorch at runtime. No Python at runtime, if you do not want it. One dependency you almost certainly already have.
 
-The catch is that OpenCV gives you a *tensor*, not a list of objects. Everything between "raw pixels" and "there is a dog at (312, 48, 190, 240)" is your job: the letterbox, the normalisation, the transposition, the confidence filtering, the non-maximum suppression, and the mapping back into the original frame. Get any one of those wrong and you get boxes that are subtly shifted, or objects that vanish near the image border, or a wall of duplicates.
+The catch is that OpenCV gives you a *tensor*, not a list of objects. Everything between "raw pixels" and "there is a dog at (312, 48, 190, 240)" is your job: the letterbox, the normalization, the transposition, the confidence filtering, the non-maximum suppression, and the mapping back into the original frame. Get any one of those wrong and you get boxes that are subtly shifted, or objects that vanish near the image border, or a wall of duplicates.
 
 This tutorial walks through every one of those steps, in Python and in C++, with the maths spelled out. It also covers the part that most guides skip: **how to make sure the inference actually runs on the GPU**, which on OpenCV 5 is no longer the default and announces itself with nothing more than two easily-missed warning lines.
 
@@ -60,7 +60,7 @@ By the end of this tutorial you will be able to:
 - Build OpenCV with the CUDA DNN backend, and *verify* that it is being used.
 - Explain the shape `1 x 84 x 8400` and decode it correctly.
 - Write a complete real-time detector in Python **and** in C++.
-- Recognise the handful of failure modes that produce "almost working" detections.
+- Recognize the handful of failure modes that produce "almost working" detections.
 
 {: .notice--info}
 **All the code on this page is available on GitHub**, ready to clone and run:
@@ -86,18 +86,18 @@ reference produced by Ultralytics itself.
 
 Here is the full list, grouped by the kind of everyday problem each group solves:
 
-| Group | Classes | Typical everyday use |
-| :---- | :------ | :------------------- |
-| **People & animals** | `person`, `bird`, `cat`, `dog`, `horse`, `sheep`, `cow`, `elephant`, `bear`, `zebra`, `giraffe` | Presence detection, occupancy counting, pet monitoring, wildlife cameras |
-| **Vehicles & street** | `bicycle`, `car`, `motorcycle`, `airplane`, `bus`, `train`, `truck`, `boat`, `traffic light`, `fire hydrant`, `stop sign`, `parking meter`, `bench` | Driveway monitoring, traffic counting, parking availability |
-| **Bags & accessories** | `backpack`, `umbrella`, `handbag`, `tie`, `suitcase` | "Did I forget my bag?", left-luggage alerts |
-| **Sport & outdoor** | `frisbee`, `skis`, `snowboard`, `sports ball`, `kite`, `baseball bat`, `baseball glove`, `skateboard`, `surfboard`, `tennis racket` | Sports analytics, activity logging |
-| **Kitchen & tableware** | `bottle`, `wine glass`, `cup`, `fork`, `knife`, `spoon`, `bowl` | Table-setting checks, cluttered-desk detection, hydration reminders |
-| **Food** | `banana`, `apple`, `sandwich`, `orange`, `broccoli`, `carrot`, `hot dog`, `pizza`, `donut`, `cake` | Fridge inventory, meal logging |
-| **Furniture** | `chair`, `couch`, `potted plant`, `bed`, `dining table`, `toilet` | Indoor scene understanding, robot navigation semantics |
-| **Electronics** | `tv`, `laptop`, `mouse`, `remote`, `keyboard`, `cell phone` | Desk monitoring, "phone on the table during dinner" detectors |
-| **Appliances** | `microwave`, `oven`, `toaster`, `sink`, `refrigerator` | Kitchen scene understanding, home robotics |
-| **Household items** | `book`, `clock`, `vase`, `scissors`, `teddy bear`, `hair drier`, `toothbrush` | Tidiness monitoring, object-finding assistants |
+| Group                   | Classes                                                                                                                                             | Typical everyday use                                                     |
+| :---------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------- |
+| **People & animals**    | `person`, `bird`, `cat`, `dog`, `horse`, `sheep`, `cow`, `elephant`, `bear`, `zebra`, `giraffe`                                                     | Presence detection, occupancy counting, pet monitoring, wildlife cameras |
+| **Vehicles & street**   | `bicycle`, `car`, `motorcycle`, `airplane`, `bus`, `train`, `truck`, `boat`, `traffic light`, `fire hydrant`, `stop sign`, `parking meter`, `bench` | Driveway monitoring, traffic counting, parking availability              |
+| **Bags & accessories**  | `backpack`, `umbrella`, `handbag`, `tie`, `suitcase`                                                                                                | "Did I forget my bag?", left-luggage alerts                              |
+| **Sport & outdoor**     | `frisbee`, `skis`, `snowboard`, `sports ball`, `kite`, `baseball bat`, `baseball glove`, `skateboard`, `surfboard`, `tennis racket`                 | Sports analytics, activity logging                                       |
+| **Kitchen & tableware** | `bottle`, `wine glass`, `cup`, `fork`, `knife`, `spoon`, `bowl`                                                                                     | Table-setting checks, cluttered-desk detection, hydration reminders      |
+| **Food**                | `banana`, `apple`, `sandwich`, `orange`, `broccoli`, `carrot`, `hot dog`, `pizza`, `donut`, `cake`                                                  | Fridge inventory, meal logging                                           |
+| **Furniture**           | `chair`, `couch`, `potted plant`, `bed`, `dining table`, `toilet`                                                                                   | Indoor scene understanding, robot navigation semantics                   |
+| **Electronics**         | `tv`, `laptop`, `mouse`, `remote`, `keyboard`, `cell phone`                                                                                         | Desk monitoring, "phone on the table during dinner" detectors            |
+| **Appliances**          | `microwave`, `oven`, `toaster`, `sink`, `refrigerator`                                                                                              | Kitchen scene understanding, home robotics                               |
+| **Household items**     | `book`, `clock`, `vase`, `scissors`, `teddy bear`, `hair drier`, `toothbrush`                                                                       | Tidiness monitoring, object-finding assistants                           |
 
 The class **index order matters**: the model outputs a score per class, in exactly this order, starting with `person` at index `0` and ending with `toothbrush` at index `79`. Get the order wrong and every label in your output is wrong.
 
@@ -119,13 +119,13 @@ The YOLO family is large and the naming is chaotic. For an OpenCV DNN pipeline, 
 
 Here is the official COCO detection performance of the YOLO11 family, all trained at 640x640:
 
-| Model | mAP<sup>val</sup> 50-95 | Speed CPU ONNX (ms) | Speed T4 TensorRT10 (ms) | Params (M) | FLOPs (B) |
-| :---- | :---------------------: | :-----------------: | :----------------------: | :--------: | :-------: |
-| YOLO11n | 39.5 | 56.1 ± 0.8 | 1.5 ± 0.0 | 2.6 | 6.5 |
-| YOLO11s | 47.0 | 90.0 ± 1.2 | 2.5 ± 0.0 | 9.4 | 21.5 |
-| YOLO11m | 51.5 | 183.2 ± 2.0 | 4.7 ± 0.1 | 20.1 | 68.0 |
-| YOLO11l | 53.4 | 238.6 ± 1.4 | 6.2 ± 0.1 | 25.3 | 86.9 |
-| YOLO11x | 54.7 | 462.8 ± 6.7 | 11.3 ± 0.2 | 56.9 | 194.9 |
+| Model   | mAP<sup>val</sup> 50-95 | Speed CPU ONNX (ms) | Speed T4 TensorRT10 (ms) | Params (M) | FLOPs (B) |
+| :------ | :---------------------: | :-----------------: | :----------------------: | :--------: | :-------: |
+| YOLO11n | 39.5                    | 56.1 ± 0.8          | 1.5 ± 0.0                | 2.6        | 6.5       |
+| YOLO11s | 47.0                    | 90.0 ± 1.2          | 2.5 ± 0.0                | 9.4        | 21.5      |
+| YOLO11m | 51.5                    | 183.2 ± 2.0         | 4.7 ± 0.1                | 20.1       | 68.0      |
+| YOLO11l | 53.4                    | 238.6 ± 1.4         | 6.2 ± 0.1                | 25.3       | 86.9      |
+| YOLO11x | 54.7                    | 462.8 ± 6.7         | 11.3 ± 0.2               | 56.9       | 194.9     |
 
 <sub>Source: [Ultralytics YOLO11 documentation](https://docs.ultralytics.com/models/yolo11){:target="_blank"}. The TensorRT column is *not* what you will get from OpenCV DNN; it is there to show the relative cost of each scale.</sub>
 
@@ -133,7 +133,7 @@ For everyday indoor use on a desktop GPU, **YOLO11s** is the sweet spot: `n` mis
 
 > :pushpin: **Note on YOLO26**: Ultralytics released [YOLO26](https://docs.ultralytics.com/models/yolo26){:target="_blank"} in January 2026, and it is genuinely better on paper. But its default head is **NMS-free and end-to-end**: it emits a `(1, 300, 6)` tensor of *already-suppressed* detections rather than the `(1, 84, 8400)` candidate grid we decode below. That is a nice simplification, but the decode is different, and the CUDA backend's coverage of its operator set is not something I would rely on yet. If you try it, open the ONNX file in [Netron](https://netron.app/){:target="_blank"} and confirm the output layout before writing any parsing code; do not assume it is `(x1, y1, x2, y2, conf, class_id)` just because that is the usual convention.
 
-> :warning: **Read this before you ship anything.** Ultralytics YOLO models and code are released under **AGPL-3.0** or a paid Enterprise licence. AGPL is a strong copyleft licence with a network clause: if you deploy a product that uses these weights, you may be required to release your own source. For a hobby project or internal research this is a non-issue. For a commercial product it very much is one. If AGPL does not work for you, [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX){:target="_blank"} is **Apache-2.0**, is COCO-trained, and is explicitly supported by OpenCV's DNN module, and the pipeline below works for it too, with a different pre-processing normalisation and an output layout that includes an objectness column.
+> :warning: **Read this before you ship anything.** Ultralytics YOLO models and code are released under **AGPL-3.0** or a paid Enterprise license. AGPL is a strong copyleft license with a network clause: if you deploy a product that uses these weights, you may be required to release your own source. For a hobby project or internal research this is a non-issue. For a commercial product it very much is one. If AGPL does not work for you, [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX){:target="_blank"} is **Apache-2.0**, is COCO-trained, and is explicitly supported by OpenCV's DNN module, and the pipeline below works for it too, with a different pre-processing normalization and an output layout that includes an objectness column.
 
 ### Exporting the model to ONNX
 
@@ -153,14 +153,14 @@ yolo export model=yolo11s.pt format=onnx imgsz=640 opset=12 simplify=True dynami
 
 This downloads `yolo11s.pt` automatically and writes `yolo11s.onnx` next to it. Each argument matters:
 
-| Argument | Why |
-| :------- | :-- |
-| `format=onnx` | The only format OpenCV's DNN module reads for this model family. |
-| `imgsz=640` | Fixes the input resolution. Must match what your code feeds the network. |
-| `opset=12` | OpenCV's classic engine is happiest with opset 12. Newer opsets pull in operators the CUDA backend may not implement, which silently pushes layers back onto the CPU. |
+| Argument        | Why                                                                                                                                                                               |
+| :-------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `format=onnx`   | The only format OpenCV's DNN module reads for this model family.                                                                                                                  |
+| `imgsz=640`     | Fixes the input resolution. Must match what your code feeds the network.                                                                                                          |
+| `opset=12`      | OpenCV's classic engine is happiest with opset 12. Newer opsets pull in operators the CUDA backend may not implement, which silently pushes layers back onto the CPU.             |
 | `simplify=True` | Runs `onnxslim` to fold constants and collapse redundant subgraphs. This is the default, but be explicit; an unsimplified graph is a common source of "unsupported layer" errors. |
-| `dynamic=False` | **Critical.** Dynamic input shapes force the CUDA backend to re-plan on every call, and often make it refuse the graph entirely. Fix the shape. |
-| `nms=False` | Keeps NMS *out* of the graph. We want the raw candidate grid, because we are going to run OpenCV's own NMS, which is faster and gives us per-class control. |
+| `dynamic=False` | **Critical.** Dynamic input shapes force the CUDA backend to re-plan on every call, and often make it refuse the graph entirely. Fix the shape.                                   |
+| `nms=False`     | Keeps NMS *out* of the graph. We want the raw candidate grid, because we are going to run OpenCV's own NMS, which is faster and gives us per-class control.                       |
 
 You can now deactivate and delete the virtual environment. The `.onnx` file is entirely self-contained.
 
@@ -202,18 +202,18 @@ The default is `ENGINE_AUTO`, which tries the **new** engine first. A YOLO11 ONN
 
 OpenCV 5.0.0 does say so, during loading rather than at inference time:
 
-```
+```text
 [ WARN:0@0.100] global net_impl_backend.cpp:297 setPreferableBackend Back-ends are not supported by the new graph engine for now
 [ WARN:0@0.100] global net_impl_backend.cpp:345 setPreferableTarget Targets are not supported by the new graph engine for now
 ```
 
 Two lines, printed once, before your application has produced any output worth reading. In a robot's log they are gone in a second. Here is what they cost, measured on an RTX 3060 Laptop with YOLO11n at 640x640:
 
-| Engine and backend | ms per `forward()` |
-| :----------------- | -----------------: |
-| `ENGINE_AUTO` + `DNN_BACKEND_CUDA` | 55.2 |
-| `ENGINE_CLASSIC` + CPU, for reference | 54.3 |
-| `ENGINE_CLASSIC` + `DNN_BACKEND_CUDA` | 16.3 |
+| Engine and backend                    | ms per `forward()` |
+| :------------------------------------ | -----------------: |
+| `ENGINE_AUTO` + `DNN_BACKEND_CUDA`    | 55.2               |
+| `ENGINE_CLASSIC` + CPU, for reference | 54.3               |
+| `ENGINE_CLASSIC` + `DNN_BACKEND_CUDA` | 16.3               |
 
 Asking `ENGINE_AUTO` for CUDA lands within 2% of the plain CPU path. The GPU is idle.
 
@@ -274,16 +274,16 @@ cmake -S opencv -B build \
 
 The four flags that matter, and what happens if you miss one:
 
-| Flag | If missing |
-| :--- | :--------- |
-| `WITH_CUDA=ON` | No CUDA anywhere in OpenCV. |
-| `WITH_CUDNN=ON` | CUDA modules build, but the **DNN** CUDA backend does not. This is the one people miss. |
-| `OPENCV_DNN_CUDA=ON` | `DNN_BACKEND_CUDA` is not registered; requesting it prints a warning and falls back to CPU. |
-| `CUDA_ARCH_BIN=<your cc>` | Builds for every architecture; hours of compilation and a multi-gigabyte binary. |
+| Flag                      | If missing                                                                                  |
+| :------------------------ | :------------------------------------------------------------------------------------------ |
+| `WITH_CUDA=ON`            | No CUDA anywhere in OpenCV.                                                                 |
+| `WITH_CUDNN=ON`           | CUDA modules build, but the **DNN** CUDA backend does not. This is the one people miss.     |
+| `OPENCV_DNN_CUDA=ON`      | `DNN_BACKEND_CUDA` is not registered; requesting it prints a warning and falls back to CPU. |
+| `CUDA_ARCH_BIN=<your cc>` | Builds for every architecture; hours of compilation and a multi-gigabyte binary.            |
 
 Before building, **read the CMake summary**. It tells you the truth:
 
-```
+```text
 --   NVIDIA CUDA:                   YES (ver 12.6, CUFFT CUBLAS FAST_MATH)
 --     NVIDIA GPU arch:             86
 --     NVIDIA PTX archs:
@@ -352,7 +352,7 @@ The reason to prefer this over the first two checks is that it cannot be fooled.
 
 The failure also shows up on stderr at the first `forward()`, if you happen to be watching:
 
-```
+```text
 [ WARN:0@0.123] global net_impl.cpp:234 setUpNet DNN module was not built with CUDA backend; switching to CPU
 ```
 
@@ -380,7 +380,7 @@ resized = cv2.resize(frame, (640, 640))   # DON'T
 
 This squashes a 16:9 frame into a square. Every person becomes short and wide, every bottle becomes a stubby cylinder, shapes the network has never seen in training. Accuracy drops noticeably, and it drops *most* on the classes with distinctive aspect ratios, which is to say most of the useful ones.
 
-The correct operation is a **letterbox**: scale by a single factor that fits the longest side, then pad the remainder with a constant colour.
+The correct operation is a **letterbox**: scale by a single factor that fits the longest side, then pad the remainder with a constant color.
 
 {% include figure popup=true image_path="/assets/images/tutorials/yolo_opencv_cuda/yolo-letterbox.svg" alt="Letterbox preprocessing: uniform scaling of a 1280x720 frame to 640x360, then symmetric padding to 640x640" caption="A 1280x720 frame letterboxed to 640x640. The scale factor is uniform, so nothing is distorted; the leftover 280 rows are split evenly into two 140-pixel grey bands." %}
 
@@ -388,7 +388,7 @@ The padding value is `114` (a mid-grey) purely by convention; it is what the YOL
 
 The important part is that the letterbox is **invertible**, and you must invert it. A detection at `(x_net, y_net)` in the 640x640 input maps back to the original frame as:
 
-```
+```text
 x_frame = (x_net - pad_left) / ratio
 y_frame = (y_net - pad_top)  / ratio
 w_frame = w_net / ratio
@@ -1246,13 +1246,13 @@ The first `forward()` on the CUDA backend is not representative of anything. It 
 
 ### The levers, in the order that pays
 
-| Lever | Typical effect | Cost |
-| :---- | :------------- | :--- |
-| **`DNN_TARGET_CUDA_FP16`** | Usually 15% to 30% faster on Turing and newer; not guaranteed, measure it | A negligible mAP drop for detection; needs compute capability >= 5.3 |
-| **Smaller model** (`s` -> `n`) | Roughly proportional to FLOPs | Noticeably more missed small objects |
-| **Smaller input** (`imgsz=480`) | ~1.8x fewer FLOPs than 640 | Small objects degrade fast; you must re-export |
-| **Skip frames** | Linear | Latency on fast-moving objects |
-| **Tighter `--conf`** | Small (only post-processing) | Free, if your threshold was too loose |
+| Lever                           | Typical effect                                                            | Cost                                                                 |
+| :------------------------------ | :------------------------------------------------------------------------ | :------------------------------------------------------------------- |
+| **`DNN_TARGET_CUDA_FP16`**      | Usually 15% to 30% faster on Turing and newer; not guaranteed, measure it | A negligible mAP drop for detection; needs compute capability >= 5.3 |
+| **Smaller model** (`s` -> `n`)  | Roughly proportional to FLOPs                                             | Noticeably more missed small objects                                 |
+| **Smaller input** (`imgsz=480`) | ~1.8x fewer FLOPs than 640                                                | Small objects degrade fast; you must re-export                       |
+| **Skip frames**                 | Linear                                                                    | Latency on fast-moving objects                                       |
+| **Tighter `--conf`**            | Small (only post-processing)                                              | Free, if your threshold was too loose                                |
 
 FP16 is the first thing to try, because it is a one-line change and it costs almost nothing in accuracy for detection work. It is not, however, the free win it is often described as. Measuring YOLO11n at 640x640 on an RTX 3060 Laptop, OpenCV 5.0.0 with the classic engine, I got FP16 at 0.67x to 0.85x of the FP32 time across interleaved runs, so a real but moderate gain rather than a transformation.
 
@@ -1266,7 +1266,7 @@ FP16 is the first thing to try, because it is a one-line change and it costs alm
 inference_ms = net.getPerfProfile()[0] / cv2.getTickFrequency() * 1000.0
 ```
 
-Compare that number with your end-to-end loop time. The gap is your pre- and post-processing plus the two PCIe transfers, and on a fast GPU with a small model that gap can easily be *larger* than the inference itself. If it is, stop optimising the network; optimise the Python.
+Compare that number with your end-to-end loop time. The gap is your pre- and post-processing plus the two PCIe transfers, and on a fast GPU with a small model that gap can easily be *larger* than the inference itself. If it is, stop optimizing the network; optimize the Python.
 
 > :pushpin: **Note**: With the CUDA backend, the per-layer breakdown from `getPerfProfile(timings)` is not always populated, because layers get fused and executed asynchronously. The total is reliable; treat the per-layer numbers with suspicion.
 
@@ -1286,22 +1286,22 @@ What I will say is the shape of the answer: on a modern desktop GPU with YOLO11s
 
 The failure modes here are unusually deceptive, because most of them produce output that looks *almost* right.
 
-| Symptom | Cause | Fix |
-| :------ | :---- | :-- |
-| `setUpNet DNN module was not built with CUDA backend; switching to CPU` | OpenCV built without `OPENCV_DNN_CUDA=ON`, or `WITH_CUDNN` was off | Rebuild. Check the CMake summary for `cuDNN: YES` |
+| Symptom                                                                                                                | Cause                                                                              | Fix                                                                                                                          |
+| :--------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------- |
+| `setUpNet DNN module was not built with CUDA backend; switching to CPU`                                                | OpenCV built without `OPENCV_DNN_CUDA=ON`, or `WITH_CUDNN` was off                 | Rebuild. Check the CMake summary for `cuDNN: YES`                                                                            |
 | Correct results, no speed-up, **on OpenCV 5**, with two `not supported by the new graph engine` warnings while loading | `ENGINE_AUTO` selected the new CPU-only engine, so the backend request was dropped | `readNetFromONNX(path, ENGINE_CLASSIC)`, or `OPENCV_FORCE_DNN_ENGINE=1` in the environment to test without touching the code |
-| `(-215:Assertion failed) biasLayerData->outputBlobsWrappers.size() == 1 in function 'fuseLayers'` with YOLO11 + CUDA | Known layer-fusion bug, fixed in **OpenCV 4.12.0** | Upgrade to >= 4.12.0. On older builds, `net.enableFusion(False)` before `forward()` |
-| Boxes shifted down or right by a constant amount | Padding offsets not subtracted when inverting the letterbox | `x = (cx - w/2 - pad_left) / ratio` |
-| Boxes are the right size but in the wrong place, only on non-square frames | Plain `cv2.resize()` to 640x640 instead of a letterbox | Use the letterbox |
-| Everything is detected as class 0, or scores look like garbage | Missing transpose, or a YOLOv5-family model with 85 attributes | Check `output.shape`; transpose to `(8400, 84)` |
-| Detections are wildly wrong, no error | `scalefactor` not set to `1/255` | Fix `blobFromImage()` |
-| Detection works but is noticeably worse than the same model in Python/PyTorch | `swapRB=False`, the model is seeing BGR | Set `swapRB=True` |
-| First frame takes several seconds | cuDNN algorithm selection on the first `forward()` | Expected. Warm up before timing |
-| Overlapping objects of different classes disappear | Class-agnostic `NMSBoxes` | Use `NMSBoxesBatched` |
-| Dozens of `CUDA backend will fallback to the CPU implementation for the layer ...` | Export used an opset with operators the CUDA backend lacks | Re-export with `opset=12 simplify=True` |
-| `Can't create layer ... of type ...` at load time | Exported with `nms=True` or `dynamic=True` | Re-export with both off |
-| Detections stop at the frame edges | Boxes clipped away because the object is half out of frame | Expected behaviour of the clip; lower the confidence threshold if it matters |
-| Build picks the wrong OpenCV | System `libopencv-dev` shadows your `/usr/local` build | `-D OpenCV_DIR=/usr/local/lib/cmake/opencv4` |
+| `(-215:Assertion failed) biasLayerData->outputBlobsWrappers.size() == 1 in function 'fuseLayers'` with YOLO11 + CUDA   | Known layer-fusion bug, fixed in **OpenCV 4.12.0**                                 | Upgrade to >= 4.12.0. On older builds, `net.enableFusion(False)` before `forward()`                                          |
+| Boxes shifted down or right by a constant amount                                                                       | Padding offsets not subtracted when inverting the letterbox                        | `x = (cx - w/2 - pad_left) / ratio`                                                                                          |
+| Boxes are the right size but in the wrong place, only on non-square frames                                             | Plain `cv2.resize()` to 640x640 instead of a letterbox                             | Use the letterbox                                                                                                            |
+| Everything is detected as class 0, or scores look like garbage                                                         | Missing transpose, or a YOLOv5-family model with 85 attributes                     | Check `output.shape`; transpose to `(8400, 84)`                                                                              |
+| Detections are wildly wrong, no error                                                                                  | `scalefactor` not set to `1/255`                                                   | Fix `blobFromImage()`                                                                                                        |
+| Detection works but is noticeably worse than the same model in Python/PyTorch                                          | `swapRB=False`, the model is seeing BGR                                            | Set `swapRB=True`                                                                                                            |
+| First frame takes several seconds                                                                                      | cuDNN algorithm selection on the first `forward()`                                 | Expected. Warm up before timing                                                                                              |
+| Overlapping objects of different classes disappear                                                                     | Class-agnostic `NMSBoxes`                                                          | Use `NMSBoxesBatched`                                                                                                        |
+| Dozens of `CUDA backend will fallback to the CPU implementation for the layer ...`                                     | Export used an opset with operators the CUDA backend lacks                         | Re-export with `opset=12 simplify=True`                                                                                      |
+| `Can't create layer ... of type ...` at load time                                                                      | Exported with `nms=True` or `dynamic=True`                                         | Re-export with both off                                                                                                      |
+| Detections stop at the frame edges                                                                                     | Boxes clipped away because the object is half out of frame                         | Expected behavior of the clip; lower the confidence threshold if it matters                                                  |
+| Build picks the wrong OpenCV                                                                                           | System `libopencv-dev` shadows your `/usr/local` build                             | `-D OpenCV_DIR=/usr/local/lib/cmake/opencv4`                                                                                 |
 
 ## When to stop using OpenCV DNN
 

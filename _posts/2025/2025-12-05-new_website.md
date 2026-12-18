@@ -29,4 +29,5 @@ Over the next few weeks, I’ll be migrating the most relevant content from the 
 
 Stay tuned for what’s next!
 
+<!-- markdownlint-disable-next-line MD036 -->
 *Myzhar*

@@ -542,6 +542,40 @@ def art_multimachine(a):
     a.text(800, 850, "$ ros2 multicast receive", 26, a.c["white"], "middle")
 
 
+def art_diagnostics(a):
+    # four status lights, one per diagnostic level, above a monitor tree
+    lights = [("OK", "0"), ("WARN", "1"), ("ERROR", "2"), ("STALE", "3")]
+    r, y, step = 56, 545, 300
+    x0 = 800 - 1.5 * step
+    for i, (name, value) in enumerate(lights):
+        x = x0 + i * step
+        stale = name == "STALE"
+        a.add(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{a.c["accent"]}" '
+              f'fill-opacity="{0.06 if stale else 0.12 + 0.1 * i}" '
+              f'stroke="{a.c["accent"]}" stroke-width="4"'
+              f'{" stroke-dasharray=" + chr(34) + "12 10" + chr(34) if stale else ""}/>')
+        if name == "OK":
+            a.path(f"M {x - 24} {y + 2} L {x - 6} {y + 22} L {x + 26} {y - 20}",
+                   arrow=False, sw=9)
+        elif name == "WARN":
+            a.text(x, y + 26, "!", 74, a.c["white"], "middle", TITLE_FONT, "bold")
+        elif name == "ERROR":
+            a.path(f"M {x - 22} {y - 22} L {x + 22} {y + 22} "
+                   f"M {x + 22} {y - 22} L {x - 22} {y + 22}", arrow=False, sw=9)
+        else:
+            a.text(x, y + 26, "?", 74, a.c["light"], "middle", TITLE_FONT, "bold")
+        a.text(x + 4, y + r + 46, f"{name} = {value}", 30, a.c["white"], "middle")
+    # the aggregated tree, as rqt_robot_monitor shows it
+    a.box(330, 700, 940, 170, rx=16, fill_op=0.08)
+    rows = [("Robot", "Warning", 0), ("Computer", "Warning", 1),
+            ("CPU temperature", "CPU hot", 2), ("Disk space", "OK", 2)]
+    for i, (name, msg, depth) in enumerate(rows):
+        ty = 742 + i * 36
+        a.text(370 + depth * 44, ty, ("└ " if depth else "") + name, 26,
+               a.c["white"] if i == 2 else a.c["light"])
+        a.text(1230, ty, msg, 26, a.c["light"], "end")
+
+
 # --------------------------------------------------------------------------
 # tutorial list: (output file, hue, title lines, drawing)
 # --------------------------------------------------------------------------
@@ -577,6 +611,9 @@ TUTORIALS = [
     ("ros2-multi-machine-networking", 202,
      ["ROS 2 on Multiple Machines:", "ROS_DOMAIN_ID and Discovery"],
      art_multimachine),
+    ("ros2-diagnostics", 40,
+     ["ROS 2 Diagnostics:", "Monitor the Health of Your Robot"],
+     art_diagnostics),
 ]
 
 

@@ -64,7 +64,7 @@ gallery_v2:
   title: "MyzharBot v2"
 - url: /assets/images/projects/myzharbot/v2/20130327_232318.jpg
   image_path: /assets/images/projects/myzharbot/v2/20130327_232318.jpg
-  alt: "Black toothed sprocket with its aluminium hub"
+  alt: "Black toothed sprocket with its aluminum hub"
   title: "MyzharBot v2"
 - url: /assets/images/projects/myzharbot/v2/20130328_000732.jpg
   image_path: /assets/images/projects/myzharbot/v2/20130328_000732.jpg
@@ -304,4 +304,3 @@ Development continued for nearly two years until mid-2014, when I transitioned t
 ## Photos
 
 {% include gallery id="gallery_v2" %}
-

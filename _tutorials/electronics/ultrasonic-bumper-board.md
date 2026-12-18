@@ -68,7 +68,7 @@ I built the prototype on a soldered perfboard. The board can be powered from the
 
 The four sensors are placed at the corners of the robot:
 
-```
+```text
   --- Sonar #0 ----------- Sonar #1 ---
   |                                   |
   |                                   |
@@ -87,17 +87,17 @@ So only two trigger signals are needed, while each echo needs its own input, for
 
 {% include figure popup=true image_path="/assets/images/tutorials/ultrasonic_bumper/stm32f303k8-pinout.png" alt="STM32CubeMX pinout of the STM32F303K8 in LQFP32 package, with trigger, echo, USART1 and LED pins highlighted in green" caption="The STM32F303K8 pin configuration in STM32CubeMX" %}
 
-| Nucleo32 pin | Function | Peripheral |
-| :----------- | :------- | :--------- |
-| PA6 | Trigger, sensors #0 and #2 | TIM16 CH1, PWM single shot |
-| PA7 | Trigger, sensors #1 and #3 | TIM17 CH1, PWM single shot |
-| PA8 | Echo, sensor #0 | TIM1 CH1 input capture direct, CH2 indirect |
-| PA0 | Echo, sensor #1 | TIM2 CH1 input capture direct, CH2 indirect |
-| PB4 | Echo, sensor #2 | TIM3 CH1 input capture direct, CH2 indirect |
-| PA2 | Echo, sensor #3 | TIM15 CH1 input capture direct, CH2 indirect |
-| PA9 | USART1 TX | USART1 |
-| PA10 | USART1 RX | USART1 |
-| PB3 | Green LED on the Nucleo | GPIO |
+| Nucleo32 pin | Function                   | Peripheral                                   |
+| :----------- | :------------------------- | :------------------------------------------- |
+| PA6          | Trigger, sensors #0 and #2 | TIM16 CH1, PWM single shot                   |
+| PA7          | Trigger, sensors #1 and #3 | TIM17 CH1, PWM single shot                   |
+| PA8          | Echo, sensor #0            | TIM1 CH1 input capture direct, CH2 indirect  |
+| PA0          | Echo, sensor #1            | TIM2 CH1 input capture direct, CH2 indirect  |
+| PB4          | Echo, sensor #2            | TIM3 CH1 input capture direct, CH2 indirect  |
+| PA2          | Echo, sensor #3            | TIM15 CH1 input capture direct, CH2 indirect |
+| PA9          | USART1 TX                  | USART1                                       |
+| PA10         | USART1 RX                  | USART1                                       |
+| PB3          | Green LED on the Nucleo    | GPIO                                         |
 
 Two solder bridges on the Nucleo32 must be changed:
 
@@ -128,29 +128,33 @@ The result is a new frame about every 100 ms, so the board emits data at **10 Hz
 
 The board sends data on USART 1, with these parameters:
 
-| Parameter | Value |
-| :-------- | :---- |
-| Baud rate | 115200 |
-| Data bits | 8 |
-| Parity | none |
-| Stop bits | 1 |
+| Parameter            | Value         |
+| :------------------- | :------------ |
+| Baud rate            | 115200        |
+| Data bits            | 8             |
+| Parity               | none          |
+| Stop bits            | 1             |
 | Hardware handshaking | not available |
 
 Every frame is 32 bytes long, and all the multi-byte fields are **little endian** (LSB first):
 
-| Offset | Type | Field | Description |
-| :----: | :--- | :---- | :---------- |
-| 0 | `uint16` | Synchronization word | `0x5AA5`, sent on the wire as the bytes `0xA5` `0x5A` |
-| 2 | `uint16` | Byte count | `30`, the number of bytes after the synchronization word |
-| 4 | `uint32` | Ticks | milliseconds elapsed since the board was powered on |
-| 8 | `float` | Not valid value | value assigned to ranges that are not valid (`99999.99` in the current firmware) |
-| 12 | `float` | Range #0 | range measured by the sensor on input #0, in meters |
-| 16 | `float` | Range #1 | range measured by the sensor on input #1, in meters |
-| 20 | `float` | Range #2 | range measured by the sensor on input #2, in meters |
-| 24 | `float` | Range #3 | range measured by the sensor on input #3, in meters |
-| 28 | `uint16` | Sonar active | the number of sonars active on the board |
-| 30 | `uint16` | Terminator | `0x0D0A`, sent on the wire as the bytes `0x0A` (line feed) `0x0D` (carriage return) |
+<!-- markdownlint-disable MD055 MD056 -->
+
+| Offset | Type     | Field                | Description                                                                         |
+| :----: | :------- | :------------------- | :---------------------------------------------------------------------------------- |
+| 0      | `uint16` | Synchronization word | `0x5AA5`, sent on the wire as the bytes `0xA5` `0x5A`                               |
+| 2      | `uint16` | Byte count           | `30`, the number of bytes after the synchronization word                            |
+| 4      | `uint32` | Ticks                | milliseconds elapsed since the board was powered on                                 |
+| 8      | `float`  | Not valid value      | value assigned to ranges that are not valid (`99999.99` in the current firmware)    |
+| 12     | `float`  | Range #0             | range measured by the sensor on input #0, in meters                                 |
+| 16     | `float`  | Range #1             | range measured by the sensor on input #1, in meters                                 |
+| 20     | `float`  | Range #2             | range measured by the sensor on input #2, in meters                                 |
+| 24     | `float`  | Range #3             | range measured by the sensor on input #3, in meters                                 |
+| 28     | `uint16` | Sonar active         | the number of sonars active on the board                                            |
+| 30     | `uint16` | Terminator           | `0x0D0A`, sent on the wire as the bytes `0x0A` (line feed) `0x0D` (carriage return) |
 {: style="table-layout: fixed;" }
+
+<!-- markdownlint-enable MD055 MD056 -->
 
 A range is not valid when the obstacle is farther than 4 m or closer than 2 cm, or when no usable echo was received in the cycle. The board has no serial input: it only streams data.
 
@@ -226,12 +230,12 @@ I tested the decoder on synthetic frames built with the same structure, includin
 
 The [ros_ultrasonic_bumper](https://github.com/Myzhar/ros_ultrasonic_bumper){:target="_blank"} package is the ROS (ROS 1, catkin) driver for the board. The `ultrasonic_bumper_node` node opens the serial port, decodes the frames as described above, and publishes the four ranges at 10 Hz on the `ranges` topic, with a custom message (`ros_ultrasonic_bumper/ultrasnd_bump_ranges`) that contains one standard `sensor_msgs/Range` for each corner of the robot:
 
-| Board input | Message field | Frame ID |
-| :---------: | :------------ | :------- |
-| #0 | `sensor_FL` | `ultraSnd_FL` |
-| #1 | `sensor_FR` | `ultraSnd_FR` |
-| #2 | `sensor_RR` | `ultraSnd_RR` |
-| #3 | `sensor_RL` | `ultraSnd_RL` |
+| Board input | Message field | Frame ID      |
+| :---------: | :------------ | :------------ |
+| #0          | `sensor_FL`   | `ultraSnd_FL` |
+| #1          | `sensor_FR`   | `ultraSnd_FR` |
+| #2          | `sensor_RR`   | `ultraSnd_RR` |
+| #3          | `sensor_RL`   | `ultraSnd_RL` |
 
 Each `Range` message is filled with radiation type `ULTRASOUND`, a field of view of 30&deg;, and a range from 0 to 4 m.
 
@@ -239,12 +243,12 @@ Invalid measurements are remapped to the maximum range (4 m), and the same happe
 
 The node parameters are:
 
-| Parameter | Default | Description |
-| :-------- | :------ | :---------- |
-| `serial_port` | `/dev/ttyUSB0` | serial port connected to the board (`/dev/ttyTHS2`, a Jetson UART, in the launch file) |
-| `baudrate` | `115200` | serial baud rate |
-| `timeout_msec` | `500` | serial read timeout in milliseconds |
-| `simul` | `false` | publish random ranges, to test the rest of the system without the board |
+| Parameter      | Default        | Description                                                                            |
+| :------------- | :------------- | :------------------------------------------------------------------------------------- |
+| `serial_port`  | `/dev/ttyUSB0` | serial port connected to the board (`/dev/ttyTHS2`, a Jetson UART, in the launch file) |
+| `baudrate`     | `115200`       | serial baud rate                                                                       |
+| `timeout_msec` | `500`          | serial read timeout in milliseconds                                                    |
+| `simul`        | `false`        | publish random ranges, to test the rest of the system without the board                |
 
 In this video, one of the first integration tests on MyzharBot v4: two sensors mounted on the front panel of the robot, with the `ros_ultrasonic_bumper` node publishing the ranges and `rqt_plot` showing them in real time, to check the response time of the system.
 

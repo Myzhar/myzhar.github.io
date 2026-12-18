@@ -87,7 +87,7 @@ $ ros2 param list
 
   gives the exact service structure used to retrieve them.
 
-The `get` command prints both the type and the value (for example, `Boolean value is: True`), which is useful when you are debugging or preparing a YAML file. 
+The `get` command prints both the type and the value (for example, `Boolean value is: True`), which is useful when you are debugging or preparing a YAML file.
 
 For more advanced inspection, you can work directly with the parameter services (`GetParameters`, `DescribeParameters`, `ListParameters`, etc.) from scripts or tools.
 

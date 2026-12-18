@@ -97,25 +97,25 @@ Click on the diagram below to expand it for a closer look:
 
 There are four primary states:
 
-| State | Description |
-|-------|-------------|
-| **Unconfigured** | Initial state after the node is created. No resources are allocated, no publishers or subscribers are active. This is also where the node returns after a successful `cleanup` or a successful `onError`. |
-| **Inactive** | The node exists and its interface is configured (parameters read, publishers/subscribers created), but it is not processing data. Timers are not running. This state allows reconfiguration without behavioral changes. |
-| **Active** | The node is fully operational. Timers fire, callbacks execute, data flows. This is where the node spends most of its life. |
-| **Finalized** | Terminal state. The node is about to be destroyed. Useful for post-mortem inspection and debugging. |
+| State            | Description                                                                                                                                                                                                             |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Unconfigured** | Initial state after the node is created. No resources are allocated, no publishers or subscribers are active. This is also where the node returns after a successful `cleanup` or a successful `onError`.               |
+| **Inactive**     | The node exists and its interface is configured (parameters read, publishers/subscribers created), but it is not processing data. Timers are not running. This state allows reconfiguration without behavioral changes. |
+| **Active**       | The node is fully operational. Timers fire, callbacks execute, data flows. This is where the node spends most of its life.                                                                                              |
+| **Finalized**    | Terminal state. The node is about to be destroyed. Useful for post-mortem inspection and debugging.                                                                                                                     |
 
 ### Transition States
 
 There are six transition states. They are intermediate: the node enters them, runs a callback, and exits to a primary state based on the result.
 
-| State | Triggered by | Callback | Success → | Failure → |
-|-------|-------------|----------|-----------|-----------|
-| **Configuring** | `configure` | `onConfigure` | Inactive | Unconfigured |
-| **CleaningUp** | `cleanup` | `onCleanup` | Unconfigured | Inactive |
-| **Activating** | `activate` | `onActivate` | Active | Inactive |
-| **Deactivating** | `deactivate` | `onDeactivate` | Inactive | Active |
-| **ShuttingDown** | `shutdown` | `onShutdown` | Finalized | Finalized* |
-| **ErrorProcessing** | error in any transition | `onError` | Unconfigured | Finalized |
+| State               | Triggered by            | Callback       | Success →    | Failure →    |
+| ------------------- | ----------------------- | -------------- | ------------ | ------------ |
+| **Configuring**     | `configure`             | `onConfigure`  | Inactive     | Unconfigured |
+| **CleaningUp**      | `cleanup`               | `onCleanup`    | Unconfigured | Inactive     |
+| **Activating**      | `activate`              | `onActivate`   | Active       | Inactive     |
+| **Deactivating**    | `deactivate`            | `onDeactivate` | Inactive     | Active       |
+| **ShuttingDown**    | `shutdown`              | `onShutdown`   | Finalized    | Finalized*   |
+| **ErrorProcessing** | error in any transition | `onError`      | Unconfigured | Finalized    |
 
 > :pushpin: **Note**: `ShuttingDown` always leads to `Finalized` regardless of callback result; the distinction is whether cleanup was clean or not. `ErrorProcessing` is the only state where the node can recover (back to `Unconfigured`) or give up (to `Finalized`).
 
@@ -123,13 +123,13 @@ There are six transition states. They are intermediate: the node enters them, ru
 
 Here is the complete list of **externally triggerable** transitions:
 
-| Transition | From state | Target transition state |
-|------------|------------|------------------------|
-| `configure` | Unconfigured | Configuring |
-| `cleanup` | Inactive | CleaningUp |
-| `activate` | Inactive | Activating |
-| `deactivate` | Active | Deactivating |
-| `shutdown` | Unconfigured / Inactive / Active | ShuttingDown |
+| Transition   | From state                       | Target transition state |
+| ------------ | -------------------------------- | ----------------------- |
+| `configure`  | Unconfigured                     | Configuring             |
+| `cleanup`    | Inactive                         | CleaningUp              |
+| `activate`   | Inactive                         | Activating              |
+| `deactivate` | Active                           | Deactivating            |
+| `shutdown`   | Unconfigured / Inactive / Active | ShuttingDown            |
 
 > :pushpin: **Note**: There is also a `create` transition (instantiates the node into `Unconfigured`) and a `destroy` transition (from `Finalized`), but these are handled by the process lifecycle, not by service calls.
 
@@ -143,11 +143,11 @@ The `onError` callback is special: it may be called from any transition state. T
 
 Every lifecycle node automatically exposes a set of ROS 2 services that can be called to trigger transitions. Given a node named `/my_node`, the services are:
 
-| Service | Type | Purpose |
-|---------|------|---------|
-| `/my_node/change_state` | `lifecycle_msgs/srv/ChangeState` | Trigger a transition |
-| `/my_node/get_state` | `lifecycle_msgs/srv/GetState` | Query current state |
-| `/my_node/get_available_states` | `lifecycle_msgs/srv/GetAvailableStates` | List all states |
+| Service                              | Type                                         | Purpose                                   |
+| ------------------------------------ | -------------------------------------------- | ----------------------------------------- |
+| `/my_node/change_state`              | `lifecycle_msgs/srv/ChangeState`             | Trigger a transition                      |
+| `/my_node/get_state`                 | `lifecycle_msgs/srv/GetState`                | Query current state                       |
+| `/my_node/get_available_states`      | `lifecycle_msgs/srv/GetAvailableStates`      | List all states                           |
 | `/my_node/get_available_transitions` | `lifecycle_msgs/srv/GetAvailableTransitions` | List valid transitions from current state |
 
 There is also a **latched topic** `/my_node/transition_event` of type `lifecycle_msgs/msg/TransitionEvent` that publishes every state change. This is how a supervisor monitors the node without polling.
@@ -365,7 +365,6 @@ Selecting each node in the left panel updates the state indicator and the transi
 
 I maintain the [ldrobot-lidar-ros2](https://myzhar.tech/projects/ros2/ldrobot-lidar-ros2/){:target="_blank"} GitHub repository, which provides ROS 2 support for the LDRobot LD-series LiDAR sensors. Hardware drivers are one of the canonical use cases for lifecycle nodes, and this project is a good example of why.
 
-
 The LiDAR driver must:
 
 1. **Configure**: open the serial port, read device parameters, create the `/scan` publisher.
@@ -401,7 +400,7 @@ With `autostart: true`, the Lifecycle Manager automatically calls `configure` an
 
 ### Why a custom `Lifecycle` base class was added to Nav2
 
-The standard `rclcpp_lifecycle::LifecycleNode` is correct but minimal. [Nav2 added an additional feature that the base ROS 2 lifecycle implementation](https://docs.nav2.org/rolling/getting_started/navigation_concepts/ros2/#lifecycle-nodes-and-bond){:target="_blank"} does not provide: **bonds**. 
+The standard `rclcpp_lifecycle::LifecycleNode` is correct but minimal. [Nav2 added an additional feature that the base ROS 2 lifecycle implementation](https://docs.nav2.org/rolling/getting_started/navigation_concepts/ros2/#lifecycle-nodes-and-bond){:target="_blank"} does not provide: **bonds**.
 
 A *bond* is a bidirectional heartbeat connection between the Lifecycle Manager and each Nav2 managed node. The Lifecycle Manager monitors the bond; if a managed node crashes or becomes unresponsive, the bond breaks. When a bond breaks, the Lifecycle Manager automatically transitions **all** managed nodes down to a safe state.
 
@@ -409,12 +408,12 @@ This matters enormously in a navigation stack. Imagine `amcl` (localization) cra
 
 The key configuration parameters for the bond mechanism are:
 
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `bond_timeout` | `4.0` s | Time after last heartbeat before the bond is considered broken |
-| `bond_heartbeat_period` | `0.25` s | How often the manager publishes heartbeats |
-| `attempt_respawn_reconnection` | `true` | Try to reconnect if a node was respawned (e.g., by a process manager) |
-| `bond_respawn_max_duration` | `10.0` s | How long to wait for a respawned node before giving up |
+| Parameter                      | Default  | Description                                                           |
+| ------------------------------ | -------- | --------------------------------------------------------------------- |
+| `bond_timeout`                 | `4.0` s  | Time after last heartbeat before the bond is considered broken        |
+| `bond_heartbeat_period`        | `0.25` s | How often the manager publishes heartbeats                            |
+| `attempt_respawn_reconnection` | `true`   | Try to reconnect if a node was respawned (e.g., by a process manager) |
+| `bond_respawn_max_duration`    | `10.0` s | How long to wait for a respawned node before giving up                |
 
 > :bulb: **Tip**: When writing your own lifecycle nodes for use with Nav2, you can extend [`nav2_util::LifecycleNode`](https://docs.nav2.org/rolling/getting_started/navigation_concepts/ros2/#lifecycle-nodes-and-bond){:target="_blank"}  instead of `rclcpp_lifecycle::LifecycleNode`. The Nav2 variant adds the bond mechanism automatically and integrates with the Lifecycle Manager out of the box.
 >
@@ -490,14 +489,14 @@ This pattern (configure at startup, then activate once inactive) is the standard
 
 ## Lifecycle Nodes vs. Plain Nodes: When to Use Each
 
-| Scenario | Use lifecycle node? |
-|----------|--------------------|
-| Hardware driver (camera, LiDAR, IMU) | **Yes**, clean init/deinit |
+| Scenario                             | Use lifecycle node?                           |
+| ------------------------------------ | --------------------------------------------- |
+| Hardware driver (camera, LiDAR, IMU) | **Yes**, clean init/deinit                    |
 | Sensor fusion or processing pipeline | **Yes**, start only when all inputs are ready |
-| Simple CLI tool or one-shot script | No, overkill |
-| Navigation stack node | **Yes**, mandatory for Nav2 integration |
-| Debugging helper, data logger | No, usually simpler without lifecycle |
-| Any node controlled by Nav2 | **Yes**, required |
+| Simple CLI tool or one-shot script   | No, overkill                                  |
+| Navigation stack node                | **Yes**, mandatory for Nav2 integration       |
+| Debugging helper, data logger        | No, usually simpler without lifecycle         |
+| Any node controlled by Nav2          | **Yes**, required                             |
 
 A useful heuristic: if a node controls hardware, must start in a specific order relative to other nodes, or must be gracefully stopped and restarted at runtime, make it a lifecycle node.
 

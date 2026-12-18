@@ -1,0 +1,10 @@
+{
+  "default": true,
+  "MD010": { "code_blocks": false },
+  "MD013": false,
+  "MD028": false,
+  "MD033": {
+    "allowed_elements": ["details", "summary", "br", "strong", "code", "em", "sub", "sup", "style", "figure", "figcaption", "video", "source"]
+  },
+  "MD036": { "punctuation": ".,;:!?)" }
+}
