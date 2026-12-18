@@ -1,5 +1,6 @@
 ---
 title: "The first ROS 2 tutorials are online!"
+last_modified_at: 2026-12-19 00:38:59 +01:00
 excerpt: "I released the first tutorials on ROS 2, covering installation and basic concepts."
 date: 2026-01-25 00:15:00 +01:00
 author: "Walter Lucetti"

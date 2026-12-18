@@ -1,6 +1,6 @@
 ---
 title: "LD Lidar ROS 2 Driver"
-last_modified_at: 2026-12-04 19:59:46 +01:00
+last_modified_at: 2026-12-19 00:38:59 +01:00
 description: "Open source ROS 2 driver for the LDRobot LD19 and LD06 2D lidars: lifecycle nodes, Nav2 and SLAM Toolbox support, YAML parameters and a URDF model."
 excerpt: "ROS 2 driver for LDRobot LD19/LD06 DToF 2D lidars, built on Nav2 Lifecycle nodes with full robot integration support."
 author: "Walter Lucetti"

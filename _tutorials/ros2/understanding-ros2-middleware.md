@@ -1,6 +1,6 @@
 ---
 title: "ROS 2 Middleware Explained: DDS, Zenoh and RMW"
-last_modified_at: 2026-12-04 19:59:46 +01:00
+last_modified_at: 2026-12-19 00:38:59 +01:00
 short_title: "ROS 2 Middleware"
 date: 2026-02-12 23:42:55 +01:00
 excerpt: "Explore how the ROS 2 communication middleware works: DDS, QoS policies, the RMW abstraction layer, and practical tips for choosing the right DDS vendor."

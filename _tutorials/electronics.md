@@ -1,6 +1,6 @@
 ---
 title: "Electronics Tutorials"
-last_modified_at: 2026-12-04 19:59:46 +01:00
+last_modified_at: 2026-12-19 00:38:59 +01:00
 description: "Hands-on electronics tutorials: wire sensors to NVIDIA Jetson and STM32 boards over SPI, I2C and UART, filter noisy data and bring it into ROS."
 excerpt: "Hands-on electronics tutorials covering embedded systems, sensors, and hardware integration with NVIDIA Jetson and other platforms."
 author: "Walter Lucetti"

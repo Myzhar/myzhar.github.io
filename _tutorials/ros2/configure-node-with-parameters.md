@@ -1,6 +1,6 @@
 ---
 title: "ROS 2 Parameters: YAML Files and Dynamic Reconfigure"
-last_modified_at: 2026-12-04 19:59:46 +01:00
+last_modified_at: 2026-12-19 00:38:59 +01:00
 short_title: "ROS 2 Node Parameters"
 date: 2026-02-14 17:45:07 +01:00
 excerpt: "Learn how to declare, read, and dynamically update ROS 2 node parameters with the rclcpp API, YAML configuration files, and the ros2 param command-line tool."

@@ -1,6 +1,6 @@
 ---
 title: "ROS 2 QoS Profiles and Compatibility Explained"
-last_modified_at: 2026-12-12 20:57:33 +01:00
+last_modified_at: 2026-12-19 00:38:59 +01:00
 short_title: "ROS 2 QoS"
 date: 2026-07-01 21:47:52 +02:00
 description: "Why ROS 2 nodes don't connect: every QoS policy, the compatibility rules between publishers and subscribers, and how to fix them with qos_overrides."

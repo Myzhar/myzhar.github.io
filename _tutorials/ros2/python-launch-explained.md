@@ -1,6 +1,6 @@
 ---
 title: "ROS 2 Python Launch Files and Launch Arguments"
-last_modified_at: 2026-12-04 19:59:46 +01:00
+last_modified_at: 2026-12-19 00:38:59 +01:00
 short_title: "ROS 2 Python Launch Files"
 description: "ROS 2 Python launch files explained: actions, substitutions, launch arguments, OpaqueFunction, parameters and including other launch files."
 excerpt: "This tutorial explains how to create and use launch files in ROS 2 using Python, with best practices."

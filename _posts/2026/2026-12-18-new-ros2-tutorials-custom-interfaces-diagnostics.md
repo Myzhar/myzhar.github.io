@@ -1,5 +1,6 @@
 ---
 title: "New ROS 2 Tutorials: Custom Interfaces and Diagnostics"
+last_modified_at: 2026-12-19 00:38:59 +01:00
 description: "Write your own ROS 2 msg, srv and action files, then monitor the health of your robot with diagnostics. C++ and Python code, tested on Jazzy and Lyrical."
 excerpt: "Define your own ROS 2 messages, services and actions, then let your nodes report their health with diagnostics, in C++ and Python."
 date: 2026-12-18 23:30:00 +01:00

@@ -1,5 +1,6 @@
 ---
 title: "ROS 2 Diagnostics: Monitor the Health of Your Robot"
+last_modified_at: 2026-12-19 00:38:59 +01:00
 date: 2026-12-18 21:00:00 +01:00
 short_title: "ROS 2 Diagnostics"
 description: "Monitor robot health with ROS 2 diagnostics in C++ and Python: diagnostic_updater, topic rate checks, diagnostic_aggregator, rqt_robot_monitor and Foxglove."

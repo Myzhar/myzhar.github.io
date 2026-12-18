@@ -1,6 +1,6 @@
 ---
 title: "CUDA Compute Capability of Every NVIDIA GPU (Table)"
-last_modified_at: 2026-12-13 22:22:08 +01:00
+last_modified_at: 2026-12-19 00:38:59 +01:00
 short_title: "CUDA Compute Capability"
 date: 2026-01-11 21:21:02 +01:00
 excerpt: "Understand CUDA Compute Capability: how to find it for your NVIDIA GPU, why it matters when compiling CUDA code, and a reference table for all GPU generations."

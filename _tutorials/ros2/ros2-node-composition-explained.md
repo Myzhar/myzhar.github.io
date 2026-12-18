@@ -1,6 +1,6 @@
 ---
 title: "ROS 2 Composable Nodes and Component Containers"
-last_modified_at: 2026-12-12 23:59:34 +01:00
+last_modified_at: 2026-12-19 00:38:59 +01:00
 excerpt: "Learn how to use ROS 2 node composition to run multiple nodes in a single process, reducing overhead and enabling zero-copy intra-process communication."
 description: "Run several ROS 2 nodes in one process: C++ composable nodes, component containers, zero-copy intra-process communication and Python launch files."
 author: "Walter Lucetti"

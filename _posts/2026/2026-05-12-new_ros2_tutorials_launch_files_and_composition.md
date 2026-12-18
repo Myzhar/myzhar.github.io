@@ -1,5 +1,6 @@
 ---
 title: "New ROS 2 Tutorials about 'Python Launch Files' and 'Node Composition'"
+last_modified_at: 2026-12-19 00:38:59 +01:00
 excerpt: "Two new tutorials covering ROS 2 Python Launch files and Node Composition with IPC and zero-copy communication."
 date: 2026-05-12 23:30:00 +01:00
 author: "Walter Lucetti"
