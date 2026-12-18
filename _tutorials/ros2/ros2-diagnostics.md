@@ -844,7 +844,6 @@ Tasks run in the executor of the node, like any callback. Measuring is the job o
 
 ## What's next
 
-{% comment %}TODO: link the executors and callback groups tutorial (6) when it is published{% endcomment %}
 Your robot can now tell you what's wrong with it. The next tutorial of this series shows how to start many configured nodes with a single command: [ROS 2 Python Launch Files and Launch Arguments](/tutorials/ros2/python-launch-explained/).
 
 **Happy robotics programming!** :robot:

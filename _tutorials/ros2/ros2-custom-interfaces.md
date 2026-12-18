@@ -904,7 +904,7 @@ With this definition, `builtin_interfaces` would go in the `DEPENDENCIES` of `ro
 
 When colcon builds `my_interfaces`, the single line `rosidl_generate_interfaces()` starts a chain of tools called **rosidl** (ROS Interface Definition Language). It runs in four stages.
 
-{% comment %}TODO: diagram of the pipeline: .msg/.srv/.action -> rosidl_adapter -> .idl -> rosidl_parser -> generators (C, C++, Python, type description) and type supports -> libraries and modules in install/{% endcomment %}
+{% include figure popup=true image_path="/assets/images/tutorials/ros2_custom_interfaces/rosidl-pipeline.svg" alt="The rosidl pipeline: the .msg, .srv and .action files of my_interfaces go through rosidl_adapter, which writes .idl files, and rosidl_parser; the C, C++, Python and type description generators and the static, introspection and dispatcher type supports produce the headers in include/, the Python modules in site-packages/, the JSON descriptions in share/ and the shared libraries in lib/ of the install folder" caption="What rosidl_generate_interfaces() runs when colcon builds an interface package: each definition goes through the adapter and the parser, then every generator and type support writes its part of the install folder." %}
 
 ### 1. From .msg to .idl: the adapter
 
@@ -1138,7 +1138,6 @@ The C++ node was compiled with the old generated headers, so it still uses the o
 
 ## What's next
 
-{% comment %}TODO: link the executors and callback groups tutorial (6) when it is published{% endcomment %}
 Your nodes can now exchange data with types that say exactly what the data is. Our `CpuStatus` message has its own OK, WARN and ERROR levels, but ROS 2 already has a standard way for every node to report its health: the next tutorial, [ROS 2 Diagnostics: Monitor the Health of Your Robot](/tutorials/ros2/ros2-diagnostics/), adds it to the `cpu_status_publisher` node and shows the whole robot in one window.
 
 **Happy robotics programming!** :robot:
