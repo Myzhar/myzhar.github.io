@@ -79,7 +79,7 @@ On October 27-29, 2025, I had the opportunity to attend [ROSCon 2025 in Singapor
 
 ## Robots before the conference even began
 
-I landed the day before the event, and Singapore wasted no time making an impression. At the airport I spotted my first robot of the trip: an autonomous cleaning machine quietly doing its rounds between travellers. A few hours later, riding the subway into the city, I found another one, a different design, but the same idea. It felt oddly fitting: I was heading to a robotics conference, and the city was already showing me what the future of autonomous systems looks like when deployed at scale in the real world. I took photos of both, half amused and half genuinely impressed.
+I landed the day before the event, and Singapore wasted no time making an impression. At the airport I spotted my first robot of the trip: an autonomous cleaning machine quietly doing its rounds between travelers. A few hours later, riding the subway into the city, I found another one, a different design, but the same idea. It felt oddly fitting: I was heading to a robotics conference, and the city was already showing me what the future of autonomous systems looks like when deployed at scale in the real world. I took photos of both, half amused and half genuinely impressed.
 
 ## The conference
 
@@ -95,7 +95,7 @@ Singapore itself deserves a mention. One evening we made our way to Gardens by t
 
 ## Wrapping up
 
-ROSCon 2025 left me energised in a way that's hard to replicate behind a screen. Meeting the people behind projects I'd only followed online, having real conversations about the challenges and trade-offs in building robust robot systems, and being part of the [ROS](https://www.ros.org/) community in person, it all reinforced why this field is so exciting to work in. I'm already looking forward to the next one.
+ROSCon 2025 left me energized in a way that's hard to replicate behind a screen. Meeting the people behind projects I'd only followed online, having real conversations about the challenges and trade-offs in building robust robot systems, and being part of the [ROS](https://www.ros.org/) community in person, it all reinforced why this field is so exciting to work in. I'm already looking forward to the next one.
 
 ## Highlights
 

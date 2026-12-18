@@ -90,7 +90,7 @@ We do not use comment systems, newsletter services, social media widgets or A/B 
 
 We use **GoatCounter** to count page views for all visitors, including those who do not accept analytics cookies.
 
-GoatCounter does not set cookies, does not use local storage or any other device identifier, and does not track you across websites. For each page view it receives the page address, referrer, page title, screen width, browser and approximate country. To recognise repeated views, your IP address and user agent are kept only in the server's memory for up to 8 hours, mapped to a random identifier; they are never written to the database or disk. Data is hosted in the EU (Finland and Germany).
+GoatCounter does not set cookies, does not use local storage or any other device identifier, and does not track you across websites. For each page view it receives the page address, referrer, page title, screen width, browser and approximate country. To recognize repeated views, your IP address and user agent are kept only in the server's memory for up to 8 hours, mapped to a random identifier; they are never written to the database or disk. Data is hosted in the EU (Finland and Germany).
 
 For more details, see the [GoatCounter privacy policy](https://www.goatcounter.com/help/privacy).
 

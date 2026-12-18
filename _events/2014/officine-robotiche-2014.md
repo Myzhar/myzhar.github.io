@@ -39,11 +39,11 @@ tags:
   - "Mobile Robots"
 ---
 
-On Saturday 12 and Sunday 13 April 2014, Rome hosted the first edition of **Officine Robotiche**, a robotics meeting organised by a small group of people who love robots and, with a few exceptions, do not work in robotics. I was there with [MyzharBot v2](/projects/myzharbot/myzharbot-v2/), together with a lot of other robots.
+On Saturday 12 and Sunday 13 April 2014, Rome hosted the first edition of **Officine Robotiche**, a robotics meeting organized by a small group of people who love robots and, with a few exceptions, do not work in robotics. I was there with [MyzharBot v2](/projects/myzharbot/myzharbot-v2/), together with a lot of other robots.
 
 ## A meeting made by amateurs
 
-The nice thing about this event was exactly that: it was not organised by professionals, but by amateurs, and it was a complete success in terms of visitors.
+The nice thing about this event was exactly that: it was not organized by professionals, but by amateurs, and it was a complete success in terms of visitors.
 
 - **Saturday** was dedicated to workshops, starting from the history of amateur robotics in Italy and getting to computer vision, OpenCV and ROS.
 - **Sunday** was for the robots: they were on show for the visitors, and there were short mini-sumo competitions for children from 5 to 12 years old.
