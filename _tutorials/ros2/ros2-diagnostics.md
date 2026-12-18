@@ -1,0 +1,732 @@
+---
+title: "ROS 2 Diagnostics: Monitor the Health of Your Robot"
+date: 2026-12-27 21:00:00 +01:00
+published: false
+short_title: "ROS 2 Diagnostics"
+description: "ROS 2 diagnostics in C++ and Python: diagnostic_updater, frequency and timestamp checks, the diagnostic_aggregator, rqt_robot_monitor and STALE items."
+excerpt: "Report the health of your robot on /diagnostics with diagnostic_updater in C++ and Python, group it with the aggregator, and see it in rqt_robot_monitor."
+author: "Walter Lucetti"
+index: 1088
+header:
+  overlay_color: "#000"
+  overlay_filter: "0.5"
+  overlay_image: /assets/images/ros2/ros2-diagnostics.jpg
+  teaser: /assets/images/ros2/ros2-diagnostics.jpg
+  og_image_alt: "ROS 2 logo above the title ROS 2 Diagnostics, with OK, WARN, ERROR and STALE status lights"
+  actions:
+    - label: "<i class='fas fa-globe'></i> Official ROS 2 Website"
+      url: "https://www.ros.org/"
+      target: _blank
+    - label: "<i class='fab fa-github'></i> ROS diagnostics on GitHub"
+      url: "https://github.com/ros/diagnostics"
+      target: _blank
+layout: single
+classes: single
+categories:
+  - "Tutorials"
+tags:
+  - "ROS 2"
+  - "C++"
+  - "Python"
+---
+
+{% comment %}
+DRAFT, not published (published: false). Still to do before the PR:
+- header image /assets/images/ros2/ros2-diagnostics.jpg (and teaser)
+- diagram of the data flow: nodes with diagnostic_updater -> /diagnostics -> aggregator -> /diagnostics_agg + /diagnostics_toplevel_state -> rqt_robot_monitor
+- screenshot of rqt_robot_monitor with the Robot/Computer group, and one with a STALE item
+- build and run every snippet on Jazzy and Lyrical, then replace the "TODO: output" blocks with the real terminal output
+- verify: the exact names shown by rqt_robot_monitor after find_and_remove_prefix
+- verify: the behavior of the aggregator top level state when an item goes STALE
+- add the row to the series index (_tutorials/ros2.md) and update the learning path text
+- update "What's next" of ros2-custom-interfaces.md to point here
+{% endcomment %}
+
+## Introduction
+
+A robot is a collection of devices and programs that fail in many small ways: a USB camera that drops frames, a lidar that stops sending scans, a CPU that throttles because it's too hot, a disk that fills up while recording a bag. When something goes wrong in the field, the first question is always the same: **which part is not working?** Answering it by reading the logs of twenty nodes is slow, and it often happens too late.
+
+ROS 2 has a standard answer to this question: **diagnostics**. Every node that drives a device, or does important work, reports its health on a single topic, `/diagnostics`, with a simple status: OK, WARN or ERROR, a short message, and a list of values. An aggregator node collects all the reports, groups them by subsystem, and computes the health of the whole robot. A GUI, `rqt_robot_monitor`, shows it all in a tree, with green, yellow and red icons. Most drivers already do it: the [ZED ROS 2 Wrapper](https://github.com/stereolabs/zed-ros2-wrapper) that I maintain at [StereoLabs](http://www.stereolabs.com), for example, publishes diagnostics with the frame rate, the processing time and the temperature of the camera.
+
+In [ROS 2 Custom Messages, Services and Actions](/tutorials/ros2/ros2-custom-interfaces/) we wrote a `CpuStatus` message with OK, WARN and ERROR levels, and I noted that it overlaps with the standard diagnostics. In this tutorial we connect the two: we add standard diagnostics to the C++ node of that tutorial, write a small diagnostic node in Python, group everything with the aggregator, and watch the result in `rqt_robot_monitor`.
+
+By the end of this tutorial you will be able to:
+
+- Explain the diagnostics system of ROS 2: the messages, the `/diagnostics` topic, the levels and the tools.
+- Add diagnostic tasks to a node with `diagnostic_updater`, in C++ and in Python.
+- Monitor the frequency and the timestamps of a topic with `TopicDiagnostic`.
+- Configure the `diagnostic_aggregator` to group the diagnostics of a robot by subsystem.
+- Watch the diagnostics with `rqt_robot_monitor` and `ros2 topic echo`, and understand **STALE** items.
+- Reuse the ready-made monitors of `diagnostic_common_diagnostics` for CPU, memory and disks.
+
+## Prerequisites
+
+1. **ROS 2 installed**: follow my [Install ROS 2 on Ubuntu: Jazzy, Lyrical and Humble](/tutorials/ros2/installing-ros2/) tutorial if needed. The code of this tutorial targets **Jazzy** and **Lyrical**.
+2. **The workspace of the previous tutorials**, with the `my_cpp_pkg`, `my_py_pkg` and `my_interfaces` packages, and the `cpu_status_publisher` node of [ROS 2 Custom Messages, Services and Actions](/tutorials/ros2/ros2-custom-interfaces/).
+3. **The diagnostics packages and the monitor GUI**, which aren't part of every ROS 2 installation:
+
+   ```bash
+   sudo apt install ros-${ROS_DISTRO}-diagnostics ros-${ROS_DISTRO}-rqt-robot-monitor
+   ```
+
+   `ros-${ROS_DISTRO}-diagnostics` installs all the packages of the [ROS diagnostics repository](https://github.com/ros/diagnostics): `diagnostic_updater`, `diagnostic_aggregator`, `diagnostic_common_diagnostics` and `self_test`. The messages, `diagnostic_msgs`, are part of every ROS 2 installation.
+
+## How ROS 2 diagnostics work
+
+{% comment %}TODO: diagram of the data flow, see the note at the top{% endcomment %}
+
+The system has three layers:
+
+1. **Nodes report their health.** Each node that has something to report publishes a `diagnostic_msgs/msg/DiagnosticArray` message on the `/diagnostics` topic, usually once per second. Device drivers do it for their hardware; other nodes can do it for their own processing, like the rate of a perception pipeline. The `diagnostic_updater` library, in C++ and Python, does most of the work.
+2. **The aggregator collects and groups.** The `aggregator_node` of `diagnostic_aggregator` subscribes to `/diagnostics`, sorts the reports into a tree of subsystems, like `Robot/Sensors/Front camera`, computes the level of every group from the levels of its items, and publishes the result on `/diagnostics_agg`. It also publishes the single worst level of the whole robot on `/diagnostics_toplevel_state`.
+3. **Tools show the result.** `rqt_robot_monitor` shows the aggregated tree; `rqt_runtime_monitor` shows the raw `/diagnostics` messages; Foxglove has two diagnostics panels; and `ros2 topic echo` works on both topics. A watchdog node can subscribe to `/diagnostics_toplevel_state` and, for example, stop the motors on an ERROR.
+
+### The messages
+
+`ros2 interface show` prints the three types of `diagnostic_msgs`:
+
+```text
+$ ros2 interface show diagnostic_msgs/msg/DiagnosticArray
+# This message is used to send diagnostic information about the state of the robot.
+std_msgs/Header header # for timestamp
+DiagnosticStatus[] status # an array of components being reported on
+```
+
+```text
+$ ros2 interface show diagnostic_msgs/msg/DiagnosticStatus
+# This message holds the status of an individual component of the robot.
+
+# Possible levels of operations.
+byte OK=0
+byte WARN=1
+byte ERROR=2
+byte STALE=3
+
+# Level of operation enumerated above.
+byte level
+# A description of the test/component reporting.
+string name
+# A description of the status.
+string message
+# A hardware unique string.
+string hardware_id
+# An array of values associated with the status.
+KeyValue[] values
+```
+
+```text
+$ ros2 interface show diagnostic_msgs/msg/KeyValue
+# What to label this value when viewing.
+string key
+# A value to track over time.
+string value
+```
+
+After the custom interfaces tutorial, you can read these definitions at a glance: an array of statuses with a header, constants used as an enumeration for the level, and a list of key and value pairs. A few details matter:
+
+- **`name`** identifies the component, like `cpu_status_publisher: CPU temperature`. The aggregator sorts the statuses by name, so names must be stable and unique.
+- **`message`** is a short summary for humans: `OK`, `Frame rate too low`, `Disk almost full`. The details go in the values.
+- **`hardware_id`** identifies the physical device: the serial number of a camera, the port of a motor controller, the name of a computer. It tells you which unit to replace when two identical devices are on the robot.
+- **`values`** are strings, also for numbers: the key is the label, the value is the text to show, units included. They are meant for humans and for logs, not for control loops: a node that needs the temperature to make a decision should subscribe to a typed topic, like our `cpu_status`.
+- **`level`** is a `byte`. As we saw in the custom interfaces tutorial, a `byte` is a `uint8_t` in C++ but a `bytes` object of length 1 in Python: in Python, compare the level with the constants, `DiagnosticStatus.WARN`, never with the number 1.
+
+### The levels
+
+| Level | Value | Meaning | Who sets it |
+|---|---|---|---|
+| `OK` | 0 | The component works as expected | The node |
+| `WARN` | 1 | It works, but something needs attention: hot, slow, almost full | The node |
+| `ERROR` | 2 | It doesn't work, or its data can't be trusted | The node |
+| `STALE` | 3 | No news: the component stopped reporting | The aggregator and the tools |
+
+`STALE` is different from the other three: a node never sets it for itself. The aggregator marks an item as STALE when it receives no update within a timeout, 5 seconds by default. That's how a crashed node, or a frozen driver, becomes visible: it can't report its own failure, but its silence is reported for it.
+
+## Adding diagnostics to a C++ node
+
+`diagnostic_updater` gives a node an `Updater` object, which publishes on `/diagnostics` at a fixed period. You register **tasks** with it: functions that fill a status. At every period the updater calls each task, collects the statuses in a `DiagnosticArray` and publishes it.
+
+We add three tasks to the `cpu_status_publisher` of the custom interfaces tutorial:
+
+- **CPU temperature**: OK, WARN or ERROR, with the same thresholds that the node already uses for its `CpuStatus` messages.
+- **CPU load**: WARN when the average load of the cores stays above a threshold, with the load of each core as values.
+- **cpu_status topic status**: a ready-made task that checks that the node really publishes `cpu_status` at 1 Hz, and that the timestamps of the messages are recent.
+
+### The updated node
+
+Open `~/ros2_ws/src/my_cpp_pkg/src/cpu_status_publisher.cpp`. The helper functions at the top of the file, from `read_word()` to `read_core_times()`, don't change. Add the new include files to the list at the top:
+
+```cpp
+#include <numeric>
+#include <unistd.h>
+
+#include "diagnostic_msgs/msg/diagnostic_status.hpp"
+#include "diagnostic_updater/diagnostic_updater.hpp"
+#include "diagnostic_updater/publisher.hpp"
+```
+
+Then replace the `CpuStatusPublisher` class with this version. The lines that are new for diagnostics are marked with a `// Diagnostics` comment:
+
+```cpp
+using diagnostic_msgs::msg::DiagnosticStatus;
+using diagnostic_updater::DiagnosticStatusWrapper;
+
+class CpuStatusPublisher : public rclcpp::Node
+{
+public:
+  CpuStatusPublisher()
+  : Node("cpu_status_publisher"),
+    // Diagnostics: the updater publishes on /diagnostics every 2 seconds
+    _updater(this, 2.0),
+    // Diagnostics: checks the frequency and the timestamps of the cpu_status topic
+    _topic_diagnostic(
+      "cpu_status", _updater,
+      diagnostic_updater::FrequencyStatusParam(&_min_frequency, &_max_frequency, 0.1, 10),
+      diagnostic_updater::TimeStampStatusParam(-1.0, 0.5),
+      get_clock())
+  {
+    _temperature_file = find_cpu_temperature_file();
+    if (_temperature_file.empty()) {
+      RCLCPP_WARN(get_logger(), "No CPU temperature sensor found");
+    }
+    _previous_times = read_core_times();
+
+    // Diagnostics: the hardware is this computer, identified by its host name
+    char host_name[256] = {};
+    gethostname(host_name, sizeof(host_name) - 1);
+    _updater.setHardwareID(host_name);
+    _updater.add("CPU temperature", this, &CpuStatusPublisher::check_temperature);
+    _updater.add("CPU load", this, &CpuStatusPublisher::check_load);
+
+    _publisher = create_publisher<CpuStatus>("cpu_status", 10);
+    _service = create_service<SetCpuLimits>(
+      "set_cpu_limits",
+      [this](const std::shared_ptr<SetCpuLimits::Request> request,
+      std::shared_ptr<SetCpuLimits::Response> response) {set_limits(*request, *response);});
+    _timer = create_wall_timer(1s, [this]() {publish_status();});
+  }
+
+private:
+  void publish_status()
+  {
+    CpuStatus msg;
+    msg.header.stamp = now();
+    msg.header.frame_id = "cpu";
+
+    // The load of a core is the fraction of busy time since the previous measurement
+    const auto times = read_core_times();
+    msg.core_count = static_cast<uint16_t>(times.size());
+    if (times.size() == _previous_times.size()) {
+      for (size_t i = 0; i < times.size(); ++i) {
+        const double total = times[i].total - _previous_times[i].total;
+        const double busy = times[i].busy - _previous_times[i].busy;
+        const double load = total > 0.0 ? 100.0 * busy / total : 0.0;
+        msg.core_load.push_back(static_cast<float>(std::clamp(load, 0.0, 100.0)));
+      }
+    }
+    _previous_times = times;
+
+    msg.temperature = read_temperature();
+    classify(msg);
+
+    _publisher->publish(msg);
+    _topic_diagnostic.tick(rclcpp::Time(msg.header.stamp));  // Diagnostics
+    _last_status = msg;
+  }
+
+  // Diagnostics: the status of the CPU temperature, from the last measurement
+  void check_temperature(DiagnosticStatusWrapper & stat)
+  {
+    switch (_last_status.level) {
+      case CpuStatus::LEVEL_OK:
+        stat.summary(DiagnosticStatus::OK, _last_status.message);
+        break;
+      case CpuStatus::LEVEL_WARN:
+        stat.summary(DiagnosticStatus::WARN, _last_status.message);
+        break;
+      default:
+        stat.summary(DiagnosticStatus::ERROR, _last_status.message);
+        break;
+    }
+    stat.addf("Temperature", "%.1f °C", _last_status.temperature);
+    stat.addf("Warning threshold", "%.1f °C", _warn_temperature);
+    stat.addf("Error threshold", "%.1f °C", _error_temperature);
+    stat.add("Sensor", _temperature_file.string());
+  }
+
+  // Diagnostics: the status of the CPU load, from the last measurement
+  void check_load(DiagnosticStatusWrapper & stat)
+  {
+    const auto & loads = _last_status.core_load;
+    if (loads.empty()) {
+      stat.summary(DiagnosticStatus::OK, "Waiting for the first load measurement");
+      return;
+    }
+
+    const double average = std::accumulate(loads.begin(), loads.end(), 0.0) / loads.size();
+    if (average >= _load_warn_percent) {
+      stat.summary(DiagnosticStatus::WARN, "CPU busy");
+    } else {
+      stat.summary(DiagnosticStatus::OK, "OK");
+    }
+    stat.addf("Average load", "%.0f %%", average);
+    for (size_t i = 0; i < loads.size(); ++i) {
+      stat.addf("Core " + std::to_string(i), "%.0f %%", loads[i]);
+    }
+  }
+
+  // Returns the CPU temperature in degrees Celsius, or NaN if it cannot be read
+  double read_temperature() const
+  {
+    std::ifstream file(_temperature_file);
+    long millidegrees = 0;
+    if (_temperature_file.empty() || !(file >> millidegrees)) {
+      return std::numeric_limits<double>::quiet_NaN();
+    }
+    return millidegrees / 1000.0;
+  }
+
+  // Sets the level and the message of a status from its temperature and the current thresholds
+  void classify(CpuStatus & msg) const
+  {
+    if (std::isnan(msg.temperature)) {
+      msg.level = CpuStatus::LEVEL_ERROR;
+      msg.message = "Cannot read the CPU temperature";
+    } else if (msg.temperature >= _error_temperature) {
+      msg.level = CpuStatus::LEVEL_ERROR;
+      msg.message = "CPU too hot";
+    } else if (msg.temperature >= _warn_temperature) {
+      msg.level = CpuStatus::LEVEL_WARN;
+      msg.message = "CPU hot";
+    } else {
+      msg.level = CpuStatus::LEVEL_OK;
+      msg.message = "OK";
+    }
+  }
+
+  void set_limits(const SetCpuLimits::Request & request, SetCpuLimits::Response & response)
+  {
+    if (!std::isfinite(request.warn_temperature) || !std::isfinite(request.error_temperature) ||
+      request.warn_temperature >= request.error_temperature)
+    {
+      response.success = false;
+      response.message = "warn_temperature must be a number lower than error_temperature";
+    } else {
+      _warn_temperature = request.warn_temperature;
+      _error_temperature = request.error_temperature;
+      response.success = true;
+      response.message = "Thresholds updated";
+      RCLCPP_INFO(
+        get_logger(), "New thresholds: warn %.1f °C, error %.1f °C",
+        _warn_temperature, _error_temperature);
+    }
+    response.status = _last_status;
+    classify(response.status);
+  }
+
+  std::filesystem::path _temperature_file;
+  std::vector<CoreTimes> _previous_times;
+  CpuStatus _last_status;
+  double _warn_temperature = 70.0;
+  double _error_temperature = 85.0;
+
+  // Diagnostics: these members must be declared in this order, see below
+  double _load_warn_percent = 90.0;
+  double _min_frequency = 1.0;
+  double _max_frequency = 1.0;
+  diagnostic_updater::Updater _updater;
+  diagnostic_updater::TopicDiagnostic _topic_diagnostic;
+
+  rclcpp::Publisher<CpuStatus>::SharedPtr _publisher;
+  rclcpp::Service<SetCpuLimits>::SharedPtr _service;
+  rclcpp::TimerBase::SharedPtr _timer;
+};
+```
+
+Let's look at the new parts.
+
+- **`_updater(this, 2.0)`** creates the updater for this node. It creates the publisher of `/diagnostics`, a timer that calls the tasks every 2 seconds, and two parameters of the node: `diagnostic_updater.period`, the period in seconds, which overrides the value of the constructor when it's set, and `diagnostic_updater.use_fqn`, which adds the namespace to the names. Like any parameter, you can set them from the command line or from a YAML file, as explained in [ROS 2 Parameters: YAML Files and Dynamic Reconfigure](/tutorials/ros2/configure-node-with-parameters/).
+- **`setHardwareID()`** sets the `hardware_id` of every status of the updater. Here the hardware is the computer itself, so the host name identifies it. A camera driver would use the serial number of the camera. If you don't set it, the updater logs a warning that asks you to: for software with no hardware, set it to `none`.
+- **`_updater.add("CPU temperature", this, &CpuStatusPublisher::check_temperature)`** registers a task: a name and a method that receives a `DiagnosticStatusWrapper`. The same `add()` also accepts a free function or a lambda.
+- **The tasks** fill the status with two calls. `summary(level, message)` sets the level and the message; `add(key, value)` and `addf(key, format, ...)` append a key and value pair, with `printf` formatting. Before calling a task, the updater sets the level to ERROR and the message to `No message was set`: a task that forgets to call `summary()` reports an error, which is the safe choice.
+- **The tasks read the last measurement**, `_last_status`, instead of measuring again. A diagnostic task should be fast: all the tasks of an updater run in the same timer callback, in the executor of the node, so a slow task delays everything else. In particular, never call a service, or wait for anything, inside a task.
+- **The temperature task translates our levels** into diagnostic levels with a `switch`. The values happen to be the same, 0, 1 and 2, but writing the translation makes the code independent of that coincidence.
+- **`TopicDiagnostic`** is a ready-made task, made of two checks. `FrequencyStatus` counts the calls to `tick()` over the last 10 updates, the window size, and reports WARN if the rate is outside the minimum and maximum frequency, with a tolerance of 10%: here 1 Hz, so anything between 0.9 and 1.1 Hz is OK. If `tick()` isn't called at all, it reports ERROR. `TimeStampStatus` compares the timestamp passed to `tick()` with the current time: here the stamp must be between 1 s in the future and 0.5 s in the past, so a node that publishes old data, or a computer whose clock jumped, is reported. The frequencies are passed as pointers, so that the node can change them at run time.
+- **`_topic_diagnostic.tick(...)`** is called right after each `publish()`, with the timestamp of the message. The task registers itself with the updater in its constructor, with the name `cpu_status topic status`.
+- **Why a period of 2 seconds**, instead of the default of 1 second? The timestamp check reports a warning, `No data since last update`, when `tick()` wasn't called at all since the previous update. With a topic at 1 Hz and an updater at 1 Hz, the two timers drift against each other, and from time to time an update falls between two messages: the status would flicker to WARN for no real reason. The period of the updater must be longer than the period of the slowest topic that it checks. For topics at 10 Hz or more, the default of 1 second is fine.
+- **We pass `get_clock()` to `TopicDiagnostic`**: without it, the timestamp check uses the system clock, which is wrong in simulation, when the node clock follows the simulation time.
+- **The order of the members matters.** C++ initializes members in the order in which they are declared, not in the order of the initializer list. `_topic_diagnostic` uses `_updater` and the two frequencies in its constructor, so they must be declared before it, or it would use objects that don't exist yet. Most compilers warn about this with `-Wall`.
+
+> :bulb: **TIP**: for a publisher whose rate you want to monitor, `diagnostic_updater::DiagnosedPublisher` wraps an `rclcpp` publisher and a `TopicDiagnostic` together: its `publish()` sends the message and calls `tick()` with the timestamp of its header. It needs a message with a header; for messages without one, use `HeaderlessTopicDiagnostic`, which checks only the frequency.
+
+### Building and running
+
+Add the dependency to `~/ros2_ws/src/my_cpp_pkg/package.xml`, after the existing ones:
+
+```xml
+  <depend>diagnostic_updater</depend>
+  <depend>diagnostic_msgs</depend>
+```
+
+In `~/ros2_ws/src/my_cpp_pkg/CMakeLists.txt`, find the package, and add its targets to the link line of `cpu_status_publisher`:
+
+```cmake
+find_package(diagnostic_updater REQUIRED)
+find_package(diagnostic_msgs REQUIRED)
+
+add_executable(cpu_status_publisher src/cpu_status_publisher.cpp)
+target_link_libraries(cpu_status_publisher
+  ${rclcpp_TARGETS} ${my_interfaces_TARGETS} ${diagnostic_updater_TARGETS} ${diagnostic_msgs_TARGETS})
+```
+
+Build, and run the node:
+
+```bash
+cd ~/ros2_ws
+colcon build --symlink-install --packages-select my_cpp_pkg
+source install/setup.bash
+ros2 run my_cpp_pkg cpu_status_publisher
+```
+
+In a second terminal, look at the raw diagnostics:
+
+```bash
+source ~/ros2_ws/install/setup.bash
+ros2 topic echo /diagnostics
+```
+
+```text
+TODO: output of ros2 topic echo /diagnostics, with the three statuses
+```
+
+Every 2 seconds, a `DiagnosticArray` with three statuses. Their names start with the name of the node, `cpu_status_publisher: `, which the updater adds to the name of each task. The `cpu_status topic status` merges the frequency and the timestamp checks into one status, with values like `Events in window`, `Actual frequency` and `Latest timestamp delay`.
+
+To see a warning, lower the threshold of the temperature with the service of the custom interfaces tutorial, below the current temperature of your CPU:
+
+```bash
+ros2 service call /set_cpu_limits my_interfaces/srv/SetCpuLimits "{warn_temperature: 30.0}"
+```
+
+Within two seconds, the level of `cpu_status_publisher: CPU temperature` becomes 1, `WARN`. Because `level` is a `byte` field, `ros2 topic echo` prints it as an escaped byte, not as a plain number. {% comment %}TODO: verify how ros2 topic echo prints the byte level on Jazzy, and show it{% endcomment %}
+
+## A diagnostic node in Python
+
+Not every diagnostic belongs in an existing node. Sometimes you want to watch a resource that no node owns: the free space of the disk where the robot records its bags, the battery of the laptop that runs the operator interface, the connection to a remote server. A small node that does only diagnostics is the right tool. Let's write one in Python, which watches the free space of a disk.
+
+Create the file `~/ros2_ws/src/my_py_pkg/my_py_pkg/disk_monitor.py`:
+
+```python
+import shutil
+import socket
+
+from diagnostic_msgs.msg import DiagnosticStatus
+from diagnostic_updater import Updater
+import rclpy
+from rclpy.executors import ExternalShutdownException
+from rclpy.node import Node
+
+
+class DiskMonitor(Node):
+
+    def __init__(self):
+        super().__init__('disk_monitor')
+        self._path = self.declare_parameter('path', '/').value
+        self._warn_free_percent = self.declare_parameter('warn_free_percent', 20.0).value
+        self._error_free_percent = self.declare_parameter('error_free_percent', 5.0).value
+
+        self._updater = Updater(self)
+        self._updater.setHardwareID(socket.gethostname())
+        self._updater.add('Disk space', self.check_disk_space)
+
+    def check_disk_space(self, stat):
+        try:
+            usage = shutil.disk_usage(self._path)
+        except OSError as error:
+            stat.summary(DiagnosticStatus.ERROR, f'Cannot read {self._path}: {error.strerror}')
+            return stat
+
+        free_percent = 100.0 * usage.free / usage.total
+        if free_percent < self._error_free_percent:
+            stat.summary(DiagnosticStatus.ERROR, 'Disk almost full')
+        elif free_percent < self._warn_free_percent:
+            stat.summary(DiagnosticStatus.WARN, 'Low disk space')
+        else:
+            stat.summary(DiagnosticStatus.OK, 'OK')
+
+        stat.add('Path', self._path)
+        stat.add('Free space', f'{usage.free / 1e9:.1f} GB ({free_percent:.1f} %)')
+        stat.add('Total size', f'{usage.total / 1e9:.1f} GB')
+        return stat
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = DiskMonitor()
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
+
+
+if __name__ == '__main__':
+    main()
+```
+
+The Python API is almost the same as the C++ one, with a few differences:
+
+- **`Updater(self)`** takes the node; `setHardwareID()` and `add(name, function)` work as in C++.
+- **A Python task must return the status.** The updater uses the value returned by the task, not the object it passed in. A task that forgets `return stat` returns `None`, and the updater fails with an `AttributeError` at the next update. This is the most common mistake with the Python API.
+- **There is no `addf()`**: `add()` converts the value with `str()`, so format it with an f-string, units included.
+- **The thresholds are parameters**, so you can watch another disk, like the one where you record bags, without changing the code: `--ros-args -p path:=/media/data`.
+
+Declare the executable in the `entry_points` of `~/ros2_ws/src/my_py_pkg/setup.py`:
+
+```python
+    entry_points={
+        'console_scripts': [
+            'hello_node = my_py_pkg.hello_node:main',
+            # ... the executables of the previous tutorials
+            'disk_monitor = my_py_pkg.disk_monitor:main',
+        ],
+    },
+```
+
+Add the runtime dependencies to `~/ros2_ws/src/my_py_pkg/package.xml`:
+
+```xml
+  <exec_depend>diagnostic_updater</exec_depend>
+  <exec_depend>diagnostic_msgs</exec_depend>
+```
+
+Build and run it:
+
+```bash
+cd ~/ros2_ws
+colcon build --symlink-install --packages-select my_py_pkg
+source install/setup.bash
+ros2 run my_py_pkg disk_monitor
+```
+
+Its status, `disk_monitor: Disk space`, appears on `/diagnostics` next to the three of the C++ node: each node publishes its own `DiagnosticArray`, and every subscriber receives the messages of all of them.
+
+## Grouping diagnostics with the aggregator
+
+With two nodes, the raw `/diagnostics` topic is still readable. With the twenty or fifty nodes of a real robot, it isn't: messages from different nodes arrive at different times, and nothing tells you that the front camera and the rear camera are both "sensors". The aggregator solves this. Its configuration is a list of **analyzers**: each one takes the statuses whose names match a rule, and puts them under a path of the tree.
+
+Create the folder and the file `~/ros2_ws/src/my_py_pkg/config/diagnostics.yaml`:
+
+```yaml
+analyzers:
+  ros__parameters:
+    path: Robot
+    computer:
+      type: diagnostic_aggregator/GenericAnalyzer
+      path: Computer
+      find_and_remove_prefix: [ 'cpu_status_publisher', 'disk_monitor' ]
+      timeout: 5.0
+```
+
+- **`analyzers:`** is the name of the aggregator node: the parameters of a YAML file are grouped by node name, as in every parameter file.
+- **`path: Robot`** is the root of the tree. Every group goes under it, so our CPU temperature becomes `/Robot/Computer/CPU temperature`.
+- **`computer:`** is an analyzer, with a name of our choice. Its `type` is the plugin to use. `GenericAnalyzer`, the most common, matches statuses by name, and its `path` is the name of the group.
+- **`find_and_remove_prefix`** matches the statuses whose name starts with one of the strings, and removes that prefix in the tree: `cpu_status_publisher: CPU temperature` becomes simply `CPU temperature`, under `Computer`. The other matching rules are `startswith`, `contains`, `name` (exact match), `regex`, and `expected`, an exact name that must be present: if it's missing, the group reports an error.
+- **`timeout`** is the number of seconds without updates after which an item becomes STALE.
+
+You can nest groups with the `diagnostic_aggregator/AnalyzerGroup` type, whose own `analyzers` parameter lists the analyzers inside it: for example, a `Sensors` group with a `Cameras` and a `Lidars` group inside. Every status that no analyzer matches goes to a group called `Other`.
+
+Start the aggregator with the configuration, in a third terminal:
+
+```bash
+ros2 run diagnostic_aggregator aggregator_node \
+  --ros-args --params-file ~/ros2_ws/src/my_py_pkg/config/diagnostics.yaml
+```
+
+> :pushpin: **Note**: here the configuration file stays in the source folder, to keep the example short. In a real package, install it with the package and start the aggregator from a launch file, as shown in [ROS 2 Python Launch Files and Launch Arguments](/tutorials/ros2/python-launch-explained/): the whole diagnostics setup of a robot then starts with one command.
+
+### Watching the diagnostics
+
+Start the monitor GUI, in a fourth terminal:
+
+```bash
+ros2 run rqt_robot_monitor rqt_robot_monitor
+```
+
+{% comment %}TODO: screenshot of rqt_robot_monitor with Robot > Computer, see the note at the top{% endcomment %}
+
+`rqt_robot_monitor` subscribes to `/diagnostics_agg` and shows the tree: `Robot`, then `Computer`, then the four items. Each group has the level of its worst item, so a single warning anywhere is visible from the root. Double-click an item to see its message, its hardware ID and all its values. The top of the window shows the separate lists of the items with errors and with warnings.
+
+From the command line, the aggregated topics work as any other:
+
+```bash
+ros2 topic echo /diagnostics_agg
+ros2 topic echo /diagnostics_toplevel_state
+```
+
+`/diagnostics_toplevel_state` carries a single `DiagnosticStatus` with the worst level of the whole robot: it's the topic to watch from a safety node.
+
+> :bulb: **TIP**: Foxglove has two panels for diagnostics, **Diagnostics – Summary** and **Diagnostics – Detail**, which read `/diagnostics` directly, so they also work on bag files recorded without the aggregator. Recording `/diagnostics` in every bag costs little bandwidth, and it tells you, afterwards, what the robot thought of itself when something went wrong.
+
+### STALE items
+
+Now stop the disk monitor with `Ctrl+C`. After 5 seconds, the timeout of the analyzer, `Disk space` turns STALE in `rqt_robot_monitor`. The `Computer` group, and with it the root, turns to ERROR: a group is STALE only when all its items are, and a group with some STALE items is in error, because part of what it watches has gone silent. Restart the node: within a second, the item is back to its real level.
+
+```text
+TODO: output of ros2 topic echo /diagnostics_toplevel_state when the disk monitor is stopped
+```
+
+This is the most useful feature of the aggregator, and the reason to run it even on a small robot: a node that crashed, or that hangs in a callback, stops publishing its diagnostics, and the aggregator turns that silence into a visible status. Without the aggregator, a crashed node simply disappears from the raw `/diagnostics` topic, and nothing tells you that it's missing.
+
+## Ready-made monitors for your computer
+
+The CPU and the disk of the robot computer are so common to watch that the `diagnostic_common_diagnostics` package has ready-made Python nodes for them:
+
+| Node | What it checks |
+|---|---|
+| `cpu_monitor.py` | CPU load |
+| `ram_monitor.py` | Memory usage |
+| `hd_monitor.py` | Free space of a disk |
+| `sensors_monitor.py` | Temperatures and fans reported by the `lm-sensors` tools |
+| `ntp_monitor.py` | Offset of the computer clock from an NTP server |
+
+Run them like any node, for example `ros2 run diagnostic_common_diagnostics ram_monitor.py`, and match them with an analyzer, as we did for our nodes. Check their parameters with `ros2 param list` while they run. In a real robot, use them for the computer, and write your own diagnostics for what only you know: your devices, your algorithms, your topics. Our CPU and disk nodes were the simplest possible examples to learn the API; `ntp_monitor.py` deserves a special mention, because the clocks of the computers of a robot must agree, as we saw in [ROS 2 on Multiple Machines: ROS_DOMAIN_ID and Discovery](/tutorials/ros2/ros2-multi-machine-networking/).
+
+## Writing good diagnostics
+
+A few rules make diagnostics useful, instead of noise:
+
+- **One status per component, not per value.** A camera driver should report "Front camera" with the frame rate, the exposure and the temperature as values, not three statuses. Split only when the parts fail independently.
+- **WARN must be actionable, and rare.** A status that is yellow all the time trains everyone to ignore yellow. If a warning doesn't need anybody to do anything, it's a value, not a warning.
+- **ERROR means "the data or the function can't be trusted"**, not "something unusual happened". A watchdog may stop the robot on an ERROR.
+- **Write the unit in every value**, and keep the keys stable: tools and logs compare them over time.
+- **Keep the tasks fast**: they read state, they don't measure. Do the slow work in the node's own timers and callbacks, and let the task report the result.
+- **Set the hardware ID**, so that the report tells you which physical unit to check.
+- **Use a stable name for the node.** The names of the statuses, and so the configuration of the aggregator, depend on it. When you run the same node twice, in two namespaces, set `diagnostic_updater.use_fqn` to `true`, so that the names include the namespace and stay unique.
+
+## Troubleshooting
+
+**`rqt_robot_monitor` is empty.** It shows `/diagnostics_agg`, not `/diagnostics`: start the aggregator. To look at the raw topic without the aggregator, use `rqt_runtime_monitor`, `ros2 topic echo /diagnostics`, or Foxglove.
+
+**Everything is in the `Other` group.** No analyzer matches the names. Remember that the updater adds the node name and a colon before the name of each task: print the real names with `ros2 topic echo /diagnostics --field status`, and check the prefixes of the configuration against them. Check also that the root of the YAML file is `analyzers`, the name of the aggregator node, otherwise none of the parameters reaches it.
+
+**`diagnostic_updater: No HW_ID was set`** in the log. Call `setHardwareID()` in the constructor, with `none` if the node has no hardware.
+
+**`AttributeError: 'NoneType' object has no attribute ...`** in a Python node. A task doesn't return the status: add `return stat` at the end of every path of the function, error paths included.
+
+**A status says `No message was set` and is in ERROR.** A task returned without calling `summary()`, on some path of its code. The updater starts every status as an error, so this is the safe failure.
+
+**The frequency check reports a warning or an error, but the topic is published.** Check that `tick()` is called once for every message, right after `publish()`, and that the frequencies match the real rate. Remember the tolerance: with a minimum and maximum of 1 Hz and a tolerance of 0.1, any rate between 0.9 and 1.1 Hz is OK.
+
+**The topic status flickers to WARN with `No data since last update`.** The updater runs faster than the topic, so some updates see no message: make the period of the updater longer than the period of the topic, with the `diagnostic_updater.period` parameter or in the constructor.
+
+**The timestamp check reports a delay of thousands of seconds, but only in simulation.** The `TopicDiagnostic` uses the system clock: pass the clock of the node, `get_clock()`, to its constructor.
+
+## Conclusion
+
+Diagnostics turn "the robot doesn't work" into "the front camera runs at 8 Hz instead of 30". Each node reports its health on `/diagnostics` with a `DiagnosticArray`: one `DiagnosticStatus` per component, with a level, a message, a hardware ID and a list of values. `diagnostic_updater` does the publishing for you, in C++ and Python: you register tasks that fill a status with `summary()` and `add()`, and ready-made tasks like `TopicDiagnostic` check the rate and the timestamps of your topics. The aggregator groups the statuses into a tree of subsystems, computes the level of every group, and marks as STALE the items that stop reporting, so that even a crashed node is visible. `rqt_robot_monitor` and Foxglove show the result. Keep the tasks fast, the warnings rare and meaningful, and the names stable.
+
+## Test your knowledge
+
+**1. Which level does a node set for itself when its camera stops sending frames?**
+
+- a) `STALE`
+- b) `ERROR`
+- c) `WARN`
+- d) None: the aggregator detects it
+
+<details>
+<summary>Show correct answer</summary>
+<br>
+<strong>b) <code>ERROR</code></strong><br>
+The node is running, and it knows that its device doesn't work, so it reports an error. <code>STALE</code> is never set by a node for itself: the aggregator sets it when a status stops arriving, for example because the whole node crashed.
+</details>
+
+---
+
+**2. Where should a node that needs the CPU temperature for a control decision read it from?**
+
+- a) From the values of the `/diagnostics` topic
+- b) From `/diagnostics_toplevel_state`
+- c) From a typed topic, like `cpu_status`
+- d) From the log of the node that measures it
+
+<details>
+<summary>Show correct answer</summary>
+<br>
+<strong>c) From a typed topic, like <code>cpu_status</code></strong><br>
+The values of diagnostics are strings meant for humans and logs: their format can change, and they are published at a low rate. A node that uses a value for a decision needs a typed message, with a defined unit and rate.
+</details>
+
+---
+
+**3. A Python diagnostic task ends without `return stat`. What happens?**
+
+- a) Nothing: the updater uses the object it passed to the task
+- b) The status is published with level OK
+- c) The updater fails at the next update, because the task returned `None`
+- d) The status is published with the message `No message was set`
+
+<details>
+<summary>Show correct answer</summary>
+<br>
+<strong>c) The updater fails at the next update, because the task returned <code>None</code></strong><br>
+In Python, the updater uses the value returned by the task. In C++, the task receives a reference and returns nothing.
+</details>
+
+---
+
+**4. A `TopicDiagnostic` has a minimum and maximum frequency of 10 Hz and a tolerance of 0.1. The topic is published at 9.5 Hz. What does the frequency check report?**
+
+- a) OK
+- b) WARN
+- c) ERROR
+- d) STALE
+
+<details>
+<summary>Show correct answer</summary>
+<br>
+<strong>a) OK</strong><br>
+The tolerance widens the acceptable range to 9 to 11 Hz. Below 9 Hz or above 11 Hz, the check reports a warning; with no events at all, an error.
+</details>
+
+---
+
+**5. In the aggregator configuration, a `GenericAnalyzer` has `find_and_remove_prefix: [ 'disk_monitor' ]` and `path: Computer`, and the aggregator has `path: Robot`. How is the status `disk_monitor: Disk space` shown?**
+
+- a) `/Robot/Computer/disk_monitor: Disk space`
+- b) `/Robot/Computer/Disk space`
+- c) `/Computer/Disk space`
+- d) `/Robot/disk_monitor/Disk space`
+
+<details>
+<summary>Show correct answer</summary>
+<br>
+<strong>b) <code>/Robot/Computer/Disk space</code></strong><br>
+The root path of the aggregator, then the path of the analyzer, then the name of the status, without the matched prefix and the colon that follows it.
+</details>
+
+---
+
+**6. Why do the C++ tasks of our node read `_last_status` instead of reading the sensors?**
+
+- a) Because a task can't open files
+- b) Because all the tasks run in one timer callback of the node, so a slow task delays the others and every other callback of the node
+- c) Because the updater runs in a separate thread, which can't access the sensors
+- d) To save memory
+
+<details>
+<summary>Show correct answer</summary>
+<br>
+<strong>b) Because all the tasks run in one timer callback of the node, so a slow task delays the others and every other callback of the node</strong><br>
+Tasks run in the executor of the node, like any callback. Measuring is the job of the node's own timers; a task only reports the result.
+</details>
+
+---
+
+## What's next
+
+{% comment %}TODO: link the executors and callback groups tutorial (6) when it is published{% endcomment %}
+Your robot can now tell you what's wrong with it. The next tutorial of this series shows how to start many configured nodes with a single command: [ROS 2 Python Launch Files and Launch Arguments](/tutorials/ros2/python-launch-explained/).
+
+**Happy robotics programming!** :robot:
