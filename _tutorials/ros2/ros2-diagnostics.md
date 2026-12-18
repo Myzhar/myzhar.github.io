@@ -26,8 +26,7 @@ categories:
   - "Tutorials"
 tags:
   - "ROS 2"
-  - "C++"
-  - "Python"
+  - "Mobile Robots"
 ---
 
 ## Introduction
