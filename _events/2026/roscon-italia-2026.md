@@ -80,7 +80,6 @@ The program also included field robotics for agriculture, with a team presenting
 
 {% include figure popup=true image_path="/assets/images/events/ROSConItalia2026/roscon-italia-2026-mobile-manipulator-architecture.jpg" alt="Hardware and software architecture of an outdoor mobile manipulator" caption="Hardware and software architecture of an outdoor mobile manipulator" %}
 
-
 ## Robots in the hall
 
 Between talks, the exhibition area had real robots to look at, from a mobile manipulator to a compact wheeled rover.

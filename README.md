@@ -14,7 +14,7 @@ docker-compose up -ddocker-compose up -d
 
 If you want install all environment on your desktop you need to install **ruby**:
 
-https://gorails.com/setup/ubuntu/20.04#ruby-rbenv
+<https://gorails.com/setup/ubuntu/20.04#ruby-rbenv>
 
 * Using rbenv
 * version 2.7.3
@@ -61,8 +61,8 @@ header:
   og_image_alt: "ROS 2 QoS (Quality of Service): why your nodes don't talk, with a publisher and a subscriber"
 ```
 
-- Describe what the image shows, including any title written on it, in at most 150 characters.
-- Social platforms don't show SVG images. When the page image is an SVG, keep it for the page
+* Describe what the image shows, including any title written on it, in at most 150 characters.
+* Social platforms don't show SVG images. When the page image is an SVG, keep it for the page
   and add a 1600x840 PNG copy as `header.og_image`, saved next to the SVG with an `-og` suffix.
   Use PNG, not JPG: LinkedIn and the others compress the image again, and a JPG source
   ends up with blurred, fringed text. 1600 px is the largest side `optimize_images.py`
@@ -74,17 +74,17 @@ requests that leave a page without them. Run it locally with
 
 ### Theme reference
 
-* https://mmistakes.github.io/minimal-mistakes/
-* https://github.com/mmistakes/mm-github-pages-starter
-* https://ptc-it.de/add-favicon-to-mm-jekyll-site/
-* https://www.aleksandrhovhannisyan.com/blog/how-to-add-a-copy-to-clipboard-button-to-your-jekyll-blog/
-* Make a table from csv file https://jekyllrb.com/tutorials/csv-to-table/
+* <https://mmistakes.github.io/minimal-mistakes/>
+* <https://github.com/mmistakes/mm-github-pages-starter>
+* <https://ptc-it.de/add-favicon-to-mm-jekyll-site/>
+* <https://www.aleksandrhovhannisyan.com/blog/how-to-add-a-copy-to-clipboard-button-to-your-jekyll-blog/>
+* Make a table from csv file <https://jekyllrb.com/tutorials/csv-to-table/>
 
 ## Other
 
-* https://emojipedia.org/
-* https://realfavicongenerator.net/
-* https://docs.github.com/en/free-pro-team@latest/github/managing-files-in-a-repository/3d-file-viewer
+* <https://emojipedia.org/>
+* <https://realfavicongenerator.net/>
+* <https://docs.github.com/en/free-pro-team@latest/github/managing-files-in-a-repository/3d-file-viewer>
 
 ## License
 
@@ -92,4 +92,3 @@ This project is under license [Creative Commons Attribution-NonCommercial-ShareA
 
 [cc-by-nc-sa]: http://creativecommons.org/licenses/by-nc-sa/4.0/
 [cc-by-nc-sa-image]: https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png
-[cc-by-nc-sa-shield]: https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg

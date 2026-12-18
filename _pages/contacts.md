@@ -35,11 +35,11 @@ I typically reply within 1–3 business days.
 
 If you have a **bug report or feature request** related to one of my open-source projects, please open an issue directly on GitHub rather than emailing me; it helps keep things organized and benefits the whole community.
 
-
 ## 📝 Blog & Collaborations
 
 Interested in **guest posts, technical reviews, or sponsored content** related to robotics, ROS 2, or embedded systems? Reach out via email with a brief description of your proposal.
 
 ---
 
+<!-- markdownlint-disable-next-line MD036 -->
 *Based in Massa, Tuscany, Italy 🇮🇹*

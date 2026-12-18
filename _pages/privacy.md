@@ -21,6 +21,7 @@ share: false
 noindex: false
 ---
 
+<!-- markdownlint-disable-next-line MD036 -->
 _Last updated: {{ page.last_modified_at | default: page.date | date: "%-d %B %Y" }}_
 
 This Privacy Policy describes how **myzhar.tech** (“we”, “us”, “our”) collects, uses and protects information when you visit **[https://myzhar.tech](https://myzhar.tech)** (the “Website”), and which choices you have.
@@ -190,7 +191,7 @@ To exercise your rights, contact us using the contact information above.
 
 You can manage cookies and tracking in several ways:
 
-- Via Google's consent message, which lets you accept or refuse each purpose and each advertising partner individually. Visitors in the EEA, the UK and Switzerland see it on their first visit and can reopen it at any time to review or withdraw consent: <a href="#" data-privacy-settings>change your privacy and cookie settings</a>.
+- Via Google's consent message, which lets you accept or refuse each purpose and each advertising partner individually. Visitors in the EEA, the UK and Switzerland see it on their first visit and can reopen it at any time to review or withdraw consent: <a href="#" data-privacy-settings>change your privacy and cookie settings</a>. <!-- markdownlint-disable-line MD033 -->
 - Via your browser settings (block, delete or restrict cookies).
 - For Google Analytics and Google advertising, using the tools listed in the sections above.
 
