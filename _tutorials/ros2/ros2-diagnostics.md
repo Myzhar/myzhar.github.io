@@ -637,8 +637,6 @@ ros2 topic echo /diagnostics_toplevel_state
 
 `/diagnostics_toplevel_state` carries a single `DiagnosticStatus` with the worst level of the whole robot: it's the topic to watch from a safety node.
 
-> :bulb: **TIP**: Foxglove has two panels for diagnostics, **Diagnostics – Summary** and **Diagnostics – Detail**, which read `/diagnostics` directly, so they also work on bag files recorded without the aggregator. Recording `/diagnostics` in every bag costs little bandwidth, and it tells you, afterwards, what the robot thought of itself when something went wrong.
-
 ### STALE items
 
 Now stop the disk monitor with `Ctrl+C`. About 5 seconds after its last report, the timeout of the analyzer, `Disk space` turns STALE in `rqt_robot_monitor`, with a question mark. The `Computer` group, and with it the root, turns to ERROR: a group is STALE only when all its items are, and a group with some STALE items is in error, because part of what it watches has gone silent.
@@ -669,6 +667,25 @@ values:
 The level is 2, ERROR, and the message names the item that caused it, followed by its last message. Always read the level, not the message. If you stop all the nodes, every item turns STALE, and then so do the groups, the root and the top level state: there is nothing left that the aggregator can judge. Restart the disk monitor: within a couple of seconds, the time the node needs to start, `Disk space` is back to its real level.
 
 This is the most useful feature of the aggregator, and the reason to run it even on a small robot: a node that crashed, or that hangs in a callback, stops publishing its diagnostics, and the aggregator turns that silence into a visible status. Without the aggregator, a crashed node simply disappears from the raw `/diagnostics` topic, and nothing tells you that it's missing.
+
+### Diagnostics in Foxglove
+
+Foxglove has two panels for diagnostics, **Diagnostics – Summary** and **Diagnostics – Detail**. To use them on a live robot, install and start the Foxglove bridge, then open a **Foxglove WebSocket** connection to `ws://localhost:8765`, or to the address of the robot:
+
+```bash
+sudo apt install ros-${ROS_DISTRO}-foxglove-bridge
+ros2 launch foxglove_bridge foxglove_bridge_launch.xml
+```
+
+The Summary panel lists every status, with its hardware ID before the name, and sorts the worst ones first. Click an item to open it in a Detail panel, which shows its message and all its values:
+
+{% include figure popup=true image_path="/assets/images/tutorials/ros2_diagnostics/foxglove_diagnostics_detail.jpg" alt="Foxglove with a Diagnostics Detail panel for robot-pc: cpu_status_publisher: CPU temperature, CPU hot, with temperature, thresholds and sensor values; a Diagnostics Summary panel with the four statuses; and a Detail panel for CPU load with the load of each core" caption="Foxglove: the Summary panel at the top right, and two Detail panels, for the CPU temperature, in warning, and for the CPU load." %}
+
+Both panels read `/diagnostics` directly, not `/diagnostics_agg`, so they also work on bag files recorded without the aggregator. Recording `/diagnostics` in every bag costs little bandwidth, and it tells you, afterwards, what the robot thought of itself when something went wrong. They also apply their own stale timeout, 5 seconds by default, in the settings of the panel: when we stop the disk monitor, `Disk space` goes to the top of the list, in gray, still with its last message.
+
+{% include figure popup=true image_path="/assets/images/tutorials/ros2_diagnostics/foxglove_diagnostics_stale.jpg" alt="Foxglove Diagnostics Summary panel after stopping disk_monitor: robot-pc: disk_monitor: Disk space is at the top of the list with its last message, OK, in gray" caption="The disk monitor is stopped: Foxglove marks Disk space as stale, in gray, and moves it to the top." %}
+
+Foxglove sees a silent node only while somebody is looking at it, though. A watchdog node that must react on its own still needs the aggregator and `/diagnostics_toplevel_state`.
 
 ## Ready-made monitors for your computer
 
