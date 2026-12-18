@@ -1,7 +1,6 @@
 ---
 title: "ROS 2 Diagnostics: Monitor the Health of Your Robot"
-date: 2026-12-27 21:00:00 +01:00
-published: false
+date: 2026-12-18 21:00:00 +01:00
 short_title: "ROS 2 Diagnostics"
 description: "ROS 2 diagnostics in C++ and Python: diagnostic_updater, frequency and timestamp checks, the diagnostic_aggregator, rqt_robot_monitor and STALE items."
 excerpt: "Report the health of your robot on /diagnostics with diagnostic_updater in C++ and Python, group it with the aggregator, and see it in rqt_robot_monitor."
@@ -12,7 +11,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/ros2-diagnostics.jpg
   teaser: /assets/images/ros2/ros2-diagnostics.jpg
-  og_image_alt: "ROS 2 logo above the title ROS 2 Diagnostics, with OK, WARN, ERROR and STALE status lights"
+  og_image_alt: "ROS 2 logo above the title ROS 2 Diagnostics: Monitor the Health of Your Robot in glowing amber, with OK, WARN, ERROR and STALE lights"
   actions:
     - label: "<i class='fas fa-globe'></i> Official ROS 2 Website"
       url: "https://www.ros.org/"
@@ -29,18 +28,6 @@ tags:
   - "C++"
   - "Python"
 ---
-
-{% comment %}
-DRAFT, not published (published: false). Still to do before the PR:
-- header image /assets/images/ros2/ros2-diagnostics.jpg (and teaser)
-- diagram of the data flow: nodes with diagnostic_updater -> /diagnostics -> aggregator -> /diagnostics_agg + /diagnostics_toplevel_state -> rqt_robot_monitor
-- screenshot of rqt_robot_monitor with the Robot/Computer group, and one with a STALE item
-- build and run every snippet on Jazzy and Lyrical, then replace the "TODO: output" blocks with the real terminal output
-- verify: the exact names shown by rqt_robot_monitor after find_and_remove_prefix
-- verify: the behavior of the aggregator top level state when an item goes STALE
-- add the row to the series index (_tutorials/ros2.md) and update the learning path text
-- update "What's next" of ros2-custom-interfaces.md to point here
-{% endcomment %}
 
 ## Introduction
 
@@ -73,7 +60,7 @@ By the end of this tutorial you will be able to:
 
 ## How ROS 2 diagnostics work
 
-{% comment %}TODO: diagram of the data flow, see the note at the top{% endcomment %}
+{% include figure popup=true image_path="/assets/images/tutorials/ros2_diagnostics/diagnostics-data-flow.svg" alt="Data flow of ROS 2 diagnostics: cpu_status_publisher, disk_monitor and device drivers publish on /diagnostics; the aggregator_node groups the statuses into a Robot tree and publishes /diagnostics_agg, read by rqt_robot_monitor, and /diagnostics_toplevel_state, read by a watchdog node; rqt_runtime_monitor and Foxglove read /diagnostics directly" caption="The nodes report on /diagnostics, the aggregator groups the reports into a tree, and the tools show the result. In the second round of the animation, disk_monitor stops: the aggregator marks its item STALE, and the robot turns to ERROR." %}
 
 The system has three layers:
 
@@ -132,12 +119,12 @@ After the custom interfaces tutorial, you can read these definitions at a glance
 
 ### The levels
 
-| Level | Value | Meaning | Who sets it |
-|---|---|---|---|
-| `OK` | 0 | The component works as expected | The node |
-| `WARN` | 1 | It works, but something needs attention: hot, slow, almost full | The node |
-| `ERROR` | 2 | It doesn't work, or its data can't be trusted | The node |
-| `STALE` | 3 | No news: the component stopped reporting | The aggregator and the tools |
+| Level   | Value | Meaning | Who sets it |
+|---      |---    |---      |---          |
+| `OK`    | 0     | The component works as expected | The node |
+| `WARN`  | 1     | It works, but something needs attention: hot, slow, almost full | The node |
+| `ERROR` | 2     | It doesn't work, or its data can't be trusted | The node |
+| `STALE` | 3     | No news: the component stopped reporting | The aggregator and the tools |
 
 `STALE` is different from the other three: a node never sets it for itself. The aggregator marks an item as STALE when it receives no update within a timeout, 5 seconds by default. That's how a crashed node, or a frozen driver, becomes visible: it can't report its own failure, but its silence is reported for it.
 
@@ -350,9 +337,9 @@ Let's look at the new parts.
 - **The tasks** fill the status with two calls. `summary(level, message)` sets the level and the message; `add(key, value)` and `addf(key, format, ...)` append a key and value pair, with `printf` formatting. Before calling a task, the updater sets the level to ERROR and the message to `No message was set`: a task that forgets to call `summary()` reports an error, which is the safe choice.
 - **The tasks read the last measurement**, `_last_status`, instead of measuring again. A diagnostic task should be fast: all the tasks of an updater run in the same timer callback, in the executor of the node, so a slow task delays everything else. In particular, never call a service, or wait for anything, inside a task.
 - **The temperature task translates our levels** into diagnostic levels with a `switch`. The values happen to be the same, 0, 1 and 2, but writing the translation makes the code independent of that coincidence.
-- **`TopicDiagnostic`** is a ready-made task, made of two checks. `FrequencyStatus` counts the calls to `tick()` over the last 10 updates, the window size, and reports WARN if the rate is outside the minimum and maximum frequency, with a tolerance of 10%: here 1 Hz, so anything between 0.9 and 1.1 Hz is OK. If `tick()` isn't called at all, it reports ERROR. `TimeStampStatus` compares the timestamp passed to `tick()` with the current time: here the stamp must be between 1 s in the future and 0.5 s in the past, so a node that publishes old data, or a computer whose clock jumped, is reported. The frequencies are passed as pointers, so that the node can change them at run time.
+- **`TopicDiagnostic`** is a ready-made task, made of two checks. `FrequencyStatus` counts the calls to `tick()` over the last 10 updates, the window size, and reports WARN if the rate is outside the minimum and maximum frequency, with a tolerance of 10%: here 1 Hz, so anything between 0.9 and 1.1 Hz is OK. If `tick()` isn't called at all, it reports ERROR. `TimeStampStatus` compares the timestamp passed to `tick()` with the current time: here the stamp must be between 1 s in the future and 0.5 s in the past, so a node that publishes old data, or a computer whose clock jumped, is reported with an ERROR. The frequencies are passed as pointers, so that the node can change them at run time.
 - **`_topic_diagnostic.tick(...)`** is called right after each `publish()`, with the timestamp of the message. The task registers itself with the updater in its constructor, with the name `cpu_status topic status`.
-- **Why a period of 2 seconds**, instead of the default of 1 second? The timestamp check reports a warning, `No data since last update`, when `tick()` wasn't called at all since the previous update. With a topic at 1 Hz and an updater at 1 Hz, the two timers drift against each other, and from time to time an update falls between two messages: the status would flicker to WARN for no real reason. The period of the updater must be longer than the period of the slowest topic that it checks. For topics at 10 Hz or more, the default of 1 second is fine.
+- **Why a period of 2 seconds**, instead of the default of 1 second? The frequency check counts the messages over the last 10 updates. With an updater at 1 Hz, the window lasts 10 seconds, and a topic at 1 Hz puts 9, 10 or 11 messages in it, depending on how the two timers fall against each other: 9 messages in slightly more than 10 seconds is just below 0.9 Hz, and the status flickers to `Frequency too low.` for no real reason. In my tests on Jazzy, it happened once in 40 seconds. With a period of 2 seconds, the window lasts 20 seconds, and one message more or less changes the measured rate by only 5%. The timestamp check has a similar problem: it reports a warning, `No data since last update.`, when `tick()` wasn't called at all since the previous update. As a rule, the period of the updater must be longer than the period of the slowest topic that it checks; for topics at 10 Hz or more, the default of 1 second is fine.
 - **We pass `get_clock()` to `TopicDiagnostic`**: without it, the timestamp check uses the system clock, which is wrong in simulation, when the node clock follows the simulation time.
 - **The order of the members matters.** C++ initializes members in the order in which they are declared, not in the order of the initializer list. `_topic_diagnostic` uses `_updater` and the two frequencies in its constructor, so they must be declared before it, or it would use objects that don't exist yet. Most compilers warn about this with `-Wall`.
 
@@ -395,10 +382,76 @@ ros2 topic echo /diagnostics
 ```
 
 ```text
-TODO: output of ros2 topic echo /diagnostics, with the three statuses
+header:
+  stamp:
+    sec: 1797626603
+    nanosec: 160818751
+  frame_id: ''
+status:
+- level: "\0"
+  name: 'cpu_status_publisher: cpu_status topic status'
+  message: ''
+  hardware_id: robot-pc
+  values:
+  - key: Events in window
+    value: '20'
+  - key: Events since startup
+    value: '23'
+  - key: Duration of window (s)
+    value: '20.000040'
+  - key: Actual frequency (Hz)
+    value: '0.999998'
+  - key: Target frequency (Hz)
+    value: '1.000000'
+  - key: Minimum acceptable frequency (Hz)
+    value: '0.900000'
+  - key: Maximum acceptable frequency (Hz)
+    value: '1.100000'
+  - key: 'Earliest timestamp delay:'
+    value: '0.000363'
+  - key: 'Latest timestamp delay:'
+    value: '0.000364'
+  - key: 'Earliest acceptable timestamp delay:'
+    value: '-1.000000'
+  - key: 'Latest acceptable timestamp delay:'
+    value: '0.500000'
+  - key: 'Late diagnostic update count:'
+    value: '0'
+  - key: 'Early diagnostic update count:'
+    value: '0'
+  - key: 'Zero seen diagnostic update count:'
+    value: '0'
+- level: "\0"
+  name: 'cpu_status_publisher: CPU temperature'
+  message: OK
+  hardware_id: robot-pc
+  values:
+  - key: Temperature
+    value: 45.5 °C
+  - key: Warning threshold
+    value: 70.0 °C
+  - key: Error threshold
+    value: 85.0 °C
+  - key: Sensor
+    value: /sys/class/hwmon/hwmon3/temp1_input
+- level: "\0"
+  name: 'cpu_status_publisher: CPU load'
+  message: OK
+  hardware_id: robot-pc
+  values:
+  - key: Average load
+    value: 13 %
+  - key: Core 0
+    value: 70 %
+  - key: Core 1
+    value: 10 %
+  # ... one value for each core, up to Core 11
+---
 ```
 
-Every 2 seconds, a `DiagnosticArray` with three statuses. Their names start with the name of the node, `cpu_status_publisher: `, which the updater adds to the name of each task. The `cpu_status topic status` merges the frequency and the timestamp checks into one status, with values like `Events in window`, `Actual frequency` and `Latest timestamp delay`.
+Every 2 seconds, a `DiagnosticArray` with three statuses. Their names start with the name of the node, `cpu_status_publisher: `, which the updater adds to the name of each task. The `cpu_status topic status` merges the frequency and the timestamp checks into one status, with values like `Events in window`, `Actual frequency (Hz)` and `Latest timestamp delay:`. When both checks pass, its message is empty: the merged status only collects the messages of the checks that fail.
+
+> :pushpin: **Note**: for about 20 seconds after the start, the `cpu_status topic status` reports a warning, `Frequency too low.`. The window of the frequency check starts when the node starts, but the first message comes one second later, so the measured rate stays below 0.9 Hz until the window is full: 10 updates of 2 seconds. Expect the same short warning from every node that checks its topics, each time it starts.
 
 To see a warning, lower the threshold of the temperature with the service of the custom interfaces tutorial, below the current temperature of your CPU:
 
@@ -406,7 +459,25 @@ To see a warning, lower the threshold of the temperature with the service of the
 ros2 service call /set_cpu_limits my_interfaces/srv/SetCpuLimits "{warn_temperature: 30.0}"
 ```
 
-Within two seconds, the level of `cpu_status_publisher: CPU temperature` becomes 1, `WARN`. Because `level` is a `byte` field, `ros2 topic echo` prints it as an escaped byte, not as a plain number. {% comment %}TODO: verify how ros2 topic echo prints the byte level on Jazzy, and show it{% endcomment %}
+Within two seconds, the level of `cpu_status_publisher: CPU temperature` becomes 1, `WARN`:
+
+```text
+- level: "\x01"
+  name: 'cpu_status_publisher: CPU temperature'
+  message: CPU hot
+  hardware_id: robot-pc
+  values:
+  - key: Temperature
+    value: 43.6 °C
+  - key: Warning threshold
+    value: 30.0 °C
+  - key: Error threshold
+    value: 85.0 °C
+  - key: Sensor
+    value: /sys/class/hwmon/hwmon3/temp1_input
+```
+
+Because `level` is a `byte` field, `ros2 topic echo` prints it as an escaped byte, not as a plain number: `"\0"` is OK, `"\x01"` is WARN, `"\x02"` is ERROR and `"\x03"` is STALE.
 
 ## A diagnostic node in Python
 
@@ -553,9 +624,9 @@ Start the monitor GUI, in a fourth terminal:
 ros2 run rqt_robot_monitor rqt_robot_monitor
 ```
 
-{% comment %}TODO: screenshot of rqt_robot_monitor with Robot > Computer, see the note at the top{% endcomment %}
+{% include figure popup=true image_path="/assets/images/tutorials/ros2_diagnostics/rqt_robot_monitor_warning.jpg" alt="rqt_robot_monitor showing the tree Robot, Computer with CPU load, CPU temperature, cpu_status topic status and Disk space; CPU temperature is a warning with the message CPU hot, and it is also listed in the Warned Device panel" caption="rqt_robot_monitor, after lowering the warning threshold of the CPU temperature: the warning goes up to Computer and to Robot." %}
 
-`rqt_robot_monitor` subscribes to `/diagnostics_agg` and shows the tree: `Robot`, then `Computer`, then the four items. Each group has the level of its worst item, so a single warning anywhere is visible from the root. Double-click an item to see its message, its hardware ID and all its values. The top of the window shows the separate lists of the items with errors and with warnings.
+`rqt_robot_monitor` subscribes to `/diagnostics_agg` and shows the tree: `Robot`, then `Computer`, then the four items, with the names that the analyzer has shortened. Each group has the level of its worst item, so a single warning anywhere is visible from the root. The tree expands one level at a time; select `Robot` and press `*` to expand it all. Double-click an item to see its message, its hardware ID and all its values. The top of the window shows the separate lists of the items with errors and with warnings.
 
 From the command line, the aggregated topics work as any other:
 
@@ -570,11 +641,32 @@ ros2 topic echo /diagnostics_toplevel_state
 
 ### STALE items
 
-Now stop the disk monitor with `Ctrl+C`. After 5 seconds, the timeout of the analyzer, `Disk space` turns STALE in `rqt_robot_monitor`. The `Computer` group, and with it the root, turns to ERROR: a group is STALE only when all its items are, and a group with some STALE items is in error, because part of what it watches has gone silent. Restart the node: within a second, the item is back to its real level.
+Now stop the disk monitor with `Ctrl+C`. About 5 seconds after its last report, the timeout of the analyzer, `Disk space` turns STALE in `rqt_robot_monitor`, with a question mark. The `Computer` group, and with it the root, turns to ERROR: a group is STALE only when all its items are, and a group with some STALE items is in error, because part of what it watches has gone silent.
+
+{% include figure popup=true image_path="/assets/images/tutorials/ros2_diagnostics/rqt_robot_monitor_stale.jpg" alt="rqt_robot_monitor after stopping disk_monitor: Disk space has a question mark icon and is listed in the Error Device panel with the message OK, while Computer and Robot are in error" caption="The disk monitor is stopped: Disk space is STALE, and it still shows its last message, OK. Computer and Robot are in error." %}
+
+Look at the message of the STALE item: it's still `OK`. The aggregator changes the level of a silent item, but it keeps the last message it received, which is now out of date. The same happens on `/diagnostics_toplevel_state`:
+
+```bash
+ros2 topic echo /diagnostics_toplevel_state --once
+```
 
 ```text
-TODO: output of ros2 topic echo /diagnostics_toplevel_state when the disk monitor is stopped
+level: "\x02"
+name: toplevel_state
+message: '/Robot/Computer/Disk space: OK'
+hardware_id: robot-pc
+values:
+- key: Path
+  value: /
+- key: Free space
+  value: 127.6 GB (45.7 %)
+- key: Total size
+  value: 279.0 GB
+---
 ```
+
+The level is 2, ERROR, and the message names the item that caused it, followed by its last message. Always read the level, not the message. If you stop all the nodes, every item turns STALE, and then so do the groups, the root and the top level state: there is nothing left that the aggregator can judge. Restart the disk monitor: within a couple of seconds, the time the node needs to start, `Disk space` is back to its real level.
 
 This is the most useful feature of the aggregator, and the reason to run it even on a small robot: a node that crashed, or that hangs in a callback, stops publishing its diagnostics, and the aggregator turns that silence into a visible status. Without the aggregator, a crashed node simply disappears from the raw `/diagnostics` topic, and nothing tells you that it's missing.
 
@@ -608,7 +700,7 @@ A few rules make diagnostics useful, instead of noise:
 
 **`rqt_robot_monitor` is empty.** It shows `/diagnostics_agg`, not `/diagnostics`: start the aggregator. To look at the raw topic without the aggregator, use `rqt_runtime_monitor`, `ros2 topic echo /diagnostics`, or Foxglove.
 
-**Everything is in the `Other` group.** No analyzer matches the names. Remember that the updater adds the node name and a colon before the name of each task: print the real names with `ros2 topic echo /diagnostics --field status`, and check the prefixes of the configuration against them. Check also that the root of the YAML file is `analyzers`, the name of the aggregator node, otherwise none of the parameters reaches it.
+**Everything is in the `Other` group.** No analyzer matches the names. Remember that the updater adds the node name and a colon before the name of each task: print the real names with `ros2 topic echo /diagnostics | grep name:`, and check the prefixes of the configuration against them. Check also that the root of the YAML file is `analyzers`, the name of the aggregator node, otherwise none of the parameters reaches it.
 
 **`diagnostic_updater: No HW_ID was set`** in the log. Call `setHardwareID()` in the constructor, with `none` if the node has no hardware.
 

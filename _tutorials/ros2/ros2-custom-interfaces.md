@@ -1139,6 +1139,6 @@ The C++ node was compiled with the old generated headers, so it still uses the o
 ## What's next
 
 {% comment %}TODO: link the executors and callback groups tutorial (6) when it is published{% endcomment %}
-Your nodes can now exchange data with types that say exactly what the data is. The next tutorial in this series shows how to start many configured nodes with a single command: [ROS 2 Python Launch Files and Launch Arguments](/tutorials/ros2/python-launch-explained/).
+Your nodes can now exchange data with types that say exactly what the data is. Our `CpuStatus` message has its own OK, WARN and ERROR levels, but ROS 2 already has a standard way for every node to report its health: the next tutorial, [ROS 2 Diagnostics: Monitor the Health of Your Robot](/tutorials/ros2/ros2-diagnostics/), adds it to the `cpu_status_publisher` node and shows the whole robot in one window.
 
 **Happy robotics programming!** :robot:
