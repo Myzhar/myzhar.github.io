@@ -128,29 +128,29 @@ This is how the system decides whether a publisher is still **alive**.
 
 ### Summary of QoS policies
 
-| Policy | Possible values | Default (topics) | What it controls |
-| :--- | :--- | :--- | :--- |
-| **History** | `KEEP_LAST`, `KEEP_ALL` | `KEEP_LAST` | Which messages are kept in the queue |
-| **Depth** | any integer ≥ 0 | `10` | Queue size for `KEEP_LAST` |
-| **Reliability** | `RELIABLE`, `BEST_EFFORT` | `RELIABLE` | Whether delivery is guaranteed |
-| **Durability** | `VOLATILE`, `TRANSIENT_LOCAL` | `VOLATILE` | Whether late joiners get past messages |
-| **Deadline** | duration | infinite (off) | Max expected period between messages |
-| **Lifespan** | duration | infinite (off) | How long a message stays valid |
-| **Liveliness** | `AUTOMATIC`, `MANUAL_BY_TOPIC` | `AUTOMATIC` | How a publisher is declared alive |
-| **Lease Duration** | duration | infinite (off) | Liveliness assertion window |
+| Policy             | Possible values                | Default (topics) | What it controls                       |
+| :----------------- | :----------------------------- | :--------------- | :------------------------------------- |
+| **History**        | `KEEP_LAST`, `KEEP_ALL`        | `KEEP_LAST`      | Which messages are kept in the queue   |
+| **Depth**          | any integer ≥ 0                | `10`             | Queue size for `KEEP_LAST`             |
+| **Reliability**    | `RELIABLE`, `BEST_EFFORT`      | `RELIABLE`       | Whether delivery is guaranteed         |
+| **Durability**     | `VOLATILE`, `TRANSIENT_LOCAL`  | `VOLATILE`       | Whether late joiners get past messages |
+| **Deadline**       | duration                       | infinite (off)   | Max expected period between messages   |
+| **Lifespan**       | duration                       | infinite (off)   | How long a message stays valid         |
+| **Liveliness**     | `AUTOMATIC`, `MANUAL_BY_TOPIC` | `AUTOMATIC`      | How a publisher is declared alive      |
+| **Lease Duration** | duration                       | infinite (off)   | Liveliness assertion window            |
 
 ## Built-in QoS profiles
 
 You rarely build a profile policy-by-policy. ROS 2 ships a handful of **predefined profiles** tuned for common use cases, whose exact values are defined in the middleware layer's [`rmw/qos_profiles.h`](https://github.com/ros2/rmw/blob/rolling/rmw/include/rmw/qos_profiles.h){:target="_blank"} header. Knowing their values saves you from a lot of head-scratching, because they explain the defaults used by the CLI tools and by most nodes.
 
-| Profile | History / Depth | Reliability | Durability | Typical use |
-| :--- | :--- | :--- | :--- | :--- |
-| **Default** | `KEEP_LAST` / 10 | `RELIABLE` | `VOLATILE` | General-purpose topics |
-| **Sensor Data** | `KEEP_LAST` / 5 | `BEST_EFFORT` | `VOLATILE` | High-rate cameras, LiDAR, IMU |
-| **Services** | `KEEP_LAST` / 10 | `RELIABLE` | `VOLATILE` | Service requests/replies |
-| **Parameters** | `KEEP_LAST` / 1000 | `RELIABLE` | `VOLATILE` | Parameter service traffic |
-| **Parameter Events** | `KEEP_LAST` / 1000 | `RELIABLE` | `VOLATILE` | The `/parameter_events` topic |
-| **System Default** | system default | system default | system default | Let the RMW/DDS vendor decide |
+| Profile              | History / Depth    | Reliability    | Durability     | Typical use                   |
+| :------------------- | :----------------- | :------------- | :------------- | :---------------------------- |
+| **Default**          | `KEEP_LAST` / 10   | `RELIABLE`     | `VOLATILE`     | General-purpose topics        |
+| **Sensor Data**      | `KEEP_LAST` / 5    | `BEST_EFFORT`  | `VOLATILE`     | High-rate cameras, LiDAR, IMU |
+| **Services**         | `KEEP_LAST` / 10   | `RELIABLE`     | `VOLATILE`     | Service requests/replies      |
+| **Parameters**       | `KEEP_LAST` / 1000 | `RELIABLE`     | `VOLATILE`     | Parameter service traffic     |
+| **Parameter Events** | `KEEP_LAST` / 1000 | `RELIABLE`     | `VOLATILE`     | The `/parameter_events` topic |
+| **System Default**   | system default     | system default | system default | Let the RMW/DDS vendor decide |
 
 > :pushpin: **Note**: the **Sensor Data** profile is `BEST_EFFORT`, while the **Default** profile is `RELIABLE`. This single difference is the root cause of most "I can't echo my camera topic" problems. When in doubt about a sensor topic, assume **Sensor Data**.
 
@@ -166,29 +166,29 @@ Let's make it concrete for the two policies that cause 95% of the trouble.
 
 `RELIABLE` is "stronger" than `BEST_EFFORT`. A reliable publisher can satisfy a best-effort subscriber (it just stops caring about acknowledgements), but a best-effort publisher can *never* satisfy a subscriber that demands reliability.
 
-| Publisher offers ↓ / Subscriber requests → | `BEST_EFFORT` | `RELIABLE` |
-| :--- | :---: | :---: |
-| **`BEST_EFFORT`** | ✅ connected (best effort) | ❌ **no connection** |
-| **`RELIABLE`** | ✅ connected (best effort) | ✅ connected (reliable) |
+| Publisher offers ↓ / Subscriber requests → | `BEST_EFFORT`              | `RELIABLE`              |
+| :----------------------------------------- | :------------------------: | :---------------------: |
+| **`BEST_EFFORT`**                          | ✅ connected (best effort) | ❌ **no connection**    |
+| **`RELIABLE`**                             | ✅ connected (best effort) | ✅ connected (reliable) |
 
 ### Durability compatibility
 
 Same logic. `TRANSIENT_LOCAL` is "stronger" than `VOLATILE`. A transient-local publisher can serve a volatile subscriber, but a volatile publisher cannot serve a subscriber that wants history.
 
-| Publisher offers ↓ / Subscriber requests → | `VOLATILE` | `TRANSIENT_LOCAL` |
-| :--- | :---: | :---: |
-| **`VOLATILE`** | ✅ connected (volatile) | ❌ **no connection** |
-| **`TRANSIENT_LOCAL`** | ✅ connected (volatile) | ✅ connected (transient local) |
+| Publisher offers ↓ / Subscriber requests → | `VOLATILE`              | `TRANSIENT_LOCAL`              |
+| :----------------------------------------- | :---------------------: | :----------------------------: |
+| **`VOLATILE`**                             | ✅ connected (volatile) | ❌ **no connection**           |
+| **`TRANSIENT_LOCAL`**                      | ✅ connected (volatile) | ✅ connected (transient local) |
 
 ### Deadline and Liveliness compatibility
 
 These follow the same "offered must be at least as strict as requested" principle, but expressed with durations:
 
-| Policy | Compatible when... |
-| :--- | :--- |
-| **Deadline** | publisher's offered period **≤** subscriber's requested period |
+| Policy                | Compatible when...                                                                                        |
+| :-------------------- | :-------------------------------------------------------------------------------------------------------- |
+| **Deadline**          | publisher's offered period **≤** subscriber's requested period                                            |
 | **Liveliness (kind)** | publisher's offered kind is **as strict as or stricter** than requested (`MANUAL_BY_TOPIC` ≥ `AUTOMATIC`) |
-| **Lease Duration** | publisher's offered lease **≤** subscriber's requested lease |
+| **Lease Duration**    | publisher's offered lease **≤** subscriber's requested lease                                              |
 
 The recurring pattern across *all* policies: **the publisher must make a promise at least as strong as what the subscriber demands.** Memorize that one sentence and you can derive every table above from scratch.
 

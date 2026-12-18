@@ -49,12 +49,16 @@ Most tutorials target Ubuntu 24.04 with a recent NVIDIA driver and an NVIDIA GPU
 
 Official OpenCV documentation explains individual API calls well, but rarely walks through the full path from a fresh Ubuntu install to a GPU-accelerated detector running in real time, and the gap is usually filled by scattered, version-mismatched forum posts. Each tutorial here distills that path into a single, tested, end-to-end guide, with every CMake flag, environment quirk, and silent failure mode called out explicitly so you don't have to rediscover it yourself. If a step here saves you an afternoon of debugging a CUDA build or a misconfigured DNN backend, that's the series doing its job.
 
-|  | Tutorial | Description |
+<!-- markdownlint-disable MD055 MD056 -->
+
+| | Tutorial | Description |
 | :----: | :------: | :---------- |
 | [![Installing OpenCV 5 with CUDA and DNN support on Ubuntu 24.04](/assets/images/tutorials/opencv5_cuda_install/opencv5-cuda-install-banner.svg)](/tutorials/opencv/installing-opencv5-cuda-ubuntu/) | [**Installing OpenCV 5 with CUDA and DNN Support on Ubuntu 24.04**](/tutorials/opencv/installing-opencv5-cuda-ubuntu/) | Build OpenCV 5.0.0 from source with the CUDA DNN backend. The NVIDIA driver, CUDA and cuDNN stack, every CMake flag that decides whether GPU inference works, the NumPy 2 trap Ubuntu 24.04 sets for you, and a five-step verification ladder that catches the failures OpenCV never reports. |
 | [![Object detection with YOLO, OpenCV and CUDA](/assets/images/tutorials/yolo_opencv_cuda/yolo-opencv-cuda-banner.svg)](/tutorials/opencv/yolo-object-detection-cuda/) | [**YOLO Object Detection with OpenCV DNN, ONNX and CUDA**](/tutorials/opencv/yolo-object-detection-cuda/) | Run a COCO-trained YOLO model in real time using nothing but OpenCV and an NVIDIA® GPU. Complete Python and C++ code, the letterbox and output-tensor math explained, CUDA build instructions, and the OpenCV 5 engine trap that silently sends your inference back to the CPU. |
 | [![Tracking a colored ball with OpenCV and a Kalman filter](/assets/images/tutorials/opencv_kalman_tracker/kalman-tracker-frames.jpg)](/tutorials/opencv/opencv-kalman-ball-tracker/) | [**Tracking a Colored Ball with OpenCV and a Kalman Filter**](/tutorials/opencv/opencv-kalman-ball-tracker/) | Find a blue ball by its color and keep tracking it when it disappears behind an obstacle. HSV segmentation, contour filtering and the Kalman filter model (state, transition and measurement matrices, noise covariances, predict and correct) explained, with modernized C++ and Python code tested on a synthetic video. |
 {: style="table-layout: fixed;" }
+
+<!-- markdownlint-enable MD055 MD056 -->
 
 <style>
   table th:nth-child(1), table td:nth-child(1) { width: 20%; }

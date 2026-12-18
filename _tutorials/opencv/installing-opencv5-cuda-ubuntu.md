@@ -66,11 +66,11 @@ By the end you will be able to:
 
 Before touching a package manager, it is worth being precise, because these three features have different dependencies and different failure modes:
 
-| What you want | Module | Needs cuDNN? | Enabled by |
-| :------------ | :----- | :----------: | :--------- |
-| **GPU image processing**, `cv::cuda::resize`, `GpuMat`, optical flow, stereo | `cudaarithm`, `cudawarping`, `cudaimgproc`, ... (all in `opencv_contrib`) | No | `WITH_CUDA=ON` plus `opencv_contrib` |
-| **GPU neural network inference** through `cv::dnn` | `dnn`, CUDA backend | **Yes** | `WITH_CUDA=ON`, `WITH_CUDNN=ON`, `OPENCV_DNN_CUDA=ON` |
-| **GPU inference through ONNX Runtime**, the OpenCV 5 `ENGINE_ORT` path | `dnn`, ORT wrapper | No (ORT brings its own) | `WITH_ONNXRUNTIME=ON` |
+| What you want                                                                | Module                                                                    | Needs cuDNN?            | Enabled by                                            |
+| :--------------------------------------------------------------------------- | :------------------------------------------------------------------------ | :---------------------: | :---------------------------------------------------- |
+| **GPU image processing**, `cv::cuda::resize`, `GpuMat`, optical flow, stereo | `cudaarithm`, `cudawarping`, `cudaimgproc`, ... (all in `opencv_contrib`) | No                      | `WITH_CUDA=ON` plus `opencv_contrib`                  |
+| **GPU neural network inference** through `cv::dnn`                           | `dnn`, CUDA backend                                                       | **Yes**                 | `WITH_CUDA=ON`, `WITH_CUDNN=ON`, `OPENCV_DNN_CUDA=ON` |
+| **GPU inference through ONNX Runtime**, the OpenCV 5 `ENGINE_ORT` path       | `dnn`, ORT wrapper                                                        | No (ORT brings its own) | `WITH_ONNXRUNTIME=ON`                                 |
 
 Most people asking for "OpenCV with CUDA" want the second row. It is also the only one of the three that will silently degrade to the CPU instead of erroring out, which is why most of this tutorial is about it.
 
@@ -78,13 +78,13 @@ Most people asking for "OpenCV with CUDA" want the second row. It is also the on
 
 ## What each installation route really gives you
 
-| Route | Version you get | `cv::cuda` ops | DNN CUDA backend | New 5.x engine | Effort |
-| :---- | :-------------- | :------------: | :--------------: | :------------: | :----- |
-| `pip install opencv-python` | 5.0.0.93 | No | **No** | Yes | seconds |
-| `sudo apt install libopencv-dev` (Noble) | 4.6.0 | No | **No** | n/a | seconds |
-| `sudo apt install python3-opencv` (Noble) | 4.6.0 | No | **No** | n/a | seconds |
-| NVIDIA® JetPack™ bundled OpenCV | 4.x | No | **No** | n/a | preinstalled |
-| **Source build, this tutorial** | 5.0.0 | Yes | **Yes** | Yes | 1 to 3 hours |
+| Route                                     | Version you get | `cv::cuda` ops | DNN CUDA backend | New 5.x engine | Effort       |
+| :---------------------------------------- | :-------------- | :------------: | :--------------: | :------------: | :----------- |
+| `pip install opencv-python`               | 5.0.0.93        | No             | **No**           | Yes            | seconds      |
+| `sudo apt install libopencv-dev` (Noble)  | 4.6.0           | No             | **No**           | n/a            | seconds      |
+| `sudo apt install python3-opencv` (Noble) | 4.6.0           | No             | **No**           | n/a            | seconds      |
+| NVIDIA® JetPack™ bundled OpenCV           | 4.x             | No             | **No**           | n/a            | preinstalled |
+| **Source build, this tutorial**           | 5.0.0           | Yes            | **Yes**          | Yes            | 1 to 3 hours |
 
 > :pushpin: **Note**: the `opencv-python` wheels are not built with CUDA and never have been; this is a deliberate decision by the wheel maintainers, not an oversight. They will happily accept `cv2.dnn.DNN_BACKEND_CUDA`, print a single warning line to stderr, and run on your CPU. That warning is the entire extent of the complaint. See [Part 6](#part-6-proving-it-actually-uses-the-gpu).
 
@@ -98,13 +98,13 @@ Most people asking for "OpenCV with CUDA" want the second row. It is also the on
 
 Here is what Ubuntu 24.04 ships, which is worth knowing because it is all recent enough:
 
-| Tool | Noble version | Enough for OpenCV 5? |
-| :--- | :------------ | :------------------- |
-| GCC | 13.2 / 13.3 | Yes; OpenCV 5 requires C++17, and 13.x is well past that |
-| CMake | 3.28.3 | Yes; `ENABLE_CUDA_FIRST_CLASS_LANGUAGE` needs >= 3.18, the minimum overall is 3.13 |
-| Python | 3.12.3 | Yes |
-| `python3-numpy` | 1.26.4 | **Careful.** See [the NumPy 2 trap](#23-the-numpy-2-trap-specific-to-ubuntu-2404) |
-| `libopencv-dev` | 4.6.0 | This is what we are replacing |
+| Tool            | Noble version | Enough for OpenCV 5?                                                               |
+| :-------------- | :------------ | :--------------------------------------------------------------------------------- |
+| GCC             | 13.2 / 13.3   | Yes; OpenCV 5 requires C++17, and 13.x is well past that                           |
+| CMake           | 3.28.3        | Yes; `ENABLE_CUDA_FIRST_CLASS_LANGUAGE` needs >= 3.18, the minimum overall is 3.13 |
+| Python          | 3.12.3        | Yes                                                                                |
+| `python3-numpy` | 1.26.4        | **Careful.** See [the NumPy 2 trap](#23-the-numpy-2-trap-specific-to-ubuntu-2404)  |
+| `libopencv-dev` | 4.6.0         | This is what we are replacing                                                      |
 
 ## Part 1: The NVIDIA stack
 
@@ -140,13 +140,13 @@ nvidia-smi
 
 Both current majors work with OpenCV 5.0.0, and the choice is not arbitrary:
 
-| | **CUDA 12.x** (e.g. `cuda-toolkit-12-9`) | **CUDA 13.x** (e.g. `cuda-toolkit-13-0`) |
-| :--- | :--- | :--- |
-| Oldest GPU supported | Maxwell (5.0) | **Turing (7.5)**; Maxwell, Pascal and Volta are dropped |
-| OpenCV 5.0.0 | Builds | Builds; 5.0.0 already uses the `cudaDeviceGetAttribute` API that CUDA 13 requires |
-| `ENGINE_ORT` GPU path | Works | **Does not**; the prebuilt ONNX Runtime GPU package is built against CUDA 12 |
-| nvcc C++ standard | C++14 below 12.8, C++17 from 12.8 | C++17 |
-| Choose it when | You have a pre-Turing GPU, or you want the ORT GPU path | You have Turing or newer and want the current toolchain |
+|                       | **CUDA 12.x** (e.g. `cuda-toolkit-12-9`)                | **CUDA 13.x** (e.g. `cuda-toolkit-13-0`)                                          |
+| :-------------------- | :------------------------------------------------------ | :-------------------------------------------------------------------------------- |
+| Oldest GPU supported  | Maxwell (5.0)                                           | **Turing (7.5)**; Maxwell, Pascal and Volta are dropped                           |
+| OpenCV 5.0.0          | Builds                                                  | Builds; 5.0.0 already uses the `cudaDeviceGetAttribute` API that CUDA 13 requires |
+| `ENGINE_ORT` GPU path | Works                                                   | **Does not**; the prebuilt ONNX Runtime GPU package is built against CUDA 12      |
+| nvcc C++ standard     | C++14 below 12.8, C++17 from 12.8                       | C++17                                                                             |
+| Choose it when        | You have a pre-Turing GPU, or you want the ORT GPU path | You have Turing or newer and want the current toolchain                           |
 
 My recommendation: **CUDA 12.9 if you are not sure**, because it supports every GPU that OpenCV's CUDA backend supports and it keeps the ONNX Runtime option open. Move to 13.x when you have a specific reason.
 
@@ -321,15 +321,15 @@ git clone --depth 1 --branch ${OPENCV_VERSION} https://github.com/opencv/opencv_
 
 While you are here, note what moved in 5.0.0, because it changes which repository a module lives in:
 
-| Module | In OpenCV 4.x | In OpenCV 5.0.0 |
-| :----- | :------------ | :-------------- |
-| `calib3d` | main | **split** into `geometry`, `calib`, `stereo`, `ptcloud` (main) |
-| `features2d` | main | renamed **`features`** (main) |
-| `ml` | main | moved to **`opencv_contrib`** |
-| `gapi` | main | moved to **`opencv_contrib`** |
-| `cudev`, `cuda*` | contrib | still contrib |
-| C API (`cvXxx`) | deprecated | **removed** |
-| OpenVX backend | main | removed |
+| Module           | In OpenCV 4.x | In OpenCV 5.0.0                                                |
+| :--------------- | :------------ | :------------------------------------------------------------- |
+| `calib3d`        | main          | **split** into `geometry`, `calib`, `stereo`, `ptcloud` (main) |
+| `features2d`     | main          | renamed **`features`** (main)                                  |
+| `ml`             | main          | moved to **`opencv_contrib`**                                  |
+| `gapi`           | main          | moved to **`opencv_contrib`**                                  |
+| `cudev`, `cuda*` | contrib       | still contrib                                                  |
+| C API (`cvXxx`)  | deprecated    | **removed**                                                    |
+| OpenVX backend   | main          | removed                                                        |
 
 ## Part 4: Configuring the build
 
@@ -373,17 +373,17 @@ The machine-specific values are `CUDA_ARCH_BIN=8.6`, which must be **your** comp
 
 ### 4.2 The flags that decide whether this works
 
-| Flag | What it does, and what happens without it |
-| :--- | :---------------------------------------- |
-| `WITH_CUDA=ON` | The master switch. Without it there is no CUDA anywhere in OpenCV. |
-| `WITH_CUDNN=ON` | Finds cuDNN. Without it, the `cv::cuda` modules still build, but the **DNN** CUDA backend does not. This is the flag people forget. |
-| `OPENCV_DNN_CUDA=ON` | Compiles the DNN CUDA backend itself (`CV_CUDA4DNN`). Without it, `DNN_BACKEND_CUDA` is not registered; asking for it at run time prints one warning and falls back to the CPU. |
-| `WITH_CUBLAS=ON` | Required by the DNN CUDA backend for its matrix operations. |
-| `OPENCV_EXTRA_MODULES_PATH` | Must point at `opencv_contrib/**modules**`, not at the repository root. Point it at the root and CMake tells you it "requires enabled 'cudev' module from 'opencv_contrib'", which is a confusing way of saying "wrong path". |
-| `CUDA_ARCH_BIN` | Which GPU architectures to emit code for. Omit it and OpenCV builds for every architecture the toolkit knows: hours of extra compilation and a binary several gigabytes larger. |
-| `ENABLE_CUDA_FIRST_CLASS_LANGUAGE=ON` | Uses CMake's native CUDA language support and `find_package(CUDAToolkit)` instead of the vendored, deprecated `FindCUDA` module. Requires CMake >= 3.18 both here and in projects that consume this OpenCV, and it is worth setting `CMAKE_CUDA_COMPILER` explicitly alongside it. Recommended for new builds; if it gives you trouble, leaving it `OFF` falls back to the older, very well trodden path. |
-| `CUDA_FAST_MATH` / `ENABLE_FAST_MATH` | Relaxed floating-point maths for CUDA kernels and host code respectively. Fine for vision work; do not use them if you need bit-exact reproducibility. |
-| `BUILD_TESTS` / `BUILD_PERF_TESTS` / `BUILD_EXAMPLES=OFF` | Roughly halves the build time. Turn tests back on only if you intend to run them. |
+| Flag                                                      | What it does, and what happens without it                                                                                                                                                                                                                                                                                                                                                                 |
+| :-------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WITH_CUDA=ON`                                            | The master switch. Without it there is no CUDA anywhere in OpenCV.                                                                                                                                                                                                                                                                                                                                        |
+| `WITH_CUDNN=ON`                                           | Finds cuDNN. Without it, the `cv::cuda` modules still build, but the **DNN** CUDA backend does not. This is the flag people forget.                                                                                                                                                                                                                                                                       |
+| `OPENCV_DNN_CUDA=ON`                                      | Compiles the DNN CUDA backend itself (`CV_CUDA4DNN`). Without it, `DNN_BACKEND_CUDA` is not registered; asking for it at run time prints one warning and falls back to the CPU.                                                                                                                                                                                                                           |
+| `WITH_CUBLAS=ON`                                          | Required by the DNN CUDA backend for its matrix operations.                                                                                                                                                                                                                                                                                                                                               |
+| `OPENCV_EXTRA_MODULES_PATH`                               | Must point at `opencv_contrib/**modules**`, not at the repository root. Point it at the root and CMake tells you it "requires enabled 'cudev' module from 'opencv_contrib'", which is a confusing way of saying "wrong path".                                                                                                                                                                             |
+| `CUDA_ARCH_BIN`                                           | Which GPU architectures to emit code for. Omit it and OpenCV builds for every architecture the toolkit knows: hours of extra compilation and a binary several gigabytes larger.                                                                                                                                                                                                                           |
+| `ENABLE_CUDA_FIRST_CLASS_LANGUAGE=ON`                     | Uses CMake's native CUDA language support and `find_package(CUDAToolkit)` instead of the vendored, deprecated `FindCUDA` module. Requires CMake >= 3.18 both here and in projects that consume this OpenCV, and it is worth setting `CMAKE_CUDA_COMPILER` explicitly alongside it. Recommended for new builds; if it gives you trouble, leaving it `OFF` falls back to the older, very well trodden path. |
+| `CUDA_FAST_MATH` / `ENABLE_FAST_MATH`                     | Relaxed floating-point maths for CUDA kernels and host code respectively. Fine for vision work; do not use them if you need bit-exact reproducibility.                                                                                                                                                                                                                                                    |
+| `BUILD_TESTS` / `BUILD_PERF_TESTS` / `BUILD_EXAMPLES=OFF` | Roughly halves the build time. Turn tests back on only if you intend to run them.                                                                                                                                                                                                                                                                                                                         |
 
 ### 4.3 Three ways to tell CMake about your GPU
 
@@ -403,17 +403,17 @@ The generation names OpenCV 5.0.0 accepts are `Maxwell`, `Pascal`, `Volta`, `Tur
 
 The values you are most likely to need:
 
-| GPU | Compute capability |
-| :-- | :----------------: |
-| RTX 20 series, Tesla T4 | 7.5 |
-| RTX 30 series | 8.6 |
-| A100 | 8.0 |
-| RTX 40 series | 8.9 |
-| H100 | 9.0 |
-| RTX 50 series | 12.0 |
-| Jetson™ Xavier | 7.2 |
-| Jetson™ Orin | 8.7 |
-| Jetson™ Thor | 11.0 |
+| GPU                     | Compute capability |
+| :---------------------- | :----------------: |
+| RTX 20 series, Tesla T4 | 7.5                |
+| RTX 30 series           | 8.6                |
+| A100                    | 8.0                |
+| RTX 40 series           | 8.9                |
+| H100                    | 9.0                |
+| RTX 50 series           | 12.0               |
+| Jetson™ Xavier          | 7.2                |
+| Jetson™ Orin            | 8.7                |
+| Jetson™ Thor            | 11.0               |
 
 The [CUDA Compute Capability tutorial](/tutorials/cuda/cuda-compute-capability/) has the complete table and the ways to query it at run time.
 
@@ -534,13 +534,13 @@ sudo ldconfig
 
 Either way, OpenCV 5 installs itself with **`opencv5` in the paths**, which is different from 4.x:
 
-| Thing | Path |
-| :---- | :--- |
-| Headers | `<prefix>/include/opencv5/opencv2/...` |
-| CMake package | `<prefix>/lib/cmake/opencv5/` |
-| pkg-config file | `<prefix>/lib/pkgconfig/opencv5.pc`, only with `OPENCV_GENERATE_PKGCONFIG=ON` |
-| Python module | `<prefix>/lib/python3.12/dist-packages/cv2/` |
-| Environment script | `<prefix>/bin/setup_vars_opencv5.sh` |
+| Thing              | Path                                                                          |
+| :----------------- | :---------------------------------------------------------------------------- |
+| Headers            | `<prefix>/include/opencv5/opencv2/...`                                        |
+| CMake package      | `<prefix>/lib/cmake/opencv5/`                                                 |
+| pkg-config file    | `<prefix>/lib/pkgconfig/opencv5.pc`, only with `OPENCV_GENERATE_PKGCONFIG=ON` |
+| Python module      | `<prefix>/lib/python3.12/dist-packages/cv2/`                                  |
+| Environment script | `<prefix>/bin/setup_vars_opencv5.sh`                                          |
 
 > :pushpin: **Note**: `OPENCV_GENERATE_PKGCONFIG` is **deprecated** in OpenCV 5 and off by default. Use CMake's `find_package(OpenCV)` instead; it carries the CUDA dependency information that a `.pc` file cannot express.
 
@@ -764,6 +764,7 @@ That means the backend *is* active, but one operator has no CUDA implementation 
 > Two lines, printed once, during model loading, where a busy application log will swallow them whole. Everything then runs correctly on the CPU. This is the single most common cause of "I built OpenCV 5 with CUDA and it is slower than 4.x" reports; measured on an RTX 3060 with YOLO11n, `ENGINE_AUTO` plus `DNN_BACKEND_CUDA` came in at 55 ms against 54 ms for the plain CPU path, while `ENGINE_CLASSIC` with the same request gave 16 ms. The fix is `readNetFromONNX(path, cv2.dnn.ENGINE_CLASSIC)`.
 
 > :bulb: **Tip**: you can force the classic engine on an application you do not want to modify, which makes it a very quick A/B test:
+>
 > ```bash
 > OPENCV_FORCE_DNN_ENGINE=1 ./my_app     # 1 == ENGINE_CLASSIC
 > ```
@@ -831,29 +832,29 @@ The install is done; now your existing code meets it. These are the things that 
 
 ## Part 8: Troubleshooting
 
-| Symptom | Cause | Fix |
-| :------ | :---- | :-- |
-| `nvcc: command not found` | Toolkit installed but not on `PATH` | `export PATH=/usr/local/cuda/bin:$PATH` |
-| `nvidia-smi` shows CUDA 13 but `nvcc` says 12.9 | Not a problem. `nvidia-smi` reports the driver's maximum | Ignore it |
-| CMake summary: `NVIDIA CUDA: NO` | `nvcc` not found by CMake | `-D CUDAToolkit_ROOT=/usr/local/cuda-12.9` |
-| CMake summary: `cuDNN: NO` | Runtime cuDNN installed but not the `-dev` / `-headers` packages, or the CUDA major does not match | Install `libcudnn9-dev-cuda-XX` matching your toolkit |
-| `DNN: CUDA backend requires cuDNN. Please resolve dependency or disable OPENCV_DNN_CUDA=OFF` | Exactly what it says | Install cuDNN, or drop `OPENCV_DNN_CUDA` |
-| `CUDA: OpenCV requires enabled 'cudev' module from 'opencv_contrib'` | `OPENCV_EXTRA_MODULES_PATH` points at the repo root | Point it at `opencv_contrib/modules` |
-| `nvcc fatal: Unsupported gpu architecture 'compute_61'` | CUDA 13 dropped Maxwell, Pascal and Volta | Install a CUDA 12.x toolkit |
-| `nvcc fatal: unsupported GNU version` | Host compiler newer than the toolkit supports | `-D CMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-13` |
-| `c++: fatal error: Killed signal terminated program cc1plus` | Out of memory, not a compiler bug | Fewer parallel jobs, or add swap |
-| Build takes hours and produces a huge binary | `CUDA_ARCH_BIN` not set, so every architecture is built | Set it to your compute capability |
-| `import cv2` works but has no CUDA after a successful build | A `pip` wheel or `python3-opencv` shadows your build; the wheel reports the same version string | `pip uninstall opencv-python`; check `cv2.__file__` |
-| `ModuleNotFoundError: No module named 'cv2'` | Custom prefix is not on `sys.path` | Source `setup_vars_opencv5.sh`, or add the `.pth` file |
-| `A module that was compiled using NumPy 1.x cannot be run in NumPy 2.x` | Built against NumPy 1.26 headers | Rebuild with `PYTHON3_NUMPY_INCLUDE_DIRS` pointing at NumPy 2 |
-| `libopencv_core.so.500: cannot open shared object file` | Loader does not know the custom prefix | Add `/etc/ld.so.conf.d/opencv5.conf`, then `ldconfig` |
-| `DNN module was not built with CUDA backend; switching to CPU` | Built without `OPENCV_DNN_CUDA=ON` | Rebuild; verify `cuDNN: YES` in the summary |
-| Correct results, no speed-up, **on OpenCV 5**, with two `not supported by the new graph engine` warnings at load time | `ENGINE_AUTO` chose the CPU-only new engine, so the backend and target requests were dropped | `readNetFromONNX(path, ENGINE_CLASSIC)` |
-| First `forward()` takes several seconds | cuDNN algorithm selection | Expected; warm up before timing |
-| `find_package(OpenCV)` finds 4.6.0 | System package wins the search | Pass `-D OpenCV_DIR=/opt/opencv-5.0.0/lib/cmake/opencv5` |
-| ROS 2 nodes crash after installing to `/usr/local` | ABI mismatch with packages built against 4.6.0 | Install to a private prefix instead |
-| Dozens of `CUDA backend will fallback to the CPU implementation` lines | Operators the classic engine cannot run on the GPU | Re-export the model with a lower opset |
-| `The function is not implemented. Rebuild the library with Windows, GTK+ 2.x or Cocoa support` from `imshow`/`waitKey` | `highgui` built with no GUI backend, usually because `libgtk-3-dev` was missing at configure time | Install `libgtk-3-dev`, reconfigure and confirm `GUI: GTK+: YES` in the summary, then rebuild |
+| Symptom                                                                                                                | Cause                                                                                              | Fix                                                                                           |
+| :--------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------- |
+| `nvcc: command not found`                                                                                              | Toolkit installed but not on `PATH`                                                                | `export PATH=/usr/local/cuda/bin:$PATH`                                                       |
+| `nvidia-smi` shows CUDA 13 but `nvcc` says 12.9                                                                        | Not a problem. `nvidia-smi` reports the driver's maximum                                           | Ignore it                                                                                     |
+| CMake summary: `NVIDIA CUDA: NO`                                                                                       | `nvcc` not found by CMake                                                                          | `-D CUDAToolkit_ROOT=/usr/local/cuda-12.9`                                                    |
+| CMake summary: `cuDNN: NO`                                                                                             | Runtime cuDNN installed but not the `-dev` / `-headers` packages, or the CUDA major does not match | Install `libcudnn9-dev-cuda-XX` matching your toolkit                                         |
+| `DNN: CUDA backend requires cuDNN. Please resolve dependency or disable OPENCV_DNN_CUDA=OFF`                           | Exactly what it says                                                                               | Install cuDNN, or drop `OPENCV_DNN_CUDA`                                                      |
+| `CUDA: OpenCV requires enabled 'cudev' module from 'opencv_contrib'`                                                   | `OPENCV_EXTRA_MODULES_PATH` points at the repo root                                                | Point it at `opencv_contrib/modules`                                                          |
+| `nvcc fatal: Unsupported gpu architecture 'compute_61'`                                                                | CUDA 13 dropped Maxwell, Pascal and Volta                                                          | Install a CUDA 12.x toolkit                                                                   |
+| `nvcc fatal: unsupported GNU version`                                                                                  | Host compiler newer than the toolkit supports                                                      | `-D CMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-13`                                                 |
+| `c++: fatal error: Killed signal terminated program cc1plus`                                                           | Out of memory, not a compiler bug                                                                  | Fewer parallel jobs, or add swap                                                              |
+| Build takes hours and produces a huge binary                                                                           | `CUDA_ARCH_BIN` not set, so every architecture is built                                            | Set it to your compute capability                                                             |
+| `import cv2` works but has no CUDA after a successful build                                                            | A `pip` wheel or `python3-opencv` shadows your build; the wheel reports the same version string    | `pip uninstall opencv-python`; check `cv2.__file__`                                           |
+| `ModuleNotFoundError: No module named 'cv2'`                                                                           | Custom prefix is not on `sys.path`                                                                 | Source `setup_vars_opencv5.sh`, or add the `.pth` file                                        |
+| `A module that was compiled using NumPy 1.x cannot be run in NumPy 2.x`                                                | Built against NumPy 1.26 headers                                                                   | Rebuild with `PYTHON3_NUMPY_INCLUDE_DIRS` pointing at NumPy 2                                 |
+| `libopencv_core.so.500: cannot open shared object file`                                                                | Loader does not know the custom prefix                                                             | Add `/etc/ld.so.conf.d/opencv5.conf`, then `ldconfig`                                         |
+| `DNN module was not built with CUDA backend; switching to CPU`                                                         | Built without `OPENCV_DNN_CUDA=ON`                                                                 | Rebuild; verify `cuDNN: YES` in the summary                                                   |
+| Correct results, no speed-up, **on OpenCV 5**, with two `not supported by the new graph engine` warnings at load time  | `ENGINE_AUTO` chose the CPU-only new engine, so the backend and target requests were dropped       | `readNetFromONNX(path, ENGINE_CLASSIC)`                                                       |
+| First `forward()` takes several seconds                                                                                | cuDNN algorithm selection                                                                          | Expected; warm up before timing                                                               |
+| `find_package(OpenCV)` finds 4.6.0                                                                                     | System package wins the search                                                                     | Pass `-D OpenCV_DIR=/opt/opencv-5.0.0/lib/cmake/opencv5`                                      |
+| ROS 2 nodes crash after installing to `/usr/local`                                                                     | ABI mismatch with packages built against 4.6.0                                                     | Install to a private prefix instead                                                           |
+| Dozens of `CUDA backend will fallback to the CPU implementation` lines                                                 | Operators the classic engine cannot run on the GPU                                                 | Re-export the model with a lower opset                                                        |
+| `The function is not implemented. Rebuild the library with Windows, GTK+ 2.x or Cocoa support` from `imshow`/`waitKey` | `highgui` built with no GUI backend, usually because `libgtk-3-dev` was missing at configure time  | Install `libgtk-3-dev`, reconfigure and confirm `GUI: GTK+: YES` in the summary, then rebuild |
 
 ## The whole thing as one script
 

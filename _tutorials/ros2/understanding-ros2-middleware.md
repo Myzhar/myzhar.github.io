@@ -67,7 +67,7 @@ ROS 2 currently supports multiple DDS/RTPS vendors through different RMW impleme
 ### Overview table
 
 | Feature / Vendor         | Fast DDS (eProsima)                           | Cyclone DDS (Eclipse)                | Connext DDS (RTI)                       | GurumDDS (GurumNetworks)          |
-|--------------------------|-----------------------------------------------|--------------------------------------|-----------------------------------------|-----------------------------------|
+| ------------------------ | --------------------------------------------- | ------------------------------------ | --------------------------------------- | --------------------------------- |
 | **License**              | Apache 2.0                                    | EPL/EDL mix                          | Commercial                              | Commercial                        |
 | **ROS 2 status**         | Default in many distros                       | Tier-1 in several distros            | Supported, but not always bundled       | Supported, less common            |
 | **Focus**                | Performance, features, security               | Determinism, low latency, embedded   | Industrial-grade, tooling               | Embedded and low-resource systems |
@@ -183,14 +183,14 @@ From a ROS 2 developer perspective, switching from DDS to Zenoh is "just" changi
 
 ### Conceptual comparison
 
-| Aspect                        | DDS vendors                                        | Zenoh                                                         |
-|-------------------------------|----------------------------------------------------|---------------------------------------------------------------|
-| **Standardization**           | OMG DDS and RTPS standards                         | Zenoh-specific protocol and APIs                              |
-| **Discovery**                 | Peer-to-peer, multicast-centric                    | Flexible, supports routed/federated topologies                |
-| **Network model**             | Mostly LAN, VPN-friendly, WAN possible with tuning | Designed for LAN, WAN, and constrained links                  |
-| **Features beyond pub/sub**   | DDS RPC, some recording tools                      | Integrated queries, storage, routing                          |
-| **Configuration complexity**  | XML profiles, vendor-specific parameters           | Configuration tends to be simpler; focus on routing, sessions |
-| **ROS 2 maturity**            | Long-standing, production use today                | Newer, rapidly evolving RMW                                   |
+| Aspect                       | DDS vendors                                        | Zenoh                                                         |
+| ---------------------------- | -------------------------------------------------- | ------------------------------------------------------------- |
+| **Standardization**          | OMG DDS and RTPS standards                         | Zenoh-specific protocol and APIs                              |
+| **Discovery**                | Peer-to-peer, multicast-centric                    | Flexible, supports routed/federated topologies                |
+| **Network model**            | Mostly LAN, VPN-friendly, WAN possible with tuning | Designed for LAN, WAN, and constrained links                  |
+| **Features beyond pub/sub**  | DDS RPC, some recording tools                      | Integrated queries, storage, routing                          |
+| **Configuration complexity** | XML profiles, vendor-specific parameters           | Configuration tends to be simpler; focus on routing, sessions |
+| **ROS 2 maturity**           | Long-standing, production use today                | Newer, rapidly evolving RMW                                   |
 
 In high-level terms, DDS focuses on standardized peer-to-peer pub/sub, while Zenoh targets a broader "data plane" across diverse networks with built-in routing and persistence.
 

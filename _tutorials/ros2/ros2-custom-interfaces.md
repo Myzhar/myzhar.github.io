@@ -59,11 +59,11 @@ By the end of this tutorial you will be able to:
 
 In ROS 2, **interface** is the general name for the types that nodes exchange. There are three kinds, each defined in a plain text file with its own extension and folder:
 
-| Kind | File | Folder | Content |
-|---|---|---|---|
-| Message | `.msg` | `msg/` | A list of fields, sent on a topic |
-| Service | `.srv` | `srv/` | A request and a response, separated by `---` |
-| Action | `.action` | `action/` | A goal, a result and feedback, separated by `---` |
+| Kind    | File      | Folder    | Content                                           |
+| ------- | --------- | --------- | ------------------------------------------------- |
+| Message | `.msg`    | `msg/`    | A list of fields, sent on a topic                 |
+| Service | `.srv`    | `srv/`    | A request and a response, separated by `---`      |
+| Action  | `.action` | `action/` | A goal, a result and feedback, separated by `---` |
 
 At build time, the `rosidl` tool chain reads these files and generates the code for every supported language: a C++ header, a Python module, and the type support that the middleware needs to serialize the data. You never write that code; you write the definition, and the build does the rest. This is also why two nodes written in different languages can talk to each other: both use code generated from the same definition.
 
@@ -73,15 +73,15 @@ Every interface has a full name made of three parts: the **package**, the **kind
 
 Before writing a new interface, check whether a standard one already fits. Standard types are understood by tools like RViz, `ros2 bag` and Foxglove, and by the nodes of other people, without any extra work. The most useful packages are part of every ROS 2 installation:
 
-| Package | What it contains | Examples |
-|---|---|---|
-| `std_msgs` | The `Header` and a few basic types | `Header`, `ColorRGBA` |
-| `builtin_interfaces` | Time and duration | `Time`, `Duration` |
-| `geometry_msgs` | Points, poses, velocities, transforms | `Point`, `PoseStamped`, `Twist`, `TransformStamped` |
-| `sensor_msgs` | Data of common sensors | `Image`, `PointCloud2`, `Imu`, `LaserScan`, `Temperature`, `BatteryState` |
-| `nav_msgs` | Navigation | `Odometry`, `Path`, `OccupancyGrid` |
-| `diagnostic_msgs` | Health of hardware and software | `DiagnosticArray`, `DiagnosticStatus` |
-| `std_srvs` | Simple services | `Trigger`, `SetBool`, `Empty` |
+| Package              | What it contains                      | Examples                                                                  |
+| -------------------- | ------------------------------------- | ------------------------------------------------------------------------- |
+| `std_msgs`           | The `Header` and a few basic types    | `Header`, `ColorRGBA`                                                     |
+| `builtin_interfaces` | Time and duration                     | `Time`, `Duration`                                                        |
+| `geometry_msgs`      | Points, poses, velocities, transforms | `Point`, `PoseStamped`, `Twist`, `TransformStamped`                       |
+| `sensor_msgs`        | Data of common sensors                | `Image`, `PointCloud2`, `Imu`, `LaserScan`, `Temperature`, `BatteryState` |
+| `nav_msgs`           | Navigation                            | `Odometry`, `Path`, `OccupancyGrid`                                       |
+| `diagnostic_msgs`    | Health of hardware and software       | `DiagnosticArray`, `DiagnosticStatus`                                     |
+| `std_srvs`           | Simple services                       | `Trigger`, `SetBool`, `Empty`                                             |
 
 > :pushpin: **Note**: the basic types of `std_msgs`, like `std_msgs/msg/Float64` and `std_msgs/msg/String`, are deprecated as message types for real topics: a `Float64` tells nothing about what the number is. Use them only for quick tests.
 
@@ -154,23 +154,23 @@ Let's see them all.
 
 These are all the built-in types, with the type that they become in C++ and in Python:
 
-| Type | C++ | Python | Values |
-|---|---|---|---|
-| `bool` | `bool` | `bool` | `true` or `false` |
-| `byte` | `unsigned char` | `bytes` (length 1) | one byte of raw data |
-| `char` | `uint8_t` | `int` | 0 to 255 |
-| `int8` | `int8_t` | `int` | -128 to 127 |
-| `uint8` | `uint8_t` | `int` | 0 to 255 |
-| `int16` | `int16_t` | `int` | -32,768 to 32,767 |
-| `uint16` | `uint16_t` | `int` | 0 to 65,535 |
-| `int32` | `int32_t` | `int` | about ±2.1 billion |
-| `uint32` | `uint32_t` | `int` | 0 to about 4.3 billion |
-| `int64` | `int64_t` | `int` | about ±9.2 × 10<sup>18</sup> |
-| `uint64` | `uint64_t` | `int` | 0 to about 1.8 × 10<sup>19</sup> |
-| `float32` | `float` | `float` | single precision, about 7 significant digits |
-| `float64` | `double` | `float` | double precision, about 15 significant digits |
-| `string` | `std::string` | `str` | text, UTF-8 |
-| `wstring` | `std::u16string` | `str` | text, UTF-16 |
+| Type      | C++              | Python             | Values                                        |
+| --------- | ---------------- | ------------------ | --------------------------------------------- |
+| `bool`    | `bool`           | `bool`             | `true` or `false`                             |
+| `byte`    | `unsigned char`  | `bytes` (length 1) | one byte of raw data                          |
+| `char`    | `uint8_t`        | `int`              | 0 to 255                                      |
+| `int8`    | `int8_t`         | `int`              | -128 to 127                                   |
+| `uint8`   | `uint8_t`        | `int`              | 0 to 255                                      |
+| `int16`   | `int16_t`        | `int`              | -32,768 to 32,767                             |
+| `uint16`  | `uint16_t`       | `int`              | 0 to 65,535                                   |
+| `int32`   | `int32_t`        | `int`              | about ±2.1 billion                            |
+| `uint32`  | `uint32_t`       | `int`              | 0 to about 4.3 billion                        |
+| `int64`   | `int64_t`        | `int`              | about ±9.2 × 10<sup>18</sup>                  |
+| `uint64`  | `uint64_t`       | `int`              | 0 to about 1.8 × 10<sup>19</sup>              |
+| `float32` | `float`          | `float`            | single precision, about 7 significant digits  |
+| `float64` | `double`         | `float`            | double precision, about 15 significant digits |
+| `string`  | `std::string`    | `str`              | text, UTF-8                                   |
+| `wstring` | `std::u16string` | `str`              | text, UTF-16                                  |
 
 A few things are worth knowing about them.
 
@@ -184,12 +184,12 @@ A few things are worth knowing about them.
 
 Every built-in type, and every nested type, can be used as an array. There are three kinds of arrays, and strings can be bounded too:
 
-| Syntax | Kind | C++ | Python |
-|---|---|---|---|
-| `float32[]` | Unbounded array: any length | `std::vector<float>` | `array.array` for numbers, `list` for the others |
-| `float32[4]` | Fixed-size array: exactly 4 elements | `std::array<float, 4>` | `numpy.ndarray` for numbers, `list` for the others |
-| `float32[<=4]` | Bounded array: up to 4 elements | `rosidl_runtime_cpp::BoundedVector<float, 4>` | `array.array` for numbers, `list` for the others |
-| `string<=32` | Bounded string: up to 32 characters (bytes in C++, so fewer if they aren't ASCII) | `std::string` | `str` |
+| Syntax         | Kind                                                                              | C++                                           | Python                                             |
+| -------------- | --------------------------------------------------------------------------------- | --------------------------------------------- | -------------------------------------------------- |
+| `float32[]`    | Unbounded array: any length                                                       | `std::vector<float>`                          | `array.array` for numbers, `list` for the others   |
+| `float32[4]`   | Fixed-size array: exactly 4 elements                                              | `std::array<float, 4>`                        | `numpy.ndarray` for numbers, `list` for the others |
+| `float32[<=4]` | Bounded array: up to 4 elements                                                   | `rosidl_runtime_cpp::BoundedVector<float, 4>` | `array.array` for numbers, `list` for the others   |
+| `string<=32`   | Bounded string: up to 32 characters (bytes in C++, so fewer if they aren't ASCII) | `std::string`                                 | `str`                                              |
 
 You can combine them: `string<=32[<=8]` is an array of up to 8 strings, each of up to 32 characters. This example shows every combination:
 

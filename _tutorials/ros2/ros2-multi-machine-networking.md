@@ -154,12 +154,12 @@ Isolation is the reason why the `~/.ros2_config.bash` script of the [installatio
 
 The domain ID is not a "tag" added to the messages: DDS uses it to compute the **UDP ports** of discovery and communication. The ports for domain `d` and participant number `p` (each process on a machine takes the lowest free number: `p = 0` for the first one, `p = 1` for the second, and so on) are:
 
-| Port | Formula | Domain 0, first process |
-|------|---------|-------------------------|
-| Discovery multicast | `7400 + 250 * d` | `7400` |
-| User data multicast | `7401 + 250 * d` | `7401` |
-| Discovery unicast | `7410 + 250 * d + 2 * p` | `7410` |
-| User data unicast | `7411 + 250 * d + 2 * p` | `7411` |
+| Port                | Formula                  | Domain 0, first process |
+| ------------------- | ------------------------ | ----------------------- |
+| Discovery multicast | `7400 + 250 * d`         | `7400`                  |
+| User data multicast | `7401 + 250 * d`         | `7401`                  |
+| Discovery unicast   | `7410 + 250 * d + 2 * p` | `7410`                  |
+| User data unicast   | `7411 + 250 * d + 2 * p` | `7411`                  |
 
 Nodes in different domains simply listen on different ports, so they never hear each other.
 
@@ -195,11 +195,11 @@ The domain ID decides *who* you talk to. Two more environment variables, availab
 
 This variable takes one of four values:
 
-| Value | Behavior |
-|-------|----------|
-| `SUBNET` | The default. Discover every node reachable via multicast, normally the whole local network |
-| `LOCALHOST` | Discover only the nodes running on the same machine |
-| `OFF` | Don't discover any other node, not even on the same machine |
+| Value            | Behavior                                                                                   |
+| ---------------- | ------------------------------------------------------------------------------------------ |
+| `SUBNET`         | The default. Discover every node reachable via multicast, normally the whole local network |
+| `LOCALHOST`      | Discover only the nodes running on the same machine                                        |
+| `OFF`            | Don't discover any other node, not even on the same machine                                |
 | `SYSTEM_DEFAULT` | Don't change anything: use the configuration of the middleware, for example an XML profile |
 
 `LOCALHOST` is the value I set on my laptop when I work on a train, at a conference, or on any network I don't control: my nodes keep working, and nobody else's nodes appear in my graph. With `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST` on both of my test machines, the talker and the listener ignore each other. Keep in mind that `LOCALHOST` limits the discovery that your nodes start; as the table below shows, a remote node that lists your IP address as a static peer can still reach them. It is a convenience, not a protection: for that, use the firewall or SROS 2.
@@ -216,12 +216,12 @@ It has two uses. The first is to reach machines that multicast cannot reach, for
 
 From my tests with Fast DDS on two machines:
 
-| Machine A | Machine B | Result |
-|-----------|-----------|--------|
-| `LOCALHOST` | `LOCALHOST` | No communication |
-| `LOCALHOST` + static peer B | `LOCALHOST` + static peer A | Communication |
-| `LOCALHOST` + static peer B | `LOCALHOST` | Communication, because A contacts B and B replies |
-| `OFF` + static peer B | `OFF` + static peer A | No communication: `OFF` disables static peers too |
+| Machine A                   | Machine B                   | Result                                            |
+| --------------------------- | --------------------------- | ------------------------------------------------- |
+| `LOCALHOST`                 | `LOCALHOST`                 | No communication                                  |
+| `LOCALHOST` + static peer B | `LOCALHOST` + static peer A | Communication                                     |
+| `LOCALHOST` + static peer B | `LOCALHOST`                 | Communication, because A contacts B and B replies |
+| `OFF` + static peer B       | `OFF` + static peer A       | No communication: `OFF` disables static peers too |
 
 Even though declaring the peer on one side is enough, I always set it on both machines: the configuration is symmetric and easier to understand, and if one machine comes back with a new IP address, the peer you didn't update still finds it.
 
@@ -367,12 +367,12 @@ sudo ufw status
 
 The ports that ROS 2 needs depend on the discovery method:
 
-| Discovery method | Protocol and ports |
-|------------------|--------------------|
-| DDS multicast (default) | UDP, from `7400 + 250 * domain` upwards, plus incoming multicast traffic |
-| Fast DDS Discovery Server | UDP `11811` on the server, plus the DDS unicast ports on every machine, because the server and the other participants contact each client directly |
-| Fast DDS Easy Mode (Lyrical) | TCP between the machines |
-| Zenoh | TCP `7447` on the router that accepts the connections |
+| Discovery method             | Protocol and ports                                                                                                                                 |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DDS multicast (default)      | UDP, from `7400 + 250 * domain` upwards, plus incoming multicast traffic                                                                           |
+| Fast DDS Discovery Server    | UDP `11811` on the server, plus the DDS unicast ports on every machine, because the server and the other participants contact each client directly |
+| Fast DDS Easy Mode (Lyrical) | TCP between the machines                                                                                                                           |
+| Zenoh                        | TCP `7447` on the router that accepts the connections                                                                                              |
 
 Because the DDS ports depend on the domain ID and on the number of processes, the simplest rule that works on a robot network you trust is to accept all the traffic from your local subnet. Be aware that it opens every port, SSH included, to every machine of that subnet: it's fine on a dedicated robot network, not on a shared office or lab Wi-Fi.
 
@@ -471,15 +471,15 @@ $ ros2 run demo_nodes_cpp listener
 
 The topic is there, but no message ever arrives. I reproduced it with a Jazzy talker running on the host and a Jazzy listener in a container, and then tried all the combinations:
 
-| Container options | Topic visible | Data received |
-|-------------------|:-------------:|:-------------:|
-| `--net=host` | Yes | **No** |
-| `--net=host --ipc=host`, container running as `root` | Yes | **No** |
-| `--net=host --ipc=host --user $(id -u):$(id -g)` | Yes | Yes |
-| `--net=host -v /dev/shm:/dev/shm`, container running as `root` | Yes | **No** |
-| `--net=host -v /dev/shm:/dev/shm --user $(id -u):$(id -g)` | Yes | Yes |
-| `--net=host` with `FASTDDS_BUILTIN_TRANSPORTS=UDPv4` | Yes | Yes |
-| Bridge network (default) | Yes | Yes |
+| Container options                                              | Topic visible | Data received |
+| -------------------------------------------------------------- | :-----------: | :-----------: |
+| `--net=host`                                                   | Yes           | **No**        |
+| `--net=host --ipc=host`, container running as `root`           | Yes           | **No**        |
+| `--net=host --ipc=host --user $(id -u):$(id -g)`               | Yes           | Yes           |
+| `--net=host -v /dev/shm:/dev/shm`, container running as `root` | Yes           | **No**        |
+| `--net=host -v /dev/shm:/dev/shm --user $(id -u):$(id -g)`     | Yes           | Yes           |
+| `--net=host` with `FASTDDS_BUILTIN_TRANSPORTS=UDPv4`           | Yes           | Yes           |
+| Bridge network (default)                                       | Yes           | Yes           |
 
 The plain `--net=host` case failed in almost all my runs; once, right after the shared memory tests, data did get through. Don't take a lucky run as proof that your setup is right.
 

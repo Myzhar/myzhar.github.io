@@ -49,7 +49,9 @@ ROS 2 was built to address the real-time, security, and multi-robot requirements
 
 This series exists because these concepts are often scattered across official documentation, forum threads, and outdated blog posts. Each tutorial here distills a single topic into a focused, up-to-date explanation with runnable examples, so you can build a solid mental model instead of just copying commands. Bookmark this page and come back to it as your projects grow in complexity; new tutorials are added regularly as the ROS 2 ecosystem evolves.
 
-|  | Tutorial | Level | Description |
+<!-- markdownlint-disable MD055 MD056 -->
+
+| | Tutorial | Level | Description |
 | :----: | :------: | :----: | :---------- |
 | [![Understanding ROS 2](/assets/images/ros2/understanding-ros2.jpg)](/tutorials/ros2/understanding-ros2/) | [**Understanding ROS 2**](/tutorials/ros2/understanding-ros2/) | Getting started | An introduction to ROS 2, including a brief history, an overview of key concepts and core components, and a look at the framework's capabilities. |
 | [![Install ROS 2 on Ubuntu: Jazzy, Lyrical and Humble](/assets/images/ros2/installing-ros2.jpg)](/tutorials/ros2/installing-ros2/) | [**Install ROS 2 on Ubuntu: Jazzy, Lyrical and Humble**](/tutorials/ros2/installing-ros2/) | Getting started | A step-by-step guide to installing ROS 2 on your system, covering prerequisites and instructions for Ubuntu-based platforms. |
@@ -68,6 +70,8 @@ This series exists because these concepts are often scattered across official do
 | [![ROS 2 QoS Profiles and Compatibility Explained](/assets/images/ros2/understanding-ros2-qos.jpg)](/tutorials/ros2/understanding-ros2-qos/) | [**ROS 2 QoS Profiles and Compatibility Explained**](/tutorials/ros2/understanding-ros2-qos/) | Advanced | A deep dive into Quality of Service: why QoS matters, every QoS policy explained, publisher/subscriber compatibility tables, and how to tune QoS using node parameters and `qos_overrides`. |
 | [![ROS 2 on Multiple Machines: ROS_DOMAIN_ID and Discovery](/assets/images/ros2/ros2-multi-machine-networking.jpg)](/tutorials/ros2/ros2-multi-machine-networking/) | [**ROS 2 on Multiple Machines**](/tutorials/ros2/ros2-multi-machine-networking/) | Advanced | Run ROS 2 across machines: `ROS_DOMAIN_ID`, DDS discovery, static peers, the Fast DDS Discovery Server and Zenoh, the firewall, and the Docker, WSL2 and Jetson traps. |
 {: style="table-layout: fixed;" }
+
+<!-- markdownlint-enable MD055 MD056 -->
 
 <style>
   table th:nth-child(1), table td:nth-child(1) { width: 20%; }

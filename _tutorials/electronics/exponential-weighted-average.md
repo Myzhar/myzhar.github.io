@@ -85,14 +85,14 @@ This is exactly the *α = 1 - 1/N* of the derivation above. *W* is the **time co
 
 There is a second way to match an EWA to a moving average of *N* samples, and it is worth knowing because it gives different numbers: choose *α = (N - 1)/(N + 1)*. With this value the EWA has the same **noise reduction** as the moving average (the variance of white noise is divided by *N* in both cases) and the same mean age of the samples, *(N - 1)/2*. Reversing it, an EWA with weight *α* filters noise like a moving average of *N = (1 + α)/(1 - α)* samples.
 
-| α | Time constant 1/(1 - α) | Moving average with the same noise reduction |
-| :---: | :---: | :---: |
-| 0.9 | 10 | 19 |
-| 0.95 | 20 | 39 |
-| 0.97 | ≈ 33 | ≈ 66 |
-| 0.975 | 40 | 79 |
-| 0.98 | 50 | 99 |
-| 0.99 | 100 | 199 |
+| α     | Time constant 1/(1 - α) | Moving average with the same noise reduction |
+| :---: | :---------------------: | :------------------------------------------: |
+| 0.9   | 10                      | 19                                           |
+| 0.95  | 20                      | 39                                           |
+| 0.97  | ≈ 33                    | ≈ 66                                         |
+| 0.975 | 40                      | 79                                           |
+| 0.98  | 50                      | 99                                           |
+| 0.99  | 100                     | 199                                          |
 
 In practice: use *W = 1/(1 - α)* as an intuition of "how far back the filter remembers", and *α = (N - 1)/(N + 1)* when you replace an existing moving average and want the same amount of smoothing.
 

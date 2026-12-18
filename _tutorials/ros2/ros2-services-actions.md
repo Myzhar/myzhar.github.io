@@ -112,13 +112,13 @@ The type of an action, defined in a `.action` file, has three parts: the goal, t
 
 The box at the bottom of the diagram reveals the secret of actions: **an action is not a new kind of communication**. It is a combination of three services and two topics, which ROS 2 creates for you under a hidden namespace:
 
-| Under `/stress_test/_action/` | Kind | What it carries |
-| :---- | :---- | :---- |
-| `send_goal` | service | the goal, and the answer: accepted or rejected |
-| `cancel_goal` | service | the cancel request, and the answer |
-| `get_result` | service | the request for the result, answered when the goal ends |
-| `feedback` | topic | the feedback messages |
-| `status` | topic | the state of every goal of the server |
+| Under `/stress_test/_action/` | Kind    | What it carries                                         |
+| :---------------------------- | :------ | :------------------------------------------------------ |
+| `send_goal`                   | service | the goal, and the answer: accepted or rejected          |
+| `cancel_goal`                 | service | the cancel request, and the answer                      |
+| `get_result`                  | service | the request for the result, answered when the goal ends |
+| `feedback`                    | topic   | the feedback messages                                   |
+| `status`                      | topic   | the state of every goal of the server                   |
 
 Like a service, an action has one server and any number of clients, and the ROS 2 documentation gives the same warning about two servers with the same name.
 
@@ -126,17 +126,17 @@ Like a service, an action has one server and any number of clients, and the ROS 
 
 This is the core question of the tutorial, so here is everything side by side:
 
-| | Topic | Service | Action |
-| :---- | :---- | :---- | :---- |
-| **Pattern** | publish and subscribe | request and response | goal, feedback and result |
-| **Who receives** | every subscriber | only the client that called | the client that sent the goal (feedback and status are topics that any node can read) |
-| **Answer** | none | one response | accepted or rejected, then feedback, then one result |
-| **Duration** | continuous stream | short, milliseconds | long, seconds or minutes |
-| **Progress** | no | no | yes, with feedback |
-| **Cancel** | no | no | yes |
-| **Endpoints** | any number of each | one server, many clients | one server, many clients |
-| **Interface file** | `.msg` | `.srv` | `.action` |
-| **Examples** | sensor data, robot state, velocity commands | read or change a setting, enable a motor, parameters | navigate to a pose, move an arm, dock, stress test |
+|                    | Topic                                       | Service                                              | Action                                                                                |
+| :----------------- | :------------------------------------------ | :--------------------------------------------------- | :------------------------------------------------------------------------------------ |
+| **Pattern**        | publish and subscribe                       | request and response                                 | goal, feedback and result                                                             |
+| **Who receives**   | every subscriber                            | only the client that called                          | the client that sent the goal (feedback and status are topics that any node can read) |
+| **Answer**         | none                                        | one response                                         | accepted or rejected, then feedback, then one result                                  |
+| **Duration**       | continuous stream                           | short, milliseconds                                  | long, seconds or minutes                                                              |
+| **Progress**       | no                                          | no                                                   | yes, with feedback                                                                    |
+| **Cancel**         | no                                          | no                                                   | yes                                                                                   |
+| **Endpoints**      | any number of each                          | one server, many clients                             | one server, many clients                                                              |
+| **Interface file** | `.msg`                                      | `.srv`                                               | `.action`                                                                             |
+| **Examples**       | sensor data, robot state, velocity commands | read or change a setting, enable a motor, parameters | navigate to a pose, move an arm, dock, stress test                                    |
 
 To choose, ask these questions in order:
 
