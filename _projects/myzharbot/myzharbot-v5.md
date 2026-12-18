@@ -47,7 +47,7 @@ gallery_design2019:
       title: "The first printed wheel, 13 September 2019"
     - url: /assets/images/projects/myzharbot/v5/2019/first-drive-sprocket.jpg
       image_path: /assets/images/projects/myzharbot/v5/2019/first-drive-sprocket.jpg
-      alt: "A black 3D printed drive sprocket with an aluminium hub"
+      alt: "A black 3D printed drive sprocket with an aluminum hub"
       title: "The first drive sprocket, 27 September 2019"
     - url: /assets/images/projects/myzharbot/v5/2019/wheel-and-yellow-support.jpg
       image_path: /assets/images/projects/myzharbot/v5/2019/wheel-and-yellow-support.jpg
@@ -277,7 +277,7 @@ gallery_build2023:
 gallery_mf2023:
     - url: /assets/images/projects/myzharbot/v5/red-chassis-frame.jpg
       image_path: /assets/images/projects/myzharbot/v5/red-chassis-frame.jpg
-      alt: "The red printed chassis frame with aluminium profiles between the two tracks"
+      alt: "The red printed chassis frame with aluminum profiles between the two tracks"
       title: "The chassis frame, October 2023"
     - url: /assets/images/projects/myzharbot/v5/red-chassis-electronics.jpg
       image_path: /assets/images/projects/myzharbot/v5/red-chassis-electronics.jpg

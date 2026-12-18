@@ -80,19 +80,19 @@ gallery_sprockets:
       title: "A 3D printed active sprocket, April 2016"
     - url: /assets/images/projects/myzharbot/v4/2016/passive-sprocket-bearing.jpg
       image_path: /assets/images/projects/myzharbot/v4/2016/passive-sprocket-bearing.jpg
-      alt: "A 3D printed passive sprocket with an aluminium flange and bearing in the middle"
+      alt: "A 3D printed passive sprocket with an aluminum flange and bearing in the middle"
       title: "A passive sprocket with its bearing"
     - url: /assets/images/projects/myzharbot/v4/2016/aluminium-flange-bearing.jpg
       image_path: /assets/images/projects/myzharbot/v4/2016/aluminium-flange-bearing.jpg
-      alt: "An aluminium flange with a bearing, next to its screws and washers"
-      title: "The aluminium flange with the bearing"
+      alt: "An aluminum flange with a bearing, next to its screws and washers"
+      title: "The aluminum flange with the bearing"
     - url: /assets/images/projects/myzharbot/v4/2016/sprockets-on-motors.jpg
       image_path: /assets/images/projects/myzharbot/v4/2016/sprockets-on-motors.jpg
       alt: "Two black 3D printed sprockets mounted on the gearmotors, on the transparent track frame"
       title: "The active sprockets on the motors, May 2016"
     - url: /assets/images/projects/myzharbot/v4/2016/sprocket-in-track.jpg
       image_path: /assets/images/projects/myzharbot/v4/2016/sprocket-in-track.jpg
-      alt: "A passive sprocket with its aluminium flange mounted inside the transparent track frame"
+      alt: "A passive sprocket with its aluminum flange mounted inside the transparent track frame"
       title: "A passive sprocket in the track"
     - url: /assets/images/projects/myzharbot/v4/2016/track-assembled-new-sprockets.jpg
       image_path: /assets/images/projects/myzharbot/v4/2016/track-assembled-new-sprockets.jpg

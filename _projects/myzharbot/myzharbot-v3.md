@@ -602,13 +602,13 @@ Each track is a chain of rubber elements, 3" wide: I measured 76.6 mm with the c
 
 {% include gallery id="gallery_track_element" caption="A single track element, June 2014" %}
 
-The main bases fit completely inside the track supports, and four aluminium bars make the whole structure stiffer. The complete robot was 42 cm long, 36.5 cm wide and 16 cm high, and weighed more than 2 kg.
+The main bases fit completely inside the track supports, and four aluminum bars make the whole structure stiffer. The complete robot was 42 cm long, 36.5 cm wide and 16 cm high, and weighed more than 2 kg.
 
 ### The components
 
 | Group        | Components                                                                                                                                                                                                                                                                                                         |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Chassis      | Laser-cut 5 mm chassis; 4 aluminium square bars (2 long, 2 short) with Lynxmotion 4-40 screws and washers; M3 spacers, bolts, nuts and washers; M4 screws to fix the motors                                                                                                                                        |
+| Chassis      | Laser-cut 5 mm chassis; 4 aluminum square bars (2 long, 2 short) with Lynxmotion 4-40 screws and washers; M3 spacers, bolts, nuts and washers; M4 screws to fix the motors                                                                                                                                        |
 | Tracks       | 3 sets of Lynxmotion 3" wide track (21 links each, for two tracks of 30 links), Lynxmotion 9-tooth and 6-tooth sprockets, HUB-13 passive idler hubs, 8 mm motor hubs                                                                                                                                               |
 | Motors       | 2 Micromotors e192-12-18 gearmotors with CUI AMT102-V quadrature encoders; motor driver: the Katodo RoboPonte-MD, replaceable by two miniIBT H-bridges                                                                                                                                                             |
 | Sensors      | Asus Xtion Pro Live, SoftKinetic DepthSense DS325, ST iNemo-M1 Discovery 9-DoF IMU                                                                                                                                                                                                                                 |

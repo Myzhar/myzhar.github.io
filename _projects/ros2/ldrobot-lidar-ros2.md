@@ -137,7 +137,7 @@ Includes the core bringup and adds a Nav2 `lifecycle_manager` node that handles 
 ros2 launch ldlidar_node ldlidar_with_mgr.launch.py
 ```
 
-### Interactive visualisation in RViz2
+### Interactive visualization in RViz2
 
 Starts the node, the lifecycle manager, and a pre-configured RViz2 instance showing the 2D laser scan. Useful for quick bring-up and sensor validation:
 
@@ -212,7 +212,7 @@ The key integration points are:
 
 {% include video id="mbKwmK3Yjus" provider="youtube" %}
 
-*LD19 lifecycle node bring-up and live scan visualisation in RViz2.*
+*LD19 lifecycle node bring-up and live scan visualization in RViz2.*
 
 {% include video id="zyggXjW6cDo" provider="youtube" %}
 

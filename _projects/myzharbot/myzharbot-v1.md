@@ -11,7 +11,7 @@ header:
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/myzharbot/v1/MyzharBot-v1.0.jpg
   teaser: /assets/images/projects/myzharbot/v1/MyzharBot-v1.0.jpg
-  og_image_alt: "Open tracked robot chassis with two DC motors, a LiPo battery, red control boards and colourful wiring"
+  og_image_alt: "Open tracked robot chassis with two DC motors, a LiPo battery, red control boards and colorful wiring"
 layout: single
 classes: single
 gallery_pandaboard:
@@ -206,7 +206,7 @@ On Saturday 5 January 2013, **Il Tirreno**, the Tuscan daily newspaper, dedicate
 
 ## What went wrong
 
-The hardware worked, but the software quickly became the real problem. Every piece had to be written from scratch: the communication with the ground control station, the video streaming, the motor controller interface... Each new feature meant writing and debugging another layer of infrastructure before I could even start working on the robot behaviour.
+The hardware worked, but the software quickly became the real problem. Every piece had to be written from scratch: the communication with the ground control station, the video streaming, the motor controller interface... Each new feature meant writing and debugging another layer of infrastructure before I could even start working on the robot behavior.
 
 ROS already existed at that time, and I had heard about it, but I wrongly thought that building everything myself would be easier and faster. I was a young and naive engineer...
 
