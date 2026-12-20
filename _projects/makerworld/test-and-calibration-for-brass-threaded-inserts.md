@@ -18,6 +18,9 @@ header:
     - label: "<i class='fas fa-cube'></i> Download on MakerWorld"
       url: "https://makerworld.com/en/models/198751-test-and-calibration-for-brass-threaded-inserts"
       target: _blank
+    - label: "<i class='fas fa-user-plus'></i> Follow me on MakerWorld"
+      url: "https://makerworld.com/@myzhar"
+      target: _blank
 layout: single
 classes: single
 

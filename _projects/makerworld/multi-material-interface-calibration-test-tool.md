@@ -18,6 +18,9 @@ header:
     - label: "<i class='fas fa-cube'></i> Download on MakerWorld"
       url: "https://makerworld.com/en/models/464717-multi-material-interface-calibration-test-tool"
       target: _blank
+    - label: "<i class='fas fa-user-plus'></i> Follow me on MakerWorld"
+      url: "https://makerworld.com/@myzhar"
+      target: _blank
 layout: single
 classes: single
 
