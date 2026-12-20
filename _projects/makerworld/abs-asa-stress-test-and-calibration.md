@@ -21,6 +21,9 @@ header:
     - label: "<i class='fas fa-cube'></i> 3D Model on Onshape"
       url: "https://cad.onshape.com/documents/983ac572c575ad90eec56080/w/ad6133a1d5e53377ef56fd71/e/a11e37f7c28f171bd058486f?renderMode=0&uiState=65cdf8580bc2b577b9022890"
       target: _blank
+    - label: "<i class='fas fa-user-plus'></i> Follow me on MakerWorld"
+      url: "https://makerworld.com/@myzhar"
+      target: _blank
 layout: single
 classes: single
 
