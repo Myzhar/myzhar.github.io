@@ -25,6 +25,7 @@ Environment:
   GROUP_MARGIN       visitors needed, beyond a tie, to take a place in a higher group (default 1)
 """
 import datetime as dt
+import http.client
 import json
 import os
 import re
@@ -97,12 +98,17 @@ RETRY_WAIT = 15      # seconds before the first retry, doubled each time (at mos
 RETRY_CODES = {404, 429, 500, 502, 503, 504}
 
 
+class GoatCounterUnavailable(Exception):
+    """GoatCounter kept failing with transient errors after all the retries."""
+
+
 def request_json(req, label):
     """GET a GoatCounter API URL, retrying transient errors.
 
     GoatCounter sometimes answers 404 "not found" for a valid stats request and
-    succeeds a minute later, so 404 is retried together with rate limits and
-    server errors.
+    succeeds a minute later, and sometimes closes the connection without an
+    answer, so 404, rate limits, server errors and connection errors are all
+    retried. Other HTTP errors, like 401 for a bad token, stop the script at once.
     """
     wait = RETRY_WAIT
     for attempt in range(1, RETRIES + 2):
@@ -111,14 +117,15 @@ def request_json(req, label):
                 return json.load(resp)
         except urllib.error.HTTPError as err:
             body = err.read().decode("utf-8", "replace")[:500]
-            if err.code not in RETRY_CODES or attempt > RETRIES:
+            if err.code not in RETRY_CODES:
                 sys.exit(f"GoatCounter API error {err.code} for {label} "
                          f"(attempt {attempt}/{RETRIES + 1}): {body}")
             msg = f"GoatCounter API error {err.code} for {label}: {body.strip()}"
-        except (urllib.error.URLError, TimeoutError) as err:
-            if attempt > RETRIES:
-                sys.exit(f"GoatCounter API unreachable for {label} (attempt {attempt}/{RETRIES + 1}): {err}")
-            msg = f"GoatCounter API unreachable for {label}: {err}"
+        except (OSError, http.client.HTTPException) as err:
+            # URLError, timeouts, and connections closed without an answer (RemoteDisconnected)
+            msg = f"GoatCounter API unreachable for {label}: {err!r}"
+        if attempt > RETRIES:
+            raise GoatCounterUnavailable(f"{msg} (attempt {attempt}/{RETRIES + 1})")
         print(f"{msg}; retry {attempt}/{RETRIES} in {wait} s", file=sys.stderr, flush=True)
         time.sleep(wait)
         wait *= 2
@@ -156,7 +163,16 @@ def main():
     margin = int(os.environ.get("GROUP_MARGIN", "1"))
 
     tutorials = tutorial_urls()
-    counts = fetch_hits(code, token, days)
+    try:
+        counts = fetch_hits(code, token, days)
+    except GoatCounterUnavailable as err:
+        if not OUTPUT.exists():
+            sys.exit(str(err))
+        # Keep yesterday's ranking: a GoatCounter hiccup is not worth a failed run,
+        # and the next scheduled run will update the groups
+        print(f"::warning title=GoatCounter unavailable::{err}. "
+              f"Keeping the current {OUTPUT.relative_to(ROOT)}.")
+        return
     prev = previous_groups()
 
     # Each group above the previous one adds `margin` to the score, so at a group boundary
