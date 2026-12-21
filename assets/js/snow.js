@@ -3,7 +3,8 @@
    - Runs only from 1 December to 6 January; outside that window this script does nothing,
      so it can stay in the site all year.
    - The snow is drawn on one fixed canvas that ignores the mouse, so links and text below it
-     keep working. The number of flakes grows with the window size, up to a limit.
+     keep working. Flakes have different sizes and shapes (six-armed crystals and small soft
+     dots), and turn slowly as they fall. Their number grows with the window size, up to a limit.
    - The button sits next to the "Back to top" button (assets/js/back-to-top.js) and is always
      visible. The reader's choice is remembered in this browser (localStorage).
    - Readers who asked the system for reduced motion get no snow unless they turn it on.
@@ -17,8 +18,8 @@
   if (window.myzharIsBot) return;
 
   var STORAGE_KEY = "myzhar-snow";
-  var MAX_FLAKES = 140;
-  var PIXELS_PER_FLAKE = 9000;  // one flake every 9000 CSS pixels of window area
+  var MAX_FLAKES = 110;
+  var PIXELS_PER_FLAKE = 11000;  // one flake every 11000 CSS pixels of window area
 
   function savedChoice() {
     try {
@@ -69,17 +70,87 @@
   var frame = 0;
   var last = 0;
 
+  // Snowflake shapes, drawn once on small canvases and then copied, rotated and scaled,
+  // for every flake: much cheaper than drawing each crystal line by line at every frame.
+  var SPRITE = 64;  // size of each shape canvas, in pixels
+  var shapes = [];
+
+  function arm(c, len, branches) {
+    // One arm of the crystal, pointing up from the centre, with side branches
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.lineTo(0, -len);
+    for (var i = 0; i < branches.length; i++) {
+      var b = branches[i];  // [position along the arm, branch length]
+      c.moveTo(0, -len * b[0]);
+      c.lineTo(-len * b[1], -len * (b[0] + b[1]));
+      c.moveTo(0, -len * b[0]);
+      c.lineTo(len * b[1], -len * (b[0] + b[1]));
+    }
+    c.stroke();
+  }
+
+  function makeShape(drawArm, lineWidth, center) {
+    var sprite = document.createElement("canvas");
+    sprite.width = sprite.height = SPRITE;
+    var c = sprite.getContext("2d");
+    c.translate(SPRITE / 2, SPRITE / 2);
+    c.strokeStyle = "#fff";
+    c.fillStyle = "#fff";
+    c.lineCap = "round";
+    c.lineWidth = lineWidth;
+    for (var k = 0; k < 6; k++) {
+      drawArm(c);
+      c.rotate(Math.PI / 3);
+    }
+    if (center) {
+      c.beginPath();
+      for (var j = 0; j < 6; j++) {
+        var a = (Math.PI / 3) * j + Math.PI / 6;
+        c.lineTo(Math.cos(a) * center, Math.sin(a) * center);
+      }
+      c.closePath();
+      c.fill();
+    }
+    return sprite;
+  }
+
+  function makeDot() {
+    var sprite = document.createElement("canvas");
+    sprite.width = sprite.height = SPRITE;
+    var c = sprite.getContext("2d");
+    var g = c.createRadialGradient(SPRITE / 2, SPRITE / 2, 0, SPRITE / 2, SPRITE / 2, SPRITE / 2);
+    g.addColorStop(0, "rgba(255,255,255,1)");
+    g.addColorStop(0.45, "rgba(255,255,255,0.8)");
+    g.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = g;
+    c.fillRect(0, 0, SPRITE, SPRITE);
+    return sprite;
+  }
+
+  var R = SPRITE / 2 - 3;  // arm length that fills the shape canvas
+  shapes.push(makeDot());  // shape 0: soft round flake, for the smallest and farthest ones
+  shapes.push(makeShape(function (c) { arm(c, R, []); }, 3.5, 4));                          // plain star
+  shapes.push(makeShape(function (c) { arm(c, R, [[0.55, 0.28]]); }, 3, 0));                 // one pair of branches
+  shapes.push(makeShape(function (c) { arm(c, R, [[0.35, 0.22], [0.65, 0.2]]); }, 2.6, 0)); // fern-like
+  shapes.push(makeShape(function (c) { arm(c, R * 0.85, [[0.75, 0.18]]); }, 3, 9));         // plate with a hexagon centre
+
   function newFlake(anywhere) {
-    var r = 1 + Math.random() * 2.6;  // radius in CSS pixels
+    // Size: many small flakes, fewer big ones
+    var size = 4 + Math.pow(Math.random(), 2.2) * 16;  // diameter in CSS pixels, 4 to 20
+    var shape = size < 6 ? 0 : 1 + Math.floor(Math.random() * (shapes.length - 1));
     return {
       x: Math.random() * width,
-      y: anywhere ? Math.random() * height : -r - Math.random() * 40,
-      r: r,
-      speed: 18 + r * 14 + Math.random() * 12,  // pixels per second; bigger flakes fall faster
-      drift: 6 + Math.random() * 14,            // sideways sway, in pixels
+      y: anywhere ? Math.random() * height : -size - Math.random() * 40,
+      size: size,
+      shape: shape,
+      speed: 14 + size * 3.2 + Math.random() * 12,     // pixels per second; bigger flakes fall faster
+      drift: 6 + Math.random() * 16,                   // sideways sway, in pixels
       phase: Math.random() * Math.PI * 2,
-      sway: 0.4 + Math.random() * 0.8,          // sway frequency, in radians per second
-      alpha: 0.45 + Math.random() * 0.45
+      sway: 0.4 + Math.random() * 0.8,                 // sway frequency, in radians per second
+      angle: Math.random() * Math.PI,
+      spin: (Math.random() - 0.5) * 1.2,               // rotation, in radians per second
+      alpha: shape === 0 ? 0.5 + Math.random() * 0.4 : 0.6 + Math.random() * 0.35
     };
   }
 
@@ -91,7 +162,6 @@
     canvas.height = Math.round(height * ratio);
     canvas.style.width = width + "px";
     canvas.style.height = height + "px";
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
     var wanted = Math.min(MAX_FLAKES, Math.round((width * height) / PIXELS_PER_FLAKE));
     while (flakes.length < wanted) flakes.push(newFlake(true));
@@ -104,21 +174,24 @@
     var dt = last ? Math.min((time - last) / 1000, 0.05) : 0;
     last = time;
 
-    ctx.clearRect(0, 0, width, height);
-    ctx.fillStyle = "#fff";
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
       f.y += f.speed * dt;
       f.phase += f.sway * dt;
-      var x = f.x + Math.sin(f.phase) * f.drift;
-      if (f.y - f.r > height) {
+      f.angle += f.spin * dt;
+      if (f.y - f.size > height) {
         flakes[i] = newFlake(false);
         continue;
       }
+      var x = f.x + Math.sin(f.phase) * f.drift;
+      var scale = (f.size / SPRITE) * ratio;
+      var cos = Math.cos(f.angle) * scale;
+      var sin = Math.sin(f.angle) * scale;
+      ctx.setTransform(cos, sin, -sin, cos, x * ratio, f.y * ratio);
       ctx.globalAlpha = f.alpha;
-      ctx.beginPath();
-      ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.drawImage(shapes[f.shape], -SPRITE / 2, -SPRITE / 2);
     }
     ctx.globalAlpha = 1;
     frame = window.requestAnimationFrame(draw);
@@ -137,7 +210,8 @@
     window.cancelAnimationFrame(frame);
     if (clear) {
       canvas.classList.remove("is--visible");
-      ctx.clearRect(0, 0, width, height);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
   }
 
