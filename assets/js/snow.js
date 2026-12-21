@@ -7,6 +7,9 @@
      dots), and turn slowly as they fall. Their number grows with the window size, up to a limit.
    - The button sits next to the "Back to top" button (assets/js/back-to-top.js) and is always
      visible. The reader's choice is remembered in this browser (localStorage).
+   - The mouse pointer acts like wind: flakes near it are blown in the direction it moves, harder
+     when it moves faster, then slowly drift back to falling. Touch screens are left out, so
+     scrolling with a finger doesn't scatter the snow.
    - Readers who asked the system for reduced motion get no snow unless they turn it on.
    - The animation stops while the tab is hidden, to save battery. */
 (function () {
@@ -20,6 +23,13 @@
   var STORAGE_KEY = "myzhar-snow";
   var MAX_FLAKES = 110;
   var PIXELS_PER_FLAKE = 11000;  // one flake every 11000 CSS pixels of window area
+
+  // Wind from the pointer
+  var WIND_RADIUS = 140;     // pixels around the pointer where flakes feel the wind
+  var WIND_GRIP = 9;         // how quickly a flake near the pointer takes the speed of the wind (1/s)
+  var WIND_SHARE = 0.7;      // the wind blows at this fraction of the pointer speed
+  var WIND_DRAG = 1.2;       // how quickly a blown flake loses its extra speed (1/s)
+  var MAX_PUSH = 900;        // highest extra speed of a flake, in pixels per second
 
   function savedChoice() {
     try {
@@ -150,6 +160,8 @@
       sway: 0.4 + Math.random() * 0.8,                 // sway frequency, in radians per second
       angle: Math.random() * Math.PI,
       spin: (Math.random() - 0.5) * 1.2,               // rotation, in radians per second
+      vx: 0,                                           // extra speed from the wind, in pixels per second
+      vy: 0,
       alpha: shape === 0 ? 0.5 + Math.random() * 0.4 : 0.6 + Math.random() * 0.35
     };
   }
@@ -176,16 +188,53 @@
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // The pointer's wind fades out quickly once the pointer stops
+    if (time - pointer.moved > 60) {
+      var calm = Math.exp(-dt * 12);
+      pointer.vx *= calm;
+      pointer.vy *= calm;
+    }
+    var windy = pointer.active && (Math.abs(pointer.vx) + Math.abs(pointer.vy)) > 20;
+    var drag = Math.exp(-dt * WIND_DRAG);
+
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
-      f.y += f.speed * dt;
+      var x = f.x + Math.sin(f.phase) * f.drift;
+
+      if (windy) {
+        var dx = x - pointer.x;
+        var dy = f.y - pointer.y;
+        var d2 = dx * dx + dy * dy;
+        if (d2 < WIND_RADIUS * WIND_RADIUS) {
+          // Closer to the pointer, the flake follows the wind more
+          var near = 1 - Math.sqrt(d2) / WIND_RADIUS;
+          var grip = Math.min(1, near * near * WIND_GRIP * dt * (8 / (4 + f.size)) * 2);
+          f.vx += (pointer.vx * WIND_SHARE - f.vx) * grip;
+          f.vy += (pointer.vy * WIND_SHARE - f.vy) * grip;
+        }
+      }
+      f.vx *= drag;
+      f.vy *= drag;
+      var push = Math.sqrt(f.vx * f.vx + f.vy * f.vy);
+      if (push > MAX_PUSH) {
+        f.vx *= MAX_PUSH / push;
+        f.vy *= MAX_PUSH / push;
+      }
+
+      f.x += f.vx * dt;
+      f.y += (f.speed + f.vy) * dt;
       f.phase += f.sway * dt;
-      f.angle += f.spin * dt;
+      f.angle += (f.spin + f.vx * 0.004) * dt;  // blown flakes spin faster
+
+      // Blown off a side: come back from the other one
+      if (f.x < -f.size * 2) f.x += width + f.size * 4;
+      else if (f.x > width + f.size * 2) f.x -= width + f.size * 4;
+
       if (f.y - f.size > height) {
         flakes[i] = newFlake(false);
         continue;
       }
-      var x = f.x + Math.sin(f.phase) * f.drift;
+      x = f.x + Math.sin(f.phase) * f.drift;
       var scale = (f.size / SPRITE) * ratio;
       var cos = Math.cos(f.angle) * scale;
       var sin = Math.sin(f.angle) * scale;
@@ -239,6 +288,30 @@
     } else {
       start();
     }
+  });
+
+  // The pointer: position and speed, in CSS pixels and pixels per second
+  var pointer = { x: 0, y: 0, vx: 0, vy: 0, t: 0, moved: 0, active: false };
+
+  window.addEventListener("pointermove", function (e) {
+    if (e.pointerType === "touch") return;
+    var t = e.timeStamp || window.performance.now();
+    if (pointer.active && t > pointer.t) {
+      var dts = Math.max((t - pointer.t) / 1000, 0.004);
+      // Smoothed, so one jumpy event doesn't make a gust
+      pointer.vx = pointer.vx * 0.6 + ((e.clientX - pointer.x) / dts) * 0.4;
+      pointer.vy = pointer.vy * 0.6 + ((e.clientY - pointer.y) / dts) * 0.4;
+    }
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    pointer.t = t;
+    pointer.moved = window.performance.now();
+    pointer.active = true;
+  }, { passive: true });
+
+  document.documentElement.addEventListener("pointerleave", function () {
+    pointer.active = false;
+    pointer.vx = pointer.vy = 0;
   });
 
   var resizePending = false;
