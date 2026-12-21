@@ -832,6 +832,82 @@ figure img[loading="lazy"] {
   border-bottom: 3px solid $mz-yellow;
 }
 
+/* Holiday greetings banner under the masthead (_includes/masthead.html), from 1 December to
+   6 January, until the reader closes it */
+.holiday-banner {
+  background-color: $mz-surface;
+  border-bottom: 1px solid $mz-graphite;
+  color: $mz-text;
+  font-size: 0.8rem;
+  line-height: 1.45;
+
+  &[hidden] { display: none; }
+
+  @media print { display: none; }
+}
+
+.holiday-banner__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;  // the tree stays next to the text
+  gap: 0.6rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0.55rem 3.25rem;  // room for the close button on the right
+}
+
+.holiday-banner__tree {
+  flex: 0 0 auto;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.holiday-banner__text {
+  flex: 0 1 auto;
+  margin: 0;
+}
+
+.holiday-banner__xmas { color: #ff6b6b; }
+.holiday-banner__newyear { color: #4cd685; }
+
+.holiday-banner__close {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  transform: translateY(-50%);
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: $mz-muted;
+  font-size: 1.4rem;
+  line-height: 1;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    color: $mz-black;
+    background-color: $mz-yellow;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $mz-yellow-light;
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 600px) {
+  .holiday-banner__inner {
+    justify-content: flex-start;
+    padding: 0.45rem 2.75rem 0.45rem 0.75rem;
+  }
+
+  .holiday-banner__close { right: 0.4rem; }
+}
+
 .greedy-nav,
 .greedy-nav .hidden-links {
   background: $mz-black;
