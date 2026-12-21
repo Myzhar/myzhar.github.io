@@ -1,0 +1,76 @@
+{% assign locale = include.locale | default: site.locale %}
+{% capture logo_path %}{{ site.logo }}{% endcapture %}
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        {% unless logo_path == empty %}
+          <a class="site-logo" href="{{ '/' | relative_url }}"><img src="{{ logo_path | relative_url }}" alt="{{ site.masthead_title | default: site.title }}"></a>
+        {% endunless %}
+        <a class="site-title" href="{{ '/' | relative_url }}">
+          {{ site.masthead_title | default: site.title | escape_once | strip }}
+          {% if site.subtitle %}<span class="site-subtitle">{{ site.subtitle | escape_once | strip }}</span>{% endif %}
+        </a>
+        <ul class="visible-links">
+          {%- for link in site.data.navigation.main -%}
+            <li class="masthead__menu-item">
+              <a
+                href="{{ link.url | relative_url }}"
+                {% if link.description %} title="{{ link.description }}"{% endif %}
+                {% if link.target %} target="{{ link.target }}"{% endif %}
+              >{{ link.title }}</a>
+            </li>
+          {%- endfor -%}
+        </ul>
+        {% if site.search == true %}
+        <button class="search__toggle" type="button">
+          <span class="visually-hidden">{{ site.data.ui-text[locale].search_label | default: "Toggle search" }}</span>
+          <i class="fas fa-search"></i>
+        </button>
+        {% endif %}
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">{{ site.data.ui-text[locale].menu_label | default: "Toggle menu" }}</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+{%- comment -%}
+  Holiday greetings banner, under the masthead. This file is a copy of the theme's masthead.html
+  (mmistakes/minimal-mistakes@475c487), unchanged above this comment.
+  The banner is in the HTML but hidden; the small script right after it shows it from 1 December
+  to 6 January, unless the reader closed it this season. Because the script runs while the page is
+  read, before it is drawn, showing the banner moves nothing on the page (no layout shift).
+  Closing it is remembered for the season (localStorage key myzhar-holiday-banner = the year of
+  that December), so it comes back next December.
+{%- endcomment -%}
+<div class="holiday-banner" id="holiday-banner" role="region" aria-label="Holiday greetings" hidden>
+  <div class="holiday-banner__inner">
+    <span class="holiday-banner__tree" aria-hidden="true">🎄</span>
+    <p class="holiday-banner__text"><strong class="holiday-banner__xmas">Merry Christmas</strong> &amp; <strong class="holiday-banner__newyear">Happy New Year!</strong> Thank you for reading and following my projects this year. Wishing you a warm and joyful holiday season!</p>
+    <button type="button" class="holiday-banner__close" aria-label="Close the holiday greetings" title="Close">&times;</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var banner = document.getElementById("holiday-banner");
+    var now = new Date();
+    var month = now.getMonth();
+    if (!banner || !(month === 11 || (month === 0 && now.getDate() <= 6))) return;
+    var season = String(month === 11 ? now.getFullYear() : now.getFullYear() - 1);
+    try {
+      if (window.localStorage.getItem("myzhar-holiday-banner") === season) return;
+    } catch (e) {}
+    banner.hidden = false;
+    banner.querySelector(".holiday-banner__close").addEventListener("click", function () {
+      banner.hidden = true;
+      try {
+        window.localStorage.setItem("myzhar-holiday-banner", season);
+      } catch (e) {}
+    });
+  })();
+</script>
