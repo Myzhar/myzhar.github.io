@@ -1132,6 +1132,68 @@ figure img[loading="lazy"] {
   }
 }
 
+/* Falling snow (assets/js/snow.js), from 1 December to 6 January. The canvas covers the window
+   above the page content and below the masthead (20) and the buttons (15); it ignores the mouse. */
+.snow-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 14;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+
+  &.is--visible { opacity: 1; }
+
+  @media print { display: none; }
+}
+
+/* The snow button: same look as the "Back to top" button, always visible, just to its left.
+   With the snow off, the snowflake is grey and crossed out. */
+.snow-toggle {
+  position: fixed;
+  right: calc(max(1.25rem, env(safe-area-inset-right)) + 2.75rem + 0.75rem);
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: $mz-yellow;
+  background-color: rgba(31, 34, 38, 0.92);  // $mz-surface, a little see-through
+  border: 1.5px solid $mz-graphite;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+  .snow-toggle__slash { display: none; }
+
+  &[aria-pressed="false"] {
+    color: $mz-muted;
+
+    .snow-toggle__slash { display: inline; }
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: $mz-black;
+    background-color: $mz-yellow;
+    border-color: $mz-yellow;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $mz-yellow-light;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+
+  @media print { display: none; }
+}
+
 // The sticky table of contents reaches down to the bottom of the window: end it above the
 // button, so the button never covers its last entries (theme value: calc(100vh - 7em))
 @media (min-width: 64em) {
