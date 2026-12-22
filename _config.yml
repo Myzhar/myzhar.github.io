@@ -18,12 +18,12 @@ name: "Walter Lucetti"
 description: "Insights, projects, and stories about seeing, thinking, and moving machines."
 url: "https://myzhar.tech"
 repository: "Myzhar/myzhar.github.io/"
-teaser: "/assets/images/MyzharbotLogo.png"
+teaser: "/assets/images/myzharbot-logo.png"
 logo: "/assets/images/myzharbot-logo.png"
-og_image: "/assets/images/MyzharbotLogo.png"
+og_image: "/assets/images/home-og-2026.png"
 # Alt text of og_image, used only by pages without an image of their own: pages with one
 # need header.og_image_alt (checked by .github/scripts/check_preview_images.py)
-og_image_alt: "MyzharBot logo: a drawn tracked robot with exposed colored wiring"
+og_image_alt: "MyzharBot logo, a smiling manga-style tracked robot on a dark card, next to the title Myzhar & MyzharBot and its tagline"
 twitter:
   username: "MyzharBot"
 
