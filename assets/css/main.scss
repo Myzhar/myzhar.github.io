@@ -953,11 +953,21 @@ figure img[loading="lazy"] {
    keep text readable on the light background */
 .search-content .archive__item-title a { color: $text-color; }
 
-/* Logo: the drawing is dark, so it sits on a yellow badge in the black header */
+/* Logo: the robot has its own dark outline, so it sits directly on the black header */
 .greedy-nav .site-logo img {
-  padding: 3px;
-  border-radius: 6px;
-  background-color: $mz-yellow;
+  max-height: 2.4rem;
+}
+
+/* Header title and subtitle in the heading font (Space Grotesk), like the page titles */
+.greedy-nav a.site-title {
+  font-family: $header-font-family;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.greedy-nav .site-subtitle {
+  font-family: $header-font-family;
+  font-weight: 500;
 }
 
 /* "Read" buttons of the cards and pages: yellow outline, filled on hover */

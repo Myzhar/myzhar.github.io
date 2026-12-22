@@ -19,7 +19,7 @@ description: "Insights, projects, and stories about seeing, thinking, and moving
 url: "https://myzhar.tech"
 repository: "Myzhar/myzhar.github.io/"
 teaser: "/assets/images/MyzharbotLogo.png"
-logo: "/assets/images/MyzharbotLogo_transparent.png"
+logo: "/assets/images/myzharbot-logo.png"
 og_image: "/assets/images/MyzharbotLogo.png"
 # Alt text of og_image, used only by pages without an image of their own: pages with one
 # need header.og_image_alt (checked by .github/scripts/check_preview_images.py)
