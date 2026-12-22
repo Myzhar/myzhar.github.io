@@ -1,6 +1,6 @@
 ---
 title: "MyzharBot Motor Control: an STM32G4 Kangaroo x2 Replacement"
-last_modified_at: 2026-12-22 23:47:28 +01:00
+last_modified_at: 2026-12-22 23:58:42 +01:00
 date: 2026-12-22 22:00:00 +01:00
 description: "Why I'm replacing the Kangaroo x2 of MyzharBot with my own STM32G473 motor controller for the Sabertooth 2x32: 2048 PPR encoders, telemetry, RC override."
 excerpt: "The Kangaroo x2 limits the encoders and hides the Sabertooth telemetry. My new STM32G473 carrier board drives the Sabertooth 2x32 directly."
