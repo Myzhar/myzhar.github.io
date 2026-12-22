@@ -109,6 +109,21 @@
   src_size: 89747
   thumb: /assets/images/thumbs/events/RoboBusiness2015/robobusiness-2015-officine-robotiche-stand.jpg
   w: 600
+/assets/images/posts/2026/new-logo/myzharbot-logo-manga.jpg:
+  h: 200
+  src_size: 87056
+  thumb: /assets/images/thumbs/posts/2026/new-logo/myzharbot-logo-manga.jpg
+  w: 600
+/assets/images/posts/2026/new-logo/myzharbot-logo-monogram.jpg:
+  h: 200
+  src_size: 67226
+  thumb: /assets/images/thumbs/posts/2026/new-logo/myzharbot-logo-monogram.jpg
+  w: 600
+/assets/images/posts/2026/new-logo/myzharbot-logo-shield.jpg:
+  h: 200
+  src_size: 110201
+  thumb: /assets/images/thumbs/posts/2026/new-logo/myzharbot-logo-shield.jpg
+  w: 600
 /assets/images/projects/ldrobot-lidar-ros2/ld06.png:
   src_size: 151965
 /assets/images/projects/ldrobot-lidar-ros2/ld19.png:

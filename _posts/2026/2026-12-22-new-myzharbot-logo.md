@@ -37,6 +37,7 @@ categories:
 pinned_tags:
   - "Website"
 tags:
+  - "Mobile Robots"
   - "Website"
 ---
 
