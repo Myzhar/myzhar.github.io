@@ -1,9 +1,9 @@
 ---
 title: "A New Logo for MyzharBot, Drawn by My Brother Diego"
-last_modified_at: 2026-12-22 12:00:00 +01:00
+last_modified_at: 2026-12-22 11:00:00 +01:00
 description: "My brother Diego, the author of the original MyzharBot logo, redesigned it while reviewing myzhar.tech. Here are his three proposals and the one I chose."
 excerpt: "Diego redesigned the MyzharBot logo he created many years ago: three proposals, and the manga-style robot that now sits at the top of the website."
-date: 2026-12-22 12:00:00 +01:00
+date: 2026-12-22 11:00:00 +01:00
 author: "Walter Lucetti"
 layout: single
 classes: single
@@ -16,7 +16,7 @@ noindex: false
 header:
   teaser: /assets/images/posts/2026/new-logo/myzharbot-logo-manga.jpg
   og_image: /assets/images/posts/2026/new-logo/myzharbot-logo-manga.jpg
-  og_image_alt: "The new MyzharBot logo: a smiling manga-style tracked robot with blue tracks and colored wires, next to the text Myzhar & MyzharBot, Beyond Perception / Beyond Robotics"
+  og_image_alt: "The new MyzharBot logo: a smiling manga-style tracked robot with blue tracks and colored wires, next to the text Myzhar & MyzharBot"
 
 gallery_proposals:
     - url: /assets/images/posts/2026/new-logo/myzharbot-logo-shield.jpg
