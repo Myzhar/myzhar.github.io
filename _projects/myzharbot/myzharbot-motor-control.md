@@ -93,7 +93,7 @@ None of this makes the Kangaroo a bad product: it's designed for people who want
 
 The limits above are not theory: I hit them on the real robot, and three tickets with the Dimension Engineering help desk, between 2020 and 2024, tell the story. The support team always answered within a few hours, and their answers were clear and useful; the problem is that this information is not in the documentation.
 
-The speeds in m/s below come from the wheel rpm, with an effective diameter of about 160 mm, the drive sprocket with the track around it. That's the value with the new tracks, and I'll update it with the final version. The tickets date back to the old tracks, so these speeds are approximate.
+The speeds in m/s below come from the wheel rpm, with an effective diameter of about 160 mm, the drive sprocket with the track around it. That's the value with the new tracks. The tickets date back to the old tracks, and I no longer have the original calculations, so these speeds are approximate: I'll redo them with the final design of the tracks.
 
 ### February 2020: RC and serial at the same time
 
@@ -107,7 +107,7 @@ Support explained the limit: 80,000 counts/s in total, 40,000 per channel in mix
 
 ### February 2024: still too slow at 250 lines
 
-With the encoders at 250 lines (1000 counts per revolution), the tuned robot still reached only **130 rpm** on the wheels. Without the Kangaroo I measured 220 rpm, and the documentation says that after a tune the speed is limited by default to 75% of the maximum. I checked the potentiometers and confirmed the speed with an external rpm meter. The numbers explain it again: 40,000 counts/s per channel with 1000 counts per revolution is 2400 rpm on the motor, about **131 rpm** on the wheel.
+With the encoders at 250 lines (1000 counts per revolution), the tuned robot still reached only **130 rpm** on the wheels. Without the Kangaroo I measured 220 rpm. The documentation says that after a tune the speed is limited by default to 75% of the maximum, but that was not the cause: the Kangaroo was missing encoder counts. I checked the potentiometers and confirmed the speed with an external rpm meter. The numbers explain it again: 40,000 counts/s per channel with 1000 counts per revolution is 2400 rpm on the motor, about **131 rpm** on the wheel.
 
 For a no-load motor speed of about 4000 rpm, support suggested **150 PPR**. I went one step lower, to **100 PPR**, and the robot finally reached **about 1.8 m/s and 620°/s**, about 97% of its theoretical maximum of 1.83 m/s, 218 rpm on the wheels.
 
@@ -181,7 +181,7 @@ The WeAct board alone has only pin headers. I could have wired everything on a p
 - **Hardware index on both encoders**: encoder 1 on TIM4 ETR (PA8); encoder 2 on PC11 with an interrupt, or on TIM3 ETR (PB3), selected by jumper JP1.
 - **Sabertooth connector** (JST-XH 4: 5V, 0V, S1, S2): commands on S1, telemetry on S2, and the 5 V of the Sabertooth powers the whole board.
 - **Jetson connector** (JST-XH 3: GND, TX, RX) at 3.3 V, with 100 Ω series resistors.
-- **E-stop input** (JST-XH 2) for a normally closed switch: open or unplugged means STOP. Only the firmware reads this input, so on its own it can't stop the motors if the firmware hangs: the same switch, with a second contact, will also open the E-stop inputs of the Sabertooth (see [below](#to-the-sabertooth-2x32)).
+- **E-stop input** (JST-XH 2) for a normally closed switch: open or unplugged means STOP. Only the firmware reads this input, so on its own it can't stop the motors if the firmware hangs: a hardware stop on the Sabertooth is one of the options I'll analyze (see [below](#to-the-sabertooth-2x32)).
 - **RC receiver input** (3x4 servo header, four channels in the standard S, +, - order), with a [74LVC125A](https://www.lcsc.com/product-detail/C6057.html){:target="_blank"} buffer: the radio overrides the Jetson.
 - **LOG UART** (USART3) for the debug messages when SWO is off, **DEBUG header** with SWO and NRST, and an **AUX header** with four spare pins.
 - **Power path with a Schottky diode** (B5819W): the board runs from the Sabertooth, or from the USB-C of the module on the bench, and the diode prevents the USB from feeding back into the Sabertooth.
@@ -249,9 +249,9 @@ The four wires of J4 go to the signal terminals of the Sabertooth, the same term
 - **S1**: the Packet Serial commands, from USART2 TX (PA2) through 100 Ω.
 - **S2**: the replies of the Sabertooth, with the telemetry, to USART2 RX (PA15) through 330 Ω + 100 pF.
 
-The Sabertooth works in Packet Serial mode: DIP switches 1 and 2 OFF and 4 ON ([USB Sabertooth library documentation](https://www.dimensionengineering.com/software/USBSabertoothArduinoLibrary/html/){:target="_blank"}), switch 5 ON for address 128, and switch 6 OFF to enable the emergency stop inputs: the motors run only while the A1 and A2 terminals are tied to 5 V ([Sabertooth 2x32 manual](https://www.dimensionengineering.com/datasheets/Sabertooth2x32.pdf){:target="_blank"}).
+The Sabertooth works in Packet Serial mode: DIP switches 1 and 2 OFF and 4 ON ([USB Sabertooth library documentation](https://www.dimensionengineering.com/software/USBSabertoothArduinoLibrary/html/){:target="_blank"}), switch 5 ON for address 128, and switch 6 ON until the E-stop inputs are wired: with switch 6 OFF the emergency stop inputs are enabled, and the motors run only while the A1 and A2 terminals are tied to 5 V ([Sabertooth 2x32 manual](https://www.dimensionengineering.com/datasheets/Sabertooth2x32.pdf){:target="_blank"}).
 
-I'll use a two-pole normally closed E-stop switch: one contact goes to the E-STOP connector of the carrier, the other one ties A1 and A2 to the 5V terminal of the Sabertooth. Pressing it opens both: the firmware knows that the robot is stopped, and the Sabertooth stops the motors by itself, even if the firmware hangs.
+The complete E-stop design is a feature I'll analyze in the future. One option is a two-pole normally closed switch: one contact goes to the E-STOP connector of the carrier, the other one ties A1 and A2 to the 5V terminal of the Sabertooth. Pressing it would open both: the firmware would know that the robot is stopped, and the Sabertooth would stop the motors by itself, even if the firmware hangs.
 
 The baud rate of the Sabertooth is raised to 115200 with DEScribe. In DEScribe I will also enable the serial timeout of the Sabertooth: if the carrier stops sending commands, the motors stop by themselves, another safety net besides the watchdogs in the firmware.
 
@@ -271,7 +271,7 @@ The firmware is the next big step, and I will describe it here as soon as it run
 - **Velocity PID on the microcontroller**, at a fixed rate between 200 Hz and 1 kHz, next to the encoders: the Jetson only sends setpoints and gains.
 - **Both gearboxes supported**: the gear ratio of the E192.12.18 and E192.12.25 motors is a parameter, stored in flash and settable from the Jetson.
 - **RC override**, with the [priority rules](#the-rc-input-the-radio-always-wins) described above.
-- **Safety first**: a watchdog on the host messages (no setpoint in 100 ms means zero speed), the independent watchdog of the microcontroller, the E-stop input that forces a FAULT state, and, outside the firmware, the E-stop inputs and the serial timeout of the Sabertooth.
+- **Safety first**: a watchdog on the host messages (no setpoint in 100 ms means zero speed), the independent watchdog of the microcontroller, the E-stop input that forces a FAULT state, and, outside the firmware, the serial timeout of the Sabertooth.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/firmware-control-loop.svg" alt="Animated diagram of the planned firmware. An RC receiver, the Eachine TX6, measured by TIM2 and TIM5 with its CH3 takeover switch, feeds the setpoint arbiter, where the radio wins over the Jetson. The Jetson with ros2_control and the diff_drive_controller sends setpoints to the Jetson link task, USART1 with DMA and COBS plus CRC16 frames, then to the setpoint stage with ramps and limits, then to the velocity PID for both wheels at a fixed rate between 200 Hz and 1 kHz. The PID sends commands to the Sabertooth task, USART2 with DMA and Packet Serial, which drives the Sabertooth 2x32 and the E192 motors. The AMT102-V encoders at 2048 PPR with index are counted by TIM4 and TIM3, extended from 16 to 64 bits, and a velocity estimator closes the feedback loop to the PID and sends the odometry to the Jetson link task, while the Sabertooth telemetry, voltage, current and temperature, goes back to the Jetson link task. A safety supervisor with the host watchdog at 100 ms, the IWDG and the E-stop can force the FAULT state and a zero command. The diagram is labelled planned, work in progress." caption="The planned control loop: the PID runs on the microcontroller, the Jetson sends setpoints and receives odometry and telemetry. The animation is slowed down." %}
 
