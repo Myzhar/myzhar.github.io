@@ -1,7 +1,7 @@
 ---
 title: "MyzharBot: an Open Source Robotic Platform"
 last_modified_at: 2026-12-19 00:38:59 +01:00
-description: "MyzharBot, my open source tracked robot since 2012: five versions, from Modbus motor boards to NVIDIA Jetson, ROS and stereo vision navigation."
+description: "MyzharBot, my open source tracked robot since 2012: five versions, from Modbus motor boards to NVIDIA® Jetson, ROS and stereo vision navigation."
 excerpt: "MyzharBot is an open source and open hardware robotic platform born to study sensor fusion algorithms for autonomous navigation"
 author: "Walter Lucetti"
 index: 1000
@@ -26,7 +26,7 @@ I didn't set out to build a commercial product; I wanted a physical robot I full
 
 ## How the project has evolved
 
-I designed [MyzharBot v1](/projects/myzharbot/myzharbot-v1/) from scratch as a tracked platform, mostly to get the mechanics and low-level control right before touching anything autonomous. With [MyzharBot v2](/projects/myzharbot/myzharbot-v2/) I took my first real steps toward autonomy, improving the hardware and adding early autonomous capabilities. [MyzharBot v3](/projects/myzharbot/myzharbot-v3/) is the version I'm proudest of: powered by an NVIDIA Jetson and advanced AI-driven navigation, it's also the robot that earned me the NVIDIA Jetson™ Champion recognition. [MyzharBot v4](/projects/myzharbot/myzharbot-v4/) is honestly the version I'm least proud of: it had so many mechanical problems that it was almost unusable, and its page tells the hard lesson it taught me. I'm currently working on [MyzharBot v5](/projects/myzharbot/myzharbot-v5/), so check back for updates as I publish them.
+I designed [MyzharBot v1](/projects/myzharbot/myzharbot-v1/) from scratch as a tracked platform, mostly to get the mechanics and low-level control right before touching anything autonomous. With [MyzharBot v2](/projects/myzharbot/myzharbot-v2/) I took my first real steps toward autonomy, improving the hardware and adding early autonomous capabilities. [MyzharBot v3](/projects/myzharbot/myzharbot-v3/) is the version I'm proudest of: powered by an NVIDIA® Jetson and advanced AI-driven navigation, it's also the robot that earned me the NVIDIA® Jetson™ Champion recognition. [MyzharBot v4](/projects/myzharbot/myzharbot-v4/) is honestly the version I'm least proud of: it had so many mechanical problems that it was almost unusable, and its page tells the hard lesson it taught me. I'm currently working on [MyzharBot v5](/projects/myzharbot/myzharbot-v5/), so check back for updates as I publish them.
 
 ## What you'll find in each version's writeup
 
@@ -36,17 +36,17 @@ For every version I document the mechanical design, the electronics and sensors 
 
 ## Work in progress
 
-The robot I'm building now, and the parts of it that get their own page. These pages change as the work goes on.
+This is the robot I'm building now, with the parts of it that have their own page. These pages change as the work goes on.
 
 | | Project | Description |
 | :----: | :------: | :---------- |
-| [![MyzharBot v5](/assets/images/projects/myzharbot/v5/makerfaire-2024-robot.jpg)](/projects/myzharbot/myzharbot-v5/) | [**MyzharBot v5**](/projects/myzharbot/myzharbot-v5/) | The current version, in development. The 3D printable parts of the two tracks are already [on MakerWorld](https://makerworld.com/en/models/44175-myzharbot-v5-tracks){: target="_blank"}. |
+| [![MyzharBot v5](/assets/images/projects/myzharbot/v5/makerfaire-2024-robot.jpg)](/projects/myzharbot/myzharbot-v5/) | [**MyzharBot v5**](/projects/myzharbot/myzharbot-v5/) | The current version. The 3D printable parts of the two tracks are already [on MakerWorld](https://makerworld.com/en/models/44175-myzharbot-v5-tracks){: target="_blank"}. |
 | [![MyzharBot Motor Control](/assets/images/projects/myzharbot/motor-control/motor-control-banner.jpg)](/projects/myzharbot/myzharbot-motor-control/) | [**Motor Control**](/projects/myzharbot/myzharbot-motor-control/) | My STM32G473 carrier board that replaces the Kangaroo x2 and drives the Sabertooth 2x32 directly: high resolution encoders, motor telemetry and my own firmware. |
 {: style="table-layout: fixed;" }
 
 ## Completed versions
 
-The previous versions of MyzharBot. Their development is closed, and their pages are the record of what I built and learned.
+The previous versions of MyzharBot. I no longer work on them, and their pages are the record of what I built and learned.
 
 | | Version | Description |
 | :----: | :------: | :---------- |
