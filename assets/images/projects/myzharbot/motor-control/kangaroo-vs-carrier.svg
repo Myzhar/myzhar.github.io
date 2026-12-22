@@ -6,7 +6,7 @@
 <text x="750" y="48" font-family="'Courier New', monospace" font-size="28" fill="#e2e8f0" text-anchor="middle" font-weight="bold" xml:space="preserve">MyzharBot motor control: before and after</text>
 <text x="40" y="90" font-family="'Courier New', monospace" font-size="20" fill="#94a3b8" text-anchor="start" font-weight="bold" xml:space="preserve">BEFORE: Kangaroo x2 motion controller</text>
 <rect x="40" y="120" width="250" height="160" rx="14" fill="#0f2a1c" stroke="#22c55e" stroke-width="2.5" filter="url(#glow)"/>
-<text x="58" y="152" font-family="'Courier New', monospace" font-size="20" fill="#dcfce7" text-anchor="start" font-weight="bold" xml:space="preserve">NVIDIA Jetson</text>
+<text x="58" y="152" font-family="'Courier New', monospace" font-size="20" fill="#dcfce7" text-anchor="start" font-weight="bold" xml:space="preserve">NVIDIA® Jetson</text>
 <text x="58" y="176" font-family="'Courier New', monospace" font-size="15" fill="#6ee7b7" text-anchor="start" font-weight="normal" xml:space="preserve">AGX Orin, ROS 2</text>
 <text x="58" y="200" font-family="'Courier New', monospace" font-size="16" fill="#dcfce7" text-anchor="start" font-weight="normal" xml:space="preserve">• Nav2, ros2_control</text>
 <text x="58" y="224" font-family="'Courier New', monospace" font-size="16" fill="#dcfce7" text-anchor="start" font-weight="normal" xml:space="preserve">• sends speed setpoints</text>
@@ -25,7 +25,7 @@
 <text x="518" y="395" font-family="'Courier New', monospace" font-size="15" fill="#c4b5fd" text-anchor="start" font-weight="normal" xml:space="preserve">100 PPR = 400 counts/rev</text>
 <rect x="1160" y="340" width="300" height="90" rx="14" fill="#161b22" stroke="#64748b" stroke-width="2.5" filter="url(#glow)"/>
 <text x="1178" y="372" font-family="'Courier New', monospace" font-size="18" fill="#e2e8f0" text-anchor="start" font-weight="bold" xml:space="preserve">2x Micromotors E192</text>
-<text x="1178" y="395" font-family="'Courier New', monospace" font-size="15" fill="#94a3b8" text-anchor="start" font-weight="normal" xml:space="preserve">12 V gearmotors, 18:1 or 25:1</text>
+<text x="1178" y="395" font-family="'Courier New', monospace" font-size="15" fill="#94a3b8" text-anchor="start" font-weight="normal" xml:space="preserve">12 V gearmotors, 18.33:1 or 25:1</text>
 <path d="M 1310 280 L 1310 336" fill="none" stroke="#cbd5e1" stroke-width="2.5" marker-end="url(#arr)" opacity="1.0"/>
 <path d="M 1160 385 L 894 385" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)" stroke-dasharray="3 6" opacity="1.0"/>
 <text x="1025" y="375" font-family="'Courier New', monospace" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="normal" xml:space="preserve">same shaft</text>
@@ -42,7 +42,7 @@
 <text x="1025" y="318" font-family="'Courier New', monospace" font-size="13" fill="#fca5a5" text-anchor="middle" font-weight="normal" xml:space="preserve" font-style="italic">battery, current, temperature: no path to the Jetson</text>
 <text x="40" y="500" font-family="'Courier New', monospace" font-size="20" fill="#94a3b8" text-anchor="start" font-weight="bold" xml:space="preserve">AFTER: Motor IO Carrier, STM32G473</text>
 <rect x="40" y="530" width="250" height="160" rx="14" fill="#0f2a1c" stroke="#22c55e" stroke-width="2.5" filter="url(#glow)"/>
-<text x="58" y="562" font-family="'Courier New', monospace" font-size="20" fill="#dcfce7" text-anchor="start" font-weight="bold" xml:space="preserve">NVIDIA Jetson</text>
+<text x="58" y="562" font-family="'Courier New', monospace" font-size="20" fill="#dcfce7" text-anchor="start" font-weight="bold" xml:space="preserve">NVIDIA® Jetson</text>
 <text x="58" y="586" font-family="'Courier New', monospace" font-size="15" fill="#6ee7b7" text-anchor="start" font-weight="normal" xml:space="preserve">AGX Orin, ROS 2</text>
 <text x="58" y="610" font-family="'Courier New', monospace" font-size="16" fill="#dcfce7" text-anchor="start" font-weight="normal" xml:space="preserve">• Nav2, ros2_control</text>
 <text x="58" y="634" font-family="'Courier New', monospace" font-size="16" fill="#dcfce7" text-anchor="start" font-weight="normal" xml:space="preserve">• sends speed setpoints</text>
@@ -61,7 +61,7 @@
 <text x="518" y="805" font-family="'Courier New', monospace" font-size="15" fill="#c4b5fd" text-anchor="start" font-weight="normal" xml:space="preserve">2048 PPR = 8192 counts/rev + index</text>
 <rect x="1160" y="750" width="300" height="90" rx="14" fill="#161b22" stroke="#64748b" stroke-width="2.5" filter="url(#glow)"/>
 <text x="1178" y="782" font-family="'Courier New', monospace" font-size="18" fill="#e2e8f0" text-anchor="start" font-weight="bold" xml:space="preserve">2x Micromotors E192</text>
-<text x="1178" y="805" font-family="'Courier New', monospace" font-size="15" fill="#94a3b8" text-anchor="start" font-weight="normal" xml:space="preserve">12 V gearmotors, 18:1 or 25:1</text>
+<text x="1178" y="805" font-family="'Courier New', monospace" font-size="15" fill="#94a3b8" text-anchor="start" font-weight="normal" xml:space="preserve">12 V gearmotors, 18.33:1 or 25:1</text>
 <path d="M 1310 690 L 1310 746" fill="none" stroke="#cbd5e1" stroke-width="2.5" marker-end="url(#arr)" opacity="1.0"/>
 <path d="M 1160 795 L 894 795" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)" stroke-dasharray="3 6" opacity="1.0"/>
 <text x="1025" y="785" font-family="'Courier New', monospace" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="normal" xml:space="preserve">same shaft</text>
