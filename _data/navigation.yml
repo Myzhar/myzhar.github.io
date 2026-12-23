@@ -1,6 +1,7 @@
 # Header menu. `collection` adds a dropdown with the sections of that collection: the pages
-# directly in its folder (_projects/*.md, _tutorials/*.md), sorted by `index`. The text of each
-# entry is the page's `menu_title`, or its `title` if missing.
+# directly in its folder (_projects/*.md, _tutorials/*.md), sorted by `index`. Each section opens
+# a second level with the pages of its own folder (_tutorials/ros2/*.md). The text of each entry is
+# the page's `menu_title`, or its `title` if missing.
 main:  
   - title: "News"
     url: /posts/

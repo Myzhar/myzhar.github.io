@@ -12,6 +12,9 @@
           {{ site.masthead_title | default: site.title | escape_once | strip }}
           {% if site.subtitle %}<span class="site-subtitle">{{ site.subtitle | escape_once | strip }}</span>{% endif %}
         </a>
+        {%- capture submenu_arrow -%}
+          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        {%- endcapture %}
         <ul class="visible-links">
           {%- for link in site.data.navigation.main -%}
             {%- comment -%} Sections of the collection: the pages directly in its folder {%- endcomment -%}
@@ -23,7 +26,21 @@
                   {%- assign doc_depth = doc.relative_path | split: "/" | size -%}
                   {%- if doc_depth == 2 -%}
                     {%- assign menu_count = menu_count | plus: 1 -%}
-                    <li><a href="{{ doc.url | relative_url }}">{{ doc.menu_title | default: doc.title | escape_once }}</a></li>
+                    {%- assign doc_title = doc.menu_title | default: doc.title | escape_once -%}
+                    {%- comment -%} Second level: the pages in the folder of the section {%- endcomment -%}
+                    {%- assign doc_folder = doc.relative_path | remove: ".md" | append: "/" -%}
+                    {%- assign doc_pages = menu_docs | where_exp: "d", "d.relative_path contains doc_folder" -%}
+                    <li{% if doc_pages.size > 0 %} class="has-submenu"{% endif %}><a href="{{ doc.url | relative_url }}"><span>{{ doc_title }}</span></a>
+                    {%- if doc_pages.size > 0 -%}
+                      {%- assign submenu_id = doc.url | slugify | prepend: "submenu-" -%}
+                      <button class="submenu__toggle" type="button" aria-expanded="false" aria-controls="{{ submenu_id }}" aria-label="{{ doc_title }} submenu">{{ submenu_arrow }}</button>
+                      <ul class="submenu" id="{{ submenu_id }}">
+                        {%- for d in doc_pages -%}
+                          <li><a href="{{ d.url | relative_url }}"><span>{{ d.menu_title | default: d.title | escape_once }}</span></a></li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- endif -%}
+                    </li>
                   {%- endif -%}
                 {%- endfor -%}
               {%- endif -%}
@@ -36,7 +53,7 @@
               >{{ link.title }}</a>
               {%- if menu_count > 0 %}
               <button class="submenu__toggle" type="button" aria-expanded="false" aria-controls="submenu-{{ link.collection }}" aria-label="{{ link.title | escape }} submenu">
-                <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                {{ submenu_arrow }}
               </button>
               <ul class="submenu" id="submenu-{{ link.collection }}">{{ submenu_items }}</ul>
               {%- endif %}
