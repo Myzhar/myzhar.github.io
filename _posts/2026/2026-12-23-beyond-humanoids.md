@@ -71,7 +71,7 @@ tags:
   - "Stereo Vision"
 ---
 
-2026 has been the year of humanoid robots. Every week brings a new video of a robot walking, dancing, folding clothes or boxing, and the numbers are growing just as fast. According to [Counterpoint Research](https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026){:target="_blank"}, more than 22,000 humanoid robots were shipped in the first half of 2026, nearly 300% more than a year earlier, and the forecast for the whole year is more than 50,000. These counts also include humanoids on wheels. About 97% of the shipments come from Chinese vendors, according to [Smart Analytics Global](https://smartanalyticsglobal.com/global-humanoid-robot-shipments-q3-2026-agibot-ubtech-unitree/){:target="_blank"}.
+2026 has been the year of humanoid robots, I can feel it every day in my work. Every week brings a new video of a robot walking, dancing, folding clothes or boxing, and the numbers are growing just as fast. According to [Counterpoint Research](https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026){:target="_blank"}, more than 22,000 humanoid robots were shipped in the first half of 2026, nearly 300% more than a year earlier, and the forecast for the whole year is more than 50,000. These counts also include humanoids on wheels. About 97% of the shipments come from Chinese vendors, according to [Smart Analytics Global](https://smartanalyticsglobal.com/global-humanoid-robot-shipments-q3-2026-agibot-ubtech-unitree/){:target="_blank"}.
 
 I've been building robots since 2012, and I have a personal opinion about this trend:
 
