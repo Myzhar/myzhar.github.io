@@ -25,6 +25,8 @@ header:
 
 categories:
   - "News"
+pinned_tags:
+  - "Releases"
 tags:
   - "NVIDIA Jetson"
   - "Edge AI"
@@ -72,6 +74,8 @@ I'm also genuinely impressed by the "frontier-class generative AI at the edge" f
 The H1 2027 availability window is the detail I'd flag to anyone planning a design around this: that's a long lead time for a product announced today, and it leaves plenty of room for the roadmap to shift. I'll be keeping an eye on developer kit pricing once it's announced, since that (along with the Jetson™ Orin Nano Super's current $249 price point) has historically been what actually drives adoption in the maker and small robotics community.
 
 What I'm most curious about, though, are the final specifications that NVIDIA® hasn't detailed yet: the hardware video encoders and decoders, camera connectivity, and the hardware ISP. The original Jetson™ Orin Nano shipped without a hardware encoder, and that was a real limitation for anyone streaming video off a robot; you either burned precious compute cycles on software encoding or had to work around it entirely. If the Jetson™ Orin Nano 2 brings back proper hardware encode/decode alongside solid camera and ISP support, that would matter just as much to real deployments as the headline TOPS and power numbers.
+
+For the bigger picture, from the first Jetson™ TK1 to the new rivals of NVIDIA®, read [Beyond Humanoids: Robots That Overcome Human Limits](/posts/beyond-humanoids/).
 
 Stay tuned for more details as NVIDIA® reveals additional information ahead of the planned first-half 2027 launch.
 

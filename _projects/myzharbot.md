@@ -23,7 +23,7 @@ Welcome to **MyzharBot**, my main project since 2012! It's an open source and op
 
 ## Why I built it
 
-I didn't set out to build a commercial product; I wanted a physical robot I fully understood, from the mechanics to the firmware to the navigation stack, so I could experiment with sensor fusion without fighting someone else's black-box platform. Every iteration has been driven by a question I wanted to answer myself: how do I combine wheel odometry with an IMU without drifting, how far can a Jetson push real-time AI-driven navigation, how do I make the mechanics robust enough to survive my own testing.
+I didn't set out to build a commercial product; I wanted a physical robot I fully understood, from the mechanics to the firmware to the navigation stack, so I could experiment with sensor fusion without fighting someone else's black-box platform. Every iteration has been driven by a question I wanted to answer myself: how do I combine wheel odometry with an IMU without drifting, how far can a Jetson push real-time AI-driven navigation, how do I make the mechanics robust enough to survive my own testing. It also has tracks instead of legs for a reason: I prefer [robots that overcome human limits](/posts/beyond-humanoids/) to robots that copy us.
 
 ## How the project has evolved
 
