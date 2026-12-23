@@ -1,10 +1,15 @@
+# Header menu. `collection` adds a dropdown with the sections of that collection: the pages
+# directly in its folder (_projects/*.md, _tutorials/*.md), sorted by `index`. The text of each
+# entry is the page's `menu_title`, or its `title` if missing.
 main:  
   - title: "News"
     url: /posts/
   - title: "Projects"
-    url: /projects/  
+    url: /projects/
+    collection: projects
   - title: "Tutorials"
     url: /tutorials/
+    collection: tutorials
   - title: "Events"
     url: /events/
   - title: "About Me"

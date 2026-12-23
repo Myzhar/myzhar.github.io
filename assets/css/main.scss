@@ -379,6 +379,97 @@ nav.pagination {
   display: inline-flex;
 }
 
+/* Header dropdowns (_includes/masthead.html, assets/js/header-submenu.js): a panel under the
+   item in the header bar, a list expanded in place in the hamburger menu */
+.greedy-nav .submenu {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.greedy-nav .submenu-open > .submenu { display: block; }
+
+.greedy-nav .submenu__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $masthead-link-color;
+  cursor: pointer;
+
+  &:hover { color: $masthead-link-color-hover; }
+
+  svg { transition: transform 0.2s ease; }
+
+  @media (prefers-reduced-motion: reduce) {
+    svg { transition: none; }
+  }
+}
+.greedy-nav .submenu-open > .submenu__toggle svg { transform: rotate(180deg); }
+
+.greedy-nav .visible-links {
+  min-width: 0;   /* same width with and without overflow */
+
+  /* The theme hides what overflows the bar: show it only while a dropdown is open */
+  &:has(.submenu-open) { overflow: visible; }
+
+  .has-submenu {
+    position: relative;
+
+    > a { margin-right: 0; }
+  }
+
+  .submenu__toggle {
+    width: 1.75rem;
+    height: 2rem;
+    margin-right: 0.25rem;
+  }
+
+  .submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 30;
+    min-width: 11rem;
+    padding: 0.35rem 0;
+    border: 1px solid $mz-graphite;
+    border-radius: $border-radius;
+    background: $mz-black;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+
+    a {
+      margin: 0;
+      padding: 0.5rem 1rem;
+      white-space: nowrap;
+
+      &::before { display: none; }   /* no hover underline */
+
+      &:hover,
+      &:focus-visible { background: $mz-graphite; }
+    }
+  }
+}
+
+.greedy-nav .hidden-links {
+  .has-submenu { flex-wrap: wrap; }
+
+  .has-submenu > a { flex: 1; }
+
+  .submenu__toggle {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .submenu {
+    flex-basis: 100%;
+    padding-left: 2.25rem;
+
+    li { border-bottom: 0; }
+  }
+}
+
 /* Bulleted lists in page content: accent-coloured bullets, like the header and sidebar menus */
 .page__content ul > li::marker {
   color: $mz-yellow;

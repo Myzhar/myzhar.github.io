@@ -14,12 +14,32 @@
         </a>
         <ul class="visible-links">
           {%- for link in site.data.navigation.main -%}
-            <li class="masthead__menu-item">
+            {%- comment -%} Sections of the collection: the pages directly in its folder {%- endcomment -%}
+            {%- assign menu_count = 0 -%}
+            {%- capture submenu_items -%}
+              {%- if link.collection -%}
+                {%- assign menu_docs = site[link.collection] | sort: "index" -%}
+                {%- for doc in menu_docs -%}
+                  {%- assign doc_depth = doc.relative_path | split: "/" | size -%}
+                  {%- if doc_depth == 2 -%}
+                    {%- assign menu_count = menu_count | plus: 1 -%}
+                    <li><a href="{{ doc.url | relative_url }}">{{ doc.menu_title | default: doc.title | escape_once }}</a></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+            {%- endcapture -%}
+            <li class="masthead__menu-item{% if menu_count > 0 %} has-submenu{% endif %}">
               <a
                 href="{{ link.url | relative_url }}"
                 {% if link.description %} title="{{ link.description }}"{% endif %}
                 {% if link.target %} target="{{ link.target }}"{% endif %}
               >{{ link.title }}</a>
+              {%- if menu_count > 0 %}
+              <button class="submenu__toggle" type="button" aria-expanded="false" aria-controls="submenu-{{ link.collection }}" aria-label="{{ link.title | escape }} submenu">
+                <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <ul class="submenu" id="submenu-{{ link.collection }}">{{ submenu_items }}</ul>
+              {%- endif %}
             </li>
           {%- endfor -%}
         </ul>
@@ -41,7 +61,9 @@
 
 {%- comment -%}
   Holiday greetings banner, under the masthead. This file is a copy of the theme's masthead.html
-  (mmistakes/minimal-mistakes@475c487), unchanged above this comment.
+  (mmistakes/minimal-mistakes@475c487), unchanged above this comment
+  except for the dropdowns of the items with a `collection` in _data/navigation.yml
+  (opened and closed by assets/js/header-submenu.js).
   The banner is in the HTML but hidden; the small script right after it shows it from 1 December
   to 6 January, unless the reader closed it this season. Because the script runs while the page is
   read, before it is drawn, showing the banner moves nothing on the page (no layout shift).

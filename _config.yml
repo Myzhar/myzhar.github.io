@@ -277,4 +277,5 @@ after_footer_scripts :
   - /assets/js/toc-scrollspy.js
   - /assets/js/quiz-tracking.js
   - /assets/js/back-to-top.js
+  - /assets/js/header-submenu.js
   - /assets/js/snow.js
