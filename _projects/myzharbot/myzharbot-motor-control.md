@@ -22,6 +22,7 @@ categories:
   - "Projects"
 tags:
   - "Mobile Robots"
+  - "Motor Control"
 ---
 
 ## Why a new motor control for MyzharBot

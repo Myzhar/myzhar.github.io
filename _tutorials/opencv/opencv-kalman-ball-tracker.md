@@ -24,9 +24,12 @@ layout: single
 classes: single
 categories:
   - "Tutorials"
+pinned_tags:
+  - "Computer Vision"
 tags:
   - "OpenCV"
   - "Computer Vision"
+  - "Signal Processing"
 ---
 
 {: .notice--info}

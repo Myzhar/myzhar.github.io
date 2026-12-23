@@ -37,6 +37,8 @@ categories:
 tags:
   - "Computer Vision"
   - "Mobile Robots"
+  - "Maker Faire"
+  - "Stereo Vision"
 ---
 
 From 16 to 18 October 2015, [MyzharBot v4](/projects/myzharbot/myzharbot-v4/) made its public debut at [Maker Faire Rome, The European Edition](https://makerfairerome.eu/edizioni/edizione-2015/){:target="_blank"}, which that year moved inside the Sapienza University campus in Rome. As in [2014](/events/2014/maker-faire-rome-2014/), I was at the stand of **Officine Robotiche**.

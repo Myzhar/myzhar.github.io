@@ -27,10 +27,13 @@ layout: single
 classes: single
 categories:
   - "Tutorials"
+pinned_tags:
+  - "Topics, Services & Actions"
 tags:
   - "ROS 2"
   - "C++"
   - "Python"
+  - "Topics, Services & Actions"
 ---
 
 ## Introduction

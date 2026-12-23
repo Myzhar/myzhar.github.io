@@ -41,6 +41,8 @@ categories:
 tags:
   - "Computer Vision"
   - "Mobile Robots"
+  - "Maker Faire"
+  - "Stereo Vision"
 ---
 
 From 20 to 22 October 2023, Maker Faire Rome was at the Fiera di Roma, and [MyzharBot v5](/projects/myzharbot/myzharbot-v5/) made its debut there, at the stand of **Pizza Robotics**. My first Maker Faire Rome with MyzharBot was in [2014](/events/2014/maker-faire-rome-2014/); this time I brought a completely new robot.

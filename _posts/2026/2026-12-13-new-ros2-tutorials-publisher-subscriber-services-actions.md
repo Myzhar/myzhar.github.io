@@ -27,6 +27,7 @@ tags:
   - "ROS 2"
   - "C++"
   - "Python"
+  - "Topics, Services & Actions"
 ---
 
 In the [last news post](/posts/new-ros2-tutorials-workspaces-multiple-machines/) I promised that the next tutorials of the [ROS 2 series](/tutorials/ros2/) would be your first publisher and subscriber, and then services and actions. Both are now online, the result of my evenings and weekend over the last week. With them, the series finally covers the three ways ROS 2 nodes talk to each other, each one with working code in **C++** and **Python**.

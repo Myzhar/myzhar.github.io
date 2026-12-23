@@ -23,6 +23,7 @@ categories:
 tags:
   - "ROS 2"
   - "Linux"
+  - "Namespaces & Remapping"
 ---
 
 ## Introduction

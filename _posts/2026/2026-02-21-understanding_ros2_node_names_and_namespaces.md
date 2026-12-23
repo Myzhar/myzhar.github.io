@@ -22,6 +22,7 @@ categories:
 tags:
   - "ROS 2"
   - "Mobile Robots"
+  - "Namespaces & Remapping"
 ---
 
 I've made a commitment to release at least one new tutorial each week, and I'm particularly excited about this one: it's all about understanding ROS 2 node names and namespaces. While these might seem like simple, foundational concepts, I can tell you from personal experience that mastering them is absolutely crucial for anyone serious about organizing and managing robotic applications effectively.

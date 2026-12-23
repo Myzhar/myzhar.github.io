@@ -27,6 +27,7 @@ categories:
 tags:
   - "ROS 2"
   - "QoS"
+  - "Topics, Services & Actions"
 ---
 
 ## Introduction

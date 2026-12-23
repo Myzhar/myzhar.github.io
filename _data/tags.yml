@@ -134,3 +134,39 @@
 - name: "Career"
   keywords: ["acquired", "acquisition", "career", "new chapter", "joined"]
   aliases: []
+
+- name: "Topics, Services & Actions"
+  keywords: ["publisher", "subscriber", "create_publisher", "create_subscription", "create_service", "create_client", "action server", "action client", "ros2 service", "ros2 action", ".msg", ".srv", ".action", "rosidl", "custom message", "custom messages"]
+  aliases: []
+
+- name: "Namespaces & Remapping"
+  keywords: ["namespace", "namespaces", "remap", "remapping", "node name", "fully qualified name"]
+  aliases: []
+
+- name: "Workspaces & Packages"
+  keywords: ["colcon", "workspace", "workspaces", "package.xml", "ament_cmake", "ament_python", "rosdep", "overlay", "underlay", "colcon build"]
+  aliases: []
+
+- name: "Networking"
+  keywords: ["ROS_DOMAIN_ID", "discovery", "multicast", "network", "networking", "Wi-Fi", "firewall", "subnet", "Discovery Server"]
+  aliases: []
+
+- name: "Diagnostics"
+  keywords: ["diagnostics", "diagnostic_updater", "diagnostic_aggregator", "DiagnosticStatus", "rqt_robot_monitor", "health monitoring"]
+  aliases: []
+
+- name: "Maker Faire"
+  keywords: ["Maker Faire", "makers", "maker community"]
+  aliases: []
+
+- name: "Stereo Vision"
+  keywords: ["stereo", "ZED", "depth camera", "depth map", "disparity", "RGB-D", "StereoLabs"]
+  aliases: []
+
+- name: "Signal Processing"
+  keywords: ["Kalman", "moving average", "exponential weighted", "low-pass", "smoothing", "noise filter", "EWMA"]
+  aliases: []
+
+- name: "Motor Control"
+  keywords: ["motor control", "motor controller", "Sabertooth", "Kangaroo", "encoder", "encoders", "PID", "ros2_control", "H-bridge", "PWM", "motor driver"]
+  aliases: []
