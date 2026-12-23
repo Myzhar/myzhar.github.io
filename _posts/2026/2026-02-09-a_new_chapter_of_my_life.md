@@ -24,6 +24,7 @@ categories:
 tags:
   - "Lidar"
   - "Career"
+  - "Stereo Vision"
 ---
 
 My life has taken an incredibly exciting turn recently. The company I’ve called home since 2018, [StereoLabs](https://www.stereolabs.com/), has been acquired by [Ouster](https://ouster.com/), a global leader in high-resolution digital 3D LiDAR technology. For me, this acquisition isn't just a corporate milestone or a change in the email signature; it marks a profound moment in my professional journey that feels both transformative and deeply personal.

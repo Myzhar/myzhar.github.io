@@ -62,6 +62,7 @@ tags:
   - "ROS 1"
   - "NVIDIA Jetson"
   - "Mobile Robots"
+  - "Maker Faire"
 ---
 
 From 3 to 5 October 2014, MyzharBot was at [Maker Faire Rome, The European Edition](https://makerfairerome.eu/edizioni/edizione-2014/){:target="_blank"}, in the Auditorium Parco della Musica. It was not alone: it was there together with many other robots of **Officine Robotiche**, the same group that had brought it to [Officine Robotiche 2014](/events/2014/officine-robotiche-2014/) in April.

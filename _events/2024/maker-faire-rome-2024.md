@@ -35,6 +35,7 @@ pinned_tags:
 tags:
   - "Navigation"
   - "Mobile Robots"
+  - "Maker Faire"
 ---
 
 From 25 to 27 October 2024, Maker Faire Rome moved to the Gazometro Ostiense, and MyzharBot was there again at the stand of **Pizza Robotics**, one year after its debut at [Maker Faire Rome 2023](/events/2023/maker-faire-rome-2023/). This time it was **MyzharBot v5.1**.

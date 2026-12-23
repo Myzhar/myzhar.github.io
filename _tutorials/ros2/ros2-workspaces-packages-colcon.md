@@ -27,6 +27,7 @@ categories:
 tags:
   - "ROS 2"
   - "C++"
+  - "Workspaces & Packages"
 ---
 
 ## Introduction

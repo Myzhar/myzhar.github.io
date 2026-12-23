@@ -27,6 +27,7 @@ categories:
 tags:
   - "ROS 2"
   - "Mobile Robots"
+  - "Diagnostics"
 ---
 
 ## Introduction

@@ -28,6 +28,7 @@ tags:
   - "ROS 2"
   - "C++"
   - "Python"
+  - "Diagnostics"
 ---
 
 Custom interfaces, as promised in the [last news post](/posts/new-ros2-tutorials-publisher-subscriber-services-actions/), are now online in the [ROS 2 series](/tutorials/ros2/), together with a second tutorial on ROS 2 diagnostics.

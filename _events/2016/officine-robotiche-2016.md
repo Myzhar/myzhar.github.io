@@ -41,6 +41,7 @@ tags:
   - "Computer Vision"
   - "NVIDIA Jetson"
   - "Conferences"
+  - "Stereo Vision"
 ---
 
 On 21 and 22 May 2016, Rome hosted the yearly robotics event organized by **Officine Robotiche**, the non-profit association I was one of the founders of, as in [2014](/events/2014/officine-robotiche-2014/) and [2015](/events/2015/officine-robotiche-2015/). I gave a simple talk about artificial vision applied to robotics: a subject too often taken for granted, and much more complicated than it may seem.

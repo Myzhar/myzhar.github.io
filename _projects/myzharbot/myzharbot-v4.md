@@ -207,6 +207,7 @@ categories:
 tags:
   - "NVIDIA Jetson"
   - "Mobile Robots"
+  - "Stereo Vision"
 ---
 
 ## MyzharBot v4

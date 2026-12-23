@@ -26,7 +26,8 @@ categories:
   - "News"
 tags:
   - "ROS 2"
-  - "Middleware"
+  - "Workspaces & Packages"
+  - "Networking"
 ---
 
 *"Why does ROS 2 say my package doesn't exist?"* and *"Why can't my laptop see the topics of my robot?"* are the two questions I read most often from people who are learning ROS 2. In the last few days, two new tutorials have joined the [ROS 2 series](/tutorials/ros2/), one for each question.
