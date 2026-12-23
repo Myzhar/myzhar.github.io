@@ -379,6 +379,163 @@ nav.pagination {
   display: inline-flex;
 }
 
+/* Header dropdowns (_includes/masthead.html, assets/js/header-submenu.js), on two levels: the
+   sections, and the pages of a section. In the header bar they are a panel under the item and one
+   at its side; in the hamburger menu, lists expanded in place */
+.greedy-nav .submenu {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.greedy-nav .submenu-open > .submenu { display: block; }
+
+.greedy-nav .submenu__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $masthead-link-color;
+  cursor: pointer;
+
+  &:hover { color: $masthead-link-color-hover; }
+
+  svg { transition: transform 0.2s ease; }
+
+  @media (prefers-reduced-motion: reduce) {
+    svg { transition: none; }
+  }
+}
+.greedy-nav .submenu-open > .submenu__toggle svg { transform: rotate(180deg); }
+
+.greedy-nav .visible-links {
+  min-width: 0;   /* same width with and without overflow */
+
+  /* The theme hides what overflows the bar: show it only while a dropdown is open */
+  &:has(.submenu-open) { overflow: visible; }
+
+  > .has-submenu {
+    position: relative;
+
+    > a { margin-right: 0; }
+  }
+
+  .submenu__toggle {
+    width: 1.75rem;
+    height: 2rem;
+    margin-right: 0.25rem;
+  }
+
+  .submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 30;
+    min-width: 11rem;
+    padding: 0.35rem 0;
+    border: 1px solid $mz-graphite;
+    border-radius: $border-radius;
+    background: $mz-black;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+
+    a {
+      margin: 0;
+      padding: 0.35rem 1rem;
+      white-space: nowrap;
+
+      &::before { display: none; }   /* replaced by the one below, as wide as the text */
+    }
+
+    /* Same hover underline as the main items */
+    a > span {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 4px;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 4px;
+        background: $primary-color;
+        transform: scaleX(0);
+        transition: $global-transition;
+      }
+    }
+    a:hover > span::after,
+    a:focus-visible > span::after { transform: scaleX(1); }
+
+    .has-submenu {
+      display: flex;
+      align-items: center;
+
+      > a { flex: 1; }
+    }
+
+    /* Second level: beside the first one, on the side with more room (.submenu--left and
+       --submenu-room are set by the script). At least as tall as the first level, so the mouse
+       can cross from any row */
+    .submenu__toggle svg { transform: rotate(-90deg); }
+    .submenu--left > .submenu__toggle svg { transform: rotate(90deg); }
+
+    .submenu {
+      top: -1px;
+      left: 100%;
+      width: max-content;
+      max-width: min(26rem, var(--submenu-room, 100vw));
+      min-height: calc(100% + 2px);
+      max-height: calc(100vh - 6rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      font-size: 0.85em;
+
+      a { white-space: normal; }
+    }
+    .submenu--left > .submenu {
+      left: auto;
+      right: 100%;
+    }
+  }
+}
+
+.greedy-nav .hidden-links {
+  max-width: min(26rem, calc(100vw - 2rem));   /* long page titles wrap */
+
+  .has-submenu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .has-submenu > a { flex: 1; }
+
+  .submenu__toggle {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .submenu {
+    flex-basis: 100%;
+    min-width: 0;
+    padding-left: 2.25rem;
+
+    li { border-bottom: 0; }
+
+    .submenu {
+      padding-left: 1rem;
+
+      a {
+        font-size: 0.85em;
+        white-space: normal;
+      }
+    }
+  }
+}
+
 /* Bulleted lists in page content: accent-coloured bullets, like the header and sidebar menus */
 .page__content ul > li::marker {
   color: $mz-yellow;
