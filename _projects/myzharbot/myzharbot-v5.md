@@ -360,6 +360,15 @@ gallery_build2024:
       image_path: /assets/images/projects/myzharbot/v5/2024/yellow-body-battery.jpg
       alt: "The battery compartment at the bottom of the yellow body"
       title: "The battery compartment"
+gallery_head2025:
+    - url: /assets/images/projects/myzharbot/v5/2025/myzharbot-head-cad-2025.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2025/myzharbot-head-cad-2025.jpg
+      alt: "CAD model of the MyzharBot Head: ZED stereo cameras in front and rear, orange ZED X One cameras on the sides and an LD19 lidar on top"
+      title: "The MyzharBot Head in Onshape, October 2025"
+    - url: /assets/images/projects/myzharbot/v5/2025/myzharbot-head-2025.jpg
+      image_path: /assets/images/projects/myzharbot/v5/2025/myzharbot-head-2025.jpg
+      alt: "The MyzharBot Head with four ZED cameras and an LD19 lidar, in front of a laptop that shows the four images and the point cloud in RViz"
+      title: "The MyzharBot Head at work, October 2025"
 gallery_panel2024:
     - url: /assets/images/projects/myzharbot/v5/2024/power-panel-prototype.jpg
       image_path: /assets/images/projects/myzharbot/v5/2024/power-panel-prototype.jpg
@@ -565,7 +574,7 @@ In 2021 the project started from a few fixed points:
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Chassis        | Fully 3D printed, with metal inserts for robustness and TPU dampers                                                                                                                                                                  |
 | Main processor | [NVIDIA® Jetson™ Xavier NX](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/){:target="_blank"}, later replaced (see below)                                                                                        |
-| Main sensor    | [ZED 2](https://www.stereolabs.com/){:target="_blank"} stereo camera, for 2D and 3D vision                                                                                                                                           |
+| Main sensor    | [ZED 2](https://www.stereolabs.com/products/zed-2){:target="_blank"} stereo camera, for 2D and 3D vision                                                                                                                             |
 | Motors         | Two [Micromotors e192-12-18](https://www.micromotors.eu/motoriduttori/serie-e192/){:target="_blank"} gearmotors                                                                                                                      |
 | Motor driver   | [Sabertooth 2x32](https://www.dimensionengineering.com/products/sabertooth2x32){:target="_blank"} dual 32 A driver, with a [Kangaroo x2](https://www.dimensionengineering.com/products/kangaroo){:target="_blank"} motion controller |
 | Encoders       | Two [AMT102-V](https://www.sameskydevices.com/product/motion-and-control/rotary-encoders/incremental/modular/amt102-v){:target="_blank"} quadrature encoders, for velocity control and wheel odometry                                |
@@ -668,11 +677,26 @@ In February 2025 I also reprinted the track frames in black and yellow, and I pr
 
 {% include gallery id="gallery_frame2025" caption="The black and yellow track frame and the connector holder, February 2025" %}
 
-In 2025 I worked on new mounts for the stereo camera.
+### The MyzharBot Head: four cameras for a 360° view
+
+In 2025 I worked on new mounts for the cameras. The first one, in February, already held more than one camera.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/camera-mount-2025.jpg" alt="The printed yellow and black stereo camera mount on the workbench" caption="The printed camera mount, February 2025" %}
 
-{% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/camera-mount-cad-2025.jpg" alt="Onshape model of the new stereo camera mount" caption="The new camera mount in Onshape, October 2025" %}
+In October it became the **MyzharBot Head**, a mount that can carry four cameras, to see all around the robot:
+
+| Position | Camera         |
+| -------- | -------------- |
+| Front    | Stereo         |
+| Rear     | Stereo         |
+| Left     | Stereo or mono |
+| Right    | Stereo or mono |
+
+On the top of the head there is an LDRobot LD19 2D lidar, for 360° mapping and for navigation at night, when the cameras have no light to work with. It runs with my [LD Lidar ROS 2 Driver](/projects/ros2/ldrobot-lidar-ros2/).
+
+In the photo below the side cameras are mono, and RViz shows the four images together with the point cloud around the robot.
+
+{% include gallery id="gallery_head2025" layout="half" caption="The MyzharBot Head: the CAD model in Onshape, and the real one, October 2025" %}
 
 <figure class="video-local">
   <video controls muted playsinline preload="none" poster="/assets/videos/projects/myzharbot/v5/sensor-mount-fit-2025.jpg" style="width: 100%; max-height: 640px; background: #000;">
@@ -681,7 +705,20 @@ In 2025 I worked on new mounts for the stereo camera.
   <figcaption>Fitting the printed sensor mount, October 2025</figcaption>
 </figure>
 
-{% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/2025/camera-mount-two-cameras-2025.jpg" alt="The yellow and black mount with two small cameras and their cables, in the workshop" caption="The new mount with two cameras, November 2025" %}
+The base of the camera holder has four strong neodymium magnets, so I can quickly swap the cameras and choose the setup that each test requires:
+
+| Setup                                                                                              | When I use it                                                                                    |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| [ZED X](https://www.stereolabs.com/products/zed-x){:target="_blank"}                               | The standard stereo setup                                                                        |
+| [ZED X Mini](https://www.stereolabs.com/store/products/zed-x-mini-stereo-camera){:target="_blank"} | Shorter depth ranges, to measure objects close to the robot                                      |
+| [ZED X One](https://www.stereolabs.com/products/zed-x-one){:target="_blank"}                       | On the sides, to detect objects when I don't need the depth, or to improve Visual SLAM           |
+| Two [ZED X One](https://www.stereolabs.com/products/zed-x-one){:target="_blank"}                   | A custom stereo pair: a larger baseline to measure farther away, a shorter one to measure closer |
+
+With two ZED X One cameras I choose the baseline, the distance between the two lenses. In the setup below it is 10 cm, between the 5 cm of the ZED X Mini and the 12 cm of the ZED X.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/2025/camera-mount-two-cameras-2025.jpg" alt="The yellow and black mount with two ZED X One cameras and their cables, in the workshop" caption="Two ZED X One cameras as a stereo pair with a 10 cm baseline, November 2025" %}
+
+A head with eyes on every side is one of the things a robot can do better than us: I wrote about it in [Beyond Humanoids](/posts/beyond-humanoids/#stereo-vision-that-measures).
 
 ## The next tracks: Maytronics Dolphin (2026)
 

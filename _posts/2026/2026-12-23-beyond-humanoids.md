@@ -31,12 +31,12 @@ gallery_robonaut:
     title: "Robonaut 2 on the Centaur 2 base"
 
 gallery_head:
-  - url: /assets/images/posts/2026/beyond-humanoids/myzharbot-head-cad.jpg
-    image_path: /assets/images/posts/2026/beyond-humanoids/myzharbot-head-cad.jpg
+  - url: /assets/images/projects/myzharbot/v5/2025/myzharbot-head-cad-2025.jpg
+    image_path: /assets/images/projects/myzharbot/v5/2025/myzharbot-head-cad-2025.jpg
     alt: "CAD model of the MyzharBot Head: ZED stereo cameras in front and rear, orange ZED mono cameras on the sides and a LiDAR in the center"
     title: "The CAD model of the MyzharBot Head"
-  - url: /assets/images/posts/2026/beyond-humanoids/myzharbot-head.jpg
-    image_path: /assets/images/posts/2026/beyond-humanoids/myzharbot-head.jpg
+  - url: /assets/images/projects/myzharbot/v5/2025/myzharbot-head-2025.jpg
+    image_path: /assets/images/projects/myzharbot/v5/2025/myzharbot-head-2025.jpg
     alt: "The MyzharBot Head with four ZED cameras and a LiDAR, in front of a laptop that shows the four images and the point cloud in RViz"
     title: "The MyzharBot Head at work, October 2025"
 gallery_makers:
@@ -146,7 +146,7 @@ And a robot is not limited by the size of a head. Our eyes are about 6 cm apart,
 
 I learned the hard way that it is not easy. On [MyzharBot v2](/projects/myzharbot/myzharbot-v2/) I tried to build a stereo camera with two webcams, and I was too optimistic. With a real stereo camera and a Jetson to process its images, [MyzharBot v4](/projects/myzharbot/myzharbot-v4/) was designed to navigate outdoors, even if its mechanical problems stopped it before its vision could.
 
-[MyzharBot v5](/projects/myzharbot/myzharbot-v5/) goes further, with a head that no human has. The **MyzharBot Head** can mount four cameras, for a 360° view around the robot:
+[MyzharBot v5](/projects/myzharbot/myzharbot-v5/) goes further, with a head that no human has. The [MyzharBot Head](/projects/myzharbot/myzharbot-v5/#the-myzharbot-head-four-cameras-for-a-360-view) can mount four cameras, for a 360° view around the robot:
 
 - **Front**: a stereo camera
 - **Rear**: a stereo camera
