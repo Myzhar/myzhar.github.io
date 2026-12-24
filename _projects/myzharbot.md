@@ -1,7 +1,7 @@
 ---
 title: "MyzharBot: an Open Source Robotic Platform"
 menu_title: "MyzharBot"
-last_modified_at: 2026-12-22 23:47:28 +01:00
+last_modified_at: 2026-12-24 02:18:58 +01:00
 description: "MyzharBot, my open source tracked robot since 2012: five versions, from Modbus motor boards to NVIDIA® Jetson, ROS and stereo vision navigation."
 excerpt: "MyzharBot is an open source and open hardware robotic platform born to study sensor fusion algorithms for autonomous navigation"
 author: "Walter Lucetti"
