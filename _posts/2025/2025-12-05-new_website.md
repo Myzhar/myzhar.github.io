@@ -4,6 +4,8 @@ last_modified_at: 2026-12-19 00:38:59 +01:00
 excerpt: "After many years with WordPress, I’m moving to a simpler solution: GitHub Pages with Jekyll."
 date: 2025-12-05 20:00:00 +01:00
 author: "Walter Lucetti"
+redirect_from:
+  - /updates/website/new_website/
 layout: single
 classes: wide
 toc: false

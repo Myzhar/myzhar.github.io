@@ -4,6 +4,8 @@ last_modified_at: 2026-12-19 00:38:59 +01:00
 excerpt: "I restored the tutorial on using the FLIR Lepton3 thermal camera with NVIDIA® Jetson™ devices."
 date: 2026-01-14 20:45:00 +01:00
 author: "Walter Lucetti"
+redirect_from:
+  - /updates/website/tutorials/flir_jetson_tutorial/
 layout: single
 classes: wide
 toc: false
