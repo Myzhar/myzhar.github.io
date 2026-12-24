@@ -195,7 +195,13 @@ Researchers at [EPFL in Lausanne](https://actu.epfl.ch/news/reversible-detachabl
 
 Look at this [list of robotic hands](https://humanoid.guide/hands/){:target="_blank"}: most of them have five fingers, like ours. The main reason is simple: the robot must use objects and tools made for humans. A hand like ours can also learn more easily from human demonstrations. I understand it, because the world is full of human tools. But to me this is the real problem. Engineers copy the limits of our hand to use tools designed around those limits. I would do the opposite: **design a better hand, and better tools to go with it**. A robot doesn't even need to hold a screwdriver: the screwdriver can become part of the robot, as industrial arms with tool changers have done for decades.
 
-Some designers are already leaving the human model behind. The [UDH-3-7](https://en.dh-robotics.com/15259.html){:target="_blank"} by the Chinese company DH-Robotics has only three fingers, but its thumb swings by 180°, so it can work against the other two fingers or next to them. DH-Robotics says that it weighs 900 g and lifts up to 15 kg. Here it picks objects of every kind from a box:
+This is not a new idea. In 1993 Barrett Technology, a spin-off of the MIT Artificial Intelligence Laboratory, launched the first [BarrettHand](https://barrett.com/barretthand){:target="_blank"} together with NASA's Johnson Space Center. It has only three fingers: the central one is fixed, while the other two rotate up to 180° around the palm, so the same hand can grasp like a claw, pinch with two opposed fingers or hold an object with the fingers side by side. Thanks to a clever clutch, the TorqueSwitch, only four motors drive eight joints, and the hand changes its grasp in half a second instead of stopping for a tool change. More than thirty years later, the [BH8 series](https://barrett.com/barretthand){:target="_blank"} is still on sale, and it has its own page in the [ROS robots catalog](https://robots.ros.org/barrett-hand/){:target="_blank"}. Here is Barrett's own video about the TorqueSwitch:
+
+{% include video id="a6oZI8MYMjo" provider="youtube" title="BarrettHand TorqueSwitch" %}
+
+I met the BarrettHand during my last years of study at the University, and it triggered in me the idea that robotics must not imitate humans, but improve on them. That idea has stayed with me ever since, and it's the reason for this article.
+
+Today, other designers follow the same path. The [UDH-3-7](https://en.dh-robotics.com/15259.html){:target="_blank"} by the Chinese company DH-Robotics has only three fingers, but its thumb swings by 180°, so it can work against the other two fingers or next to them. DH-Robotics says that it weighs 900 g and lifts up to 15 kg. Here it picks objects of every kind from a box:
 
 {% include video id="sJlMrCwYJKw" provider="youtube" title="DH-Robotics UDH-3-7 Three-Finger Dexterous Hand: Unstructured Bin-Picking Demo" %}
 
