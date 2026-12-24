@@ -1,8 +1,8 @@
 ---
 title: "MyzharBot v3: Jetson TK1 and the Jetson Champions"
 last_modified_at: 2026-12-19 00:38:59 +01:00
-description: "MyzharBot v3, the tracked robot built on NVIDIA Jetson and stereo vision that made me one of the first NVIDIA Jetson Champions in 2015."
-excerpt: "The Jetson TK1 robot, with ROS and stereo vision, that made me one of the first Jetson™ Champions."
+description: "MyzharBot v3, the tracked robot built on NVIDIA® Jetson and 3D vision that made me one of the first NVIDIA® Jetson Champions in 2015."
+excerpt: "The Jetson TK1 robot, with ROS and 3D vision, that made me one of the first Jetson™ Champions."
 author: "Walter Lucetti"
 date: 2014-09-01 12:00:00 +02:00
 index: 300
@@ -438,7 +438,7 @@ tags:
 
 In mid 2014, I embarked on developing MyzharBot's third version, upgrading from the [PandaBoard ES](https://en.wikipedia.org/wiki/PandaBoard) to the [NVIDIA® Jetson™ TK1](https://developer.nvidia.com/blog/jetson-tk1-mobile-embedded-supercomputer-cuda-everywhere/) as the main computer. My dream had finally materialized: NVIDIA® released a powerful CUDA™-enabled embedded platform capable of running real-time computer vision on a small robot!
 
-{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/MyzharBot-v3.1.1-Myzhar.jpg" alt="Walter holding MyzharBot v3.1.1, a tracked robot with a stereo camera and two WiFi antennas" caption="MyzharBot-v3.1.1 and me" %}
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/v3/MyzharBot-v3.1.1-Myzhar.jpg" alt="Walter holding MyzharBot v3.1.1, a tracked robot with an Asus Xtion RGB-D sensor and two WiFi antennas" caption="MyzharBot-v3.1.1 and me" %}
 
 {% include gallery id="gallery_embedded" caption="PandaBoard ES vs NVIDIA® Jetson™ TK1" %}
 
