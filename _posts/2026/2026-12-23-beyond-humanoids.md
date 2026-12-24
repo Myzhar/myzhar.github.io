@@ -1,6 +1,6 @@
 ---
 title: "Beyond Humanoids: Robots That Overcome Human Limits"
-last_modified_at: 2026-12-24 02:18:58 +01:00
+last_modified_at: 2026-12-24 09:17:48 +01:00
 description: "Robots with six arms, 360° joints, wheels for feet and even jet engines, plus the main humanoid makers and AI chips from NVIDIA®, AMD and Qualcomm."
 excerpt: "I don't like robots that copy humans; I love robots that overcome human limits: extra arms, wheels, jet engines. Plus the makers and the AI chips."
 date: 2026-12-23 23:00:00 +01:00
