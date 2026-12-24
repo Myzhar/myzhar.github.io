@@ -4,6 +4,8 @@ last_modified_at: 2026-12-19 00:38:59 +01:00
 excerpt: "I released a new tutorial on understanding the ROS 2 communication middleware."
 date: 2026-02-12 00:00:00 +01:00
 author: "Walter Lucetti"
+redirect_from:
+  - /updates/website/tutorials/understanding_ros2_middleware/
 layout: single
 classes: wide
 toc: false

@@ -5,6 +5,9 @@ last_modified_at: 2026-12-19 00:38:59 +01:00
 description: "ROS 2 tutorials from installation to multi-machine setups: nodes, topics, services, actions, parameters, launch files, QoS and lifecycle nodes."
 excerpt: "Structured ROS 2 tutorials for all levels: nodes, colcon workspaces, topics, services, actions, parameters, launch files, QoS and multi-machine setups."
 author: "Walter Lucetti"
+redirect_from:
+  - /tutorials/ros2/ros2-tutorials/
+  - /ros2/
 index: 1000
 header:
   overlay_color: "#000"

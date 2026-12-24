@@ -5,6 +5,8 @@ excerpt: "I released a new tutorial on configuring ROS 2 nodes."
 description: "New ROS 2 tutorial on configuring nodes with parameters: declaring defaults, overriding values, the command line, rqt and YAML parameter files."
 date: 2026-02-14 18:00:00 +01:00
 author: "Walter Lucetti"
+redirect_from:
+  - /updates/website/tutorials/configure_ros2_nodes/
 layout: single
 classes: wide
 toc: false
