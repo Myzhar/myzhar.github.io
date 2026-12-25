@@ -230,7 +230,7 @@ net = cv2.dnn.readNetFromONNX("yolo11s.onnx", cv2.dnn.ENGINE_CLASSIC)
 
 > :bulb: **Tip**: the missing `Resize` is already in progress in [pull request #31946](https://github.com/opencv/opencv/pull/31946){:target="_blank"}. When it reaches a release, set `OPENCV_FORCE_DNN_ENGINE=1` to try the default engine without changing the code; in 5.1, `1` means `ENGINE_OPENCV`.
 
-> :warning: **A known problem of `ENGINE_ORT`**: with CUDA active, about one run in four of my tests ended with `corrupted double-linked list` **while the program was closing**, in both Python and C++. The detections were already complete, but the exit code is not zero. Keep it in mind if a script or a service manager restarts your program on failure.
+> :warning: **A known problem of `ENGINE_ORT`**: with CUDA active, between a quarter and a half of my test runs ended with `corrupted double-linked list` **while the program was closing**, in both Python and C++. The detections were already complete, but the exit code is not zero. Keep it in mind if a script or a service manager restarts your program on failure.
 
 ### Building OpenCV with the CUDA DNN backend
 
@@ -302,6 +302,15 @@ cmake --build build -j$(nproc)
 sudo cmake --install build
 sudo ldconfig
 ```
+
+With OpenCV 5.1 and ONNX Runtime, one more step is needed. OpenCV 5.1.0 installs `libonnxruntime.so` but **not** the two libraries that let it use CUDA. Copy them next to it:
+
+```bash
+sudo cp build/3rdparty/onnxruntime/onnxruntime-linux-x64-gpu-*/lib/libonnxruntime_providers_{shared,cuda}.so /usr/local/lib/
+sudo ldconfig
+```
+
+Without them you get a `CUDA EP unavailable` warning, and inference runs on the CPU even if the program says GPU.
 
 > :bulb: **Tip**: This build takes a long time; plan on a coffee break rather than a bathroom break. If you are on a Jetson™, add swap first; the CUDA compilation units are memory-hungry and the OOM killer will end your build at 90%.
 
@@ -790,6 +799,7 @@ Both files are in the companion repository:
 #include <algorithm>
 #include <cctype>
 #include <cmath>
+#include <exception>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -998,7 +1008,7 @@ void draw(cv::Mat& frame, const std::vector<Detection>& detections)
     }
 }
 
-/// Everything the program does. Wrapped by main() so that an OpenCV error
+/// Everything the program does. Wrapped by main() so that an error
 /// (a missing model file, a graph it cannot parse) prints one clear line
 /// instead of terminating the process with an uncaught exception.
 int runDetector(int argc, char** argv)
@@ -1116,9 +1126,9 @@ int main(int argc, char** argv)
     {
         return runDetector(argc, argv);
     }
-    catch (const cv::Exception& e)
+    catch (const std::exception& e)      // cv::Exception and Ort::Exception
     {
-        std::cerr << "OpenCV error: " << e.what() << '\n';
+        std::cerr << "Error: " << e.what() << '\n';
         return 1;
     }
 }
@@ -1315,7 +1325,7 @@ The failure modes here are unusually deceptive, because most of them produce out
 | Correct results, no speed-up, **on OpenCV 5.1**, no warning                                                          | `Resize` has no CUDA version, so the whole network runs on the CPU | Build with `WITH_ONNXRUNTIME=ON` and use `ENGINE_ORT`                               |
 | Correct results, no speed-up, **on OpenCV 5.0**, with two `not supported by the new graph engine` warnings           | The default engine of 5.0 is CPU-only                              | `readNetFromONNX(path, ENGINE_CLASSIC)`                                             |
 | `ENGINE_CLASSIC` is not a member of `cv::dnn`, or an `AttributeError` in Python                                      | Code written for 5.0, running on 5.1                               | Use the version checks of the examples above                                        |
-| `CUDA EP unavailable (...), using CPU`                                                                               | ONNX Runtime cannot find the CUDA 12 or cuDNN 9 libraries          | Install a CUDA 12.x toolkit and its cuDNN, and check `LD_LIBRARY_PATH`              |
+| `CUDA EP unavailable (...), using CPU`                                                                               | ONNX Runtime cannot find its CUDA provider, CUDA 12 or cuDNN 9     | [Copy the provider files](#building-opencv-with-the-cuda-dnn-backend), check CUDA   |
 | `corrupted double-linked list` when the program closes                                                               | ONNX Runtime cleanup with the CUDA provider, on 5.1.0              | The detections are not affected; ignore the exit code                               |
 | `(-215:Assertion failed) biasLayerData->outputBlobsWrappers.size() == 1 in function 'fuseLayers'` with YOLO11 + CUDA | Known layer-fusion bug, fixed in **OpenCV 4.12.0**                 | Upgrade to >= 4.12.0. On older builds, `net.enableFusion(False)` before `forward()` |
 | Boxes shifted down or right by a constant amount                                                                     | Padding offsets not subtracted when inverting the letterbox        | `x = (cx - w/2 - pad_left) / ratio`                                                 |

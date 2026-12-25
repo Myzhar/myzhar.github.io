@@ -426,14 +426,26 @@ This is the way out when your model contains a layer without a CUDA implementati
 
 ```bash
   -D WITH_ONNXRUNTIME=ON \
-  -D DOWNLOAD_ONNXRUNTIME_GPU=ON
+  -D DOWNLOAD_ONNXRUNTIME_GPU=ON \
+  -D ENABLE_CUDA_FIRST_CLASS_LANGUAGE=OFF \
+  -D CUDA_TOOLKIT_ROOT_DIR=/usr/local/cuda-12.9
 ```
+
+> :warning: **The last two lines replace flags of the main command.** In 5.1.0, ONNX Runtime together with `ENABLE_CUDA_FIRST_CLASS_LANGUAGE=ON` stops CMake with `target_compile_options may only set INTERFACE properties on IMPORTED targets`. Turn it `OFF`, and give the toolkit path as `CUDA_TOOLKIT_ROOT_DIR` instead of `CUDAToolkit_ROOT` and `CMAKE_CUDA_COMPILER`. Start from an empty build directory.
+
+OpenCV 5.1.0 installs `libonnxruntime.so` but **not** the two libraries that let it use CUDA. After the installation step of Part 5, copy them next to it, from the directory that contains `build`:
+
+```bash
+sudo cp build/3rdparty/onnxruntime/onnxruntime-linux-x64-gpu-*/lib/libonnxruntime_providers_{shared,cuda}.so /opt/opencv-5.1.0/lib/
+```
+
+Without them, `ENGINE_ORT` prints `CUDA EP unavailable` and runs on the CPU.
 
 Five caveats, all of which matter:
 
 - The GPU package exists **only for Linux x86_64 and Windows x64**. On AArch64, including every Jetson™, requesting it is a fatal CMake error; use the CPU package or point `ONNXRT_ROOT_DIR` at your own build.
 - The prebuilt ONNX Runtime that OpenCV 5.1.0 downloads (1.25.1) is built against **CUDA 12.x and cuDNN 9**. If your toolkit is CUDA 13, this path will not load at run time. This is the main reason to prefer a CUDA 12 toolkit.
-- With the CUDA provider active, about one run in four of my tests ended with `corrupted double-linked list` **while the program was closing**, in both Python and C++. The results were already complete and correct, but the exit code is not zero, which matters if a script or a service manager checks it.
+- With the CUDA provider active, between a quarter and a half of my test runs ended with `corrupted double-linked list` **while the program was closing**, in both Python and C++. The results were already complete and correct, but the exit code is not zero, which matters if a script or a service manager checks it.
 - `Net::getPerfProfile()` raised an exception with this engine in Python. Measure the time around `forward()` yourself.
 - It is a *second* inference runtime inside your process, with its own memory pools and its own version pins. Worth it when you need the operator coverage; unnecessary weight when you do not.
 
@@ -878,6 +890,7 @@ The install is done; now your existing code meets it. These are the things that 
 | CMake summary: `cuDNN: NO`                                                                                             | Runtime cuDNN installed but not the `-dev` / `-headers` packages, or the CUDA major does not match | Install `libcudnn9-dev-cuda-XX` matching your toolkit                                         |
 | `DNN: CUDA backend requires cuDNN. Please resolve dependency or disable OPENCV_DNN_CUDA=OFF`                           | Exactly what it says                                                                               | Install cuDNN, or drop `OPENCV_DNN_CUDA`                                                      |
 | `CUDA: OpenCV requires enabled 'cudev' module from 'opencv_contrib'`                                                   | `OPENCV_EXTRA_MODULES_PATH` points at the repo root                                                | Point it at `opencv_contrib/modules`                                                          |
+| `target_compile_options may only set INTERFACE properties on IMPORTED targets`                                         | `WITH_ONNXRUNTIME=ON` with `ENABLE_CUDA_FIRST_CLASS_LANGUAGE=ON`                                   | See [Part 4.4](#44-optional-onnx-runtime-for-models-the-cuda-backend-cannot-run)              |
 | `nvcc fatal: Unsupported gpu architecture 'compute_61'`                                                                | CUDA 13 dropped Maxwell, Pascal and Volta                                                          | Install a CUDA 12.x toolkit                                                                   |
 | `nvcc fatal: unsupported GNU version`                                                                                  | Host compiler newer than the toolkit supports                                                      | `-D CMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-13`                                                 |
 | `c++: fatal error: Killed signal terminated program cc1plus`                                                           | Out of memory, not a compiler bug                                                                  | Fewer parallel jobs, or add swap                                                              |
@@ -887,6 +900,7 @@ The install is done; now your existing code meets it. These are the things that 
 | `A module that was compiled using NumPy 1.x cannot be run in NumPy 2.x`                                                | Built against NumPy 1.26 headers                                                                   | Rebuild with `PYTHON3_NUMPY_INCLUDE_DIRS` pointing at NumPy 2                                 |
 | `libopencv_core.so.501: cannot open shared object file`                                                                | Loader does not know the custom prefix                                                             | Add `/etc/ld.so.conf.d/opencv5.conf`, then `ldconfig`                                         |
 | Two `not supported by the new graph engine for now` warnings at load time                                              | Built without `OPENCV_DNN_CUDA=ON`, or a `pip` wheel shadows your build                            | Check `cv2.__file__`; rebuild and verify `cuDNN: YES` in the summary                          |
+| `CUDA EP unavailable (...), using CPU` with `ENGINE_ORT`                                                               | ONNX Runtime cannot find its CUDA provider, CUDA 12 or cuDNN 9                                     | See [Part 4.4](#44-optional-onnx-runtime-for-models-the-cuda-backend-cannot-run)              |
 | Correct results, no speed-up, no warning                                                                               | One layer has no CUDA implementation, so the whole network runs on the CPU                         | See [One missing layer](#one-missing-layer)                                                   |
 | First `forward()` takes several seconds                                                                                | cuDNN algorithm selection                                                                          | Expected; warm up before timing                                                               |
 | `find_package(OpenCV)` finds 4.6.0                                                                                     | System package wins the search                                                                     | Pass `-D OpenCV_DIR=/opt/opencv-5.1.0/lib/cmake/opencv5`                                      |
