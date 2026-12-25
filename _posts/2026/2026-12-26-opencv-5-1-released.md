@@ -60,7 +60,7 @@ On Ampere and newer GPUs, the backend uses TF32 math by default, which is faster
 
 Two warnings before you try it:
 
-- **One unsupported layer is enough to lose the GPU.** If a single layer has no CUDA implementation, or the graph contains control flow like `If` or `Loop`, OpenCV runs the whole graph on the CPU. Set `OPENCV_LOG_LEVEL=INFO` and check the log. In 5.1.0 this happens with common models too: [YOLO11 and YOLO26 are reported to fall back to the CPU](https://github.com/ZoneMinder/pyzmNg/issues/119){:target="_blank"}, because the new engine has no CUDA version of the `Resize` layer.
+- **One unsupported layer is enough to lose the GPU.** If a single layer has no CUDA implementation, or the graph contains control flow like `If` or `Loop`, OpenCV runs the whole graph on the CPU. Set `OPENCV_LOG_LEVEL=INFO` and check the log. In 5.1.0 this happens with common models too: YOLO11 falls back to the CPU, and [YOLO26 is reported to do the same](https://github.com/ZoneMinder/pyzmNg/issues/119){:target="_blank"}, because the new engine has no CUDA version of the `Resize` layer.
 - **The `opencv-python` packages on PyPI are CPU-only.** To use CUDA, you must build OpenCV from source, together with the `opencv_contrib` modules.
 
 [LearnOpenCV](https://learnopencv.com/opencv-5-1-dnn-cuda/){:target="_blank"} measured the speed on a GTX 1080 Ti, a nine-year-old GPU, paired with a Core i7-6850K. With a batch of 1, the forward pass on CUDA is more than 10 times faster than on the CPU, and on par with ONNX Runtime:
@@ -99,4 +99,11 @@ Most code written for 5.0 builds and runs without changes, but check the [cleanu
 - **Comma initializer**: `Mat_` and `Matx` no longer support the `<<` syntax.
 - **Silent changes**: `Net::forward()` now returns FP16 or BF16 data when the model declares it, and in Python large `int64` arrays are no longer truncated to 32 bits.
 
-My [OpenCV 5 installation tutorial](/tutorials/opencv/installing-opencv5-cuda-ubuntu/) was tested with 5.0.0, where CUDA inference uses the classic engine, so its engine settings don't apply to 5.1. I'll update it, and the [YOLO with CUDA tutorial](/tutorials/opencv/yolo-object-detection-cuda/), after testing 5.1.
+## Try it: the tutorials are updated to 5.1
+
+I built OpenCV 5.1.0 with CUDA on my laptop, with an RTX 3060, and updated two tutorials:
+
+- [Installing OpenCV 5 with CUDA and DNN Support on Ubuntu 24.04](/tutorials/opencv/installing-opencv5-cuda-ubuntu/) now builds 5.1.0, and explains how to check that your network really runs on the GPU. In my test, ResNet-50 went from about 27 ms on the CPU to 3.3 ms with CUDA, and to 1.5 ms with FP16.
+- [YOLO Object Detection with OpenCV DNN, ONNX and CUDA](/tutorials/opencv/yolo-object-detection-cuda/) now supports 5.1. I can confirm the fallback: with the default engine, YOLO11n runs on the CPU, in more than 40 ms. Loaded through ONNX Runtime with `ENGINE_ORT`, it runs on the GPU in about 7 ms, and this is what the tutorial does now.
+
+The missing `Resize` layer is already in progress in [pull request #31946](https://github.com/opencv/opencv/pull/31946){:target="_blank"}, so I hope this workaround will not be needed for long.

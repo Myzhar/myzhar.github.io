@@ -44,7 +44,7 @@
     <text x="336" y="275" text-anchor="end" fill="#64748b">cudev</text>
 
     <rect x="56" y="304" width="300" height="46" rx="6" fill="#0f2d4a" stroke="#38bdf8" stroke-width="2" opacity="0.95"/>
-    <text x="72" y="333" fill="#93c5fd">opencv 5.0.0</text>
+    <text x="72" y="333" fill="#93c5fd">opencv 5.1.0</text>
     <text x="336" y="333" text-anchor="end" fill="#64748b">dnn + cuda</text>
 
     <rect x="56" y="362" width="300" height="46" rx="6" fill="#1f2937" stroke="#fbbf24" stroke-width="2" opacity="0.95"/>
@@ -68,7 +68,7 @@
     <text x="1216" y="224" text-anchor="end" fill="#4ade80" font-weight="bold">YES</text>
     <text x="916" y="248" fill="#94a3b8">--   numpy:</text>
     <text x="1216" y="248" text-anchor="end" fill="#a3e635">2.x</text>
-    <text x="916" y="276" fill="#475569">--   ENGINE_CLASSIC</text>
+    <text x="916" y="276" fill="#475569">--   DNN engine</text>
     <text x="1216" y="276" text-anchor="end" fill="#38bdf8">CUDA</text>
   </g>
   <g font-family="'Courier New', monospace" font-size="13" fill="#64748b">
