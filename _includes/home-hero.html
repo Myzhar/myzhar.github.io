@@ -75,4 +75,5 @@
   </div>
 </section>
 <script src="{{ '/assets/js/home-hero-glow.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
-{% if hh.latest_posts %}<script src="{{ '/assets/js/home-hero-posts.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
+{% comment %}async, not defer: defer waits for the whole page, and the first post would stay seconds longer than the others{% endcomment %}
+{% if hh.latest_posts %}<script src="{{ '/assets/js/home-hero-posts.js' | relative_url }}?v={{ site.time | date: '%s' }}" async></script>{% endif %}
