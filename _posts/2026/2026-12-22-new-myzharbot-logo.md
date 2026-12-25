@@ -1,6 +1,6 @@
 ---
 title: "A New Logo for MyzharBot, Drawn by My Brother Diego"
-last_modified_at: 2026-12-22 11:00:00 +01:00
+last_modified_at: 2026-12-25 21:37:08 +01:00
 description: "My brother Diego, the author of the original MyzharBot logo, redesigned it while reviewing myzhar.tech. Here are his three proposals and the one I chose."
 excerpt: "Diego redesigned the MyzharBot logo he created many years ago: three proposals, and the manga-style robot that now sits at the top of the website."
 date: 2026-12-22 11:00:00 +01:00
