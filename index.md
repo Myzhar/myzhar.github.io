@@ -38,6 +38,11 @@ home_hero:
     - { label: "MyzharBot v4", url: "/projects/myzharbot/myzharbot-v4/", x: 28.65, y: 50.56, w: 28.17, h: 49.44 }
     - { label: "MyzharBot v5", url: "/projects/myzharbot/myzharbot-v5/", x: 57.3, y: 0, w: 42.7, h: 100 }
   caption: "**MyzharBot v1 to v5** · from 2012 to today"
+  # Carousel with the newest posts, under the collage (wide screens only)
+  latest_posts:
+    title: "Latest posts"
+    count: 5
+    interval: 5  # seconds each post stays before the next one
 
 intro:
   - title: "Welcome to my personal lab space!"

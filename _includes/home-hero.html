@@ -2,6 +2,10 @@
   Home page banner, used instead of the theme hero when the page has a `home_hero` block
   (see index.md). Text on the left, a photo on the right (below the text on phones);
   optional `image_links` put a link on each part of the photo (positions in % of the image).
+  Optional `latest_posts` adds a carousel with the newest posts (title and excerpt over the teaser)
+  under the photo and as big as it, on wide screens only (phones have the Latest News section below). It moves by
+  itself every `interval` seconds, see assets/js/home-hero-posts.js; without scripts it can
+  be scrolled by hand.
   Each tag links to its section of the tags page; tags not in _data/tags.yml are skipped.
   Styles: "Home page banner" in assets/css/main.scss; the circuit glow around the mouse
   pointer: assets/js/home-hero-glow.js.
@@ -31,15 +35,44 @@
         </ul>
       {% endif %}
     </div>
+    {% if hh.image or hh.latest_posts %}
+    <div class="home-hero__side">
     {% if hh.image %}
       <figure class="home-hero__media">
+        {% if hh.caption %}<figcaption class="home-hero__caption">{{ hh.caption | markdownify | remove: "<p>" | remove: "</p>" | strip }}</figcaption>{% endif %}
         <div class="home-hero__frame">
           <img src="{{ hh.image | relative_url }}" alt="{{ hh.image_alt | escape }}" width="{{ hh.image_width }}" height="{{ hh.image_height }}" fetchpriority="high">
           {% for l in hh.image_links %}<a class="home-hero__hotspot" href="{{ l.url | relative_url }}" style="left: {{ l.x }}%; top: {{ l.y }}%; width: {{ l.w }}%; height: {{ l.h }}%;" aria-label="{{ l.label | escape }}" title="{{ l.label | escape }}"></a>{% endfor %}
         </div>
-        {% if hh.caption %}<figcaption class="home-hero__caption">{{ hh.caption | markdownify | remove: "<p>" | remove: "</p>" | strip }}</figcaption>{% endif %}
       </figure>
+    {% endif %}
+    {% if hh.latest_posts and site.posts.size > 0 %}
+      {% assign posts_count = hh.latest_posts.count | default: 5 %}
+      <section class="home-hero__posts" aria-roledescription="carousel" aria-label="{{ hh.latest_posts.title | default: "Latest posts" | escape }}" data-interval="{{ hh.latest_posts.interval | default: 5 }}"{% if hh.image %} style="aspect-ratio: {{ hh.image_width }} / {{ hh.image_height }};"{% endif %}>
+        <div class="home-hero__posts-view">
+          <ul class="home-hero__posts-track">
+            {% for post in site.posts limit: posts_count %}
+              {% assign post_teaser = post.header.teaser | default: site.teaser %}
+              <li class="home-hero__post"><a href="{{ post.url | relative_url }}">
+                <img src="{{ post_teaser | relative_url }}" alt="" width="600" height="300" loading="lazy">
+                <span class="home-hero__post-text">
+                <span class="home-hero__post-title">{{ post.title | markdownify | strip_html | strip }}</span>
+                <span class="home-hero__post-excerpt">{{ post.excerpt | markdownify | strip_html | strip | truncate: 160 }}</span>
+                </span>
+              </a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <span class="home-hero__posts-label" aria-hidden="true">{{ hh.latest_posts.title | default: "Latest posts" | escape }}</span>
+        <div class="home-hero__posts-nav" hidden>
+          {% for post in site.posts limit: posts_count %}<button type="button" class="home-hero__posts-dot" aria-label="Show post {{ forloop.index }}: {{ post.title | markdownify | strip_html | strip | escape_once }}"></button>{% endfor %}
+          <button type="button" class="home-hero__posts-toggle" aria-label="Pause" title="Pause"></button>
+        </div>
+      </section>
+    {% endif %}
+    </div>
     {% endif %}
   </div>
 </section>
 <script src="{{ '/assets/js/home-hero-glow.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{% if hh.latest_posts %}<script src="{{ '/assets/js/home-hero-posts.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
