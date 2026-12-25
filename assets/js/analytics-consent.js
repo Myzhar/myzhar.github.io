@@ -6,7 +6,7 @@
  * Google Analytics reports nothing about them. This banner asks for consent to Google Analytics
  * only (advertising stays denied) and updates Google Consent Mode.
  *
- * - Shown only to visitors on a time zone of the EEA, the UK or Switzerland (the consent defaults
+ * - Shown only to visitors on a time zone of the EEA, the UK, Switzerland, Turkey or Quebec (the consent defaults
  *   in _includes/head/custom.html use Google's IP location; the browser has only its time zone).
  * - After Accept, the page view of the current page is sent again with consent, so the first page
  *   is counted (the one sent before consent was a cookieless ping that GA4 doesn't report).
@@ -23,8 +23,8 @@
   var store = window.myzharAnalytics;
   if (!store || window.myzharIsBot) return;
 
-  // Time zones of the countries that get "denied" by default in _includes/head/custom.html
-  // (EEA, UK, Switzerland). Keep the two lists in step. Places with their own country code
+  // Time zones of the regions that get "denied" by default in _includes/head/custom.html
+  // (EEA, UK, Switzerland, Turkey, Quebec). Keep the two lists in step. Places with their own country code
   // (Faroe, Gibraltar, Channel Islands, Monaco, French overseas regions...) are granted by default
   // there, so they are not listed here.
   var DENIED_BY_DEFAULT_TZ = [
@@ -36,8 +36,32 @@
     "Atlantic/Madeira", "Atlantic/Azores", "Europe/Bucharest", "Europe/Bratislava", "Europe/Ljubljana",
     "Europe/Madrid", "Africa/Ceuta", "Atlantic/Canary", "Europe/Stockholm", "Atlantic/Reykjavik",
     "Europe/Vaduz", "Europe/Oslo", "Arctic/Longyearbyen", "Europe/London", "Europe/Belfast",
-    "Europe/Zurich"
+    "Europe/Zurich",
+    // Turkey
+    "Europe/Istanbul", "Asia/Istanbul",
+    // Quebec: it shares America/Toronto with Ontario, so Ontario visitors see the banner too
+    // (granted by default there; see analyticsWasDenied below)
+    "America/Toronto", "America/Montreal", "America/Blanc-Sablon"
   ];
+
+  // Time zones where the visitor may be in a region granted by default (Ontario)
+  var MAYBE_GRANTED_TZ = ["America/Toronto", "America/Montreal"];
+
+  function currentTimeZone() {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; }
+  }
+
+  // Was analytics_storage denied before this choice? Reads Google Consent Mode's state
+  // (google_tag_data.ics, not an official API). If it can't be read, assume denied, except on
+  // the time zones shared with regions granted by default.
+  function analyticsWasDenied() {
+    try {
+      var entry = window.google_tag_data.ics.entries.analytics_storage;
+      var state = entry.update !== undefined ? entry.update : entry["default"];
+      if (state === true || state === false) return !state;
+    } catch (e) {}
+    return MAYBE_GRANTED_TZ.indexOf(currentTimeZone()) === -1;
+  }
 
   function inEuropeTimeZone() {
     try {
@@ -91,12 +115,13 @@
 
   function choose(choice) {
     store.write(choice);
-    var wasGranted = window.myzharAnalyticsGranted === true;
+    var wasGranted = window.myzharAnalyticsGranted === true || !analyticsWasDenied();
     if (typeof window.gtag === "function") {
       window.gtag("consent", "update", { "analytics_storage": choice });
       // The page view of this page was sent before consent, as a cookieless ping that GA4 does not
       // report (no behavioural modelling on a site this size): send it again now, with consent,
-      // so the first page is counted. Not sent again if consent was already granted.
+      // so the first page is counted. Not sent again if consent was already granted (also by
+      // default, e.g. for Ontario visitors on the Quebec time zone), so no page is counted twice.
       if (choice === "granted" && !wasGranted && !window.myzharIsBot) {
         window.gtag("event", "page_view", {
           page_location: location.href,

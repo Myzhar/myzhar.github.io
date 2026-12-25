@@ -66,7 +66,9 @@ We use cookies and similar technologies to operate and improve the Website, anal
 
 **Visitors in the European Economic Area (EEA), the UK and Switzerland** are asked for consent through Google's consent message, a consent management platform certified by Google that uses the IAB Transparency and Consent Framework. Analytics and advertising cookies are only set after you consent, and you can review or withdraw your choices at any time with the “Privacy and cookie settings” link at the bottom of every page.
 
-Until Google's consent message is active on the Website, visitors whose device uses a time zone of the EEA, the UK or Switzerland see a short banner of the Website instead, which asks for consent to Google Analytics only, with “Accept” and “Reject” buttons. Advertising cookies stay off until Google's consent message is available. Your choice is stored on your device for 6 months, and you can change it at any time with the same “Privacy and cookie settings” link.
+Until Google's consent message is active on the Website, visitors whose device uses a time zone of the EEA, the UK or Switzerland see a short banner of the Website instead, which asks for consent to Google Analytics only, with “Accept” and “Reject” buttons. Advertising cookies stay off until Google's consent message is available.
+
+**Visitors in Turkey and in Quebec (Canada)** see the same banner of the Website, because analytics and advertising cookies also need consent there. Google Analytics only sets cookies after you accept, and advertising cookies stay off (Google may show non-personalized or limited ads). Your choice is stored on your device for 6 months, and you can change it at any time with the same “Privacy and cookie settings” link.
 
 **Visitors in other regions** do not see the consent message: analytics and advertising services are enabled by default, and you can opt out with your browser settings or the opt-out tools listed in the sections below.
 
@@ -74,11 +76,11 @@ Until Google's consent message is active on the Website, visitors whose device u
 
 The table below lists all third‑party services that the Website may load, what they are used for, and what they store on your device.
 
-| Service (provider) | Purpose | Cookies / storage | Consent required (EEA, UK, Switzerland) |
+| Service (provider) | Purpose | Cookies / storage | Consent required (EEA, UK, Switzerland, Turkey, Quebec) |
 | --- | --- | --- | --- |
 | **GitHub Pages** (GitHub / Microsoft) | Hosting and delivery of the Website. Your IP address appears in the hosting provider’s server logs. | None | No – strictly necessary |
 | **Google consent management platform** (Google) | Shows the consent message to visitors in the EEA, the UK and Switzerland, and stores their privacy choices. | `FCCDCF`, `FCNEC` and similar consent cookies (up to 13 months) | No – strictly necessary |
-| **Analytics consent banner** (this Website) | Interim banner that asks visitors in Europe for consent to Google Analytics, until Google's consent message is active. Each choice is counted anonymously in GoatCounter. | `myzhar_analytics_consent` in your browser's local storage (6 months) | No – strictly necessary |
+| **Analytics consent banner** (this Website) | Banner that asks visitors in the EEA, the UK and Switzerland (until Google's consent message is active), in Turkey and in Quebec for consent to Google Analytics. Each choice is counted anonymously in GoatCounter. | `myzhar_analytics_consent` in your browser's local storage (6 months) | No – strictly necessary |
 | **jsDelivr CDN** (Volentio JSD Ltd) | Delivers the Font Awesome icon font used across the Website. | None | No – strictly necessary |
 | **GitHub asset CDN** (GitHub / Microsoft) | Delivers the emoji images used in articles. | None | No – strictly necessary |
 | **GoatCounter** (Arp242 / goatcounter.com) | Privacy‑friendly page view counter: total visits, pages, referrers, browser, screen size and country. No personal data is stored. | None | No – no cookies or device storage, no personal data |
@@ -107,13 +109,13 @@ Google Analytics may collect:
 - Device and browser information
 - Approximate location, derived from your IP address; Google Analytics 4 does not log or store IP addresses
 
-In the EEA, the UK and Switzerland, Google Analytics only sets cookies after you consent. Without consent it only receives cookieless signals without identifiers (Google Consent Mode).
+In the EEA, the UK, Switzerland, Turkey and Quebec, Google Analytics only sets cookies after you consent. Without consent it only receives cookieless signals without identifiers (Google Consent Mode).
 
 Google processes this information on our behalf. For more details, see [how Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites).
 
 You can opt out of Google Analytics by:
 
-- Withdrawing consent with the “Privacy and cookie settings” link at the bottom of every page (EEA, UK and Switzerland)
+- Withdrawing consent with the “Privacy and cookie settings” link at the bottom of every page (EEA, UK, Switzerland, Turkey and Quebec)
 - Using the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout)
 - Adjusting your browser’s privacy and cookie settings
 
@@ -123,7 +125,7 @@ We use **Google AdSense** to display ads on the Website.
 
 - Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and/or other websites.
 - Google’s use of advertising cookies enables it and its partners to serve ads based on your visits to this site and/or other sites on the Internet.
-- In the EEA, the UK and Switzerland, personalized ads are only shown if you consent; otherwise Google may show non-personalized or limited ads. The full list of advertising partners is available in the consent message.
+- In the EEA, the UK and Switzerland, personalized ads are only shown if you consent; otherwise Google may show non-personalized or limited ads. In Turkey and Quebec, ads are not personalized. The full list of advertising partners is available in the consent message.
 
 You may opt out of personalized advertising by visiting:
 
@@ -195,7 +197,7 @@ To exercise your rights, contact us using the contact information above.
 You can manage cookies and tracking in several ways:
 
 - Via Google's consent message, which lets you accept or refuse each purpose and each advertising partner individually. Visitors in the EEA, the UK and Switzerland see it on their first visit and can reopen it at any time to review or withdraw consent: <a href="#" data-privacy-settings>change your privacy and cookie settings</a>. <!-- markdownlint-disable-line MD033 -->
-- Until Google's consent message is active, via the Website's analytics banner, which asks only for consent to Google Analytics; the same link reopens it.
+- Via the Website's analytics banner, which asks only for consent to Google Analytics: in the EEA, the UK and Switzerland until Google's consent message is active, and in Turkey and Quebec; the same link reopens it.
 - Via your browser settings (block, delete or restrict cookies).
 - For Google Analytics and Google advertising, using the tools listed in the sections above.
 
