@@ -66,6 +66,8 @@ We use cookies and similar technologies to operate and improve the Website, anal
 
 **Visitors in the European Economic Area (EEA), the UK and Switzerland** are asked for consent through Google's consent message, a consent management platform certified by Google that uses the IAB Transparency and Consent Framework. Analytics and advertising cookies are only set after you consent, and you can review or withdraw your choices at any time with the “Privacy and cookie settings” link at the bottom of every page.
 
+Until Google's consent message is active on the Website, visitors whose device uses a European time zone see a short banner of the Website instead, which asks for consent to Google Analytics only, with “Accept” and “Reject” buttons. Advertising cookies stay off until Google's consent message is available. Your choice is stored on your device for 6 months, and you can change it at any time with the same “Privacy and cookie settings” link.
+
 **Visitors in other regions** do not see the consent message: analytics and advertising services are enabled by default, and you can opt out with your browser settings or the opt-out tools listed in the sections below.
 
 ## Services used on this Website
@@ -76,6 +78,7 @@ The table below lists all third‑party services that the Website may load, what
 | --- | --- | --- | --- |
 | **GitHub Pages** (GitHub / Microsoft) | Hosting and delivery of the Website. Your IP address appears in the hosting provider’s server logs. | None | No – strictly necessary |
 | **Google consent management platform** (Google) | Shows the consent message to visitors in the EEA, the UK and Switzerland, and stores their privacy choices. | `FCCDCF`, `FCNEC` and similar consent cookies (up to 13 months) | No – strictly necessary |
+| **Analytics consent banner** (this Website) | Interim banner that asks visitors in Europe for consent to Google Analytics, until Google's consent message is active. Each choice is counted anonymously in GoatCounter. | `myzhar_analytics_consent` in your browser's local storage (6 months) | No – strictly necessary |
 | **jsDelivr CDN** (Volentio JSD Ltd) | Delivers the Font Awesome icon font used across the Website. | None | No – strictly necessary |
 | **GitHub asset CDN** (GitHub / Microsoft) | Delivers the emoji images used in articles. | None | No – strictly necessary |
 | **GoatCounter** (Arp242 / goatcounter.com) | Privacy‑friendly page view counter: total visits, pages, referrers, browser, screen size and country. No personal data is stored. | None | No – no cookies or device storage, no personal data |
@@ -192,6 +195,7 @@ To exercise your rights, contact us using the contact information above.
 You can manage cookies and tracking in several ways:
 
 - Via Google's consent message, which lets you accept or refuse each purpose and each advertising partner individually. Visitors in the EEA, the UK and Switzerland see it on their first visit and can reopen it at any time to review or withdraw consent: <a href="#" data-privacy-settings>change your privacy and cookie settings</a>. <!-- markdownlint-disable-line MD033 -->
+- Until Google's consent message is active, via the Website's analytics banner, which asks only for consent to Google Analytics; the same link reopens it.
 - Via your browser settings (block, delete or restrict cookies).
 - For Google Analytics and Google advertising, using the tools listed in the sections above.
 

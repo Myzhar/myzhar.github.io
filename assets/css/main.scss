@@ -1641,3 +1641,88 @@ figure img[loading="lazy"] {
 @media (min-width: 64em) {
   .sidebar__right.sticky .toc .toc__menu { max-height: calc(100vh - 7em - 4.5rem); }
 }
+
+/* Interim analytics consent banner (assets/js/analytics-consent.js): bottom of the screen, above
+   the back-to-top button, until Google's consent message can show */
+.consent-banner {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 40;
+  max-width: 46rem;
+  margin: 0 auto;
+  color: $mz-text;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  background-color: $mz-surface;
+  border: 1px solid $mz-graphite;
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+
+  &[hidden] { display: none; }
+
+  @media print { display: none; }
+
+  a {
+    color: $mz-yellow;
+    text-decoration-color: $mz-yellow-dim;
+  }
+}
+
+.consent-banner__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 0.8rem 1rem;
+}
+
+.consent-banner__text {
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.consent-banner__actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.5rem;
+}
+
+/* Accept and Reject look the same: neither choice is pushed */
+.consent-banner__button {
+  min-width: 5.5rem;
+  padding: 0.45rem 0.9rem;
+  color: $mz-text;
+  font: inherit;
+  font-weight: 600;
+  background-color: transparent;
+  border: 1px solid $mz-yellow;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    color: $mz-black;
+    background-color: $mz-yellow;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $mz-yellow-light;
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 600px) {
+  .consent-banner {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.5rem;
+  }
+
+  .consent-banner__inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .consent-banner__button { flex: 1 1 0; }
+}
