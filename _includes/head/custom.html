@@ -46,6 +46,31 @@
   gtag('set', 'ads_data_redaction', true);
   gtag('set', 'url_passthrough', true);
 
+  // 1b. Interim analytics consent (assets/js/analytics-consent.js), until Google's consent message
+  //     can show (it needs the site approved in AdSense). Restores a previous Accept/Reject choice
+  //     BEFORE the Google tag sends its first hit. Analytics only: advertising stays denied in Europe.
+  //     The choice expires after 6 months; it is cleared when Google's consent message is active.
+  window.myzharAnalytics = (function () {
+    var KEY = 'myzhar_analytics_consent', MAX_AGE = 183 * 24 * 3600 * 1000;
+    function read() {
+      try {
+        var v = JSON.parse(localStorage.getItem(KEY));
+        if (v && (v.choice === 'granted' || v.choice === 'denied') && Date.now() - v.time < MAX_AGE) return v.choice;
+      } catch (e) {}
+      return null;
+    }
+    function write(choice) {
+      try { localStorage.setItem(KEY, JSON.stringify({ choice: choice, time: Date.now() })); } catch (e) {}
+    }
+    function clear() {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+    }
+    var choice = read();
+    if (choice) gtag('consent', 'update', { 'analytics_storage': choice });
+    window.myzharAnalyticsGranted = choice === 'granted';
+    return { read: read, write: write, clear: clear };
+  })();
+
   // 2. Google tag (GA4) and 3. Google Tag Manager, loaded only for real browsers (see step 0)
   if (!window.myzharIsBot) {
     gtag('js', new Date());
@@ -60,10 +85,15 @@
     });
   }
 
-  // 4. Reopens Google's consent message so visitors can review or withdraw their choices
-  //    (used by the "Privacy and cookie settings" button in the footer).
+  // 4. Reopens the consent choices so visitors can review or withdraw them
+  //    (used by the "Privacy and cookie settings" button in the footer):
+  //    the interim analytics banner while Google's consent message is not active, else Google's message.
   window.myzharConsent = {
     showSettings: function () {
+      if (window.myzharAnalyticsBanner && !window.myzharGoogleCmpActive) {
+        window.myzharAnalyticsBanner.open();
+        return;
+      }
       window.googlefc = window.googlefc || {};
       window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
       window.googlefc.callbackQueue.push(function () { window.googlefc.showRevocationMessage(); });
@@ -112,6 +142,9 @@
 {% if site.goatcounter_code and site.goatcounter_code != "" %}
 <script data-goatcounter="https://{{ site.goatcounter_code }}.goatcounter.com/count" async src="{{ '/assets/js/stats.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% endif %}
+
+<!-- Interim analytics consent banner (Accept / Reject for Google Analytics), see step 1b above -->
+<script defer src="{{ '/assets/js/analytics-consent.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
 <!-- insert favicons. use https://realfavicongenerator.net/ -->
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png">
