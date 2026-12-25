@@ -1,9 +1,9 @@
 ---
 title: "OpenCV 5.1: CUDA Comes to the New DNN Engine"
-last_modified_at: 2026-12-24 12:00:00 +01:00
+last_modified_at: 2026-12-26 18:00:00 +01:00
 description: "OpenCV 5.1 brings CUDA inference to the new DNN engine, passes 85.8% of the ONNX backend tests, adds a 3D visualizer and removes the classic engine."
 excerpt: "OpenCV 5.1 is out: GPU inference in the new DNN engine, better ONNX coverage, NumPy-style broadcasting, a 3D visualizer and faster CPU kernels."
-date: 2026-12-24 12:00:00 +01:00
+date: 2026-12-26 18:00:00 +01:00
 author: "Walter Lucetti"
 layout: single
 classes: single
