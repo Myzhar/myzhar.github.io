@@ -54,9 +54,9 @@
   <text x="884" y="494" font-family="'Courier New', monospace" font-size="14" fill="#cbd5e1">execution providers</text>
   <text x="1436" y="494" font-family="'Courier New', monospace" font-size="14" fill="#93c5fd" text-anchor="end" font-weight="bold">CPU, CUDA</text>
   <text x="884" y="521" font-family="'Courier New', monospace" font-size="14" fill="#cbd5e1">CUDA version of the package</text>
-  <text x="1436" y="521" font-family="'Courier New', monospace" font-size="14" fill="#fbbf24" text-anchor="end" font-weight="bold">12.x</text>
-  <text x="884" y="548" font-family="'Courier New', monospace" font-size="14" fill="#cbd5e1">ONNX operators</text>
-  <text x="1436" y="548" font-family="'Courier New', monospace" font-size="14" fill="#4ade80" text-anchor="end" font-weight="bold">widest coverage</text>
+  <text x="1436" y="521" font-family="'Courier New', monospace" font-size="14" fill="#fbbf24" text-anchor="end" font-weight="bold">12.x, from 12.8</text>
+  <text x="884" y="548" font-family="'Courier New', monospace" font-size="14" fill="#cbd5e1">without its CUDA libraries</text>
+  <text x="1436" y="548" font-family="'Courier New', monospace" font-size="14" fill="#fbbf24" text-anchor="end" font-weight="bold">CPU, with one warning</text>
   <line x1="300" y1="568" x2="300" y2="672" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#ar)"/>
   <text x="286" y="624" font-family="'Courier New', monospace" font-size="14" fill="#fbbf24" text-anchor="end">any layer missing</text>
   <path d="M 560 568 L 560 616 L 960 616 L 960 672" fill="none" stroke="#76b900" stroke-width="2.5" marker-end="url(#ar-green)"/>

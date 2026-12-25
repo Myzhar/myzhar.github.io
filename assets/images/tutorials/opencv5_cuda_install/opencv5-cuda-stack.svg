@@ -9,7 +9,7 @@
   <rect width="1480" height="830" fill="#0d1117"/>
 
   <text x="740" y="44" text-anchor="middle" font-family="'Courier New', monospace" font-size="26" font-weight="bold" fill="#e2e8f0">
-    The CUDA DNN stack: every layer has one gate, and one way of telling you it is missing
+    The CUDA DNN stack: every layer has one gate, but not all of them tell you
   </text>
 
   <!-- header -->

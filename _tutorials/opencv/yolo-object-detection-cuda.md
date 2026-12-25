@@ -1,9 +1,9 @@
 ---
 title: "YOLO Object Detection with OpenCV DNN, ONNX and CUDA"
-last_modified_at: 2026-12-19 00:38:59 +01:00
+last_modified_at: 2026-12-25 20:00:00 +01:00
 short_title: "YOLO with OpenCV and CUDA"
 description: "Real-time YOLO object detection with OpenCV DNN and CUDA: ONNX export, complete Python and C++ code, output decoding and the OpenCV 5 pitfalls."
-excerpt: "Run a COCO-trained YOLO model in real time with OpenCV DNN and CUDA: complete Python and C++ code, letterbox and output-tensor maths, and the OpenCV 5 trap."
+excerpt: "Run a COCO-trained YOLO model in real time with OpenCV DNN and CUDA: complete Python and C++ code, letterbox and output-tensor math, and the OpenCV 5 trap."
 author: "Walter Lucetti"
 index: 4010
 date: 2026-08-25 12:00:00 +01:00
@@ -13,7 +13,7 @@ header:
   overlay_image: /assets/images/tutorials/yolo_opencv_cuda/yolo-opencv-cuda-banner.svg
   teaser: /assets/images/tutorials/yolo_opencv_cuda/yolo-opencv-cuda-banner.svg
   og_image: /assets/images/tutorials/yolo_opencv_cuda/yolo-opencv-cuda-banner-og.png
-  og_image_alt: "YOLO object detection with OpenCV DNN and CUDA: boxes labelled person, dog, cup and laptop with confidence scores"
+  og_image_alt: "YOLO object detection with OpenCV DNN and CUDA: boxes labeled person, dog, cup and laptop with confidence scores"
   actions:
     - label: "<i class='fas fa-book'></i> OpenCV DNN Tutorials"
       url: "https://docs.opencv.org/5.0/tutorials/dnn/table_of_content_dnn.html"
@@ -36,20 +36,20 @@ tags:
 ---
 
 {: .notice--info}
-**Last update:** December 25, 2026, for **OpenCV 5.1.0**. The code also supports OpenCV 5.0.0 and 4.12 or newer.
+**Last update:** December 25, 2026, for **OpenCV 5.1.0**. The `ENGINE_ORT` timings used the CUDA 12.9 runtime libraries. The code also has paths for OpenCV 5.0.0 and for 4.x from 4.12, but I did not run them again for this update.
 
 {: .notice--warning}
-**Using OpenCV 5.1?** Its CUDA backend cannot run YOLO11 yet, because one layer is missing. To get YOLO on the GPU, build OpenCV 5.1 with ONNX Runtime, as shown [below](#building-opencv-with-the-cuda-dnn-backend), or use 5.0.0. The code on this page selects the right engine for each version.
+**Using OpenCV 5.1?** Its CUDA backend cannot run YOLO11 yet, because one layer is missing. To get YOLO on the GPU, build OpenCV 5.1 with ONNX Runtime (x86_64 and CUDA 12 only), as shown [below](#building-opencv-with-the-cuda-dnn-backend), or use 5.0.0. The code on this page selects the right engine for each version.
 
 ## Introduction
 
-There is a particular kind of frustration that comes with wanting object detection in a project. You install PyTorch. Then CUDA-enabled PyTorch. Then a specific `torchvision`. Then a package that pins `numpy<2`. Two gigabytes of wheels later, your robot's Jetson has no disk space left, and all you actually wanted was to know whether there is a **person** in front of the camera.
+There is a particular kind of frustration that comes with wanting object detection in a project. You install PyTorch. Then CUDA-enabled PyTorch. Then a specific `torchvision`. Then a package that pins `numpy<2`. Two gigabytes of wheels later, your robot's Jetson™ has no disk space left, and all you actually wanted was to know whether there is a **person** in front of the camera.
 
-The alternative is much simpler than most people realize: **OpenCV can run YOLO by itself**. The `dnn` module loads an ONNX file, runs it on your NVIDIA® GPU through its CUDA backend, and hands you back a tensor. No PyTorch at runtime. No Python at runtime, if you do not want it. One dependency you almost certainly already have.
+The alternative is much simpler than most people realize: **OpenCV can run YOLO by itself**. The `dnn` module loads an ONNX file, runs it on your NVIDIA® GPU (on 5.1, through ONNX Runtime, but behind the same API), and hands you back a tensor. No PyTorch at runtime. No Python at runtime, if you do not want it. One dependency you almost certainly already have.
 
 The catch is that OpenCV gives you a *tensor*, not a list of objects. Everything between "raw pixels" and "there is a dog at (312, 48, 190, 240)" is your job: the letterbox, the normalization, the transposition, the confidence filtering, the non-maximum suppression, and the mapping back into the original frame. Get any one of those wrong and you get boxes that are subtly shifted, or objects that vanish near the image border, or a wall of duplicates.
 
-This tutorial walks through every one of those steps, in Python and in C++, with the maths spelled out. It also covers the part that most guides skip: **how to make sure the inference actually runs on the GPU**, which on OpenCV 5 you cannot take for granted: 5.0 tells you with two easily-missed warning lines, and 5.1 does not tell you at all.
+This tutorial walks through every one of those steps, in Python and in C++, with the math spelled out. It also covers the part that most guides skip: **how to make sure the inference actually runs on the GPU**, which you cannot take for granted on OpenCV 5. When the network runs on the CPU instead, 5.0 prints two easily missed warning lines, and 5.1 prints nothing by default.
 
 We will use the **COCO** dataset's 80 classes, because those are precisely the objects that fill an ordinary day: people, pets, cups, laptops, chairs, bottles, phones, cars, bicycles.
 
@@ -71,8 +71,8 @@ reference produced by Ultralytics itself.
 ## Prerequisites
 
 1. **An NVIDIA® GPU** with a known compute capability. If you are not sure what yours is, see my [NVIDIA® CUDA™ Compute Capability](/tutorials/cuda/cuda-compute-capability/) tutorial; you will need that number to build OpenCV.
-2. **CUDA™ Toolkit and cuDNN** installed. The OpenCV DNN CUDA backend depends on cuDNN; there is no way around it.
-3. **OpenCV 5.1.0**, built with CUDA and ONNX Runtime, or **5.0.0** or **4.12.0 or newer**, built with CUDA. There is a condensed build recipe [below](#building-opencv-with-the-cuda-dnn-backend), and a full step-by-step in [Installing OpenCV 5 with CUDA and DNN Support on Ubuntu 24.04](/tutorials/opencv/installing-opencv5-cuda-ubuntu/).
+2. **CUDA™ Toolkit and cuDNN** installed. The OpenCV DNN CUDA backend depends on cuDNN; there is no way around it. OpenCV 5.1 with ONNX Runtime needs CUDA **12.8 or newer, within the 12.x series**.
+3. **OpenCV 5.1.0**, built with CUDA and ONNX Runtime. **5.0.0**, or **4.x from 4.12.0**, also works, built with CUDA only. There is a condensed build recipe [below](#building-opencv-with-the-cuda-dnn-backend), and a full step-by-step in [Installing OpenCV 5 with CUDA and DNN Support on Ubuntu 24.04](/tutorials/opencv/installing-opencv5-cuda-ubuntu/).
 4. **Python 3.8+** for the export step and the Python example, **or** a C++17 toolchain for the C++ example.
 5. Basic familiarity with OpenCV `Mat` / `ndarray` handling.
 
@@ -115,7 +115,7 @@ If your everyday problem lives outside these 80 classes, the pipeline in this tu
 
 ### Which YOLO to use
 
-The YOLO family is large and the naming is chaotic. For an OpenCV DNN pipeline, the practical answer today is **YOLO11**: it is mature, widely used, its ONNX export is well tested against OpenCV, and, crucially, its output layout is the one OpenCV's own samples document.
+The YOLO family is large and the naming is chaotic. For an OpenCV DNN pipeline, the practical answer today is **YOLO11**: it is mature and widely used, its ONNX export is well tested against OpenCV, and, crucially, its output layout is the one OpenCV's own samples document.
 
 Here is the official COCO detection performance of the YOLO11 family, all trained at 640x640:
 
@@ -129,7 +129,7 @@ Here is the official COCO detection performance of the YOLO11 family, all traine
 
 <sub>Source: [Ultralytics YOLO11 documentation](https://docs.ultralytics.com/models/yolo11){:target="_blank"}. The TensorRT column is *not* what you will get from OpenCV DNN; it is there to show the relative cost of each scale.</sub>
 
-For everyday indoor use on a desktop GPU, **YOLO11s** is the sweet spot: `n` misses too many small objects, `m` and above rarely pay for themselves unless you are running offline.
+For everyday indoor use on a desktop GPU, **YOLO11s** is the sweet spot: `n` misses too many small objects, and `m` and above rarely pay for themselves unless you are running offline.
 
 > :pushpin: **Note on YOLO26**: Ultralytics released [YOLO26](https://docs.ultralytics.com/models/yolo26){:target="_blank"} in January 2026, and it is genuinely better on paper. But its default head is **NMS-free and end-to-end**: it emits a `(1, 300, 6)` tensor of *already-suppressed* detections rather than the `(1, 84, 8400)` candidate grid we decode below. That is a nice simplification, but the decode is different, and the CUDA backend's coverage of its operator set is not something I would rely on yet. If you try it, open the ONNX file in [Netron](https://netron.app/){:target="_blank"} and confirm the output layout before writing any parsing code; do not assume it is `(x1, y1, x2, y2, conf, class_id)` just because that is the usual convention.
 
@@ -153,14 +153,14 @@ yolo export model=yolo11s.pt format=onnx imgsz=640 opset=12 simplify=True dynami
 
 This downloads `yolo11s.pt` automatically and writes `yolo11s.onnx` next to it. Each argument matters:
 
-| Argument        | Why                                                                                                                                                                               |
-| :-------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `format=onnx`   | The only format OpenCV's DNN module reads for this model family.                                                                                                                  |
-| `imgsz=640`     | Fixes the input resolution. Must match what your code feeds the network.                                                                                                          |
-| `opset=12`      | The safest choice for OpenCV 4.x and for the classic engine of 5.0: newer opsets pull in operators their CUDA backend may not implement. ONNX Runtime loads it too.               |
-| `simplify=True` | Runs `onnxslim` to fold constants and collapse redundant subgraphs. This is the default, but be explicit; an unsimplified graph is a common source of "unsupported layer" errors. |
-| `dynamic=False` | **Critical.** Dynamic input shapes force the CUDA backend to re-plan on every call, and often make it refuse the graph entirely. Fix the shape.                                   |
-| `nms=False`     | Keeps NMS *out* of the graph. We want the raw candidate grid, because we are going to run OpenCV's own NMS, which is faster and gives us per-class control.                       |
+| Argument        | Why                                                                                                                                                                                      |
+| :-------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `format=onnx`   | The only format OpenCV's DNN module reads for this model family.                                                                                                                         |
+| `imgsz=640`     | Fixes the input resolution. Must match what your code feeds the network.                                                                                                                 |
+| `opset=12`      | The safest choice for OpenCV 4.x and for the classic engine of 5.0: newer opsets pull in operators that the CUDA backend of those versions may not implement. ONNX Runtime loads it too. |
+| `simplify=True` | Runs `onnxslim` to fold constants and collapse redundant subgraphs. This is the default, but be explicit; an unsimplified graph is a common source of "unsupported layer" errors.        |
+| `dynamic=False` | **Critical.** Dynamic input shapes force the CUDA backend to re-plan on every call, and often make it refuse the graph entirely. Fix the shape.                                          |
+| `nms=False`     | Keeps NMS *out* of the graph. We want the raw candidate grid, because we are going to run OpenCV's own NMS, which is faster and gives us per-class control.                              |
 
 You can now deactivate and delete the virtual environment. The `.onnx` file is entirely self-contained.
 
@@ -192,7 +192,7 @@ OpenCV 5 has a completely rewritten DNN engine; I wrote about it in [OpenCV 5 is
 
 **In OpenCV 5.0**, the new engine is the default and it is CPU-only. It loads YOLO11 perfectly well, prints two `not supported by the new graph engine for now` warnings when you ask for CUDA, and runs on the CPU.
 
-**In OpenCV 5.1**, the classic engine is gone and the new one has its own CUDA backend; the details are in [my post about 5.1](/posts/opencv-5-1-released/). But this backend works only if **every** layer of the network has a CUDA implementation. YOLO11 contains two `Resize` layers, `Resize` is missing, and so the **whole** network runs on the CPU. The results are correct, and nothing is printed unless you raise the log level:
+**In OpenCV 5.1**, the classic engine is gone and the new one has its own CUDA backend; the details are in [my post about 5.1](/posts/opencv-5-1-released/). But this backend works only if **every** layer of the network has a CUDA implementation. YOLO11 contains two `Resize` layers, the backend has no CUDA version of `Resize`, and so the **whole** network runs on the CPU. The results are correct, and nothing is printed unless you raise the log level:
 
 ```bash
 OPENCV_LOG_LEVEL=INFO python3 your_script.py 2>&1 | grep "whole graph on CPU"
@@ -206,15 +206,15 @@ This is what it costs, measured on an RTX 3060 Laptop with YOLO11n at 640x640:
 
 | Version and engine      | Backend requested | ms per `forward()` |
 | :---------------------- | :---------------- | -----------------: |
-| 5.0.0, default engine   | CUDA              | 55.2               |
-| 5.0.0, `ENGINE_CLASSIC` | CUDA              | 16.3               |
-| 5.1.0, default engine   | CPU               | 43 to 47           |
-| 5.1.0, default engine   | CUDA              | 40 to 48           |
-| 5.1.0, `ENGINE_ORT`     | CUDA              | 7                  |
+| 5.0.0, default engine   | CUDA              |               55.2 |
+| 5.0.0, `ENGINE_CLASSIC` | CUDA              |               16.3 |
+| 5.1.0, default engine   | CPU               |           34 to 47 |
+| 5.1.0, default engine   | CUDA              |           40 to 50 |
+| 5.1.0, `ENGINE_ORT`     | CUDA              |             7 to 8 |
 
 With the default engine, asking for CUDA changes nothing: the GPU is idle. The 5.0.0 and 5.1.0 rows come from different days and different CUDA versions, so compare the rows of one version with each other.
 
-> :exploding_head: **If "OpenCV 5 is slower than OpenCV 4" on your machine, check this first.** Nothing is broken; the network simply never reached the GPU.
+> :warning: **If "OpenCV 5 is slower than OpenCV 4" on your machine, check this first.** Nothing is broken; the network simply never reached the GPU.
 
 The fix is one argument, but it depends on the version:
 
@@ -228,16 +228,18 @@ net = cv2.dnn.readNetFromONNX("yolo11s.onnx", cv2.dnn.ENGINE_CLASSIC)
 
 `ENGINE_CLASSIC` does not exist in 5.1, so code written for 5.0 fails there, and OpenCV 4.x has no `engine` parameter at all. Portable code has to choose at run time in Python, or at compile time in C++. Both examples later in this tutorial do exactly that. If 5.1 was built without ONNX Runtime, asking for `ENGINE_ORT` prints a warning and falls back to the default engine, on the CPU.
 
-> :bulb: **Tip**: the missing `Resize` is already in progress in [pull request #31946](https://github.com/opencv/opencv/pull/31946){:target="_blank"}. When it reaches a release, set `OPENCV_FORCE_DNN_ENGINE=1` to try the default engine without changing the code; in 5.1, `1` means `ENGINE_OPENCV`.
+> :bulb: **Tip**: CUDA support for `Resize` is already in progress in [pull request #31946](https://github.com/opencv/opencv/pull/31946){:target="_blank"}. When it reaches a release, set `OPENCV_FORCE_DNN_ENGINE=1` to try the default engine without changing the code; in 5.1, `1` means `ENGINE_OPENCV`.
 
-> :warning: **A known problem of `ENGINE_ORT`**: with CUDA active, between a quarter and a half of my test runs ended with `corrupted double-linked list` **while the program was closing**, in both Python and C++. The detections were already complete, but the exit code is not zero. Keep it in mind if a script or a service manager restarts your program on failure.
+> :warning: **A known problem of `ENGINE_ORT`**: with CUDA active, the program can end with `corrupted double-linked list` **while it is closing**, after the detections are complete; the [installation tutorial](/tutorials/opencv/installing-opencv5-cuda-ubuntu/#44-optional-onnx-runtime-for-models-the-cuda-backend-cannot-run) has the details. Keep it in mind if a script or a service manager restarts your program when the exit code is not zero.
 
 ### Building OpenCV with the CUDA DNN backend
 
-The `pip` wheels and the distribution packages (`libopencv-dev`, JetPack's bundled OpenCV) are all built **without** `OPENCV_DNN_CUDA`. There is no shortcut here; you have to build.
+The `pip` wheels and the distribution packages (`libopencv-dev`, JetPack™'s bundled OpenCV) are all built **without** `OPENCV_DNN_CUDA`. There is no shortcut here; you have to build.
 
 {: .notice--info}
 What follows is the short version, enough to get you a working build. For the full walkthrough, including the driver and cuDNN installation, the NumPy 2 trap on Ubuntu 24.04, a private install prefix that does not fight with ROS 2, and a five-step verification ladder, see [**Installing OpenCV 5 with CUDA and DNN Support on Ubuntu 24.04**](/tutorials/opencv/installing-opencv5-cuda-ubuntu/).
+
+**Choose the version first.** For YOLO11, 5.1.0 needs an x86_64 PC and a CUDA 12.x toolkit, 12.8 or newer. On a Jetson™, or with CUDA 13, use 5.0.0.
 
 The DNN CUDA backend also needs the `cudev` module, which lives in **opencv_contrib**, so you need both repositories:
 
@@ -253,7 +255,7 @@ Configure. Replace `CUDA_ARCH_BIN` with **your** GPU's compute capability. Use `
 ```bash
 cmake -S opencv -B build \
   -D CMAKE_BUILD_TYPE=Release \
-  -D CMAKE_INSTALL_PREFIX=/usr/local \
+  -D CMAKE_INSTALL_PREFIX=/opt/opencv-${OPENCV_VERSION} \
   -D OPENCV_EXTRA_MODULES_PATH=$(pwd)/opencv_contrib/modules \
   -D WITH_CUDA=ON \
   -D WITH_CUDNN=ON \
@@ -265,58 +267,61 @@ cmake -S opencv -B build \
   -D CUDA_FAST_MATH=ON \
   -D ENABLE_FAST_MATH=ON \
   -D BUILD_opencv_python3=ON \
-  -D OPENCV_GENERATE_PKGCONFIG=ON \
   -D BUILD_TESTS=OFF \
   -D BUILD_PERF_TESTS=OFF \
   -D BUILD_EXAMPLES=OFF
 ```
 
-The two `ONNXRUNTIME` flags are for 5.1: they download a prebuilt ONNX Runtime, which needs a **CUDA 12.x** toolkit with cuDNN 9 and exists only for x86_64. On a Jetson™, or with CUDA 13, drop them and use OpenCV 5.0.0 for YOLO. On 4.12, drop them too.
+The two `ONNXRUNTIME` flags are for 5.1: they download a prebuilt ONNX Runtime. Drop them on 5.0.0 and 4.x. Do not combine them with `ENABLE_CUDA_FIRST_CLASS_LANGUAGE=ON`, because CMake stops with an error.
 
 The flags that matter, and what happens if you miss one:
 
-| Flag                      | If missing                                                                                  |
-| :------------------------ | :------------------------------------------------------------------------------------------ |
-| `WITH_CUDA=ON`            | No CUDA anywhere in OpenCV.                                                                 |
-| `WITH_CUDNN=ON`           | CUDA modules build, but the **DNN** CUDA backend does not. This is the one people miss.     |
-| `OPENCV_DNN_CUDA=ON`      | `DNN_BACKEND_CUDA` is not registered; requesting it prints a warning and falls back to CPU. |
-| `WITH_ONNXRUNTIME=ON`     | On 5.1, `ENGINE_ORT` is not available, and YOLO11 runs on the CPU.                          |
-| `CUDA_ARCH_BIN=<your cc>` | Builds for every architecture; hours of compilation and a multi-gigabyte binary.            |
+| Flag                      | If missing                                                                                     |
+| :------------------------ | :--------------------------------------------------------------------------------------------- |
+| `WITH_CUDA=ON`            | No CUDA anywhere in OpenCV.                                                                    |
+| `WITH_CUDNN=ON`           | Nothing: it is on by default with CUDA. The usual problem is that CMake does not find cuDNN.   |
+| `OPENCV_DNN_CUDA=ON`      | A missing cuDNN silently gives you a build without the CUDA backend, instead of a CMake error. |
+| `WITH_ONNXRUNTIME=ON`     | On 5.1, `ENGINE_ORT` is not available, and YOLO11 runs on the CPU.                             |
+| `CUDA_ARCH_BIN=<your cc>` | Builds for every architecture; hours of compilation and a multi-gigabyte binary.               |
 
-Before building, **read the CMake summary**. It tells you the truth:
+Before building, **read the CMake summary**. It tells you the truth. With CUDA 12.9 and cuDNN 9.29, for example, look for these lines:
 
 ```text
---   NVIDIA CUDA:                   YES (ver 12.6, CUFFT CUBLAS FAST_MATH)
+--   NVIDIA CUDA:                   YES (ver 12.9, CUFFT CUBLAS FAST_MATH)
 --     NVIDIA GPU arch:             86
 --     NVIDIA PTX archs:
 --
---   cuDNN:                         YES (ver 9.6.0)
+--   cuDNN:                         YES (ver 9.29.0)
 ```
 
-For 5.1, look also for `ONNX Runtime: YES`. If `cuDNN` says `NO`, stop. Building anyway produces an OpenCV that cannot do GPU inference, and you will spend the next hour debugging your Python instead.
+For 5.1, look also for `ONNX Runtime: YES`, with a path that contains `linux-x64-gpu`. If `cuDNN` says `NO`, CMake also ends with an error: install the cuDNN `-dev` package, and do not remove `OPENCV_DNN_CUDA=ON`.
 
 Then build and install:
 
 ```bash
 cmake --build build -j$(nproc)
 sudo cmake --install build
-sudo ldconfig
 ```
 
 With OpenCV 5.1 and ONNX Runtime, one more step is needed. OpenCV 5.1.0 installs `libonnxruntime.so` but **not** the two libraries that let it use CUDA. Copy them next to it:
 
 ```bash
-sudo cp build/3rdparty/onnxruntime/onnxruntime-linux-x64-gpu-*/lib/libonnxruntime_providers_{shared,cuda}.so /usr/local/lib/
-sudo ldconfig
+sudo cp build/3rdparty/onnxruntime/onnxruntime-linux-x64-gpu-*/lib/libonnxruntime_providers_{shared,cuda}.so /opt/opencv-${OPENCV_VERSION}/lib/
 ```
 
-Without them you get a `CUDA EP unavailable` warning, and inference runs on the CPU even if the program says GPU.
+Without them you get a `CUDA EP unavailable` warning, and inference runs on the CPU even if you asked for the GPU.
+
+The recipe installs into its own directory, so that it does not mix with the OpenCV of Ubuntu or ROS 2. Load it in every terminal where you use it:
+
+```bash
+source /opt/opencv-5.1.0/bin/setup_vars_opencv5.sh   # setup_vars_opencv4.sh for 4.x
+```
 
 > :bulb: **Tip**: This build takes a long time; plan on a coffee break rather than a bathroom break. If you are on a Jetson™, add swap first; the CUDA compilation units are memory-hungry and the OOM killer will end your build at 90%.
 
 ### Verifying that CUDA is really being used
 
-Three checks, in increasing order of trustworthiness.
+Four checks, in increasing order of trustworthiness. The first three cover OpenCV's own CUDA backend, the last one covers ONNX Runtime.
 
 **1. Is CUDA compiled in at all?**
 
@@ -336,7 +341,7 @@ A `0` here means the driver is not visible to OpenCV, even if the build was corr
 
 **3. Does the *DNN module* have a CUDA target registered?**
 
-This is the most useful of the three, and it is the one to automate, because it answers the question about your build directly rather than by inference:
+This is the most useful of the first three, because it answers the question about your build directly rather than by inference:
 
 ```python
 import cv2
@@ -357,9 +362,9 @@ On a correct build you get:
 ['CUDA (FP32)', 'CUDA (FP16)']
 ```
 
-An empty list is unambiguous: either the CUDA kernels are not in the binary, or no compatible device was found. A full list means that the backend is there, not that your model uses it: on 5.1, YOLO11 falls back to the CPU on a build that passes this check. Only a timing comparison against the CPU proves that.
+An empty list is unambiguous for OpenCV's own backend: either the CUDA kernels are not in the binary, or no compatible device was found. A full list means that the backend is there, not that your model uses it: on 5.1, YOLO11 falls back to the CPU on a build that passes this check. Only a timing comparison against the CPU proves that your model runs on the GPU.
 
-The reason to prefer this over the first two checks is that it cannot be fooled. Inside the DNN module, `HAVE_CUDA` is undefined unless `CV_CUDA4DNN` was set, which happens only when CUDA, cuBLAS **and** cuDNN were all found *and* `OPENCV_DNN_CUDA=ON`; the backend registry then only registers a target after confirming a compatible device at run time. Check 1 tells you about `WITH_CUDA`, which can be `YES` with no DNN CUDA support at all, and check 2 covers the `cv::cuda` modules rather than `cv::dnn`.
+The reason to prefer check 3 over the first two is that it tests the DNN module itself. Inside the DNN module, `HAVE_CUDA` is undefined unless `CV_CUDA4DNN` was set, which happens only when CUDA, cuBLAS **and** cuDNN were all found *and* `OPENCV_DNN_CUDA=ON`; the backend registry then only registers a target after confirming a compatible device at run time. Check 1 tells you about `WITH_CUDA`, which can be `YES` with no DNN CUDA support at all, and check 2 covers the `cv::cuda` modules rather than `cv::dnn`.
 
 A build without the CUDA backend also complains on stderr. OpenCV 4.x, and 5.0 with the classic engine, do it at the first `forward()`:
 
@@ -373,9 +378,13 @@ OpenCV 5.1 does it while the model loads:
 [ WARN:0@0.674] global net_impl_backend.cpp:330 setPreferableBackend Back-ends are not supported by the new graph engine for now
 ```
 
-The line numbers move between releases. These warnings are easy to miss in a busy log, and once printed they are not repeated. The example scripts below print a loud banner when no CUDA device is visible precisely because of this.
+The line numbers move between releases. These warnings are easy to miss in a busy log, and once printed they are not repeated. This is why the example scripts below print a loud banner when no CUDA device is visible.
 
-> :bulb: **Tip**: my [OpenCV 5 with CUDA install tutorial](/tutorials/opencv/installing-opencv5-cuda-ubuntu/) wraps this and four other checks into one script, ending with a CPU-versus-GPU timing run so you can see the speed-up rather than infer it.
+**4. On 5.1, did ONNX Runtime get the GPU?**
+
+The checks above do not cover `ENGINE_ORT`, which has its own CUDA support. Run one of the detectors below and read the lines after `Warming up...`: if you see `CUDA EP unavailable`, inference is on the CPU. Then compare the inference time with and without `--cpu`.
+
+> :bulb: **Tip**: my [OpenCV 5 with CUDA install tutorial](/tutorials/opencv/installing-opencv5-cuda-ubuntu/) wraps five checks like these into one script, ending with a CPU-versus-GPU timing run so you can see the speed-up rather than infer it. On 5.1 that script tests the default engine; set `OPENCV_FORCE_DNN_ENGINE=2` to test YOLO11 with ONNX Runtime.
 
 > :pushpin: **Note**: On 4.x, and on 5.0 with the classic engine, there is a subtler variant, `CUDA backend will fallback to the CPU implementation for the layer <name>`. That one means the backend *is* active but a particular operator has no CUDA implementation, so that layer round-trips to the host. A handful of these at the very end of the graph is normal. Dozens of them scattered through the middle means your export used an opset with operators the backend does not know, and you should re-export with `opset=12`.
 
@@ -383,9 +392,9 @@ The line numbers move between releases. These warnings are easy to miss in a bus
 
 Before any code, here is the whole journey a single frame takes. Click the diagram to enlarge it:
 
-{% include figure popup=true image_path="/assets/images/tutorials/yolo_opencv_cuda/yolo-detection-pipeline.svg" alt="The complete YOLO inference pipeline with OpenCV DNN and the CUDA backend, showing host and device lanes" caption="Eight steps, two memory spaces. Steps 4 and 6 are the price of the OpenCV DNN API: `setInput()` takes a host `Mat`, so every frame crosses the PCIe bus twice." %}
+{% include figure popup=true image_path="/assets/images/tutorials/yolo_opencv_cuda/yolo-detection-pipeline.svg" alt="The complete YOLO inference pipeline with OpenCV DNN on an NVIDIA® GPU, showing host and device lanes" caption="Eight steps, two memory spaces. Steps 4 and 6 are the price of the OpenCV DNN API: `setInput()` takes a host `Mat`, so every frame crosses the PCIe bus twice." %}
 
-Five of those eight steps are yours to write. Let us go through the three that are easy to get subtly wrong.
+Five of those eight steps are yours to write. Let us go through the ones that are easy to get subtly wrong.
 
 ### Step 2: Letterbox, not resize
 
@@ -395,13 +404,13 @@ YOLO wants a square 640x640 input. Your camera gives you 1280x720. The tempting 
 resized = cv2.resize(frame, (640, 640))   # DON'T
 ```
 
-This squashes a 16:9 frame into a square. Every person becomes short and wide, every bottle becomes a stubby cylinder, shapes the network has never seen in training. Accuracy drops noticeably, and it drops *most* on the classes with distinctive aspect ratios, which is to say most of the useful ones.
+This squashes a 16:9 frame into a square. Every person becomes tall and thin, every ball becomes an egg, shapes the network has never seen in training. Accuracy drops noticeably, and it drops *most* on the classes with distinctive aspect ratios, which is to say most of the useful ones.
 
 The correct operation is a **letterbox**: scale by a single factor that fits the longest side, then pad the remainder with a constant color.
 
-{% include figure popup=true image_path="/assets/images/tutorials/yolo_opencv_cuda/yolo-letterbox.svg" alt="Letterbox preprocessing: uniform scaling of a 1280x720 frame to 640x360, then symmetric padding to 640x640" caption="A 1280x720 frame letterboxed to 640x640. The scale factor is uniform, so nothing is distorted; the leftover 280 rows are split evenly into two 140-pixel grey bands." %}
+{% include figure popup=true image_path="/assets/images/tutorials/yolo_opencv_cuda/yolo-letterbox.svg" alt="Letterbox preprocessing: uniform scaling of a 1280x720 frame to 640x360, then symmetric padding to 640x640" caption="A 1280x720 frame letterboxed to 640x640. The scale factor is uniform, so nothing is distorted; the leftover 280 rows are split evenly into two 140-pixel gray bands." %}
 
-The padding value is `114` (a mid-grey) purely by convention; it is what the YOLO training pipeline uses, so the network has seen a lot of it and has learned to ignore it. Padding with black would work, but slightly worse.
+The padding value is `114` (a mid-gray) purely by convention; it is what the YOLO training pipeline uses, so the network has seen a lot of it and has learned to ignore it. Padding with black would work, but slightly worse.
 
 The important part is that the letterbox is **invertible**, and you must invert it. A detection at `(x_net, y_net)` in the 640x640 input maps back to the original frame as:
 
@@ -445,7 +454,7 @@ Two parameters carry all the risk:
 Reading the shape from the right:
 
 - **8400** is the number of candidate detections. It comes from the three detection heads: `80x80 + 40x40 + 20x20 = 6400 + 1600 + 400 = 8400`. Every cell of every feature map proposes one box. There are no anchor boxes in modern YOLO; the head is anchor-free.
-- **84** is `4 + 80`: four box values (`cx`, `cy`, `w`, `h`, in **letterboxed 640x640 pixel** units, centre-based) followed by one score per COCO class.
+- **84** is `4 + 80`: four box values (`cx`, `cy`, `w`, `h`, in **letterboxed 640x640 pixel** units, center-based) followed by one score per COCO class.
 
 And here is the detail that trips everyone up: **there is no objectness column**. YOLOv5 and earlier emitted `4 + 1 + 80 = 85` values per candidate, where the extra `1` was an "is there anything here at all" score that you multiplied into the class score. YOLOv8 and later dropped it; the class score *is* the confidence.
 
@@ -454,7 +463,7 @@ So the decode for one candidate is:
 1. `class_id = argmax(row[4:])`
 2. `confidence = row[class_id + 4]`
 3. Discard if `confidence < threshold`; this typically kills more than 99% of the 8400 candidates
-4. `box = (cx - w/2, cy - h/2, w, h)`, centre-based to corner-based
+4. `box = (cx - w/2, cy - h/2, w, h)`, center-based to corner-based
 5. Map back through the letterbox
 
 > :warning: **If your output has 85 rows instead of 84**, you exported a YOLOv5-family model. The pipeline still works, but you must multiply the class score by the objectness score in column 4 and offset the class scores by one. If it has **8400 rows and 84 columns** rather than the other way round, your exporter already transposed it; skip the transpose, do not do it twice.
@@ -470,7 +479,7 @@ OpenCV gives you two functions:
 
 Use `NMSBoxesBatched`. In everyday scenes objects genuinely overlap; a person sits on a bicycle, a cup sits on a dining table, a cat sits on a couch. Class-agnostic NMS will delete exactly the detections you cared about.
 
-A sensible starting point is `score_threshold=0.25`, `nms_threshold=0.45`. Raise the score threshold if you get false positives; raise the NMS threshold if genuinely distinct, closely-packed objects (a shelf of bottles) are being merged.
+A sensible starting point is `score_threshold=0.25`, `nms_threshold=0.45`. Raise the score threshold if you get false positives; raise the NMS threshold if genuinely distinct, closely packed objects (a shelf of bottles) are being merged.
 
 ## Part 4: The complete Python detector
 
@@ -514,7 +523,7 @@ INPUT_SIZE = 640
 PAD_VALUE = 114
 
 def _class_color(class_id):
-    """Deterministic, well-separated colours via a golden-ratio walk around the
+    """Deterministic, well-separated colors via a golden-ratio walk around the
     hue circle. Same formula as the C++ version, so both draw identical boxes."""
     hue = int((class_id * 0.61803398875 * 180.0) % 180.0)
     bgr = cv2.cvtColor(np.uint8([[[hue, 200, 255]]]), cv2.COLOR_HSV2BGR)[0][0]
@@ -542,8 +551,8 @@ def build_network(model_path, use_cuda, fp16):
         net = cv2.dnn.readNetFromONNX(model_path, cv2.dnn.ENGINE_CLASSIC)
     elif use_cuda and hasattr(cv2.dnn, "ENGINE_ORT"):
         # OpenCV 5.1: the built-in engine has no CUDA version of the Resize
-        # layer, so it would run all of YOLO on the CPU. ONNX Runtime does not.
-        # Without WITH_ONNXRUNTIME=ON, OpenCV warns and uses its own engine.
+        # layer, so it would run all of YOLO on the CPU. ONNX Runtime can use the
+        # GPU. Without WITH_ONNXRUNTIME=ON, OpenCV warns and uses its own engine.
         net = cv2.dnn.readNetFromONNX(model_path, cv2.dnn.ENGINE_ORT)
     elif hasattr(cv2.dnn, "ENGINE_AUTO"):
         # OpenCV 5.1 on the CPU: the default engine is the right one.
@@ -706,7 +715,7 @@ def main():
     net.setInput(np.zeros((1, 3, INPUT_SIZE, INPUT_SIZE), dtype=np.float32))
     net.forward()
     target = "GPU" + (" (FP16)" if args.fp16 else "") if use_cuda else "CPU"
-    print(f"Ready - inference on {target}. Press 'q' to quit.")
+    print(f"Ready - requested device: {target}. Press 'q' to quit.")
 
     fps = 0.0
     while True:
@@ -760,18 +769,18 @@ python3 yolo_coco_detect.py --model yolo11s.onnx --source 0
 python3 yolo_coco_detect.py --model yolo11s.onnx --source desk.mp4 \
     --classes person,cup,laptop,cell_phone,book,mouse,keyboard
 
-# Half precision, for roughly a 1.5-2x speed-up on Turing and newer
+# Half precision: a moderate gain on 4.x and 5.0, no effect with ENGINE_ORT on 5.1
 python3 yolo_coco_detect.py --model yolo11s.onnx --fp16
 
 # Force CPU, to see what the GPU is buying you
 python3 yolo_coco_detect.py --model yolo11s.onnx --cpu
 ```
 
-Run those last two back to back. The difference between the `inference` figures in the overlay is the entire point of this tutorial.
+Run the first and the last one back to back. The difference between the `inference` figures in the overlay is the entire point of this tutorial.
 
 > :pushpin: **Note**: `--classes` filters *after* inference, not before; the network still scores all 80 classes, because there is no way to make it do less work. What filtering buys you is a much cleaner NMS stage and a display that is not covered in `chair` boxes.
 
-{% include figure max_width="500px" popup=true image_path="assets/images/tutorials/yolo_opencv_cuda/myzhar_phone.jpg" alt="A person detected by YOLO holding a cell phone, both boxed and labelled by the detector" caption="Myzhar detected with the phone" %}
+{% include figure max_width="500px" popup=true image_path="assets/images/tutorials/yolo_opencv_cuda/myzhar_phone.jpg" alt="A person detected by YOLO holding a cell phone, both boxed and labeled by the detector" caption="Myzhar detected with the phone" %}
 
 ## Part 5: The same detector in C++
 
@@ -873,8 +882,8 @@ cv::dnn::Net createNetwork(const std::string& modelPath, bool useCuda, bool fp16
     cv::dnn::Net net = cv::dnn::readNetFromONNX(modelPath, cv::dnn::ENGINE_CLASSIC);
 #elif CV_VERSION_MAJOR >= 5
     // OpenCV 5.1: the built-in engine has no CUDA version of the Resize layer,
-    // so it would run all of YOLO on the CPU. ONNX Runtime does not. Without
-    // WITH_ONNXRUNTIME=ON, OpenCV warns and uses its own engine.
+    // so it would run all of YOLO on the CPU. ONNX Runtime can use the
+    // GPU. Without WITH_ONNXRUNTIME=ON, OpenCV warns and uses its own engine.
     cv::dnn::Net net = cv::dnn::readNetFromONNX(
         modelPath, useCuda ? cv::dnn::ENGINE_ORT : cv::dnn::ENGINE_AUTO);
 #else
@@ -936,7 +945,7 @@ std::vector<Detection> postprocess(const cv::Mat& output,
             continue;
         }
 
-        // Centre-based letterboxed pixels -> corner-based frame pixels.
+        // Center-based letterboxed pixels -> corner-based frame pixels.
         const float cx = row[0];
         const float cy = row[1];
         const float w  = row[2];
@@ -973,7 +982,7 @@ std::vector<Detection> postprocess(const cv::Mat& output,
     return detections;
 }
 
-/// Deterministic, well-separated colours via a golden-ratio walk around the hue circle.
+/// Deterministic, well-separated colors via a golden-ratio walk around the hue circle.
 cv::Scalar classColor(int classId)
 {
     const auto hue = static_cast<uchar>(std::fmod(classId * 0.61803398875 * 180.0, 180.0));
@@ -1069,7 +1078,7 @@ int runDetector(int argc, char** argv)
     const int blobShape[4] = {1, 3, kInputSize, kInputSize};
     net.setInput(cv::Mat(4, blobShape, CV_32F, cv::Scalar(0)));
     net.forward();
-    std::cout << "Ready - inference on " << (useCuda ? "GPU" : "CPU")
+    std::cout << "Ready - requested device: " << (useCuda ? "GPU" : "CPU")
               << (useCuda && fp16 ? " (FP16)" : "") << ". Press 'q' to quit." << std::endl;
 
     cv::Mat frame;
@@ -1137,7 +1146,7 @@ int main(int argc, char** argv)
 ### `CMakeLists.txt`
 
 ```cmake
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.18)
 project(yolo_coco_detect LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)          # OpenCV 5 requires C++17
@@ -1158,12 +1167,13 @@ target_link_libraries(yolo_coco_detect PRIVATE ${OpenCV_LIBS})
 Build and run:
 
 ```bash
-cmake -S . -B build -D CMAKE_BUILD_TYPE=Release
+cmake -S . -B build -D CMAKE_BUILD_TYPE=Release \
+  -D OpenCV_DIR=/opt/opencv-5.1.0/lib/cmake/opencv5      # opencv4 for 4.x
 cmake --build build -j$(nproc)
 ./build/yolo_coco_detect yolo11s.onnx 0
 ```
 
-> :warning: **Watch the `OpenCV_DIR` line that CMake prints.** If you built a CUDA-enabled OpenCV into `/usr/local` but the system also has a `libopencv-dev` package in `/usr`, CMake will often pick the *system* one, and you will spend an afternoon wondering why your GPU is idle. Pass `-D OpenCV_DIR=/usr/local/lib/cmake/opencv4` to be certain.
+> :warning: **Watch the `OpenCV_DIR` line that CMake prints.** If the system also has a `libopencv-dev` package in `/usr`, CMake picks that one when `OpenCV_DIR` is missing, and you will spend an afternoon wondering why your GPU is idle. The path must be the one of your CUDA build.
 
 > :pushpin: **Note on the transpose**: `cv::transpose(raw, preds)` writes into a *different* `Mat` on purpose. In-place transposition of a non-square matrix is not safe, and `raw` is a header pointing straight into the network's own output buffer; reallocating it underneath the transpose would corrupt the data mid-read.
 
@@ -1230,7 +1240,7 @@ At 30 FPS, `window=15, min_hits=8` means "seen in at least 8 of the last 15 fram
 
 ### Caring about *where*, not just *what*
 
-For most everyday questions the position matters more than the class. Use the **bottom-centre** of the box as the object's footprint; for anything standing on a surface, that point is where it actually is, while the box centre floats in mid-air:
+For most everyday questions the position matters more than the class. Use the **bottom-center** of the box as the object's footprint; for anything standing on a surface, that point is where it actually is, while the box center floats in mid-air:
 
 ```python
 def in_zone(detection, zone):
@@ -1286,7 +1296,7 @@ The first `forward()` on the CUDA backend is not representative of anything. It 
 
 With `ENGINE_ORT` the FP16 target changes nothing: ONNX Runtime runs the model in the precision it was exported with. On 4.x and 5.0, FP16 is the first thing to try, because it is a one-line change and it costs almost nothing in accuracy for detection work. It is not, however, the free win it is often described as. Measuring YOLO11n at 640x640 on an RTX 3060 Laptop, OpenCV 5.0.0 with the classic engine, I got FP16 at 0.67x to 0.85x of the FP32 time across interleaved runs, so a real but moderate gain rather than a transformation.
 
-> :warning: **Do not trust a single-shot comparison.** In those same measurements the *identical* configuration ranged from 10 ms to 17 ms per forward pass, purely from the GPU clocking up, and my first run made FP16 look **slower** than FP32. That is entirely an artefact. Alternate the two targets and repeat at least three times before believing either number.
+> :warning: **Do not trust a single-shot comparison.** In those same measurements the *identical* configuration ranged from 10 ms to 17 ms per forward pass, purely from the GPU clocking up, and my first run made FP16 look **slower** than FP32. That is entirely an artifact. Alternate the two targets and repeat at least three times before believing either number.
 
 ### Measuring properly
 
@@ -1311,9 +1321,9 @@ This is precisely what OpenCV's planned **non-CPU HAL** is meant to fix. Until t
 
 ### Honest expectations
 
-I am deliberately not publishing an FPS table here, because the number depends on your GPU, your CUDA and cuDNN versions, your model scale, your input resolution, and whether your camera can even deliver frames fast enough. Any table I printed would mislead more than it helped.
+Apart from the small comparison in Part 2, I am deliberately not publishing an FPS table, because the number depends on your GPU, your CUDA and cuDNN versions, your model scale, your input resolution, and whether your camera can even deliver frames fast enough. Any table I printed would mislead more than it helped.
 
-What I will say is the shape of the answer: on a modern desktop GPU with YOLO11s at 640x640, OpenCV DNN comfortably clears real-time for a single stream, and the CPU-versus-GPU difference is not subtle; it is the difference between a slideshow and a video. Run the script twice, once with `--cpu` and once without, and read your own numbers off the overlay. That comparison is the only benchmark that matters for your setup.
+What I will say is the shape of the answer: on a modern desktop GPU with YOLO11s at 640x640, OpenCV DNN comfortably clears real-time for a single stream, and the CPU-versus-GPU difference is not subtle. Run the script twice, once with `--cpu` and once without, and read your own numbers off the overlay. That comparison is the only benchmark that matters for your setup.
 
 ## Part 8: Troubleshooting
 
@@ -1321,12 +1331,12 @@ The failure modes here are unusually deceptive, because most of them produce out
 
 | Symptom                                                                                                              | Cause                                                              | Fix                                                                                 |
 | :------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------- | :---------------------------------------------------------------------------------- |
-| `DNN module was not built with CUDA backend`, or on 5.1 `Back-ends are not supported by the new graph engine`        | OpenCV built without `OPENCV_DNN_CUDA=ON`, or `WITH_CUDNN` was off | Rebuild. Check the CMake summary for `cuDNN: YES`                                   |
+| `DNN module was not built with CUDA backend`, or on 5.1 `Back-ends are not supported by the new graph engine`        | OpenCV built without `OPENCV_DNN_CUDA=ON`, or cuDNN was not found  | Rebuild. Check the CMake summary for `cuDNN: YES`                                   |
 | Correct results, no speed-up, **on OpenCV 5.1**, no warning                                                          | `Resize` has no CUDA version, so the whole network runs on the CPU | Build with `WITH_ONNXRUNTIME=ON` and use `ENGINE_ORT`                               |
 | Correct results, no speed-up, **on OpenCV 5.0**, with two `not supported by the new graph engine` warnings           | The default engine of 5.0 is CPU-only                              | `readNetFromONNX(path, ENGINE_CLASSIC)`                                             |
 | `ENGINE_CLASSIC` is not a member of `cv::dnn`, or an `AttributeError` in Python                                      | Code written for 5.0, running on 5.1                               | Use the version checks of the examples above                                        |
 | `CUDA EP unavailable (...), using CPU`                                                                               | ONNX Runtime cannot find its CUDA provider, CUDA 12 or cuDNN 9     | [Copy the provider files](#building-opencv-with-the-cuda-dnn-backend), check CUDA   |
-| `corrupted double-linked list` when the program closes                                                               | ONNX Runtime cleanup with the CUDA provider, on 5.1.0              | The detections are not affected; ignore the exit code                               |
+| `corrupted double-linked list` when the program closes                                                               | ONNX Runtime cleanup with the CUDA provider, on 5.1.0              | The detections are not affected; do not rely on the exit code alone                 |
 | `(-215:Assertion failed) biasLayerData->outputBlobsWrappers.size() == 1 in function 'fuseLayers'` with YOLO11 + CUDA | Known layer-fusion bug, fixed in **OpenCV 4.12.0**                 | Upgrade to >= 4.12.0. On older builds, `net.enableFusion(False)` before `forward()` |
 | Boxes shifted down or right by a constant amount                                                                     | Padding offsets not subtracted when inverting the letterbox        | `x = (cx - w/2 - pad_left) / ratio`                                                 |
 | Boxes are the right size but in the wrong place, only on non-square frames                                           | Plain `cv2.resize()` to 640x640 instead of a letterbox             | Use the letterbox                                                                   |
@@ -1338,7 +1348,7 @@ The failure modes here are unusually deceptive, because most of them produce out
 | Dozens of `CUDA backend will fallback to the CPU implementation for the layer ...`                                   | Export used an opset with operators the CUDA backend lacks         | Re-export with `opset=12 simplify=True`                                             |
 | `Can't create layer ... of type ...` at load time                                                                    | Exported with `nms=True` or `dynamic=True`                         | Re-export with both off                                                             |
 | Detections stop at the frame edges                                                                                   | Boxes clipped away because the object is half out of frame         | Expected behavior of the clip; lower the confidence threshold if it matters         |
-| Build picks the wrong OpenCV                                                                                         | System `libopencv-dev` shadows your `/usr/local` build             | `-D OpenCV_DIR=/usr/local/lib/cmake/opencv4`                                        |
+| Build picks the wrong OpenCV                                                                                         | System `libopencv-dev` shadows your build                          | `-D OpenCV_DIR=<prefix>/lib/cmake/opencv5` (`opencv4` for 4.x)                      |
 
 ## When to stop using OpenCV DNN
 

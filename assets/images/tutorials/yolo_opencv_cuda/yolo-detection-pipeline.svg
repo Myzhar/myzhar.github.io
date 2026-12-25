@@ -75,8 +75,8 @@
   <!-- 5 inference -->
   <rect x="740" y="450" width="280" height="110" rx="12" fill="#16300a" stroke="#76b900" stroke-width="2.5" filter="url(#g-green)"/>
   <text x="880" y="486" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#bef264">5. net.forward()</text>
-  <text x="880" y="510" text-anchor="middle" font-family="'Courier New', monospace" font-size="13" fill="#d9f99d">cuDNN + custom kernels</text>
-  <text x="880" y="532" text-anchor="middle" font-family="'Courier New', monospace" font-size="13" fill="#65a30d">FP32 or FP16 target</text>
+  <text x="880" y="510" text-anchor="middle" font-family="'Courier New', monospace" font-size="13" fill="#d9f99d">OpenCV CUDA or ONNX Runtime</text>
+  <text x="880" y="532" text-anchor="middle" font-family="'Courier New', monospace" font-size="13" fill="#65a30d">FP16 target: 4.x, 5.0 only</text>
 
   <!-- 6 download -->
   <rect x="1070" y="450" width="220" height="110" rx="12" fill="#16300a" stroke="#76b900" stroke-width="2.5" filter="url(#g-green)"/>
