@@ -1,0 +1,87 @@
+name: Publish scheduled pages
+
+# Jekyll skips pages whose `date:` is in the future, and GitHub Pages rebuilds
+# only on a push. So a post merged before its publication date would stay hidden
+# until the next push. Every hour this workflow looks for pages whose publication
+# date fell in the last 2 hours (.github/scripts/scheduled_pages_due.py); if it
+# finds one, it requests a Pages build, waits for it and then starts IndexNow.
+# Manual run: "force" rebuilds even when no page is due.
+on:
+  schedule:
+    - cron: "7 * * * *"   # every hour at :07 (GitHub may start it a few minutes late)
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild even if no scheduled page is due"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: write      # request the Pages build
+  actions: write    # read the build runs and start the IndexNow workflow
+
+concurrency:
+  group: publish-scheduled
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+
+      - name: Find scheduled pages that are now due
+        id: due
+        run: python3 .github/scripts/scheduled_pages_due.py 2
+
+      - name: Request a Pages build and wait for it
+        if: steps.due.outputs.due == 'true' || inputs.force
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          api() {
+            curl -sS -H "Authorization: Bearer $GH_TOKEN" \
+                 -H "Accept: application/vnd.github+json" "$@"
+          }
+          requested=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          api -X POST "https://api.github.com/repos/$REPO/pages/builds"
+          echo
+          # Wait for a "pages build and deployment" run created after the request
+          for i in $(seq 1 40); do
+            sleep 20
+            state=$(api "https://api.github.com/repos/$REPO/actions/runs?created=%3E%3D$requested&per_page=50" | python3 -c "
+          import sys, json
+          runs = [r for r in json.load(sys.stdin).get('workflow_runs', [])
+                  if r.get('name') == 'pages build and deployment']
+          if any(r.get('conclusion') == 'success' for r in runs):
+              print('success')
+          elif any(r.get('status') != 'completed' for r in runs):
+              print('running')
+          elif runs:
+              print('failed')
+          else:
+              print('none')
+          ") || state="none"
+            echo "Attempt $i: pages build=$state"
+            case "$state" in
+              success) echo "The scheduled pages are live."; exit 0 ;;
+              failed)  echo "The Pages build failed."; exit 1 ;;
+            esac
+          done
+          echo "Timed out waiting for the Pages build."
+          exit 1
+
+      - name: Submit the updated sitemap to IndexNow
+        if: steps.due.outputs.due == 'true' || inputs.force
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" \
+               -H "Accept: application/vnd.github+json" \
+               "https://api.github.com/repos/$REPO/actions/workflows/indexnow.yml/dispatches" \
+               -d '{"ref":"gh-pages"}'
