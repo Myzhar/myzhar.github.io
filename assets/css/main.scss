@@ -825,6 +825,7 @@ figure img[loading="lazy"] {
 
   @media (min-width: 56em) {
     grid-template-columns: 1fr 1fr;  // the collage is about 2.3:1, it needs half the width
+    align-items: start;
     gap: 3em;
     padding: 3em 2.5em;
   }
@@ -973,12 +974,210 @@ figure img[loading="lazy"] {
 }
 
 .home-hero__caption {
-  margin-top: 0.8em;
+  // Same line as the eyebrow on wide screens; the photo starts level with the capitals of the title
+  margin: 0 0 1em;
   font-family: $global-font-family;
   font-size: 0.75em;
+  line-height: inherit;
   color: #b8b6ae;
 
   strong { color: #fff; }
+}
+
+/* Collage and, on wide screens, the carousel with the newest posts under it */
+.home-hero__side {
+  min-width: 0;
+
+  // Below 1280px the text is smaller, so the column on the left is shorter: a full-width collage
+  // and carousel would end below it
+  @media (min-width: 56em) and (max-width: 79.99em) {
+    justify-self: end;
+    width: 100%;
+    max-width: 28em;
+  }
+}
+
+.home-hero__posts {
+  display: none;  // phones: the Latest News section is just below
+
+  // As big as the collage (its proportions are set inline), so that the banner isn't taller
+  // than the text on the left
+  @media (min-width: 56em) {
+    display: block;
+    position: relative;
+    aspect-ratio: 7 / 3;
+    max-width: 44em;
+    margin: 0.5em auto 0;
+    border-radius: 14px;
+    background-color: $mz-black;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+  }
+}
+
+.home-hero__posts-view {
+  position: absolute;
+  inset: 0;
+  overflow-x: auto;  // without scripts the posts are scrolled by hand
+  scroll-snap-type: x mandatory;
+
+  .is-ready & { overflow: hidden; }
+}
+
+.home-hero__posts-track {
+  display: flex;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &.is-moving { transition: transform 0.35s ease; }
+}
+
+.home-hero__post {
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+
+  a {
+    display: block;
+    position: relative;
+    height: 100%;
+    text-decoration: none;
+
+    &, &:visited { color: #fff; }
+
+    &:hover, &:focus-visible { color: $mz-yellow-light; }
+
+    &:focus { outline: none; }
+
+    // Drawn over the teaser and the text, which would cover an outline
+    &:focus-visible::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 2px solid $mz-yellow;
+      border-radius: 14px;
+    }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;  // the text covers the bottom: keep the titles drawn at the top
+  }
+}
+
+// Title and excerpt over the bottom of the teaser, with room for the dots below them
+.home-hero__post-text {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0.35em 0.9em 26px;
+  background-color: rgba(15, 16, 18, 0.8);
+}
+
+.home-hero__post-title,
+.home-hero__post-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+
+.home-hero__post-title {
+  font-weight: 700;
+  font-size: 0.85em;
+  line-height: 1.35;
+}
+
+.home-hero__post-excerpt {
+  font-size: 0.7em;
+  line-height: 1.4;
+  color: #dedcd5;
+
+  @media (min-width: 72em) { -webkit-line-clamp: 2; }
+}
+
+// In the corner, as small as possible: teasers often have a title drawn at the top
+.home-hero__posts-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.3em 0.8em 0.3em 1em;
+  border-bottom-right-radius: 8px;
+  background-color: rgba(15, 16, 18, 0.8);
+  font-family: $header-font-family;
+  font-weight: 500;
+  font-size: 0.65em;
+  line-height: 1.4;
+  color: $mz-yellow;
+  pointer-events: none;  // clicks go to the post
+}
+
+.home-hero__posts-nav {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;  // beside the buttons, clicks go to the post
+
+  &[hidden] { display: none; }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: #dedcd5;
+    cursor: pointer;
+    pointer-events: auto;
+
+    &[hidden] { display: none; }
+
+    &::before { content: ""; box-sizing: border-box; }
+
+    &:hover { color: #fff; }
+
+    // The theme outlines every focused button, also after a mouse click: keyboard only here
+    &:focus { outline: none; }
+    &:focus-visible { outline: 2px solid $mz-yellow; outline-offset: -2px; }
+  }
+}
+
+.home-hero__posts-dot {
+  &::before {
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+  }
+
+  &[aria-current]::before { border-color: $mz-yellow; background-color: $mz-yellow; }
+}
+
+// Pause and play signs drawn in CSS: the site's Font Awesome subset doesn't have them
+.home-hero__posts-nav .home-hero__posts-toggle {
+  position: absolute;
+  right: 0.4em;
+
+  &::before {
+    width: 10px;
+    height: 12px;
+    border: solid currentColor;
+    border-width: 0 3px;
+  }
+
+  &.is-paused::before {
+    border-color: transparent transparent transparent currentColor;
+    border-width: 6px 0 6px 10px;
+  }
 }
 
 /* ==========================================================================
