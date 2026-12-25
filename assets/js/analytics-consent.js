@@ -48,20 +48,30 @@
     }
   }
 
-  // Calls back with true when Google's consent message (IAB TCF CMP) is loaded and applies here
+  // Calls back with true when Google's consent message (IAB TCF CMP, cmpId 300) is really in use:
+  // its message is on screen, or the visitor has already answered it (a TC string exists).
+  // Google's CMP script also loads, with displayStatus "hidden" and no TC string, while no message
+  // is published (site not yet approved in AdSense): that does not count as active.
   function googleCmpActive(callback) {
     if (typeof window.__tcfapi !== "function") return callback(false);
     var done = false;
-    var timer = setTimeout(function () { if (!done) { done = true; callback(false); } }, 1500);
+    function finish(active) {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      callback(active);
+    }
+    var timer = setTimeout(function () { finish(false); }, 1500);
     try {
       window.__tcfapi("ping", 2, function (ping) {
-        if (done) return;
-        done = true;
-        clearTimeout(timer);
-        callback(!!(ping && ping.cmpLoaded && ping.gdprApplies !== false));
+        if (!ping || !ping.cmpLoaded || ping.gdprApplies === false) return finish(false);
+        if (ping.displayStatus === "visible") return finish(true);
+        window.__tcfapi("getTCData", 2, function (data, ok) {
+          finish(!!(ok && data && data.tcString));
+        });
       });
     } catch (e) {
-      if (!done) { done = true; clearTimeout(timer); callback(false); }
+      finish(false);
     }
   }
 
