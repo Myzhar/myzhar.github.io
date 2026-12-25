@@ -9,7 +9,7 @@
   <rect width="1480" height="830" fill="#0d1117"/>
 
   <text x="740" y="44" text-anchor="middle" font-family="'Courier New', monospace" font-size="26" font-weight="bold" fill="#e2e8f0">
-    The CUDA DNN stack: every layer has one gate, and one way of telling you it is missing
+    The CUDA DNN stack: every layer has one gate, but not all of them tell you
   </text>
 
   <!-- header -->
@@ -25,11 +25,11 @@
   <text x="80" y="152" font-family="'Courier New', monospace" font-size="17" font-weight="bold" fill="#fbbf24">7. your code</text>
   <text x="80" y="178" font-family="'Courier New', monospace" font-size="13" fill="#94a3b8">run time, not build time</text>
   <rect x="600" y="132" width="360" height="52" rx="6" fill="#0d1117" stroke="#fbbf24" stroke-width="1.5"/>
-  <text x="616" y="152" font-family="'Courier New', monospace" font-size="13" fill="#fde68a">engine = ENGINE_CLASSIC</text>
+  <text x="616" y="152" font-family="'Courier New', monospace" font-size="13" fill="#fde68a">every layer has CUDA code</text>
   <text x="616" y="172" font-family="'Courier New', monospace" font-size="13" fill="#fde68a">setPreferableBackend(CUDA)</text>
-  <text x="1000" y="148" font-family="'Courier New', monospace" font-size="12" fill="#f87171">2 warnings at load time:</text>
-  <text x="1000" y="166" font-family="'Courier New', monospace" font-size="12" fill="#94a3b8">"not supported by the new</text>
-  <text x="1000" y="182" font-family="'Courier New', monospace" font-size="12" fill="#94a3b8"> graph engine", then CPU speed</text>
+  <text x="1000" y="148" font-family="'Courier New', monospace" font-size="12" fill="#f87171">nothing, by default</text>
+  <text x="1000" y="166" font-family="'Courier New', monospace" font-size="12" fill="#94a3b8">OPENCV_LOG_LEVEL=INFO shows</text>
+  <text x="1000" y="182" font-family="'Courier New', monospace" font-size="12" fill="#94a3b8">"whole graph on CPU"</text>
 
   <!-- row 6 -->
   <rect x="60" y="216" width="520" height="76" rx="10" fill="#0f2d18" stroke="#76b900" stroke-width="2.5"/>
@@ -37,9 +37,9 @@
   <text x="80" y="274" font-family="'Courier New', monospace" font-size="13" fill="#94a3b8">CV_CUDA4DNN, the actual kernels</text>
   <rect x="600" y="228" width="360" height="52" rx="6" fill="#0d1117" stroke="#76b900" stroke-width="1.5"/>
   <text x="616" y="260" font-family="'Courier New', monospace" font-size="14" fill="#a3e635">OPENCV_DNN_CUDA=ON</text>
-  <text x="1000" y="248" font-family="'Courier New', monospace" font-size="13" fill="#f87171">one stderr warning, once:</text>
-  <text x="1000" y="272" font-family="'Courier New', monospace" font-size="12" fill="#94a3b8">"DNN module was not built with</text>
-  <text x="1000" y="288" font-family="'Courier New', monospace" font-size="12" fill="#94a3b8"> CUDA backend; switching to CPU"</text>
+  <text x="1000" y="248" font-family="'Courier New', monospace" font-size="13" fill="#f87171">2 warnings at load time:</text>
+  <text x="1000" y="272" font-family="'Courier New', monospace" font-size="12" fill="#94a3b8">"not supported by the new</text>
+  <text x="1000" y="288" font-family="'Courier New', monospace" font-size="12" fill="#94a3b8"> graph engine", then CPU speed</text>
 
   <!-- row 5 -->
   <rect x="60" y="312" width="520" height="76" rx="10" fill="#0f2035" stroke="#38bdf8" stroke-width="2.5"/>
@@ -94,6 +94,6 @@
   </g>
 
   <text x="740" y="808" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" fill="#64748b">
-    Layers 2 to 5 stop the build. Layers 6 and 7 only warn, once, during loading. Nothing ever fails at the point where you notice the slowness.
+    Layers 2 to 5 stop the build. Layer 6 only warns, once. Layer 7 says nothing. Nothing ever fails at the point where you notice the slowness.
   </text>
 </svg>

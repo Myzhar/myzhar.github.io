@@ -68,6 +68,6 @@
   <text x="84"  y="624" font-family="'Courier New', monospace" font-size="15" fill="#4ade80">w_frame = w_net / r</text>
   <text x="500" y="624" font-family="'Courier New', monospace" font-size="15" fill="#4ade80">h_frame = h_net / r</text>
   <text x="84" y="656" font-family="'Courier New', monospace" font-size="14" fill="#f87171">
-    Forget the "- left" / "- top" terms and every box drifts down the image by exactly the padding amount.
+    Forget the "- left" / "- top" terms and every box drifts down by the padding divided by r (140 / 0.5 = 280 pixels).
   </text>
 </svg>
