@@ -14,6 +14,9 @@ sitemap: true
 noindex: false
 
 header:
+  overlay_color: "#000"
+  overlay_filter: "0.3"
+  overlay_image: /assets/images/posts/2026/new-logo/new-myzharbot-logo-banner.jpg
   teaser: /assets/images/posts/2026/new-logo/new-myzharbot-logo-teaser.jpg
   og_image: /assets/images/posts/2026/new-logo/new-myzharbot-logo-teaser.jpg
   og_image_alt: "A New Logo for MyzharBot, drawn by my brother Diego: the old dark robot logo, an arrow, and the new smiling manga-style robot"
