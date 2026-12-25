@@ -32,7 +32,6 @@ tags:
   - "OpenCV"
   - "Deep Learning"
   - "CUDA"
-  - "Releases"
 ---
 
 Five months after [OpenCV 5.0](/posts/opencv5-released/), the first feature update of the 5.x series is here: [OpenCV 5.1.0](https://github.com/opencv/opencv/releases/tag/5.1.0){:target="_blank"} was released on November 6, 2026. I finally had the time to go through the [change log](https://github.com/opencv/opencv/wiki/OpenCV-Change-Logs#version510){:target="_blank"}, and for anyone running neural networks on NVIDIA® GPUs, this is the release we have been waiting for.
