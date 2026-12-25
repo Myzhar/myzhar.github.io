@@ -14,9 +14,9 @@ sitemap: true
 noindex: false
 
 header:
-  teaser: /assets/images/posts/2026/new-logo/myzharbot-logo-manga.jpg
-  og_image: /assets/images/posts/2026/new-logo/myzharbot-logo-manga.jpg
-  og_image_alt: "The new MyzharBot logo: a smiling manga-style tracked robot with blue tracks and colored wires, next to the text Myzhar & MyzharBot"
+  teaser: /assets/images/posts/2026/new-logo/new-myzharbot-logo-teaser.jpg
+  og_image: /assets/images/posts/2026/new-logo/new-myzharbot-logo-teaser.jpg
+  og_image_alt: "A New Logo for MyzharBot, drawn by my brother Diego: the old dark robot logo, an arrow, and the new smiling manga-style robot"
 
 gallery_proposals:
     - url: /assets/images/posts/2026/new-logo/myzharbot-logo-shield.jpg
