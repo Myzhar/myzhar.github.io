@@ -6,8 +6,10 @@
  * Google Analytics reports nothing about them. This banner asks for consent to Google Analytics
  * only (advertising stays denied) and updates Google Consent Mode.
  *
- * - Shown only to visitors on a European time zone (the consent defaults in
- *   _includes/head/custom.html use Google's IP location; the browser has only its time zone).
+ * - Shown only to visitors on a time zone of the EEA, the UK or Switzerland (the consent defaults
+ *   in _includes/head/custom.html use Google's IP location; the browser has only its time zone).
+ * - After Accept, the page view of the current page is sent again with consent, so the first page
+ *   is counted (the one sent before consent was a cookieless ping that GA4 doesn't report).
  * - Not shown when Google's consent message is active: then that message handles everything,
  *   and any choice made here is cleared.
  * - The choice is stored in localStorage (myzhar_analytics_consent) and restored by step 1b of
@@ -21,13 +23,26 @@
   var store = window.myzharAnalytics;
   if (!store || window.myzharIsBot) return;
 
-  // EEA, UK and Switzerland time zones, including the EU outermost regions
-  var EUROPE_TZ = /^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)$|Arctic\/Longyearbyen$|Asia\/(Nicosia|Famagusta)$|America\/(Guadeloupe|Martinique|Cayenne|Marigot|St_Barthelemy)$|Indian\/(Reunion|Mayotte)$)/;
+  // Time zones of the countries that get "denied" by default in _includes/head/custom.html
+  // (EEA, UK, Switzerland). Keep the two lists in step. Places with their own country code
+  // (Faroe, Gibraltar, Channel Islands, Monaco, French overseas regions...) are granted by default
+  // there, so they are not listed here.
+  var DENIED_BY_DEFAULT_TZ = [
+    "Europe/Vienna", "Europe/Brussels", "Europe/Sofia", "Europe/Zagreb", "Asia/Nicosia", "Asia/Famagusta",
+    "Europe/Nicosia", "Europe/Prague", "Europe/Copenhagen", "Europe/Tallinn", "Europe/Helsinki",
+    "Europe/Mariehamn", "Europe/Paris", "Europe/Berlin", "Europe/Busingen", "Europe/Athens",
+    "Europe/Budapest", "Europe/Dublin", "Europe/Rome", "Europe/Riga", "Europe/Vilnius",
+    "Europe/Luxembourg", "Europe/Malta", "Europe/Amsterdam", "Europe/Warsaw", "Europe/Lisbon",
+    "Atlantic/Madeira", "Atlantic/Azores", "Europe/Bucharest", "Europe/Bratislava", "Europe/Ljubljana",
+    "Europe/Madrid", "Africa/Ceuta", "Atlantic/Canary", "Europe/Stockholm", "Atlantic/Reykjavik",
+    "Europe/Vaduz", "Europe/Oslo", "Arctic/Longyearbyen", "Europe/London", "Europe/Belfast",
+    "Europe/Zurich"
+  ];
 
   function inEuropeTimeZone() {
     try {
       var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      return !tz || EUROPE_TZ.test(tz);
+      return !tz || DENIED_BY_DEFAULT_TZ.indexOf(tz) !== -1;
     } catch (e) {
       return true;  // unknown: ask
     }
@@ -66,7 +81,21 @@
 
   function choose(choice) {
     store.write(choice);
-    if (typeof window.gtag === "function") window.gtag("consent", "update", { "analytics_storage": choice });
+    var wasGranted = window.myzharAnalyticsGranted === true;
+    if (typeof window.gtag === "function") {
+      window.gtag("consent", "update", { "analytics_storage": choice });
+      // The page view of this page was sent before consent, as a cookieless ping that GA4 does not
+      // report (no behavioural modelling on a site this size): send it again now, with consent,
+      // so the first page is counted. Not sent again if consent was already granted.
+      if (choice === "granted" && !wasGranted && !window.myzharIsBot) {
+        window.gtag("event", "page_view", {
+          page_location: location.href,
+          page_title: document.title,
+          page_referrer: document.referrer
+        });
+      }
+    }
+    window.myzharAnalyticsGranted = choice === "granted";
     if (choice === "denied") deleteAnalyticsCookies();
     if (window.goatcounter && typeof window.goatcounter.count === "function") {
       window.goatcounter.count({

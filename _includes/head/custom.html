@@ -67,6 +67,7 @@
     }
     var choice = read();
     if (choice) gtag('consent', 'update', { 'analytics_storage': choice });
+    window.myzharAnalyticsGranted = choice === 'granted';
     return { read: read, write: write, clear: clear };
   })();
 

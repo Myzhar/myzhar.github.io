@@ -66,7 +66,7 @@ We use cookies and similar technologies to operate and improve the Website, anal
 
 **Visitors in the European Economic Area (EEA), the UK and Switzerland** are asked for consent through Google's consent message, a consent management platform certified by Google that uses the IAB Transparency and Consent Framework. Analytics and advertising cookies are only set after you consent, and you can review or withdraw your choices at any time with the “Privacy and cookie settings” link at the bottom of every page.
 
-Until Google's consent message is active on the Website, visitors whose device uses a European time zone see a short banner of the Website instead, which asks for consent to Google Analytics only, with “Accept” and “Reject” buttons. Advertising cookies stay off until Google's consent message is available. Your choice is stored on your device for 6 months, and you can change it at any time with the same “Privacy and cookie settings” link.
+Until Google's consent message is active on the Website, visitors whose device uses a time zone of the EEA, the UK or Switzerland see a short banner of the Website instead, which asks for consent to Google Analytics only, with “Accept” and “Reject” buttons. Advertising cookies stay off until Google's consent message is available. Your choice is stored on your device for 6 months, and you can change it at any time with the same “Privacy and cookie settings” link.
 
 **Visitors in other regions** do not see the consent message: analytics and advertising services are enabled by default, and you can opt out with your browser settings or the opt-out tools listed in the sections below.
 
