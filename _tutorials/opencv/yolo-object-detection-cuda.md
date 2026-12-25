@@ -36,7 +36,7 @@ tags:
 ---
 
 {: .notice--info}
-**Last update:** December 25, 2026, for **OpenCV 5.1.0**. The `ENGINE_ORT` timings used the CUDA 12.9 runtime libraries. The code also has paths for OpenCV 5.0.0 and for 4.x from 4.12, but I did not run them again for this update.
+**Last update:** December 25, 2026, for **OpenCV 5.1.0**. The `ENGINE_ORT` timings used the CUDA 12.9 runtime libraries. The same Python and C++ code also runs on OpenCV 5.0.0 and 4.12.0: I tested both with CUDA 12.9 and cuDNN 9.10.2, and the three versions find the same objects in the test pictures, on the CPU and on the GPU. The largest differences, on the GPU, are 1 pixel and 0.002 in the score.
 
 {: .notice--warning}
 **Using OpenCV 5.1?** Its CUDA backend cannot run YOLO11 yet, because one layer is missing. To get YOLO on the GPU, build OpenCV 5.1 with ONNX Runtime (x86_64 and CUDA 12 only), as shown [below](#building-opencv-with-the-cuda-dnn-backend), or use 5.0.0. The code on this page selects the right engine for each version.
@@ -230,7 +230,7 @@ net = cv2.dnn.readNetFromONNX("yolo11s.onnx", cv2.dnn.ENGINE_CLASSIC)
 
 > :bulb: **Tip**: CUDA support for `Resize` is already in progress in [pull request #31946](https://github.com/opencv/opencv/pull/31946){:target="_blank"}. When it reaches a release, set `OPENCV_FORCE_DNN_ENGINE=1` to try the default engine without changing the code; in 5.1, `1` means `ENGINE_OPENCV`.
 
-> :warning: **A known problem of `ENGINE_ORT`**: with CUDA active, the program can end with `corrupted double-linked list` **while it is closing**, after the detections are complete; the [installation tutorial](/tutorials/opencv/installing-opencv5-cuda-ubuntu/#44-optional-onnx-runtime-for-models-the-cuda-backend-cannot-run) has the details. Keep it in mind if a script or a service manager restarts your program when the exit code is not zero.
+> :warning: **A known problem of `ENGINE_ORT`**: with CUDA active, expect this program to end with `corrupted double-linked list` **while it is closing**, after the detections are complete. With OpenCV 5.1.0 built on CUDA 12.9, it happened to me at the end of every run. The [installation tutorial](/tutorials/opencv/installing-opencv5-cuda-ubuntu/#44-optional-onnx-runtime-for-models-the-cuda-backend-cannot-run) has the details and a workaround. Keep it in mind if a script or a service manager restarts your program when the exit code is not zero.
 
 ### Building OpenCV with the CUDA DNN backend
 

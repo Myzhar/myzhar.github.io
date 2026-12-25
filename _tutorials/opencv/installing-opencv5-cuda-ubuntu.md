@@ -36,7 +36,7 @@ tags:
 ---
 
 {: .notice--info}
-**Last update:** December 25, 2026, for **OpenCV 5.1.0** on **Ubuntu 24.04 LTS**. The build and the GPU checks were run with CUDA™ 13.2 and cuDNN 9.29 on an RTX 3060 Laptop, on a reduced set of modules. The `ENGINE_ORT` tests used separate builds without the CUDA DNN backend, and the CUDA 12.9 runtime libraries; I have not tested a complete build with a CUDA 12 toolkit. The first version of this page covered OpenCV 5.0.0.
+**Last update:** December 25, 2026, for **OpenCV 5.1.0** on **Ubuntu 24.04 LTS**. I tested two builds on an RTX 3060 Laptop: one with CUDA™ 13.2 and cuDNN 9.29, on a reduced set of modules, and one with CUDA 12.9 and cuDNN 9.10.2, with all the modules, the CUDA DNN backend and ONNX Runtime together, in a Docker container and with the flags of [Part 4.4](#44-optional-onnx-runtime-for-models-the-cuda-backend-cannot-run). The first version of this page covered OpenCV 5.0.0.
 
 {: .notice--warning}
 **5.1.0 or 5.0.0?** Use **5.1.0**, unless your model contains a layer that the CUDA backend of 5.1.0 does not support yet. YOLO11 is one of these models: in 5.1.0 it reaches the GPU only through [ONNX Runtime](#44-optional-onnx-runtime-for-models-the-cuda-backend-cannot-run). To build 5.0.0 instead, set `OPENCV_VERSION=5.0.0`, use `/opt/opencv-5.0.0` as the install prefix, and load your models with `ENGINE_CLASSIC`; the CMake flags are the same.
@@ -144,7 +144,7 @@ Both current majors work with OpenCV 5.1.0, and the choice is not arbitrary:
 |                       | **CUDA 12.x** (e.g. `cuda-toolkit-12-9`)                | **CUDA 13.x** (e.g. `cuda-toolkit-13-0`)                                  |
 | :-------------------- | :------------------------------------------------------ | :------------------------------------------------------------------------ |
 | Oldest GPU supported  | Maxwell (5.0)                                           | **Turing (7.5)**; Maxwell, Pascal and Volta are dropped                   |
-| OpenCV 5.1.0          | Supported; not tested here                              | Supported; tested here with 13.2                                          |
+| OpenCV 5.1.0          | Supported; tested here with 12.9                        | Supported; tested here with 13.2                                          |
 | `ENGINE_ORT` GPU path | Works from 12.8                                         | **Not on its own**; ONNX Runtime also needs the CUDA 12 runtime libraries |
 | nvcc C++ standard     | C++14 below 12.8, C++17 from 12.8                       | C++17                                                                     |
 | Choose it when        | You have a pre-Turing GPU, or you want the ORT GPU path | You have Turing or newer and want the current toolchain                   |
@@ -440,8 +440,8 @@ You also need one more copy step after the installation; it is in [Part 5.2](#52
 Five caveats, all of which matter:
 
 - The GPU package exists **only for Linux x86_64 and Windows x64**. On AArch64, including every Jetson™, requesting it is a fatal CMake error; use the CPU package or point `ONNXRT_ROOT_DIR` at your own build. For YOLO on a Jetson™, OpenCV 5.0.0 is simpler.
-- The prebuilt ONNX Runtime that OpenCV 5.1.0 downloads (1.25.1) needs **CUDA 12.8 or newer, within the 12.x series, and cuDNN 9**. With only CUDA 13 installed, this path does not load at run time. My own test used OpenCV compiled with CUDA 13.2, with the CUDA 12.9 and cuDNN 9 runtime libraries on `LD_LIBRARY_PATH`. A CUDA 12.9 toolkit is the simpler choice.
-- With the CUDA provider active, between a quarter and a half of my test runs ended with `corrupted double-linked list` **while the program was closing**, in both Python and C++. The results were already complete and correct, but the exit code is not zero, which matters if a script or a service manager checks it. I saw it with the mixed setup described above; I do not know if a pure CUDA 12 build does the same.
+- The prebuilt ONNX Runtime that OpenCV 5.1.0 downloads (1.25.1) needs **CUDA 12.8 or newer, within the 12.x series, and cuDNN 9**. With only CUDA 13 installed, this path does not load at run time. I tested it in two ways, and both reached the GPU: OpenCV compiled with CUDA 12.9 and cuDNN 9.10.2, and OpenCV compiled with CUDA 13.2, with the CUDA 12.9 and cuDNN 9 runtime libraries on `LD_LIBRARY_PATH`. The CUDA 12.9 toolkit is the simpler choice.
+- With the CUDA provider active, a program can end with `corrupted double-linked list` **while it is closing**, in both Python and C++. It depends on the program and on the build: with CUDA 12.9, the detector of my [YOLO tutorial](/tutorials/opencv/yolo-object-detection-cuda/) ended like this every time, while the check script of Part 6 never did; with CUDA 13.2, it was between a quarter and a half of my runs. The results were already complete and correct, but the exit code is 134 instead of 0, which matters if a script or a service manager checks it. The crash is in the cleanup that ONNX Runtime does at exit, and releasing the network first does not avoid it. What worked for me is skipping that cleanup: `os._exit(0)` in Python, `std::_Exit(0)` in C++. Both also skip everything else that normally happens at exit, so release your `VideoWriter`, close your files and flush the output first.
 - `Net::getPerfProfile()` raised an exception with this engine in Python. Measure the time around `forward()` yourself.
 - It is a *second* inference runtime inside your process, with its own memory pools and its own version pins. Worth it when you need the operator coverage; unnecessary weight when you do not.
 

@@ -37,6 +37,9 @@ tags:
 
 Five months after [OpenCV 5.0](/posts/opencv5-released/), the first feature update of the 5.x series is here: [OpenCV 5.1.0](https://github.com/opencv/opencv/releases/tag/5.1.0){:target="_blank"} was released on November 6, 2026. I finally had the time to go through the [change log](https://github.com/opencv/opencv/wiki/OpenCV-Change-Logs#version510){:target="_blank"}, and for anyone running neural networks on NVIDIA® GPUs, this is the release we have been waiting for.
 
+{: .notice--warning}
+**What my older posts say about the DNN engines is only valid for OpenCV 5.0.** [OpenCV 5 is Finally Here!](/posts/opencv5-released/) says that the new DNN engine is CPU-only, and [the post about my two OpenCV tutorials](/posts/two-new-opencv-tutorials/) recommends `ENGINE_CLASSIC` to reach the GPU. With 5.1, neither is true anymore: the new engine has a CUDA backend, and `ENGINE_CLASSIC` no longer exists.
+
 ## CUDA inference in the new DNN engine
 
 OpenCV 5.0 introduced a brand-new DNN engine, but it was CPU-only: OpenCV's own CUDA inference still needed the old classic engine. With 5.1, the new engine gets its own **CUDA backend**, and the classic engine is gone. According to the [official release summary](https://github.com/opencv/opencv/wiki/OpenCV-5.1#updated-dnn-module){:target="_blank"} and the source code, the CUDA backend:
