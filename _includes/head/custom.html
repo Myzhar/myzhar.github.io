@@ -26,6 +26,8 @@
 
   // 1. Consent defaults.
   //    EEA, UK and Switzerland: everything denied until the visitor answers Google's consent message.
+  //    Turkey (KVKK cookie guide) and Quebec (Law 25, CA-QC): also denied; there the interim banner
+  //    (step 1b) asks for analytics consent, advertising stays denied.
   //    wait_for_update gives the message time to restore a previous choice before tags fire.
   gtag('consent', 'default', {
     'ad_storage': 'denied',
@@ -34,7 +36,8 @@
     'ad_personalization': 'denied',
     'wait_for_update': 500,
     'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT',
-               'LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+               'LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH',
+               'TR','CA-QC']
   });
   //    Rest of the world: granted (no consent message is shown there).
   gtag('consent', 'default', {
