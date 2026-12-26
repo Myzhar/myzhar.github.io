@@ -96,7 +96,7 @@
 <rect x="1190" y="560" width="270" height="96" rx="14" fill="#0f2a1c" stroke="#22c55e" stroke-width="2.5" filter="url(#glow)"/>
 <text x="1208" y="592" font-family="'Courier New', monospace" font-size="18" fill="#dcfce7" text-anchor="start" font-weight="bold" xml:space="preserve">J5 NVIDIA® Jetson</text>
 <text x="1208" y="614" font-family="'Courier New', monospace" font-size="14" fill="#6ee7b7" text-anchor="start" font-weight="normal" xml:space="preserve">GND TX RX, 3.3 V</text>
-<text x="1208" y="636" font-family="'Courier New', monospace" font-size="14" fill="#6ee7b7" text-anchor="start" font-weight="normal" xml:space="preserve">also flashes the MCU</text>
+<text x="1208" y="636" font-family="'Courier New', monospace" font-size="14" fill="#6ee7b7" text-anchor="start" font-weight="normal" xml:space="preserve">MCU update: to test</text>
 <rect x="1190" y="700" width="270" height="96" rx="14" fill="#08262c" stroke="#22d3ee" stroke-width="2.5" filter="url(#glow)"/>
 <text x="1208" y="732" font-family="'Courier New', monospace" font-size="18" fill="#cffafe" text-anchor="start" font-weight="bold" xml:space="preserve">J7, J18 CAN FD</text>
 <text x="1208" y="754" font-family="'Courier New', monospace" font-size="14" fill="#67e8f9" text-anchor="start" font-weight="normal" xml:space="preserve">daisy chain</text>
