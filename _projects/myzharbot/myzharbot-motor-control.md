@@ -1,5 +1,5 @@
 ---
-title: "MyzharBot Motor and Sensor Control: One STM32G4 Board"
+title: "MyzharBot Motor and Sensor Control"
 last_modified_at: 2026-12-26 16:30:32 +01:00
 date: 2026-12-22 22:00:00 +01:00
 description: "One STM32G474 board for MyzharBot: it replaces the Kangaroo x2 on the Sabertooth 2x32 and the ultrasonic bumper board, so the robot stops by itself."
