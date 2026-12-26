@@ -11,7 +11,8 @@
      when it moves faster, then slowly drift back to falling. Touch screens are left out, so
      scrolling with a finger doesn't scatter the snow.
    - Readers who asked the system for reduced motion get no snow unless they turn it on.
-   - The animation stops while the tab is hidden, to save battery. */
+   - The animation stops while the tab is hidden, to save battery.
+   - White flakes would vanish on the light theme (assets/js/theme-toggle.js): they are blue-grey there. */
 (function () {
   "use strict";
 
@@ -84,6 +85,7 @@
   // for every flake: much cheaper than drawing each crystal line by line at every frame.
   var SPRITE = 64;  // size of each shape canvas, in pixels
   var shapes = [];
+  var rgb = "";     // colour of the flakes
 
   function arm(c, len, branches) {
     // One arm of the crystal, pointing up from the centre, with side branches
@@ -105,8 +107,7 @@
     sprite.width = sprite.height = SPRITE;
     var c = sprite.getContext("2d");
     c.translate(SPRITE / 2, SPRITE / 2);
-    c.strokeStyle = "#fff";
-    c.fillStyle = "#fff";
+    c.strokeStyle = c.fillStyle = "rgb(" + rgb + ")";
     c.lineCap = "round";
     c.lineWidth = lineWidth;
     for (var k = 0; k < 6; k++) {
@@ -130,20 +131,27 @@
     sprite.width = sprite.height = SPRITE;
     var c = sprite.getContext("2d");
     var g = c.createRadialGradient(SPRITE / 2, SPRITE / 2, 0, SPRITE / 2, SPRITE / 2, SPRITE / 2);
-    g.addColorStop(0, "rgba(255,255,255,1)");
-    g.addColorStop(0.45, "rgba(255,255,255,0.8)");
-    g.addColorStop(1, "rgba(255,255,255,0)");
+    g.addColorStop(0, "rgba(" + rgb + ",1)");
+    g.addColorStop(0.45, "rgba(" + rgb + ",0.8)");
+    g.addColorStop(1, "rgba(" + rgb + ",0)");
     c.fillStyle = g;
     c.fillRect(0, 0, SPRITE, SPRITE);
     return sprite;
   }
 
   var R = SPRITE / 2 - 3;  // arm length that fills the shape canvas
-  shapes.push(makeDot());  // shape 0: soft round flake, for the smallest and farthest ones
-  shapes.push(makeShape(function (c) { arm(c, R, []); }, 3.5, 4));                          // plain star
-  shapes.push(makeShape(function (c) { arm(c, R, [[0.55, 0.28]]); }, 3, 0));                 // one pair of branches
-  shapes.push(makeShape(function (c) { arm(c, R, [[0.35, 0.22], [0.65, 0.2]]); }, 2.6, 0)); // fern-like
-  shapes.push(makeShape(function (c) { arm(c, R * 0.85, [[0.75, 0.18]]); }, 3, 9));         // plate with a hexagon centre
+
+  function makeShapes() {
+    rgb = document.documentElement.getAttribute("data-theme") === "light" ? "120,150,185" : "255,255,255";
+    shapes.length = 0;
+    shapes.push(makeDot());  // shape 0: soft round flake, for the smallest and farthest ones
+    shapes.push(makeShape(function (c) { arm(c, R, []); }, 3.5, 4));                          // plain star
+    shapes.push(makeShape(function (c) { arm(c, R, [[0.55, 0.28]]); }, 3, 0));                 // one pair of branches
+    shapes.push(makeShape(function (c) { arm(c, R, [[0.35, 0.22], [0.65, 0.2]]); }, 2.6, 0)); // fern-like
+    shapes.push(makeShape(function (c) { arm(c, R * 0.85, [[0.75, 0.18]]); }, 3, 9));         // plate with a hexagon centre
+  }
+  makeShapes();
+  document.addEventListener("myzhar-theme", makeShapes);
 
   function newFlake(anywhere) {
     // Size: many small flakes, fewer big ones

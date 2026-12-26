@@ -1,7 +1,7 @@
 /*
  * Home page banner: the circuit traces glow around the mouse pointer.
  *
- * Moves the lit circle of .home-hero::after (see "Home page banner" in assets/css/main.scss)
+ * Moves the lit circle of .home-hero::after (see "Home page banner" in _sass/_mz-site.scss)
  * with the pointer, and fades it out when the pointer leaves the banner. Mouse only, and off
  * when the visitor asked for reduced motion.
  */

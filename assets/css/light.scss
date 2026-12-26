@@ -1,0 +1,15 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+
+@charset "utf-8";
+
+/* Light theme, for readers who find a dark page hard to read. Loaded after main.css, only when
+   chosen with the button in the header (see _includes/head.html and assets/js/theme-toggle.js).
+   The rules are in _sass/_mz-site.scss and the colours in _sass/_mz-palette.scss, shared by both themes. */
+$mz-light: true;
+
+@import "mz-palette";
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
+@import "minimal-mistakes"; // main partials
+@import "mz-site";
