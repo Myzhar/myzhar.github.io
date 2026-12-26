@@ -60,6 +60,10 @@
             </li>
           {%- endfor -%}
         </ul>
+        <button class="theme-toggle" type="button" aria-label="Light theme" aria-pressed="false" title="Switch to the light theme">
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="currentColor"/></svg>
+        </button>
         {% if site.search == true %}
         <button class="search__toggle" type="button">
           <span class="visually-hidden">{{ site.data.ui-text[locale].search_label | default: "Toggle search" }}</span>
@@ -80,7 +84,7 @@
   Holiday greetings banner, under the masthead. This file is a copy of the theme's masthead.html
   (mmistakes/minimal-mistakes@475c487), unchanged above this comment
   except for the dropdowns of the items with a `collection` in _data/navigation.yml
-  (opened and closed by assets/js/header-submenu.js).
+  (opened and closed by assets/js/header-submenu.js) and the light / dark button (theme-toggle.js).
   The banner is in the HTML but hidden; the small script right after it shows it from 1 December
   to 6 January, unless the reader closed it this season. Because the script runs while the page is
   read, before it is drawn, showing the banner moves nothing on the page (no layout shift).

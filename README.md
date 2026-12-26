@@ -48,6 +48,17 @@ profiles authored by `Myzhar`, writes `_data/makerworld_profiles.yml`, and gives
 each project page the shared profile table. Run it before publishing when
 profiles have changed.
 
+## Dark and light theme
+
+The site is dark by default. The button in the header switches to a light theme, for readers
+who find a dark page hard to read, and the choice is remembered in the browser.
+
+* `_sass/_mz-palette.scss`: the colours. `$mz-` colours are the same in both themes, `$ui-` colours change.
+* `_sass/_mz-site.scss`: the rules, shared by both themes. Use the `$ui-` colours for anything on the page.
+* `assets/css/main.scss` and `assets/css/light.scss`: the two stylesheets. The light one is loaded
+  over the default one, only for the readers who chose it.
+* `assets/js/theme-toggle.js`: the button.
+
 ## Link preview image of a page
 
 When a page is shared (Facebook, LinkedIn, X, Bluesky, ...), the preview shows
