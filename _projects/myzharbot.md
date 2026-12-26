@@ -42,7 +42,7 @@ This is the robot I'm building now, with the parts of it that have their own pag
 | | Project | Description |
 | :----: | :------: | :---------- |
 | [![MyzharBot v5](/assets/images/projects/myzharbot/v5/makerfaire-2024-robot.jpg)](/projects/myzharbot/myzharbot-v5/) | [**MyzharBot v5**](/projects/myzharbot/myzharbot-v5/) | The current version. The 3D printable parts of the two tracks are already [on MakerWorld](https://makerworld.com/en/models/44175-myzharbot-v5-tracks){: target="_blank"}. |
-| [![MyzharBot Motor Control](/assets/images/projects/myzharbot/motor-control/motor-control-banner.jpg)](/projects/myzharbot/myzharbot-motor-control/) | [**Motor Control**](/projects/myzharbot/myzharbot-motor-control/) | My STM32G473 carrier board that replaces the Kangaroo x2 and drives the Sabertooth 2x32 directly: high resolution encoders, motor telemetry and my own firmware. |
+| [![MyzharBot Motor and Sensor Control](/assets/images/projects/myzharbot/motor-control/motor-sensor-control-banner.jpg)](/projects/myzharbot/myzharbot-motor-control/) | [**Motor and Sensor Control**](/projects/myzharbot/myzharbot-motor-control/) | My STM32G474 board that replaces two boards: the Kangaroo x2 on the Sabertooth 2x32 and the ultrasonic bumper board. High resolution encoders, motor telemetry, obstacle and hole detection, and my own firmware. |
 {: style="table-layout: fixed;" }
 
 ## Completed versions
