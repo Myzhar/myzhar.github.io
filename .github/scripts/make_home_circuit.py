@@ -14,6 +14,9 @@ its pads wired to the nearest traces. It exists only there: the unlit image has 
 it, so it only shows under the mouse pointer. In the glow layer the traces stop at the edge
 of the word, so they do not run through the letters.
 
+For each of the two, a -light version with the same traces in the colours of the light theme
+(<name>-light.svg and <name>-light-glow.svg).
+
 Usage: python3 .github/scripts/make_home_circuit.py assets/images/home-hero-circuit.svg
 """
 import random, sys
@@ -190,6 +193,14 @@ def connect(nets, once):
 connect(glow_lanes, once=True)
 connect(glow_lanes + wires, once=False)
 
+def save(suffix, lines, light):
+    """Write <name><suffix>.svg and <name>-light<suffix>.svg, with the colours replaced as in light."""
+    name, svg = sys.argv[1].removesuffix(".svg"), "\n".join(lines) + "\n"
+    open(f"{name}{suffix}.svg", "w").write(svg)
+    for dark, new in {**light, "#0f1012": "#e4dfd0"}.items():   # inside of the vias: $mz-black, $ui-band
+        svg = svg.replace(dark, new)
+    open(f"{name}-light{suffix}.svg", "w").write(svg)
+
 # --- Unlit layer: the traces only ----------------------------------------------------------
 out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice">',
        '<defs><filter id="g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs>',
@@ -202,7 +213,7 @@ out += [f'<path d="{d_attr(p)}"/>' for p in hot]
 out.append('</g><g fill="none" stroke="#fbe98f" stroke-width="1.5" stroke-linejoin="round" stroke-opacity="0.6">')
 out += [f'<path d="{d_attr(p)}"/>' for p in hot]
 out.append('</g></svg>')
-open(sys.argv[1], "w").write("\n".join(out) + "\n")
+save("", out, {"#f5d547": "#8a6a10", "#fbe98f": "#8a6a10"})
 
 # --- Glow layer: every trace lit, cut at the word, plus the word and its wires --------------
 # Same canvas as the unlit layer, so both images line up. The letters are drawn wider than the
@@ -222,6 +233,6 @@ glow.append('</g><g fill="#0f1012" stroke="#fbe98f" stroke-width="2.5">')
 glow += [f'<circle cx="{x}" cy="{y}" r="5"/>' for x, y in [l[-1] for l in glow_lanes]]
 glow += [f'<circle cx="{x}" cy="{y}" r="7"/>' for x, y in pads]
 glow.append('</g></svg>')
-open(sys.argv[1].removesuffix(".svg") + "-glow.svg", "w").write("\n".join(glow) + "\n")
+save("-glow", glow, {"#f5d547": "#f0b400", "#fbe98f": "#8a5a00"})   # golden halo, dark amber line
 
 print(f"{len(pads)} pads, {len(wires)} wired; not wired: {[p for p in pads if p not in wired]}", file=sys.stderr)

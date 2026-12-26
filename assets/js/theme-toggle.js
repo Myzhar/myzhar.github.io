@@ -4,6 +4,7 @@
    - It is a second stylesheet (assets/css/light.scss) loaded after the default one. A reader who
      already chose it gets it from the script in _includes/head.html, before the page is drawn.
    - The choice is remembered in this browser (localStorage key myzhar-theme).
+   - On phones, the bar of the browser takes the colour of the header (theme-color).
    - Scripts that draw with their own colours listen to the "myzhar-theme" event (assets/js/snow.js). */
 (function () {
   "use strict";
@@ -26,7 +27,10 @@
     }
   }
 
-  function updateButton() {
+  function update() {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    var header = document.querySelector(".masthead");
+    if (meta && header) meta.content = window.getComputedStyle(header).backgroundColor;
     button.setAttribute("aria-pressed", isLight() ? "true" : "false");
     button.title = isLight() ? "Switch to the dark theme" : "Switch to the light theme";
   }
@@ -34,7 +38,7 @@
   function apply(light) {
     if (light) root.setAttribute("data-theme", "light");
     else root.removeAttribute("data-theme");
-    updateButton();
+    update();
     document.dispatchEvent(new Event("myzhar-theme"));
   }
 
@@ -73,5 +77,5 @@
     if (e.key === STORAGE_KEY) setTheme(e.newValue === "light");
   });
 
-  updateButton();
+  update();
 })();

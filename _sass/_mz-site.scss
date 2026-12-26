@@ -316,7 +316,7 @@ nav.pagination {
 
   &::before {
     content: "\2022";
-    color: $primary-color;
+    color: $ui-accent;
   }
 
   > a { margin-left: 0.35em; }
@@ -381,10 +381,10 @@ nav.pagination {
     z-index: 30;
     min-width: 11rem;
     padding: 0.35rem 0;
-    border: 1px solid $mz-graphite;
+    border: 1px solid $ui-band-border;
     border-radius: $border-radius;
-    background: $mz-black;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    background: $ui-band;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, if($mz-light, 0.25, 0.5));
 
     a {
       margin: 0;
@@ -407,7 +407,7 @@ nav.pagination {
         bottom: 0;
         width: 100%;
         height: 4px;
-        background: $primary-color;
+        background: $ui-accent;
         transform: scaleX(0);
         transition: $global-transition;
       }
@@ -730,26 +730,27 @@ figure img[loading="lazy"] {
 }
 
 /* ==========================================================================
-   Home page banner (_includes/home-hero.html): dark like the tutorial banners,
-   with circuit traces (assets/images/home-hero-circuit.svg, made by .github/scripts/make_home_circuit.py:
-   regenerate it rather than editing by hand), text and actions on the left, a photo
+   Home page banner (_includes/home-hero.html): same colour as the header, with circuit
+   traces (assets/images/home-hero-circuit.svg, and home-hero-circuit-light.svg for the light theme,
+   made by .github/scripts/make_home_circuit.py: regenerate them rather than editing by hand), text and actions on the left, a photo
    on the right (below the text on phones).
    ========================================================================== */
 .home-hero {
   position: relative;
   overflow: hidden;
   margin-bottom: 2em;
-  background-color: $mz-black;
-  color: #ecebe6;
+  background-color: $ui-band;
+  color: if($mz-light, #1f2226, #ecebe6);
+  $circuit: if($mz-light, "home-hero-circuit-light", "home-hero-circuit");
 
   &::before {
     content: "";
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(90deg, rgba(15, 16, 18, 0.88) 0%, rgba(15, 16, 18, 0.5) 40%, rgba(15, 16, 18, 0) 65%),
+      linear-gradient(90deg, rgba($ui-band, 0.88) 0%, rgba($ui-band, 0.5) 40%, rgba($ui-band, 0) 65%),
       radial-gradient(ellipse 45% 70% at 75% 50%, rgba(245, 213, 71, 0.14), transparent 70%),
-      url("../images/home-hero-circuit.svg") 85% 50% / cover no-repeat;
+      url("../images/#{$circuit}.svg") 85% 50% / cover no-repeat;
     pointer-events: none;
 
     // Wide screens: traces on both sides; phones show the right-hand traces
@@ -767,7 +768,7 @@ figure img[loading="lazy"] {
       content: "";
       position: absolute;
       inset: 0;
-      background: url("../images/home-hero-circuit-glow.svg") 85% 50% / cover no-repeat;
+      background: url("../images/#{$circuit}-glow.svg") 85% 50% / cover no-repeat;
       $glow-spot: radial-gradient(circle 170px at var(--glow-x, -500px) var(--glow-y, -500px), #000 0%, rgba(0, 0, 0, 0.45) 50%, transparent 100%);
       $glow-dim: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.8) 40%, #000 65%);
       -webkit-mask-image: $glow-spot, $glow-dim;
@@ -811,7 +812,7 @@ figure img[loading="lazy"] {
   font-size: 0.75em;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: $mz-yellow;
+  color: $ui-accent;
 }
 
 .home-hero__title {
@@ -820,7 +821,7 @@ figure img[loading="lazy"] {
   font-weight: 700;
   font-size: 1.9em;
   line-height: 1.08;
-  color: #fff;
+  color: $ui-band-title;
 
   @media (min-width: 56em) { font-size: 2.6em; }
 }
@@ -834,7 +835,7 @@ figure img[loading="lazy"] {
   max-width: 36em;
   font-size: 1em;
   line-height: 1.55;
-  color: #b8b6ae;
+  color: $ui-band-text;
 
   @media (min-width: 56em) { font-size: 1.1em; }
 }
@@ -866,10 +867,10 @@ figure img[loading="lazy"] {
   }
 
   &--secondary {
-    // Yellow outline and yellow text on the dark hero: the reverse of the primary button
-    border: 1.5px solid $mz-yellow;
-    &, &:visited { color: $mz-yellow; }
-    &:hover, &:focus-visible { border-color: $mz-yellow-light; background-color: rgba(245, 213, 71, 0.12); color: $mz-yellow-light; }
+    // Outline and text in the accent colour: the reverse of the primary button
+    border: 1.5px solid $ui-accent;
+    &, &:visited { color: $ui-accent; }
+    &:hover, &:focus-visible { border-color: $ui-link; background-color: rgba(245, 213, 71, if($mz-light, 0.4, 0.12)); color: $ui-link; }
   }
 }
 
@@ -877,11 +878,11 @@ figure img[loading="lazy"] {
   width: 100%;
   text-decoration: none;
 
-  &, &:visited { color: #ecebe6; }
+  &, &:visited { color: if($mz-light, #1f2226, #ecebe6); }
 
   @media (min-width: 56em) { width: auto; }
 
-  &:hover, &:focus-visible { color: #fff; text-decoration: underline; }
+  &:hover, &:focus-visible { color: $ui-band-title; text-decoration: underline; }
 }
 
 .home-hero__tags {
@@ -897,16 +898,25 @@ figure img[loading="lazy"] {
   a {
     display: block;
     padding: 0.35em 0.9em;
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid if($mz-light, rgba(31, 34, 38, 0.35), rgba(255, 255, 255, 0.14));
     border-radius: 999px;
-    background-color: rgba(255, 255, 255, 0.04);
+    background-color: rgba(255, 255, 255, if($mz-light, 0.35, 0.04));
     font-size: 0.75em;
     text-decoration: none;
     transition: border-color 0.2s, color 0.2s;
 
-    &, &:visited { color: #d8d6cf; }
+    &, &:visited { color: if($mz-light, #1f2226, #d8d6cf); }
 
-    &:hover, &:focus-visible { border-color: $mz-yellow; color: #fff; }
+    &:hover, &:focus-visible {
+      border-color: $ui-accent;
+      color: $ui-band-title;
+
+      // Dark amber stands out less on beige than yellow on black: thicker contour and yellow inside
+      @if $mz-light {
+        background-color: $mz-yellow;
+        box-shadow: 0 0 0 1px $ui-accent;
+      }
+    }
   }
 }
 
@@ -921,7 +931,7 @@ figure img[loading="lazy"] {
     width: 100%;
     height: auto;
     border-radius: 14px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    box-shadow: if($mz-light, (0 8px 24px rgba(0, 0, 0, 0.25)), (0 20px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08)));
   }
 }
 
@@ -952,9 +962,9 @@ figure img[loading="lazy"] {
   font-family: $global-font-family;
   font-size: 0.75em;
   line-height: inherit;
-  color: #b8b6ae;
+  color: $ui-band-text;
 
-  strong { color: #fff; }
+  strong { color: $ui-band-title; }
 }
 
 /* Collage and, on wide screens, the carousel with the newest posts under it */
@@ -1154,10 +1164,10 @@ figure img[loading="lazy"] {
 }
 
 /* ==========================================================================
-   MyzharBot v5 colours: black header and footer with a yellow edge
+   MyzharBot v5 colours: header and footer with a yellow edge, black in the dark theme
    ========================================================================== */
 .masthead {
-  background-color: $mz-black;
+  background-color: $ui-band;
   border-bottom: 3px solid $mz-yellow;
 }
 
@@ -1239,31 +1249,31 @@ figure img[loading="lazy"] {
 
 .greedy-nav,
 .greedy-nav .hidden-links {
-  background: $mz-black;
+  background: $ui-band;
 }
 
 .greedy-nav .hidden-links {
-  border-color: $mz-graphite;
+  border-color: $ui-band-border;
 
-  &::before { border-color: $mz-graphite transparent; }
-  &::after { border-color: $mz-black transparent; }
+  &::before { border-color: $ui-band-border transparent; }
+  &::after { border-color: $ui-band transparent; }
 
-  li { border-bottom-color: $mz-graphite; }
+  li { border-bottom-color: $ui-band-border; }
 }
 
 .greedy-nav a.site-title,
 .greedy-nav a.site-title:visited {
-  color: #fff;
+  color: $ui-band-title;
 }
 
 .greedy-nav .hidden-links a:hover {
-  background: $mz-graphite;
+  background: $ui-band-hover;
 }
 
 .search__toggle {
-  color: #fff;
+  color: $ui-band-title;
 
-  &:hover { color: $mz-yellow; }
+  &:hover { color: $ui-accent; }
 }
 
 .page__footer {
@@ -1282,7 +1292,7 @@ figure img[loading="lazy"] {
    keep text readable on the light background */
 .search-content .archive__item-title a { color: $text-color; }
 
-/* Logo: the robot has its own dark outline, so it sits directly on the black header */
+/* Logo: the robot has its own dark outline, so it sits directly on the header, black or light */
 .greedy-nav .site-logo img {
   max-height: 2.4rem;
 }
@@ -1307,14 +1317,14 @@ figure img[loading="lazy"] {
   &:hover, &:focus { color: $mz-black; background-color: $mz-yellow; }
 }
 
-/* Footer on black: light text and yellow icons (the theme colours them dark grey) */
+/* Footer: text and icons in the colours of the site (the theme colours them dark grey) */
 .page__footer {
   .fas, .fab, .far, .fal, .svg-inline--fa, i { color: $ui-accent !important; }
 
   .archive__item-title a,
-  .archive__item-title a:visited { color: $ui-footer-title; }
+  .archive__item-title a:visited { color: $ui-band-title; }
 
-  .page__meta, .archive__item-excerpt, p { color: $ui-footer-text; }
+  .page__meta, .archive__item-excerpt, p { color: $ui-band-text; }
 }
 
 /* Author links: yellow icons like the list bullets (GitHub, TikTok, Threads and X
@@ -1700,6 +1710,9 @@ figure img[loading="lazy"] {
   .consent-banner__button { flex: 1 1 0; }
 }
 
+/* Header buttons: the theme outlines every focused button, also after a mouse click: keyboard only here */
+.greedy-nav button:focus:not(:focus-visible) { outline: none; }
+
 /* Light / dark button in the header (_includes/masthead.html, assets/js/theme-toggle.js): a sun while
    the page is dark, a moon while it is light. The theme's script measures only the search button, so
    that one leaves the room for this one, which takes none itself (negative margin). */
@@ -1715,16 +1728,16 @@ figure img[loading="lazy"] {
   height: 2.25rem;
   margin: 0 -2.5rem 0 0;
   padding: 0;
-  color: #fff;
+  color: $ui-band-title;
   background: transparent;
   border: 0;
   border-radius: 50%;
   cursor: pointer;
 
-  &:hover { color: $mz-yellow; }
+  &:hover { color: $ui-accent; }
 
   &:focus-visible {
-    outline: 2px solid $mz-yellow-light;
+    outline: 2px solid $ui-focus;
     outline-offset: -2px;
   }
 
@@ -1743,6 +1756,21 @@ html:not(.js) .theme-toggle { display: none; }   /* it needs JavaScript */
 @if $mz-light {
   .page__footer { color: $ui-text !important; }
   .sidebar { opacity: 1; }
+
+  /* Header: the theme draws the hamburger icon and the line under the menu item in yellow */
+  .greedy-nav .visible-links a::before { background: $ui-accent; }
+
+  .greedy-nav__toggle {
+    .navicon,
+    .navicon::before,
+    .navicon::after { background: $ui-band-title; }
+
+    &:hover .navicon,
+    &:hover .navicon::before,
+    &:hover .navicon::after { background: $ui-accent; }
+
+    &.close .navicon { background: transparent; }   /* open menu: only the two lines of the X */
+  }
 
   /* Section menu button on phones: mid grey in the theme */
   .section-nav input:not(:checked) + label:not(:hover) {

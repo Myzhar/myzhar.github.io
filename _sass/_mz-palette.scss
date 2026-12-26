@@ -14,7 +14,7 @@ $caption-font-family: $sans-serif;  // the theme default is a serif (Georgia)
 /* MyzharBot v5 palette, dark: black body, yellow PLA (sampled from the robot photos ~#f2d96f,
    pushed a little more saturated), with gradations. Set before the skin import, which
    only fills the variables that are not set yet. */
-$mz-black: #0f1012;         // header, footer, banners
+$mz-black: #0f1012;         // header, footer, banners (dark theme)
 $mz-night: #16181b;         // page background
 $mz-surface: #1f2226;       // code, forms, boxes on the page
 $mz-graphite: #2f3338;      // borders
@@ -28,9 +28,10 @@ $mz-yellow-pale: #fdf6d8;   // background of images with transparency
 /* Colours that change with the theme. $mz-light is set by the two stylesheets that import this file:
    assets/css/main.scss (dark, the default) and assets/css/light.scss (light, chosen with the button
    in the header). Page rules use the $ui- colours; the $mz- ones above are the same in both themes:
-   the header, the page banners and the home banner stay dark, and yellow stays the colour of filled
-   buttons, always with black text. Yellow text is unreadable on a light page: $ui-accent and $ui-link
-   turn it into dark amber there. All light text colours have a contrast of 7:1 or more on $ui-page. */
+   the banners with a picture and the latest posts on the home page stay dark, and yellow stays the
+   colour of filled buttons, always with black text. Yellow text is unreadable on a light page: $ui-accent
+   and $ui-link turn it into dark amber there. All light text colours have a contrast of 7:1 or more on
+   $ui-page, and 6.5:1 or more on $ui-band. */
 $ui-page: if($mz-light, #faf8f2, $mz-night);              // page background (warm, not pure white)
 $ui-surface: if($mz-light, #f0ede3, $mz-surface);         // code, forms, boxes on the page
 $ui-border: if($mz-light, #cbc6b8, $mz-graphite);
@@ -47,9 +48,11 @@ $ui-contour: if($mz-light, #a89a6a, rgba(251, 233, 143, 0.75));  // cards and co
 $ui-focus: if($mz-light, #593f00, $mz-yellow-light);      // keyboard focus outline
 $ui-image: if($mz-light, #fff, $mz-yellow-pale);          // background of images with transparency
 $ui-disabled: if($mz-light, #6a675e, #8a8883);
-$ui-footer: if($mz-light, #f0ede3, $mz-black);
-$ui-footer-title: if($mz-light, #1f2226, #fff);
-$ui-footer-text: if($mz-light, #4d4a42, #b8b6ae);
+$ui-band: if($mz-light, #e4dfd0, $mz-black);              // header, home banner, footer
+$ui-band-title: if($mz-light, #1f2226, #fff);
+$ui-band-text: if($mz-light, #4d4a42, #b8b6ae);
+$ui-band-border: if($mz-light, #b9b29e, $mz-graphite);    // menus of the header
+$ui-band-hover: if($mz-light, #d3ccb8, $mz-graphite);     // menu entry under the mouse
 $ui-scroll-thumb: if($mz-light, #a19c8e, #464b52);
 $ui-floating: if($mz-light, rgba(255, 255, 255, 0.95), rgba(31, 34, 38, 0.92));  // round buttons over the page
 $ui-red: if($mz-light, #8f1016, #ff6b6b);                 // holiday greetings
@@ -67,9 +70,9 @@ $focus-color: $ui-accent;
 $link-color: $ui-link;
 $link-color-hover: $ui-link-hover;
 $link-color-visited: $ui-link;
-$footer-background-color: $ui-footer;
-$masthead-link-color: #e9e9e6;
-$masthead-link-color-hover: $mz-yellow;
+$footer-background-color: $ui-band;
+$masthead-link-color: if($mz-light, #1f2226, #e9e9e6);
+$masthead-link-color-hover: $ui-accent;
 $navicon-link-color-hover: $mz-yellow-light;
 $base00: if($mz-light, #f5f2e9, #25292e);            // code block background, neutral, a step lighter than the page
 $yiq-contrasted-dark-default: $mz-black;  // text on yellow buttons

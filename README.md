@@ -58,6 +58,9 @@ who find a dark page hard to read, and the choice is remembered in the browser.
 * `assets/css/main.scss` and `assets/css/light.scss`: the two stylesheets. The light one is loaded
   over the default one, only for the readers who chose it.
 * `assets/js/theme-toggle.js`: the button.
+* The header, the home banner and the footer have the same colour, `$ui-band`. The circuit drawing of the
+  home banner has a copy for each theme, both made by `.github/scripts/make_home_circuit.py`: if you change
+  `$ui-band`, change it there too.
 
 ## Link preview image of a page
 
