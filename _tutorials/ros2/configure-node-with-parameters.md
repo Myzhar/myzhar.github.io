@@ -11,6 +11,7 @@ header:
   overlay_color: "#000"
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/configure-ros2-nodes.jpg
+  overlay_flip: true
   teaser: /assets/images/ros2/configure-ros2-nodes.jpg
   og_image_alt: "ROS 2 logo above the title ROS 2 Parameters: YAML Files and Dynamic Reconfigure in glowing magenta, with a YAML file and sliders"
   actions:

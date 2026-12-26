@@ -13,6 +13,7 @@ header:
   overlay_color: "#000"
   overlay_filter: "0.5"
   overlay_image: /assets/images/tutorials/ros2-tutorials-banner.svg
+  overlay_flip: true
   teaser: /assets/images/tutorials/ros2-tutorials-banner.svg
   og_image: /assets/images/tutorials/ros2-tutorials-banner-og.png
   og_image_alt: "ROS 2 TUTORIALS title in blue on a dark background with network node graphs on both sides"

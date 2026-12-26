@@ -10,6 +10,7 @@ header:
   overlay_color: "#000"
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/understanding-ros2.jpg
+  overlay_flip: true
   teaser: /assets/images/ros2/understanding-ros2.jpg
   og_image_alt: "ROS 2 logo above the title Understanding ROS 2 in glowing blue, over a graph of nodes linked by topics"
   actions:

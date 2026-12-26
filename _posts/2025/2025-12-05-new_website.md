@@ -18,6 +18,7 @@ header:
   teaser: /assets/images/post_default.jpg
   og_image_alt: "Glowing circuit brain linked by neon lines to a robot arm, a 3D printer, a wheeled robot and a circuit cube"
   overlay_image: /assets/images/post_default.jpg
+  overlay_flip: true
   overlay_filter: "0.5"
 
 categories:

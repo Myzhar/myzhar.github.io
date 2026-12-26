@@ -17,6 +17,7 @@ header:
   teaser: /assets/images/ros2/ros2-diagnostics.jpg
   og_image_alt: "ROS 2 logo above the title ROS 2 Diagnostics: Monitor the Health of Your Robot in glowing amber, with OK, WARN, ERROR, STALE icons and a status tree"
   overlay_image: /assets/images/ros2/ros2-diagnostics.jpg
+  overlay_flip: true
   overlay_filter: "0.5"
   actions:
     - label: "<i class='fas fa-book-open'></i> Browse the ROS 2 Tutorials"

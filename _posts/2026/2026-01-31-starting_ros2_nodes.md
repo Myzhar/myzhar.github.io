@@ -18,6 +18,7 @@ header:
   teaser: /assets/images/ros2/starting-ros2-nodes.jpg
   og_image_alt: "Glowing ROS 2 logo with the title 'Starting ROS 2 Nodes' over talker and listener Hello World terminal logs"
   overlay_image: /assets/images/ros2/starting-ros2-nodes.jpg
+  overlay_flip: true
   overlay_filter: "0.5"
 
 categories:

@@ -11,6 +11,7 @@ header:
   overlay_color: "#000"
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/understanding-ros2-middleware.jpg
+  overlay_flip: true
   teaser: /assets/images/ros2/understanding-ros2-middleware.jpg
   og_image_alt: "ROS 2 logo above the title ROS 2 Middleware Explained: DDS, Zenoh and RMW in glowing red, with the rclcpp, rcl, rmw and DDS layer stack"
   actions:

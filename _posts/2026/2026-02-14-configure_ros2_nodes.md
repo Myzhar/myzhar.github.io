@@ -19,6 +19,7 @@ header:
   teaser: /assets/images/ros2/configure-ros2-nodes.jpg
   og_image_alt: "Glowing ROS 2 logo with the title 'Configure a ROS 2 node using parameters' over YAML parameter code"
   overlay_image: /assets/images/ros2/configure-ros2-nodes.jpg
+  overlay_flip: true
   overlay_filter: "0.5"
 
 categories:

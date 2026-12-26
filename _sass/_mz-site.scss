@@ -1757,6 +1757,52 @@ html:not(.js) .theme-toggle { display: none; }   /* it needs JavaScript */
   .page__footer { color: $ui-text !important; }
   .sidebar { opacity: 1; }
 
+  /* Page banners with a drawing on a dark background (header.overlay_flip in the front matter): light and
+     dark are swapped, and the hue is turned back so that red stays red. The image moves to a layer of
+     its own, or the filter would change the text too. Not for photos: they would look like negatives */
+  .page__hero--flip {
+    background-color: $ui-band !important;   /* over the style attribute (_includes/page__hero.html) */
+    background-image: none !important;
+    text-shadow: none;
+
+    &::after {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: -2;   /* below the blurred layer */
+      background: var(--hero-image) center / cover no-repeat;
+      filter: invert(1) hue-rotate(180deg) sepia(0.15);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    &::before {
+      background: rgba($ui-band, 0.78);
+
+      /* These drawings often have the title written on them: the layer fades out later than on the dark
+         banners, and never completely, so that the end of a long title stays readable */
+      @media (min-width: 64em) {
+        $fade: linear-gradient(90deg, #000 72%, rgba(0, 0, 0, 0.8) 86%, rgba(0, 0, 0, 0.45) 100%);
+        -webkit-mask-image: $fade;
+        mask-image: $fade;
+      }
+    }
+
+    .page__title,
+    .page__lead,
+    .page__meta,
+    .page__meta a,
+    .btn { color: $ui-band-title; text-shadow: none; }
+
+    .btn {
+      border-color: $ui-accent;
+      color: $ui-accent;
+
+      &:hover,
+      &:focus-visible { background-color: $mz-yellow; color: $mz-black; }
+    }
+  }
+
   /* Header: the theme draws the hamburger icon and the line under the menu item in yellow */
   .greedy-nav .visible-links a::before { background: $ui-accent; }
 

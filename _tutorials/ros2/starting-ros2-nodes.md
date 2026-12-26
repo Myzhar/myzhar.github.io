@@ -10,6 +10,7 @@ header:
   overlay_color: "#000"
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/starting-ros2-nodes.jpg
+  overlay_flip: true
   teaser: /assets/images/ros2/starting-ros2-nodes.jpg
   og_image_alt: "ROS 2 logo above the title Starting ROS 2 Nodes in glowing cyan, with talker and listener terminals and a ros2 launch command"
   actions:
