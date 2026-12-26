@@ -11,6 +11,7 @@ header:
   overlay_color: "#000"
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/ros2-publisher-subscriber.jpg
+  overlay_flip: true
   teaser: /assets/images/ros2/ros2-publisher-subscriber.jpg
   og_image_alt: "ROS 2 logo above the title ROS 2 Publisher and Subscriber in C++ and Python in glowing orange, with a publisher feeding two subscribers"
   actions:

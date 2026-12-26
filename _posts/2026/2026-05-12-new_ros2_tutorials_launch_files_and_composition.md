@@ -16,6 +16,7 @@ header:
   teaser: /assets/images/ros2/python-launch-explained.jpg
   og_image_alt: "Green glowing ROS 2 logo under the title 'ROS 2 Python launch file explained' over circuit board traces"
   overlay_image: /assets/images/ros2/python-launch-explained.jpg
+  overlay_flip: true
   overlay_filter: "0.5"
 
 categories:

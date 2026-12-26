@@ -11,6 +11,7 @@ header:
   overlay_color: "#000"
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/python-launch-explained.jpg
+  overlay_flip: true
   teaser: /assets/images/ros2/python-launch-explained.jpg
   og_image_alt: "ROS 2 logo above the title ROS 2 Python Launch Files and Launch Arguments in glowing pink, with launch file code and a ros2 launch command"
   actions:

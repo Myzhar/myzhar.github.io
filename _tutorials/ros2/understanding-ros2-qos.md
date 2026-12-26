@@ -11,6 +11,7 @@ header:
   overlay_color: "#000"
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/understanding-ros2-qos.jpg
+  overlay_flip: true
   teaser: /assets/images/ros2/understanding-ros2-qos.jpg
   og_image_alt: "ROS 2 logo above the title ROS 2 QoS Profiles and Compatibility Explained in glowing teal, with offered and requested QoS tables"
   actions:

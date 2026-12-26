@@ -18,6 +18,7 @@ header:
   og_image: /assets/images/tutorials/opencv-tutorials-banner-og.png
   og_image_alt: "OPENCV TUTORIALS title on a dark grid, flanked by detection boxes labelled person, dog, car, cup and laptop"
   overlay_image: /assets/images/tutorials/opencv-tutorials-banner.svg
+  overlay_flip: true
   overlay_filter: "0.5"
   actions:
     - label: "<i class='fas fa-book-open'></i> Browse the OpenCV Tutorials"

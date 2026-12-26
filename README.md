@@ -62,6 +62,19 @@ who find a dark page hard to read, and the choice is remembered in the browser.
   home banner has a copy for each theme, both made by `.github/scripts/make_home_circuit.py`: if you change
   `$ui-band`, change it there too.
 
+### Page banners in the light theme
+
+Banners stay dark in the light theme, with white text. When the banner image is a drawing on a dark
+background, add `overlay_flip: true`: the light theme swaps its light and dark colours, with no second image.
+
+```yaml
+header:
+  overlay_image: /assets/images/ros2/understanding-ros2-qos.jpg
+  overlay_flip: true
+```
+
+Not for photos, which would look like negatives.
+
 ## Link preview image of a page
 
 When a page is shared (Facebook, LinkedIn, X, Bluesky, ...), the preview shows

@@ -11,6 +11,7 @@ header:
   overlay_color: "#000"
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/ros2-diagnostics.jpg
+  overlay_flip: true
   teaser: /assets/images/ros2/ros2-diagnostics.jpg
   og_image_alt: "ROS 2 logo above the title ROS 2 Diagnostics: Monitor the Health of Your Robot in glowing amber, with OK, WARN, ERROR, STALE icons and a status tree"
   actions:

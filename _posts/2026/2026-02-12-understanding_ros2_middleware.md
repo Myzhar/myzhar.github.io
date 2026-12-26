@@ -18,6 +18,7 @@ header:
   teaser: /assets/images/ros2/understanding-ros2-middleware.jpg
   og_image_alt: "Neon orange ROS 2 logo under the title 'Understanding the ROS 2 Communication middleware' on a dark background"
   overlay_image: /assets/images/ros2/understanding-ros2-middleware.jpg
+  overlay_flip: true
   overlay_filter: "0.5"
 
 categories:

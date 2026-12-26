@@ -11,6 +11,7 @@ header:
   overlay_color: "#000"
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/ros2-multi-machine-networking.jpg
+  overlay_flip: true
   teaser: /assets/images/ros2/ros2-multi-machine-networking.jpg
   og_image_alt: "ROS 2 logo above the title ROS 2 on Multiple Machines: ROS_DOMAIN_ID and Discovery in glowing sky blue, with a laptop linked to a robot"
   actions:

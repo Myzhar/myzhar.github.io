@@ -10,6 +10,7 @@ header:
   overlay_color: "#000"
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/ros2-node-composition-explained.jpg
+  overlay_flip: true
   teaser: /assets/images/ros2/ros2-node-composition-explained.jpg
   og_image_alt: "ROS 2 logo above the title ROS 2 Composable Nodes and Component Containers in glowing green, with two components in one container"
   actions:

@@ -11,6 +11,7 @@ header:
   overlay_color: "#000"
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/ros2-workspaces-packages-colcon.jpg
+  overlay_flip: true
   teaser: /assets/images/ros2/ros2-workspaces-packages-colcon.jpg
   og_image_alt: "ROS 2 logo above the title ROS 2 Workspaces, Packages and colcon Explained in glowing green, with a workspace tree and overlay layers"
   actions:

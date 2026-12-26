@@ -11,6 +11,7 @@ header:
   overlay_color: "#000"
   overlay_filter: "0.5"
   overlay_image: /assets/images/tutorials/yolo_opencv_cuda/yolo-opencv-cuda-banner.svg
+  overlay_flip: true
   teaser: /assets/images/tutorials/yolo_opencv_cuda/yolo-opencv-cuda-banner.svg
   og_image: /assets/images/tutorials/yolo_opencv_cuda/yolo-opencv-cuda-banner-og.png
   og_image_alt: "YOLO object detection with OpenCV DNN and CUDA: boxes labeled person, dog, cup and laptop with confidence scores"

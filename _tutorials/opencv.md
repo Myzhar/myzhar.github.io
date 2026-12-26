@@ -10,6 +10,7 @@ header:
   overlay_color: "#000"
   overlay_filter: "0.5"
   overlay_image: /assets/images/tutorials/opencv-tutorials-banner.svg
+  overlay_flip: true
   teaser: /assets/images/tutorials/opencv-tutorials-banner.svg
   og_image: /assets/images/tutorials/opencv-tutorials-banner-og.png
   og_image_alt: "OPENCV TUTORIALS title on a dark grid, flanked by detection boxes labeled person, dog, car, cup and laptop"

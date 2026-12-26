@@ -10,6 +10,7 @@ header:
   overlay_color: "#000"
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/understanding-ros2-node-names-namespaces.jpg
+  overlay_flip: true
   teaser: /assets/images/ros2/understanding-ros2-node-names-namespaces.jpg
   og_image_alt: "ROS 2 logo above the title ROS 2 Namespaces and Node Names Explained in glowing yellow, with a /robot1 and /robot2 namespace tree"
   actions:

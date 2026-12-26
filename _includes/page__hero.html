@@ -1,3 +1,5 @@
+{% comment %}overlay_flip: the banner image is a drawing on a dark background, shown with its light and dark
+colours swapped in the light theme (.page__hero--flip in _sass/_mz-site.scss){% endcomment %}
 {% if page.home_hero %}{% include home-hero.html %}{% else %}
 {% capture overlay_img_path %}{{ page.header.overlay_image | relative_url }}{% endcapture %}
 
@@ -19,8 +21,8 @@
 
 {% assign image_description = image_description | markdownify | strip_html | strip_newlines | escape_once %}
 
-<div class="page__hero{% if page.header.overlay_color or page.header.overlay_image %}--overlay{% endif %}"
-  style="{% if page.header.overlay_color %}background-color: {{ page.header.overlay_color | default: 'transparent' }};{% endif %} {% if overlay_img_path %}background-image: {% if overlay_filter %}{{ overlay_filter }}, {% endif %}url('{{ overlay_img_path }}');{% endif %}"
+<div class="page__hero{% if page.header.overlay_color or page.header.overlay_image %}--overlay{% endif %}{% if page.header.overlay_flip %} page__hero--flip{% endif %}"
+  style="{% if page.header.overlay_flip %}--hero-image: url('{{ overlay_img_path }}'); {% endif %}{% if page.header.overlay_color %}background-color: {{ page.header.overlay_color | default: 'transparent' }};{% endif %} {% if overlay_img_path %}background-image: {% if overlay_filter %}{{ overlay_filter }}, {% endif %}url('{{ overlay_img_path }}');{% endif %}"
 >
   {% if page.header.overlay_color or page.header.overlay_image %}
     <div class="wrapper">

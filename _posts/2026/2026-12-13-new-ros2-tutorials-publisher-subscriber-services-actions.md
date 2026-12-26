@@ -16,6 +16,7 @@ header:
   teaser: /assets/images/ros2/ros2-services-actions.jpg
   og_image_alt: "ROS 2 logo above the title ROS 2 Services and Actions in C++ and Python in glowing purple, with request, response, goal, feedback and result"
   overlay_image: /assets/images/ros2/ros2-services-actions.jpg
+  overlay_flip: true
   overlay_filter: "0.5"
   actions:
     - label: "<i class='fas fa-book-open'></i> Browse the ROS 2 Tutorials"

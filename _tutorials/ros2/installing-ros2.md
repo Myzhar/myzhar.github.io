@@ -10,6 +10,7 @@ header:
   overlay_color: "#000"
   overlay_filter: "0.5"
   overlay_image: /assets/images/ros2/installing-ros2.jpg
+  overlay_flip: true
   teaser: /assets/images/ros2/installing-ros2.jpg
   og_image_alt: "ROS 2 logo above the title Install ROS 2 on Ubuntu: Jazzy, Lyrical and Humble in glowing lime, with an apt install terminal"
   actions:

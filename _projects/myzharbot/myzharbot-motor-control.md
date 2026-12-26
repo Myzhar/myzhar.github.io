@@ -10,6 +10,7 @@ header:
   overlay_color: "#000"
   overlay_filter: "0.5"
   overlay_image: /assets/images/projects/myzharbot/motor-control/motor-sensor-control-banner.jpg
+  overlay_flip: true
   teaser: /assets/images/projects/myzharbot/motor-control/motor-sensor-control-banner.jpg
   og_image_alt: "Diagram of an STM32G474 chip wired to encoders, RC, sonars and ToF sensors on the left, and to Sabertooth, E-stop, Jetson and CAN on the right"
   actions:
