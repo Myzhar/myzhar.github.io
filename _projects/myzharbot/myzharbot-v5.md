@@ -579,7 +579,7 @@ In 2021 the project started from a few fixed points:
 | Motor driver   | [Sabertooth 2x32](https://www.dimensionengineering.com/products/sabertooth2x32){:target="_blank"} dual 32 A driver, with a [Kangaroo x2](https://www.dimensionengineering.com/products/kangaroo){:target="_blank"} motion controller |
 | Encoders       | Two [AMT102-V](https://www.sameskydevices.com/product/motion-and-control/rotary-encoders/incremental/modular/amt102-v){:target="_blank"} quadrature encoders, for velocity control and wheel odometry                                |
 
-After the motor driver problems of v4, the Sabertooth offers plenty of current headroom, and the Kangaroo closes the speed loop on the encoders, so the Jetson only has to send speed commands. The Kangaroo is now on its way out: I'm replacing it with my own STM32G473 board, the [MyzharBot Motor Control](/projects/myzharbot/myzharbot-motor-control/), for better encoder resolution and access to the Sabertooth telemetry.
+After the motor driver problems of v4, the Sabertooth offers plenty of current headroom, and the Kangaroo closes the speed loop on the encoders, so the Jetson only has to send speed commands. The Kangaroo is now on its way out: I'm replacing it with my own STM32G474 board, the [MyzharBot Motor and Sensor Control](/projects/myzharbot/myzharbot-motor-control/), for better encoder resolution and access to the Sabertooth telemetry. The same board will also read the bumper sensors.
 
 The main processor changed while the robot grew: I started with the Jetson Xavier NX, then moved to the Jetson AGX Xavier, and finally to the [NVIDIA® Jetson™ AGX Orin](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/){:target="_blank"}, the board that powers MyzharBot v5 today.
 
