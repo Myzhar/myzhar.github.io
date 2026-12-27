@@ -6,7 +6,7 @@
 <text x="750" y="46" font-family="'Courier New', monospace" font-size="28" fill="#e2e8f0" text-anchor="middle" font-weight="bold" xml:space="preserve">Motor and Sensor Control v2.0: block diagram</text>
 <rect x="1000" y="80" width="230" height="86" rx="14" fill="#3b2a07" stroke="#fbbf24" stroke-width="2.5"/>
 <text x="1018" y="112" font-family="'Courier New', monospace" font-size="17" fill="#fef3c7" text-anchor="start" font-weight="bold" xml:space="preserve">Protection</text>
-<text x="1018" y="134" font-family="'Courier New', monospace" font-size="14" fill="#fcd34d" text-anchor="start" font-weight="normal" xml:space="preserve">fuse, P-FET, TVS</text>
+<text x="1018" y="134" font-family="'Courier New', monospace" font-size="14" fill="#fcd34d" text-anchor="start" font-weight="normal" xml:space="preserve">fuse, TVS, eFuse</text>
 <rect x="560" y="80" width="380" height="86" rx="14" fill="#3b2a07" stroke="#fbbf24" stroke-width="2.5"/>
 <text x="578" y="112" font-family="'Courier New', monospace" font-size="17" fill="#fef3c7" text-anchor="start" font-weight="bold" xml:space="preserve">LDL1117 3.3 V regulator</text>
 <text x="578" y="134" font-family="'Courier New', monospace" font-size="14" fill="#fcd34d" text-anchor="start" font-weight="normal" xml:space="preserve">MCU, logic</text>

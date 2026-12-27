@@ -36,7 +36,7 @@ The project started as something smaller, a motor-only board called Motor IO Car
 
 | | What it is | Status |
 | --- | --- | --- |
-| **[Version 2.0](#version-20-the-motor-and-sensor-control)** | The Motor and Sensor Control: one board for motors and bumper sensors | Schematic done, PCB layout to do |
+| **[Version 2.0](#version-20-the-motor-and-sensor-control)** | The Motor and Sensor Control: one board for motors and bumper sensors | Schematic and PCB layout done, not built yet |
 | **[Version 1.2](#version-12-the-motor-io-carrier-never-built)** | The Motor IO Carrier: motors only, with a WeAct module plugged in | Designed, never built: replaced by v2.0 |
 | **[WeAct board](#the-weact-board-my-firmware-test-bench)** | An off-the-shelf STM32G473 module | The test bench for the firmware, before v2.0 is built |
 
@@ -185,9 +185,19 @@ Compared with the boards that many makers use, the STM32G4 was an easy choice. T
 
 ## Version 2.0: the Motor and Sensor Control
 
-The board has the STM32G474 soldered on it, with no module and no USB, locking [JST-XH](https://www.jst-mfg.com/product/index.php?series=277){:target="_blank"} connectors for the robot's cables, and the components that protect the inputs and the power. The schematic is done and checked; the PCB layout is the next hardware step, for a board of about 80 x 60 mm.
+The board has the STM32G474 soldered on it, with no module and no USB, locking [JST-XH](https://www.jst-mfg.com/product/index.php?series=277){:target="_blank"} connectors for the robot's cables, and the components that protect the inputs and the power. The schematic and the PCB layout are done and checked: **90 x 90 mm, 2 layers**, with all the components on one side. It's bigger than the 80 x 60 mm I had in mind, because the size is decided by the connectors: they need about 230 mm of board edge.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/motor-sensor-control-block-diagram.svg" alt="Animated block diagram of the Motor and Sensor Control v2.0. In the center, the STM32G474RET6 with its peripherals: TIM4 and TIM3 for the encoders, TIM1 for the RC receiver, TIM15 for the sonar triggers and TIM8 for the echoes, I2C1 and I2C3 for the front and rear time-of-flight sensors, USART1 for the Sabertooth, USART2 for the Jetson, FDCAN2 for the CAN bus, PC10 to monitor the E-stop. On the left, the encoders and the RC receiver through 330 ohm and 100 pF filters, the four HC-SR04 sonars with 5 V trigger buffers and 1 kilohm resistors on the echoes, and the four VL53L4CD sensors through 100 ohm resistors. On the right, the Sabertooth, the E-stop switch in the 5 V loop that enables the motors, the Jetson and the two CAN FD connectors with the TJA1051T/3 transceiver. At the top, the 5 V of the Sabertooth goes through the protections to the 3.3 V regulator and to the fused sensor feeds. At the bottom, the LEDs, the RESET and BOOT buttons and the debug header." caption="The block diagram of version 2.0: everything that moves or watches the robot meets in one microcontroller." %}
+
+### The board, front and back
+
+The tracks are routed and the board passes the design rule check of KiCad, but I haven't built it yet: before ordering it, I want to test the firmware on the WeAct module.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/motor-sensor-control-pcb-front.png" alt="Front of the green 90 x 90 mm Motor and Sensor Control v2.0 PCB: encoder, E-stop and Sabertooth connectors on the left, front sonars and time-of-flight sensors at the top, rear ones at the bottom, CAN, RC, SWD and Jetson connectors on the right, the STM32G474 in the center, the heartbeat LED next to it, a status LED beside the name of each sonar and time-of-flight connector, a small MyzharBot logo at the upper right, and a millimeter ruler along the four edges." caption="The front of version 2.0: motor side on the left, bumper sensors at the top and at the bottom, CAN, radio, debug and Jetson on the right." %}
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/motor-sensor-control-pcb-back.png" alt="Back of the Motor and Sensor Control v2.0 PCB: the MyzharBot logo next to the address https://myzhar.tech and the board name at the top, a pin map table with the function of all the 52 I/O pins of the microcontroller in the center, a list of the thirteen test points with their signals, the copyright, the CERN-OHL-P v2 license, the GitHub address and a note about DIP switch 6 of the Sabertooth below it, with a ruler in inches along the four edges." caption="The back, with the ruler in inches and, as on the carrier, the pin map in the silkscreen, plus the signal of each test point. No components are mounted on this side." %}
+
+JLCPCB makes at least five boards, and I need only one or two with the components on. So the spare ones get a second life: the four edges are **rulers**, in millimeters on the front and in inches on the back, and the address of this website is printed on both sides. If you meet me at an event, ask me for one.
 
 ### What's on the board
 
@@ -247,7 +257,7 @@ A robot is a hostile place for electronics: motors, vibrations, cables that get 
 | The firmware hangs | The E-stop still works; the watchdog restarts the microcontroller; the Sabertooth stops the motors when the commands stop |
 | The microcontroller is in reset or in the bootloader | Pull resistors keep the Sabertooth line idle and the sonars quiet |
 | A sensor cable is shorted | Resettable fuses on the 5 V and 3.3 V lines that leave the board. A hard short on the 5 V could still reset the board, but it also removes the 5 V from the E-stop loop, so the motors stop |
-| The 5 V supply is reversed or fails | Input fuse, reverse polarity transistor and surge suppressor |
+| The 5 V supply is reversed or fails | An input fuse, a surge suppressor and an electronic fuse (TPS26600), which blocks a reversed supply and disconnects the board when the voltage goes above about 6 V |
 | The Jetson is on and the board is off | A buffer with power-off protection on the UART input |
 | A sensor, the receiver or the Jetson cable is unplugged | Pull resistors give every input a defined level |
 
@@ -270,9 +280,9 @@ The hardware part is in the schematic; the watchdog and the timeouts belong to t
 
 ### Designed with scripts
 
-The design is generated by Python scripts: one file holds the pin map and another one the parts and the nets, and a third script writes the [KiCad](https://www.kicad.org/){:target="_blank"} 7 schematic. Two more scripts check the result: one compares every pin with the data published by ST and with the datasheet, the other compares the netlist of the schematic with the design. Changing a pin means changing one line and running the scripts again. The PCB will follow the same path, with [Freerouting](https://freerouting.org/){:target="_blank"} for the tracks and a STEP model for [Onshape](https://www.onshape.com/en/){:target="_blank"}; I plan to have the boards made and assembled by [JLCPCB](https://jlcpcb.com/pcb-assembly){:target="_blank"}.
+The design is generated by Python scripts: one file holds the pin map and another one the parts and the nets, and a third script writes the [KiCad](https://www.kicad.org/){:target="_blank"} 7 schematic. Two more scripts check the result: one compares every pin with the data published by ST and with the datasheet, the other compares the netlist of the schematic with the design. Changing a pin means changing one line and running the scripts again. The PCB follows the same path, with [Freerouting](https://freerouting.org/){:target="_blank"} for the tracks and a STEP model for [Onshape](https://www.onshape.com/en/){:target="_blank"}; I plan to have the boards made and assembled by [JLCPCB](https://jlcpcb.com/pcb-assembly){:target="_blank"}.
 
-The schematic and the design notes are in the [GitHub repository](https://github.com/Myzhar/myz-motor-controller/tree/main/hardware/motor-sensor-control){:target="_blank"}.
+The schematic and the design notes are in the [GitHub repository](https://github.com/Myzhar/myz-motor-controller/tree/main/hardware/motor-sensor-control){:target="_blank"}, and the hardware is open source, under the [CERN-OHL-P v2](https://ohwr.org/cern_ohl_p_v2.txt){:target="_blank"} license.
 
 ## Connecting the Sabertooth and the Jetson
 
@@ -317,7 +327,8 @@ I keep it on this page because it wasn't wasted work. The encoder inputs, the RC
 | CAN bus | None | CAN FD, with selectable termination |
 | Debug | SWD on the module, SWO on the carrier, separate LOG UART | One header with SWD, SWO and reset |
 | USB | USB-C of the module | None |
-| Status | Never built | Schematic done |
+| Board | 68 x 50 mm, 2 layers | 90 x 90 mm, 2 layers |
+| Status | Never built | Schematic and PCB layout done, not built yet |
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/carrier-block-diagram.svg" alt="Animated block diagram of the Motor IO Carrier v1.2. Bottom right, the J10 RC IN connector goes through the U2 74LVC125A buffer to the TIM2 and TIM5 capture pins PA3, PA1, PA0 and PB2. The WeAct STM32G473CEU6 module in the center lists its peripherals: TIM4 for encoder 1 on PB6, PB7 and the index on PA8; TIM3 for encoder 2 on PB4, PB5; the index of encoder 2 on PC11 with EXTI or on PB3 with the TIM3 ETR; GPIO PC10 for the E-stop; USART2 for the Sabertooth on PA2, PA15; USART1 for the Jetson on PA9, PA10; USART3 for the LOG port on PB10, PB11; SWD on the module header; SWO on PB3; USB-C spare for DFU and CDC. On the left, the ENC1 and ENC2 connectors go through 330 ohm plus 100 pF filters, and the E-stop through a 10 kilohm pull-up and the same filter. On the right, the Sabertooth connector through 100 ohm on S1 and 330 ohm plus 100 pF on S2, the Jetson and LOG connectors through 100 ohm resistors. At the top, the 5V BEC of the Sabertooth goes through the B5819W diode D1 to the +5V rail that powers the module, the encoders, the RC receiver and the power LED. At the bottom, the AUX header, the DEBUG header and jumper JP1." caption="The block diagram of the carrier: power flows from the Sabertooth through D1 to the +5V rail, the encoder signals go through the RC filters into the timers, and the three UARTs reach the Sabertooth, the Jetson and the LOG port." %}
 
@@ -379,7 +390,8 @@ Topics for this section, when the code is ready:
 | WeAct STM32G473CEU6 board | Ordered |
 | Version 2.0 pin map and schematic | Done, checked against the ST pin data |
 | Firmware features tested on the WeAct board | Next |
-| Version 2.0 part selection and PCB layout | To do |
+| Version 2.0 part selection | Done |
+| Version 2.0 PCB layout | Done |
 | Version 2.0 manufacturing and assembly | To do, after the tests on the WeAct board |
 | Firmware on version 2.0 with the final pin map | To do |
 | Tests on the robot | To do |
