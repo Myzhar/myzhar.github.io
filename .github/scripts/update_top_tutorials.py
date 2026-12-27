@@ -141,8 +141,8 @@ def fetch_hits(code, token, days, urls):
     """Visitors per path for the last `days` days, for the given URLs only.
 
     Asks for the tutorials by name, with and without the final slash, in batches
-    that fit in one answer. Paging through the whole site needs a growing list of
-    `exclude_paths`, and GoatCounter closes the connection on those requests.
+    that fit in one answer. Lists must be comma-separated: when a parameter is
+    repeated, GoatCounter uses only the first value and ignores the others.
     """
     end = dt.datetime.now(dt.timezone.utc).replace(minute=0, second=0, microsecond=0)
     start = end - dt.timedelta(days=days)
@@ -151,8 +151,8 @@ def fetch_hits(code, token, days, urls):
     for i in range(0, len(names), BATCH):
         params = [("start", start.strftime("%Y-%m-%dT%H:%M:%SZ")),
                   ("end", end.strftime("%Y-%m-%dT%H:%M:%SZ")),
-                  ("limit", "100"), ("path_by_name", "true")]
-        params += [("include_paths", n) for n in names[i:i + BATCH]]
+                  ("limit", "100"), ("path_by_name", "true"),
+                  ("include_paths", ",".join(names[i:i + BATCH]))]
         url = f"https://{code}.goatcounter.com/api/v0/stats/hits?" + urllib.parse.urlencode(params)
         req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}",
                                                    "Content-Type": "application/json"})
@@ -163,8 +163,11 @@ def fetch_hits(code, token, days, urls):
             if not hit.get("event"):
                 key = normalize(hit["path"])
                 counts[key] = counts.get(key, 0) + int(hit.get("count", 0))
-    if not any(counts.get(u) for u in urls):
-        sys.exit("GoatCounter returned no visitors for any tutorial: keeping the current ranking")
+    found = sum(1 for u in urls if counts.get(u))
+    if found < len(urls) / 2:
+        # A partial answer would scramble the groups without any error
+        sys.exit(f"GoatCounter returned visitors for only {found} of {len(urls)} tutorials: "
+                 "keeping the current ranking")
     return counts
 
 
