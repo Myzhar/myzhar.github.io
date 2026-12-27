@@ -10,7 +10,10 @@ cards on the home page, where the browser picks 1 random tutorial from `top`,
 Tutorials with `featured: false` in the front matter are left out.
 
 Each group is sorted by URL and the file stores no counts, so it changes, and
-the site is rebuilt, only when a tutorial moves to another group.
+the site is rebuilt, only when a tutorial moves to another group, or every
+STAMP_DAYS days to renew its "Last checked" date. When GoatCounter is down the
+current file is kept, but the script fails once that date is more than
+MAX_AGE_DAYS days old, so a long outage can't go unnoticed.
 
 Hysteresis: to keep tutorials from flipping between groups every day on small
 or tied counts, a tutorial moves up only when it has more than GROUP_MARGIN
@@ -96,6 +99,9 @@ def normalize(path):
 RETRIES = 5          # retries after the first attempt
 RETRY_WAIT = 15      # seconds before the first retry, doubled each time (at most 7 min 45 s in total)
 RETRY_CODES = {404, 429, 500, 502, 503, 504}
+BATCH = 80           # paths per request; the API returns at most 100
+STAMP_DAYS = 3       # renew the "Last checked" date when it is this old
+MAX_AGE_DAYS = 6     # fail, instead of warning, when the ranking is older than this
 
 
 class GoatCounterUnavailable(Exception):
@@ -131,27 +137,46 @@ def request_json(req, label):
         wait *= 2
 
 
-def fetch_hits(code, token, days):
-    """Visitors per path for the last `days` days, following the API pagination."""
+def fetch_hits(code, token, days, urls):
+    """Visitors per path for the last `days` days, for the given URLs only.
+
+    Asks for the tutorials by name, with and without the final slash, in batches
+    that fit in one answer. Paging through the whole site needs a growing list of
+    `exclude_paths`, and GoatCounter closes the connection on those requests.
+    """
     end = dt.datetime.now(dt.timezone.utc).replace(minute=0, second=0, microsecond=0)
     start = end - dt.timedelta(days=days)
-    counts, seen = {}, []
-    while True:
+    names = sorted({n for u in urls for n in (u, u.rstrip("/"))})
+    counts = {}
+    for i in range(0, len(names), BATCH):
         params = [("start", start.strftime("%Y-%m-%dT%H:%M:%SZ")),
                   ("end", end.strftime("%Y-%m-%dT%H:%M:%SZ")),
-                  ("limit", "100")]
-        params += [("exclude_paths", str(i)) for i in seen]
+                  ("limit", "100"), ("path_by_name", "true")]
+        params += [("include_paths", n) for n in names[i:i + BATCH]]
         url = f"https://{code}.goatcounter.com/api/v0/stats/hits?" + urllib.parse.urlencode(params)
         req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}",
                                                    "Content-Type": "application/json"})
         data = request_json(req, url.split("?")[0])
-        for hit in data.get("hits", []):
-            seen.append(hit["path_id"])
+        if data.get("more"):
+            sys.exit("GoatCounter returned more pages than requested: is include_paths ignored?")
+        for hit in data.get("hits") or []:
             if not hit.get("event"):
                 key = normalize(hit["path"])
                 counts[key] = counts.get(key, 0) + int(hit.get("count", 0))
-        if not data.get("more") or not data.get("hits"):
-            return counts
+    if not any(counts.get(u) for u in urls):
+        sys.exit("GoatCounter returned no visitors for any tutorial: keeping the current ranking")
+    return counts
+
+
+def last_checked():
+    """Date of the "Last checked" comment in the data file, or None."""
+    m = re.search(r"^# Last checked: (\d{4}-\d{2}-\d{2})$",
+                  OUTPUT.read_text(encoding="utf-8") if OUTPUT.exists() else "", re.M)
+    return dt.date.fromisoformat(m.group(1)) if m else None
+
+
+def groups_changed(groups, prev):
+    return {u: GROUPS.index(name) for name, urls in groups.items() for u in urls} != prev
 
 
 def main():
@@ -163,11 +188,14 @@ def main():
     margin = int(os.environ.get("GROUP_MARGIN", "1"))
 
     tutorials = tutorial_urls()
+    today = dt.datetime.now(dt.timezone.utc).date()
+    checked = last_checked()
     try:
-        counts = fetch_hits(code, token, days)
+        counts = fetch_hits(code, token, days, tutorials)
     except GoatCounterUnavailable as err:
-        if not OUTPUT.exists():
-            sys.exit(str(err))
+        if checked is None or (today - checked).days > MAX_AGE_DAYS:
+            sys.exit(f"::error title=Tutorial ranking out of date::{err}. "
+                     f"Last checked: {checked or 'unknown'}.")
         # Keep yesterday's ranking: a GoatCounter hiccup is not worth a failed run,
         # and the next scheduled run will update the groups
         print(f"::warning title=GoatCounter unavailable::{err}. "
@@ -195,10 +223,13 @@ def main():
             was = GROUPS[prev[u]] if u in prev else "new"
             print(f"  {counts.get(u, 0):6d}  {u}" + ("" if was == name else f"  (was {was})"))
 
+    if checked is None or (today - checked).days >= STAMP_DAYS or groups_changed(groups, prev):
+        checked = today
     content = (
         "# Generated by .github/scripts/update_top_tutorials.py; do not edit by hand.\n"
         f"# Tutorials split into thirds by visitors in the last {days} days (GoatCounter):\n"
         "# top = most visited, low = least visited. Each group is sorted by URL.\n"
+        f"# Last checked: {checked}\n"
         + "".join(f"{name}:\n" + "".join(f'  - "{u}"\n' for u in sorted(urls))
                   for name, urls in groups.items())
     )
