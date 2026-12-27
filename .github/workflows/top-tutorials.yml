@@ -2,6 +2,7 @@ name: Update top tutorials
 
 # Splits the tutorials into three groups by visitors in the last 30 days (GoatCounter) and updates
 # _data/top_tutorials.yml, used by "Featured Tutorials" on the home page and by the 404 page.
+# Run by hand from another branch, it only prints the ranking: nothing is committed.
 # Needs the repository secret GOATCOUNTER_TOKEN (GoatCounter API key that can read statistics).
 on:
   schedule:
@@ -22,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: gh-pages
+          ref: ${{ github.ref_name }}
 
       - name: Rank tutorials by visitors
         env:
@@ -31,6 +32,7 @@ jobs:
 
       - name: Commit and push the changes
         id: commit
+        if: github.ref_name == 'gh-pages'
         run: |
           if git diff --quiet && git ls-files --error-unmatch _data/top_tutorials.yml >/dev/null 2>&1; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
