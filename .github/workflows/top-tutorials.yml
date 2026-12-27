@@ -28,7 +28,7 @@ jobs:
       - name: Rank tutorials by visitors
         env:
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
-        run: python3 .github/scripts/update_top_tutorials.py
+        run: python3 .github/scripts/goatcounter_diag.py
 
       - name: Commit and push the changes
         id: commit
