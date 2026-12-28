@@ -17,16 +17,16 @@ Categories are not typed by hand: tutorials, projects and events get their
 collection ("Tutorials", "Projects", "Events"); posts get "News" or "Site Updates".
 
 Usage:
-  python3 .github/scripts/update_tags.py            rewrite front matter where needed
-  python3 .github/scripts/update_tags.py --check    only report, exit 1 if changes are needed
-  python3 .github/scripts/update_tags.py --scores   print the score table
+  python3 _scripts/update_tags.py            rewrite front matter where needed
+  python3 _scripts/update_tags.py --check    only report, exit 1 if changes are needed
+  python3 _scripts/update_tags.py --scores   print the score table
 """
 import argparse
 import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 VOCAB = ROOT / "_data" / "tags.yml"
 
 ADD_SCORE = 5.5

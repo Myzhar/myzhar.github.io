@@ -11,7 +11,7 @@
 GIFs, SVGs and WebPs are left alone. Needs Pillow. Used by the
 "Update front matter dates" workflow on every push that adds or changes images.
 
-Usage: python3 .github/scripts/optimize_images.py [paths...]   (default: all of assets/images)
+Usage: python3 _scripts/optimize_images.py [paths...]   (default: all of assets/images)
 """
 import io
 import sys
@@ -19,7 +19,7 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 IMAGES = ROOT / "assets" / "images"
 MAX_SIDE = 1600
 MAX_BYTES = 200_000

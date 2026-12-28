@@ -35,7 +35,7 @@
   Click-to-play placeholder: nothing is requested from the video provider until the visitor
   clicks Play (or has already given consent, see assets/js/video-embed.js).
   YouTube thumbnails and titles are served from this site: they are downloaded by
-  .github/scripts/update_video_thumbnails.py into assets/images/video-thumbs/ and _data/videos.yml.
+  _scripts/update_video_thumbnails.py into assets/images/video-thumbs/ and _data/videos.yml.
 {% endcomment %}
 {% assign video_title = site.data.videos[video_id] | default: include.title | default: "Video" %}
 {% assign video_thumb = "" %}

@@ -14,14 +14,14 @@ For every page with its own preview image, this reports:
 Exits with 1 when something is reported, so the "Content checks" workflow fails.
 Needs PyYAML.
 
-Usage: python3 .github/scripts/check_preview_images.py
+Usage: python3 _scripts/check_preview_images.py
 """
 import sys
 from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ["_posts", "_tutorials", "_projects", "_events", "_pages"]
 MAX_ALT = 150
 

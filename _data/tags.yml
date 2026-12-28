@@ -1,6 +1,6 @@
 # Allowed tags for posts, tutorials, projects and events.
 #
-# Tags are assigned automatically by .github/scripts/update_tags.py (run by the
+# Tags are assigned automatically by _scripts/update_tags.py (run by the
 # "Update front matter dates" workflow on every content push): a tag is added when
 # its keywords appear often enough in the page, and removed when they don't.
 # To change how pages are tagged, edit this list, not the pages.

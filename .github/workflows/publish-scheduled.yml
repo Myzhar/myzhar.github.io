@@ -3,7 +3,7 @@ name: Publish scheduled pages
 # Jekyll skips pages whose `date:` is in the future, and GitHub Pages rebuilds
 # only on a push. So a post merged before its publication date would stay hidden
 # until the next push. Every hour this workflow looks for pages whose publication
-# date fell in the last 2 hours (.github/scripts/scheduled_pages_due.py); if it
+# date fell in the last 2 hours (_scripts/scheduled_pages_due.py); if it
 # finds one, it requests a Pages build, waits for it and then starts IndexNow.
 # Manual run: "force" rebuilds even when no page is due.
 on:
@@ -35,7 +35,7 @@ jobs:
 
       - name: Find scheduled pages that are now due
         id: due
-        run: python3 .github/scripts/scheduled_pages_due.py 2
+        run: python3 _scripts/scheduled_pages_due.py 2
 
       - name: Request a Pages build and wait for it
         if: steps.due.outputs.due == 'true' || inputs.force

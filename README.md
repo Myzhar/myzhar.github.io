@@ -40,7 +40,7 @@ from its public Bambu Lab design-service API instead of scraping HTML. To
 refresh every MakerWorld project page and its generated profile catalogue, run:
 
 ```bash
-ruby scripts/sync_makerworld_profiles.rb
+ruby _scripts/sync_makerworld_profiles.rb
 ```
 
 The script paginates through every public profile for every model, retains only
@@ -59,7 +59,7 @@ who find a dark page hard to read, and the choice is remembered in the browser.
   over the default one, only for the readers who chose it.
 * `assets/js/theme-toggle.js`: the button.
 * The header, the home banner and the footer have the same colour, `$ui-band`. The circuit drawing of the
-  home banner has a copy for each theme, both made by `.github/scripts/make_home_circuit.py`: if you change
+  home banner has a copy for each theme, both made by `_scripts/make_home_circuit.py`: if you change
   `$ui-band`, change it there too.
 
 ### Page banners in the light theme
@@ -95,9 +95,9 @@ header:
   ends up with blurred, fringed text. 1600 px is the largest side `optimize_images.py`
   leaves alone, and it keeps the text sharp on high-resolution screens.
 
-The "Content checks" workflow (`.github/scripts/check_preview_images.py`) fails on pull
+The "Content checks" workflow (`_scripts/check_preview_images.py`) fails on pull
 requests that leave a page without them. Run it locally with
-`python3 .github/scripts/check_preview_images.py`.
+`python3 _scripts/check_preview_images.py`.
 
 ### Theme reference
 
@@ -106,6 +106,25 @@ requests that leave a page without them. Run it locally with
 * <https://ptc-it.de/add-favicon-to-mm-jekyll-site/>
 * <https://www.aleksandrhovhannisyan.com/blog/how-to-add-a-copy-to-clipboard-button-to-your-jekyll-blog/>
 * Make a table from csv file <https://jekyllrb.com/tutorials/csv-to-table/>
+
+## Scripts
+
+All the scripts that generate or check the site content are in `_scripts/` (Jekyll does not publish folders that start with `_`):
+
+| Script | What it does | Run by |
+|---|---|---|
+| `update_front_matter_dates.py` | Sets `date` and `last_modified_at` of changed pages | "Update front matter dates" workflow |
+| `update_tags.py` | Assigns tags and categories from `_data/tags.yml` | "Update front matter dates" workflow |
+| `update_related_pages.py` | Writes the related pages in `_data/related.yml` | "Update front matter dates" workflow |
+| `update_video_thumbnails.py` | Downloads YouTube thumbnails and titles (`_data/videos.yml`) | "Update front matter dates" workflow |
+| `optimize_images.py`, `make_thumbnails.py` | Compress images and make the list thumbnails (`_data/thumbs.yml`) | "Update front matter dates" workflow |
+| `build_fa_subset.py` | Builds the Font Awesome subset with the icons the site uses | "Update front matter dates" workflow |
+| `check_preview_images.py` | Checks the link preview image of every page | "Content checks" workflow |
+| `update_top_tutorials.py` | Updates the top tutorials from GoatCounter (`_data/top_tutorials.yml`) | "Top tutorials" workflow |
+| `scheduled_pages_due.py` | Finds scheduled posts that are due and need a Pages build | "Publish scheduled pages" workflow |
+| `make_home_circuit.py` | Draws the home banner circuit (dark and light SVG) | by hand |
+| `ros2-teasers/make_teasers.py` | Makes the teaser images of the ROS 2 tutorials | by hand |
+| `sync_makerworld_profiles.rb` | Synchronizes the MakerWorld print profiles | by hand |
 
 ## Other
 

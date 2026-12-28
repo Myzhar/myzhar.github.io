@@ -1,6 +1,6 @@
 {%- comment -%}
   Override of the Minimal Mistakes gallery include:
-  - shows the thumbnail from _data/thumbs.yml (made by .github/scripts/make_thumbnails.py)
+  - shows the thumbnail from _data/thumbs.yml (made by _scripts/make_thumbnails.py)
     and keeps the full image for the lightbox link; without a thumbnail, the full image is used;
   - loads every image lazily, with its size when known, so the page does not jump.
 {%- endcomment -%}
