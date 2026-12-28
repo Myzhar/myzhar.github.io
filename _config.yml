@@ -31,6 +31,7 @@ author:
   name: "Walter Lucetti"
   bio: "Computer Engineer. Passionate about Computer Vision, Robotics, and Artificial Intelligence."
   avatar: "/assets/images/team/lucetti/walter_lucetti.jpg"
+  home: "/about/"
   links:
     - label: "LinkTree"
       icon: "fab fa-fw fa-linktree"
@@ -99,7 +100,7 @@ footer:
       icon: "fab fa-fw fa-threads"
       url: "https://www.threads.com/@myzharbot"
     - label: "X (Twitter)"
-      icon: "fab fa-fw fa-x"
+      icon: "fab fa-fw fa-x-twitter"
       url: "https://x.com/MyzharBot"
     - label: "Contact"
       icon: "fas fa-fw fa-envelope-square"
@@ -275,6 +276,7 @@ tag_archive:
 after_footer_scripts :
   - /assets/js/video-embed.js
   - /assets/js/toc-scrollspy.js
+  - /assets/js/section-nav.js
   - /assets/js/quiz-tracking.js
   - /assets/js/back-to-top.js
   - /assets/js/header-submenu.js

@@ -3,6 +3,10 @@
   Lists every page of the same section (e.g. all ROS 2 tutorials, all MakerWorld projects),
   sorted by `index`, so each page links to all the others in its series.
   Shown on section pages (_tutorials/ros2.md) and on the pages inside them (_tutorials/ros2/*.md).
+
+  On wide screens the menu comes first and the author box, in a compact form (.sidebar-about), below it.
+  On narrow screens .sidebar-about is hidden and the theme's author box stays above the menu, with its
+  "Follow" button. See .sidebar-about in _sass/_mz-site.scss.
 {% endcomment %}
 {% if page.collection == "tutorials" or page.collection == "projects" %}
   {% assign sn_parts = page.relative_path | split: "/" %}
@@ -36,6 +40,24 @@
           </li>
         </ul>
       </nav>
+      {% assign sa_author = page.author | default: page.authors[0] | default: site.author %}
+      {% assign sa_author = site.data.authors[sa_author] | default: sa_author %}
+      <div class="sidebar-about">
+        <a class="sidebar-about__author" href="{{ sa_author.home | default: '/about/' | relative_url }}">
+          {% if sa_author.avatar %}<img src="{{ sa_author.avatar | relative_url }}" alt="">{% endif %}
+          <span>{{ sa_author.name }}</span>
+        </a>
+        {% if sa_author.bio %}{{ sa_author.bio | markdownify }}{% endif %}
+        {% if sa_author.links %}
+          <ul class="sidebar-about__links social-icons">
+            {% for link in sa_author.links %}
+              {% if link.label and link.url %}
+                <li><a href="{{ link.url }}" rel="nofollow noopener noreferrer me" title="{{ link.label | escape }}" aria-label="{{ link.label | escape }}"><i class="{{ link.icon | default: 'fas fa-link' }}" aria-hidden="true"></i></a></li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
     {% endif %}
   {% endif %}
 {% endif %}

@@ -1364,12 +1364,78 @@ figure img[loading="lazy"] {
     color: $mz-black;
     font-weight: 700;
     background-color: $mz-yellow;
+    display: inline-block;   /* one box, also when the title takes two lines */
+    vertical-align: top;     /* keeps the bullet on the first line */
     padding: 0.1em 0.35em;
     margin-left: -0.35em;
     border-radius: 4px;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
   }
+}
+
+/* Pages with a section menu, wide screens: the menu first, then the author box in a compact form
+   (.sidebar-about in _includes/sidebar-custom.html) instead of the theme's one above the menu.
+   Narrow screens, and browsers without :has(), keep the theme's author box. */
+.sidebar-about { display: none; }
+
+@media (min-width: 64em) {
+  .sidebar:has(.section-nav) {
+    .h-card { display: none; }
+
+    .section-nav { margin-bottom: 0; }
+
+    .sidebar-about {
+      display: block;
+      padding-top: 1.25em;
+      border-top: 1px solid $ui-border;
+
+      p { margin: 0 0 0.75em; }
+    }
+  }
+}
+
+.sidebar-about__author {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  margin-bottom: 0.75em;
+  font-size: 0.9em;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+
+  &, &:visited { color: inherit; }
+  &:hover { text-decoration: underline; }
+
+  img {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+  }
+}
+
+.sidebar-about__links {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 0 -0.4em;   /* first icon in line with the text */
+  padding: 0;
+  list-style: none;
+
+  li { margin: 0; }
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    text-decoration: none;
+
+    &:hover { background-color: $ui-tint; }
+  }
+
+  i { color: $ui-accent !important; }   /* the theme gives each network its own colour */
 }
 
 /* Images with a transparent background (formulas, logos, schemes drawn in black) vanish on the
