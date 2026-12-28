@@ -5,7 +5,7 @@ Every image is 1600x900: the ROS 2 logo, the tutorial title in glowing
 text, and a background drawing of the tutorial's subject, each tutorial
 with its own hue.
 
-Usage:  python3 scripts/ros2-teasers/make_teasers.py [slug ...]
+Usage:  python3 _scripts/ros2-teasers/make_teasers.py [slug ...]
 Needs:  inkscape, ImageMagick (convert), Pillow, the Ubuntu fonts.
 Writes: assets/images/ros2/<file>.jpg (the SVG sources go to /tmp unless
         --keep-svg DIR is given).

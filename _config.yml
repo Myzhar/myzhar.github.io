@@ -22,7 +22,7 @@ teaser: "/assets/images/myzharbot-logo.png"
 logo: "/assets/images/myzharbot-logo.png"
 og_image: "/assets/images/home-og-2026.png"
 # Alt text of og_image, used only by pages without an image of their own: pages with one
-# need header.og_image_alt (checked by .github/scripts/check_preview_images.py)
+# need header.og_image_alt (checked by _scripts/check_preview_images.py)
 og_image_alt: "MyzharBot logo, a smiling manga-style tracked robot on a dark card, next to the title Myzhar & MyzharBot and its tagline"
 twitter:
   username: "MyzharBot"

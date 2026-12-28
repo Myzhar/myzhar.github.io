@@ -17,7 +17,7 @@ of the word, so they do not run through the letters.
 For each of the two, a -light version with the same traces in the colours of the light theme
 (<name>-light.svg and <name>-light-glow.svg).
 
-Usage: python3 .github/scripts/make_home_circuit.py assets/images/home-hero-circuit.svg
+Usage: python3 _scripts/make_home_circuit.py assets/images/home-hero-circuit.svg
 """
 import random, sys
 W, H, G = 1600, 640, 16          # canvas and routing grid

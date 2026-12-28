@@ -23,16 +23,16 @@ on:
       - "_pages/**"
       - "index.md"
       - "_data/tags.yml"
-      - ".github/scripts/update_tags.py"
-      - ".github/scripts/update_related_pages.py"
-      - ".github/scripts/update_video_thumbnails.py"
-      - ".github/scripts/optimize_images.py"
+      - "_scripts/update_tags.py"
+      - "_scripts/update_related_pages.py"
+      - "_scripts/update_video_thumbnails.py"
+      - "_scripts/optimize_images.py"
       - "assets/images/**"
       - "_includes/**"
       - "_layouts/**"
       - "_data/**"
       - "assets/js/**"
-      - ".github/scripts/build_fa_subset.py"
+      - "_scripts/build_fa_subset.py"
   workflow_run:
     workflows: ["Update front matter dates"]
     types: [completed]
