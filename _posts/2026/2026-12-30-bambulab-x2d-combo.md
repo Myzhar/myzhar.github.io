@@ -1,6 +1,6 @@
 ---
 title: "Bambu Lab X2D Combo: My New 3D Printer for MyzharBot v5"
-last_modified_at: 2026-12-30 19:57:54 +01:00
+last_modified_at: 2026-12-30 21:47:39 +01:00
 description: "I replaced my P2S with a Bambu Lab X2D Combo: why I chose it for ABS and TPU robot parts, how I vent the fumes outside, and its full specifications."
 excerpt: "Dual nozzle, heated chamber and up to 7 filaments in one print: the new 3D printer in my workshop, and what it changes for MyzharBot v5."
 date: 2026-12-30 19:57:54 +01:00
