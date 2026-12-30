@@ -754,8 +754,6 @@ Every part of MyzharBot v5 is 3D printed, and the printers grew together with th
 | March to December 2026                       | [Bambu Lab P2S](https://bambulab.com/en/p2s){:target="_blank"}                                                |
 | Since 29 December 2026                       | [Bambu Lab X2D](https://bambulab.com/en/x2d){:target="_blank"} Combo                                          |
 
-The X2D brings a dual nozzle and a heated chamber, for better prints with technical materials like the ABS-GF of the new black parts, and for parts that combine ABS and TPU in a single print.
-
 Before all of them there was my very first 3D printer, an XYZprinting da Vinci Mini, bought in 2018. I never used it for robot parts: it was not up to precise, technical prints.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/v5/da-vinci-mini-2018.jpg" alt="An orange XYZprinting da Vinci Mini 3D printer printing a green part" caption="My first 3D printer, an XYZprinting da Vinci Mini, in August 2018" %}
@@ -770,7 +768,7 @@ The P2S arrived on 23 March 2026, and it worked with three AMS HT units.
 
 {% include gallery id="gallery_p2s" caption="The Bambu Lab P2S, March 2026" %}
 
-The X2D Combo arrived on 29 December 2026. With its AMS 2 Pro and the three AMS HT units of the P2S, it can use up to 7 filaments in a single piece. I wrote about it in [A Bambu Lab X2D Combo Joins MyzharLab](/posts/bambulab-x2d-combo/).
+The X2D Combo arrived on 29 December 2026. Its heated chamber is for technical materials like the ABS-GF of the new black parts, and its dual nozzle for parts that combine ABS and TPU in a single print. With its AMS 2 Pro and the three AMS HT units of the P2S, it can use up to 7 filaments in a single piece. I wrote about it in [Bambu Lab X2D Combo: My New 3D Printer for MyzharBot v5](/posts/bambulab-x2d-combo/).
 
 {% include gallery id="gallery_x2d" caption="The Bambu Lab X2D Combo, December 2026" %}
 
