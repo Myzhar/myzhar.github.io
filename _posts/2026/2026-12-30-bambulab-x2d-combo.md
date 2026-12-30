@@ -56,8 +56,8 @@ pinned_tags:
   - "3D Printing"
   - "Mobile Robots"
 tags:
-  - "3D Printing"
   - "Mobile Robots"
+  - "3D Printing"
 ---
 
 Yesterday a big box arrived at MyzharLab, and today its contents are already printing: a [Bambu Lab X2D](https://bambulab.com/en/x2d){:target="_blank"} Combo, my new 3D printer. It replaces the [P2S](https://bambulab.com/en/p2s){:target="_blank"} that I bought in March 2026, just three weeks before the amazing X2D was launched. Perfect timing, as always!

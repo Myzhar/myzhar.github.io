@@ -109,6 +109,41 @@
   src_size: 89747
   thumb: /assets/images/thumbs/events/RoboBusiness2015/robobusiness-2015-officine-robotiche-stand.jpg
   w: 600
+/assets/images/posts/2026/bambulab-x2d/official-ams-2-pro.jpg:
+  h: 450
+  src_size: 108335
+  thumb: /assets/images/thumbs/posts/2026/bambulab-x2d/official-ams-2-pro.jpg
+  w: 600
+/assets/images/posts/2026/bambulab-x2d/official-ams-ht.jpg:
+  h: 450
+  src_size: 65309
+  thumb: /assets/images/thumbs/posts/2026/bambulab-x2d/official-ams-ht.jpg
+  w: 600
+/assets/images/posts/2026/bambulab-x2d/official-dual-nozzle.jpg:
+  h: 600
+  src_size: 62397
+  thumb: /assets/images/thumbs/posts/2026/bambulab-x2d/official-dual-nozzle.jpg
+  w: 563
+/assets/images/posts/2026/bambulab-x2d/official-heated-chamber.jpg:
+  h: 420
+  src_size: 31567
+  thumb: /assets/images/thumbs/posts/2026/bambulab-x2d/official-heated-chamber.jpg
+  w: 394
+/assets/images/posts/2026/bambulab-x2d/x2d-ams-2-pro.jpg:
+  h: 450
+  src_size: 203301
+  thumb: /assets/images/thumbs/posts/2026/bambulab-x2d/x2d-ams-2-pro.jpg
+  w: 600
+/assets/images/posts/2026/bambulab-x2d/x2d-myzharlab.jpg:
+  h: 600
+  src_size: 216636
+  thumb: /assets/images/thumbs/posts/2026/bambulab-x2d/x2d-myzharlab.jpg
+  w: 450
+/assets/images/posts/2026/bambulab-x2d/x2d-toolhead.jpg:
+  h: 600
+  src_size: 180794
+  thumb: /assets/images/thumbs/posts/2026/bambulab-x2d/x2d-toolhead.jpg
+  w: 450
 /assets/images/posts/2026/beyond-humanoids/agibot-a3.jpg:
   h: 600
   src_size: 110556
