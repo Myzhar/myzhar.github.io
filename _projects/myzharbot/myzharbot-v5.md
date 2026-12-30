@@ -489,6 +489,19 @@ gallery_p2s:
       image_path: /assets/images/projects/myzharbot/v5/2026/p2s-with-ams-ht.jpg
       alt: "The Bambu Lab P2S in the workshop, with three AMS HT units on top"
       title: "The P2S with three AMS HT units"
+gallery_x2d:
+    - url: /assets/images/posts/2026/bambulab-x2d/x2d-myzharlab.jpg
+      image_path: /assets/images/posts/2026/bambulab-x2d/x2d-myzharlab.jpg
+      alt: "The Bambu Lab X2D in the workshop, with the AMS 2 Pro on top and an AMS HT on each side"
+      title: "The Bambu Lab X2D in MyzharLab, December 2026"
+    - url: /assets/images/posts/2026/bambulab-x2d/x2d-ams-2-pro.jpg
+      image_path: /assets/images/posts/2026/bambulab-x2d/x2d-ams-2-pro.jpg
+      alt: "The AMS 2 Pro with black and blue spools on top of the X2D, above its touchscreen"
+      title: "The AMS 2 Pro on top of the X2D"
+    - url: /assets/images/posts/2026/bambulab-x2d/x2d-toolhead.jpg
+      image_path: /assets/images/posts/2026/bambulab-x2d/x2d-toolhead.jpg
+      alt: "The gray toolhead of the X2D purging blue filament from the nozzle"
+      title: "The toolhead of the X2D"
 categories:
   - "Projects"
 tags:
@@ -738,10 +751,10 @@ Every part of MyzharBot v5 is 3D printed, and the printers grew together with th
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | 2019 to 2023                                 | [Creality Ender 3](https://www.creality.com/products/ender-3-3d-printer){:target="_blank"}, strongly modified |
 | From 2023, just before Maker Faire Rome 2023 | [Bambu Lab P1S](https://eu.store.bambulab.com/products/p1s){:target="_blank"}                                 |
-| Since March 2026                             | [Bambu Lab P2S](https://bambulab.com/en/p2s){:target="_blank"}                                                |
-| Probably in 2027                             | [Bambu Lab X2D](https://bambulab.com/en/x2d){:target="_blank"}                                                |
+| March to December 2026                       | [Bambu Lab P2S](https://bambulab.com/en/p2s){:target="_blank"}                                                |
+| Since 29 December 2026                       | [Bambu Lab X2D](https://bambulab.com/en/x2d){:target="_blank"} Combo                                          |
 
-The X2D would bring a dual nozzle and a heated chamber, for better prints with technical materials like the ABS-GF of the new black parts.
+The X2D brings a dual nozzle and a heated chamber, for better prints with technical materials like the ABS-GF of the new black parts, and for parts that combine ABS and TPU in a single print.
 
 Before all of them there was my very first 3D printer, an XYZprinting da Vinci Mini, bought in 2018. I never used it for robot parts: it was not up to precise, technical prints.
 
@@ -753,9 +766,13 @@ In 2020 the Ender 3 received most of its modifications: printed upgrade parts, a
 
 {% include gallery id="gallery_ender2020" caption="Modifying the Ender 3, November and December 2020" %}
 
-The P2S arrived on 23 March 2026, and it now works with three AMS HT units.
+The P2S arrived on 23 March 2026, and it worked with three AMS HT units.
 
 {% include gallery id="gallery_p2s" caption="The Bambu Lab P2S, March 2026" %}
+
+The X2D Combo arrived on 29 December 2026. With its AMS 2 Pro and the three AMS HT units of the P2S, it can use up to 7 filaments in a single piece. I wrote about it in [A Bambu Lab X2D Combo Joins MyzharLab](/posts/bambulab-x2d-combo/).
+
+{% include gallery id="gallery_x2d" caption="The Bambu Lab X2D Combo, December 2026" %}
 
 ## Abandoned experiments
 
