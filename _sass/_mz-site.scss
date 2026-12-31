@@ -1174,6 +1174,8 @@ figure img[loading="lazy"] {
 /* Holiday greetings banner under the masthead (_includes/masthead.html), from 1 December to
    6 January, until the reader closes it */
 .holiday-banner {
+  position: relative;
+  overflow: hidden;
   background-color: $ui-surface;
   border-bottom: 1px solid $ui-border;
   color: $ui-text;
@@ -1187,6 +1189,7 @@ figure img[loading="lazy"] {
 
 .holiday-banner__inner {
   position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;  // the tree stays next to the text
@@ -1196,7 +1199,7 @@ figure img[loading="lazy"] {
   padding: 0.55rem 3.25rem;  // room for the close button on the right
 }
 
-.holiday-banner__tree {
+.holiday-banner__icon {
   flex: 0 0 auto;
   font-size: 1.35rem;
   line-height: 1;
@@ -1208,6 +1211,46 @@ figure img[loading="lazy"] {
 }
 
 .holiday-banner__xmas { color: $ui-red; }
+
+// Christmas (1 to 30 December) or New Year (31 December to 6 January): the script in masthead.html
+// adds holiday-banner--newyear
+.holiday-banner__newyear-only,
+.holiday-banner__fireworks { display: none; }
+
+.holiday-banner--newyear {
+  // A night sky in both themes, so the fireworks stand out
+  color: #f3f1ea;
+  background: linear-gradient(90deg, #070b1d 0%, #141a3a 50%, #070b1d 100%);
+  border-bottom-color: #2a3160;
+
+  .holiday-banner__xmas-only { display: none; }
+  .holiday-banner__newyear-only { display: block; }
+  .holiday-banner__icon.holiday-banner__newyear-only { display: inline; }
+
+  .holiday-banner__fireworks {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .holiday-banner__inner {
+    min-height: 3.6rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  // A narrower text leaves the sides of the banner free for the fireworks
+  .holiday-banner__text {
+    max-width: 44rem;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+  }
+  .holiday-banner__year { color: $mz-yellow; }
+  .holiday-banner__close { color: #c9c6bd; }
+}
+
 .holiday-banner__newyear { color: $ui-green; }
 
 .holiday-banner__close {
