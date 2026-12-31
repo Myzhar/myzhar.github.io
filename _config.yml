@@ -282,3 +282,4 @@ after_footer_scripts :
   - /assets/js/header-submenu.js
   - /assets/js/theme-toggle.js
   - /assets/js/snow.js
+  - /assets/js/fireworks.js

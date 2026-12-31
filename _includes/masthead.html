@@ -85,16 +85,22 @@
   (mmistakes/minimal-mistakes@475c487), unchanged above this comment
   except for the dropdowns of the items with a `collection` in _data/navigation.yml
   (opened and closed by assets/js/header-submenu.js) and the light / dark button (theme-toggle.js).
-  The banner is in the HTML but hidden; the small script right after it shows it from 1 December
-  to 6 January, unless the reader closed it this season. Because the script runs while the page is
-  read, before it is drawn, showing the banner moves nothing on the page (no layout shift).
-  Closing it is remembered for the season (localStorage key myzhar-holiday-banner = the year of
-  that December), so it comes back next December.
+  The banner is in the HTML but hidden; the small script right after it shows it, unless the reader
+  closed it. Because the script runs while the page is read, before it is drawn, showing the banner
+  moves nothing on the page (no layout shift). It has two versions:
+  - Christmas, 1 to 30 December. Closing it is remembered for the season
+    (localStorage key myzhar-holiday-banner = the year of that December).
+  - New Year, 31 December to 14 January (gone on 15 January), with fireworks drawn by assets/js/fireworks.js and the new
+    year written by the script. It has its own key (myzhar-newyear-banner = the new year), so
+    readers who closed the Christmas banner still see it.
 {%- endcomment -%}
 <div class="holiday-banner" id="holiday-banner" role="region" aria-label="Holiday greetings" hidden>
+  <canvas class="holiday-banner__fireworks" aria-hidden="true"></canvas>
   <div class="holiday-banner__inner">
-    <span class="holiday-banner__tree" aria-hidden="true">🎄</span>
-    <p class="holiday-banner__text"><strong class="holiday-banner__xmas">Merry Christmas</strong> &amp; <strong class="holiday-banner__newyear">Happy New Year!</strong> Thank you for reading and following my projects this year. Wishing you a warm and joyful holiday season!</p>
+    <span class="holiday-banner__icon holiday-banner__xmas-only" aria-hidden="true">🎄</span>
+    <span class="holiday-banner__icon holiday-banner__newyear-only" aria-hidden="true">🎆</span>
+    <p class="holiday-banner__text holiday-banner__xmas-only"><strong class="holiday-banner__xmas">Merry Christmas</strong> &amp; <strong class="holiday-banner__newyear">Happy New Year!</strong> Thank you for reading and following my projects this year. Wishing you a warm and joyful holiday season!</p>
+    <p class="holiday-banner__text holiday-banner__newyear-only"><strong class="holiday-banner__year">Happy New Year <span data-new-year>2027</span>!</strong> Thank you for reading, building and tinkering along with me in <span data-old-year>2026</span>. May <span data-new-year>2027</span> bring you bold projects, code that compiles on the first try and robots that do exactly what you meant.</p>
     <button type="button" class="holiday-banner__close" aria-label="Close the holiday greetings" title="Close">&times;</button>
   </div>
 </div>
@@ -103,16 +109,27 @@
     var banner = document.getElementById("holiday-banner");
     var now = new Date();
     var month = now.getMonth();
-    if (!banner || !(month === 11 || (month === 0 && now.getDate() <= 6))) return;
-    var season = String(month === 11 ? now.getFullYear() : now.getFullYear() - 1);
+    var day = now.getDate();
+    if (!banner || !(month === 11 || (month === 0 && day < 15))) return;
+    var newYear = month === 0 || day === 31;
+    var key = newYear ? "myzhar-newyear-banner" : "myzhar-holiday-banner";
+    var year = month === 11 ? now.getFullYear() + 1 : now.getFullYear();
+    var value = String(newYear ? year : year - 1);
     try {
-      if (window.localStorage.getItem("myzhar-holiday-banner") === season) return;
+      if (window.localStorage.getItem(key) === value) return;
     } catch (e) {}
+    if (newYear) {
+      banner.classList.add("holiday-banner--newyear");
+      banner.setAttribute("aria-label", "New Year greetings");
+      banner.querySelector(".holiday-banner__close").setAttribute("aria-label", "Close the New Year greetings");
+      Array.prototype.forEach.call(banner.querySelectorAll("[data-new-year]"), function (el) { el.textContent = year; });
+      Array.prototype.forEach.call(banner.querySelectorAll("[data-old-year]"), function (el) { el.textContent = year - 1; });
+    }
     banner.hidden = false;
     banner.querySelector(".holiday-banner__close").addEventListener("click", function () {
       banner.hidden = true;
       try {
-        window.localStorage.setItem("myzhar-holiday-banner", season);
+        window.localStorage.setItem(key, value);
       } catch (e) {}
     });
   })();
