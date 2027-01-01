@@ -7,7 +7,7 @@
 <text x="60" y="100" font-family="'Courier New', monospace" font-size="18" fill="#fcd34d" text-anchor="start" font-weight="bold" xml:space="preserve">J4 SABERTOOTH  →  Sabertooth 2x32 signal terminals</text>
 <rect x="60" y="120" width="300" height="334" rx="14" fill="#0c1f3d" stroke="#3b82f6" stroke-width="2.5" filter="url(#glow)"/>
 <text x="78" y="152" font-family="'Courier New', monospace" font-size="19" fill="#dbeafe" text-anchor="start" font-weight="bold" xml:space="preserve">Board J4</text>
-<text x="78" y="176" font-family="'Courier New', monospace" font-size="14" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">JST-XH 6</text>
+<text x="78" y="176" font-family="'Courier New', monospace" font-size="14" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">JST PA 6</text>
 <rect x="319" y="191" width="22" height="22" rx="3" fill="#d4d4d8" stroke="#52525b" stroke-width="1.5"/>
 <text x="78" y="208" font-family="'Courier New', monospace" font-size="16" fill="#e2e8f0" text-anchor="start" font-weight="bold" xml:space="preserve">1  5V</text>
 <text x="188" y="208" font-family="'Courier New', monospace" font-size="13" fill="#94a3b8" text-anchor="start" font-weight="normal" xml:space="preserve">power in</text>
@@ -58,10 +58,10 @@
 <rect x="390" y="556" width="700" height="56" rx="14" fill="#3a1010" stroke="#ef4444" stroke-width="2.5"/>
 <text x="740.0" y="588.6666666666666" font-family="'Courier New', monospace" font-size="14" fill="#fee2e2" text-anchor="middle" font-weight="bold" xml:space="preserve">J6 E-stop switch, normally closed: open = no 5 V on A1, A2 = motors off</text>
 <path d="M 405 556 L 405 440" fill="none" stroke="#ef4444" stroke-width="2.4" marker-end="url(#arr)" opacity="1.0"/>
-<text x="60" y="640" font-family="'Courier New', monospace" font-size="18" fill="#86efac" text-anchor="start" font-weight="bold" xml:space="preserve">J5 JETSON  →  Jetson 40-pin expansion header</text>
+<text x="60" y="640" font-family="'Courier New', monospace" font-size="18" fill="#86efac" text-anchor="start" font-weight="bold" xml:space="preserve">J5 UART  →  Jetson 40-pin expansion header</text>
 <rect x="60" y="660" width="300" height="202" rx="14" fill="#0c1f3d" stroke="#3b82f6" stroke-width="2.5" filter="url(#glow)"/>
 <text x="78" y="692" font-family="'Courier New', monospace" font-size="19" fill="#dbeafe" text-anchor="start" font-weight="bold" xml:space="preserve">Board J5</text>
-<text x="78" y="716" font-family="'Courier New', monospace" font-size="14" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">JST-XH 3, 3.3 V</text>
+<text x="78" y="716" font-family="'Courier New', monospace" font-size="14" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">JST GH 3, 3.3 V</text>
 <rect x="319" y="731" width="22" height="22" rx="3" fill="#d4d4d8" stroke="#52525b" stroke-width="1.5"/>
 <text x="78" y="748" font-family="'Courier New', monospace" font-size="16" fill="#e2e8f0" text-anchor="start" font-weight="bold" xml:space="preserve">1  GND</text>
 <rect x="319" y="775" width="22" height="22" rx="11" fill="#d4d4d8" stroke="#52525b" stroke-width="1.5"/>

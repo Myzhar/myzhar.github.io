@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1130" width="1500" height="1130" role="img">
-<title>MyzharBot Motor and Sensor Control v2.0 block diagram</title><desc>Block diagram of the v2.0 board. In the center, the STM32G474RET6 with its peripherals. On the left, the inputs: two encoders on TIM4 and TIM3, the RC receiver on TIM1, four HC-SR04 sonars with triggers from TIM15 through 5 V buffers and echoes on TIM8, and four VL53L4CD time-of-flight sensors on two I2C buses. On the right, the Sabertooth 2x32 on USART1, the E-stop switch in a 5 V loop to the Sabertooth inputs A1 and A2, the Jetson on USART2, the CAN FD bus, and the debug header. At the top, the 5 V of the Sabertooth goes through a fuse, a reverse polarity transistor and a surge suppressor to the 3.3 V regulator and to separate fused feeds for the sensors.</desc>
+<title>MyzharBot Motor and Sensor Control v2.0 block diagram</title><desc>Block diagram of the v2.0 board. In the center, the STM32G474RET6 with its peripherals. On the left, the inputs: two encoders on TIM4 and TIM3, the six channels of the RC receiver on TIM1, TIM5 and an external interrupt, four HC-SR04 sonars with triggers from TIM15 through 5 V buffers and echoes on TIM8, and four VL53L4CD time-of-flight sensors on two I2C buses. On the right, the Sabertooth 2x32 on USART1, the E-stop switch in a 5 V loop to the Sabertooth inputs A1 and A2, the Jetson on USART2, the CAN FD bus, and the debug header. At the top, the 5 V of the Sabertooth goes through a fuse, a surge suppressor and an electronic fuse to the 3.3 V regulator and to separate fused feeds for the sensors.</desc>
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#cbd5e1"/></marker><marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#ef4444"/></marker><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
 <rect width="1500" height="1130" fill="#0d1117"/>
 <text x="750" y="46" font-family="'Courier New', monospace" font-size="28" fill="#e2e8f0" text-anchor="middle" font-weight="bold" xml:space="preserve">Motor and Sensor Control v2.0: block diagram</text>
@@ -28,26 +28,27 @@
 <text x="558" y="336" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">TIM3    encoder 2   PB4 PB5 PD2</text>
 <text x="558" y="361" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">TIM1    RC 1-4      PC0 PA9</text>
 <text x="558" y="386" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">                    PC2 PA11</text>
-<text x="558" y="411" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">TIM15   sonar trig  PB14 PB15</text>
-<text x="558" y="436" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">TIM8    sonar echo  PC6 PC7</text>
-<text x="558" y="461" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">                    PB9 PC9</text>
-<text x="558" y="486" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">I2C1    ToF front   PA15 PB7</text>
-<text x="558" y="511" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">I2C3    ToF rear    PC8 PC11</text>
-<text x="558" y="536" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">EXTI    ToF INT     PB11 PC12</text>
-<text x="558" y="561" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">                    PA0 PA1</text>
-<text x="558" y="586" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">GPIO    ToF XSHUT   PB0-2 PC5</text>
-<text x="558" y="611" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">USART1  Sabertooth  PC4 PA10</text>
-<text x="558" y="636" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">USART2  Jetson      PA2 PA3</text>
-<text x="558" y="661" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">FDCAN2  CAN FD      PB12 PB13</text>
-<text x="558" y="686" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">EXTI    E-stop      PC10</text>
-<text x="558" y="711" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">SWD     + SWO       PA13-14 PB3</text>
+<text x="558" y="411" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">TIM5    RC 5        PC12</text>
+<text x="558" y="436" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">EXTI    RC 6        PC14</text>
+<text x="558" y="461" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">TIM15   sonar trig  PB14 PB15</text>
+<text x="558" y="486" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">TIM8    sonar echo  PC6 PC7</text>
+<text x="558" y="511" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">                    PB9 PC9</text>
+<text x="558" y="536" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">I2C1    ToF front   PA15 PB7</text>
+<text x="558" y="561" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">I2C3    ToF rear    PC8 PC11</text>
+<text x="558" y="586" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">EXTI    ToF INT     PB11 PA0</text>
+<text x="558" y="611" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">GPIO    ToF XSHUT   PB0-2 PC5</text>
+<text x="558" y="636" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">USART1  Sabertooth  PC4 PA10</text>
+<text x="558" y="661" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">USART2  Jetson      PA2 PA3</text>
+<text x="558" y="686" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">FDCAN2  CAN FD      PB12 PB13</text>
+<text x="558" y="711" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">EXTI    E-stop      PC10</text>
+<text x="558" y="736" font-family="'Courier New', monospace" font-size="17" fill="#93c5fd" text-anchor="start" font-weight="normal" xml:space="preserve">SWD     + SWO       PA13-14 PB3</text>
 <rect x="50" y="230" width="260" height="96" rx="14" fill="#241a3d" stroke="#a78bfa" stroke-width="2.5" filter="url(#glow)"/>
 <text x="68" y="262" font-family="'Courier New', monospace" font-size="18" fill="#ede9fe" text-anchor="start" font-weight="bold" xml:space="preserve">J2, J3 encoders</text>
 <text x="68" y="284" font-family="'Courier New', monospace" font-size="14" fill="#c4b5fd" text-anchor="start" font-weight="normal" xml:space="preserve">2x AMT102-V, 5 V</text>
 <text x="68" y="306" font-family="'Courier New', monospace" font-size="14" fill="#c4b5fd" text-anchor="start" font-weight="normal" xml:space="preserve">A, B, index</text>
 <rect x="50" y="350" width="260" height="96" rx="14" fill="#08262c" stroke="#22d3ee" stroke-width="2.5" filter="url(#glow)"/>
 <text x="68" y="382" font-family="'Courier New', monospace" font-size="18" fill="#cffafe" text-anchor="start" font-weight="bold" xml:space="preserve">J9 RC receiver</text>
-<text x="68" y="404" font-family="'Courier New', monospace" font-size="14" fill="#67e8f9" text-anchor="start" font-weight="normal" xml:space="preserve">4 PWM channels</text>
+<text x="68" y="404" font-family="'Courier New', monospace" font-size="14" fill="#67e8f9" text-anchor="start" font-weight="normal" xml:space="preserve">6 PWM channels</text>
 <text x="68" y="426" font-family="'Courier New', monospace" font-size="14" fill="#67e8f9" text-anchor="start" font-weight="normal" xml:space="preserve">radio wins over Jetson</text>
 <rect x="50" y="470" width="260" height="130" rx="14" fill="#3a1010" stroke="#ef4444" stroke-width="2.5" filter="url(#glow)"/>
 <text x="68" y="502" font-family="'Courier New', monospace" font-size="18" fill="#fee2e2" text-anchor="start" font-weight="bold" xml:space="preserve">J10-J13 sonars</text>
@@ -91,7 +92,7 @@
 <text x="1208" y="328" font-family="'Courier New', monospace" font-size="14" fill="#fcd34d" text-anchor="start" font-weight="normal" xml:space="preserve">A1 A2: motor enable</text>
 <rect x="1190" y="420" width="270" height="96" rx="14" fill="#3a1010" stroke="#ef4444" stroke-width="2.5" filter="url(#glow)"/>
 <text x="1208" y="452" font-family="'Courier New', monospace" font-size="18" fill="#fee2e2" text-anchor="start" font-weight="bold" xml:space="preserve">J6 E-stop</text>
-<text x="1208" y="474" font-family="'Courier New', monospace" font-size="14" fill="#fca5a5" text-anchor="start" font-weight="normal" xml:space="preserve">NC switch in the 5 V loop</text>
+<text x="1208" y="474" font-family="'Courier New', monospace" font-size="14" fill="#fca5a5" text-anchor="start" font-weight="normal" xml:space="preserve">closed switch, 5 V loop</text>
 <text x="1208" y="496" font-family="'Courier New', monospace" font-size="14" fill="#fca5a5" text-anchor="start" font-weight="normal" xml:space="preserve">open = motors off</text>
 <rect x="1190" y="560" width="270" height="96" rx="14" fill="#0f2a1c" stroke="#22c55e" stroke-width="2.5" filter="url(#glow)"/>
 <text x="1208" y="592" font-family="'Courier New', monospace" font-size="18" fill="#dcfce7" text-anchor="start" font-weight="bold" xml:space="preserve">J5 NVIDIA® Jetson</text>
@@ -99,8 +100,8 @@
 <text x="1208" y="636" font-family="'Courier New', monospace" font-size="14" fill="#6ee7b7" text-anchor="start" font-weight="normal" xml:space="preserve">MCU update: to test</text>
 <rect x="1190" y="700" width="270" height="96" rx="14" fill="#08262c" stroke="#22d3ee" stroke-width="2.5" filter="url(#glow)"/>
 <text x="1208" y="732" font-family="'Courier New', monospace" font-size="18" fill="#cffafe" text-anchor="start" font-weight="bold" xml:space="preserve">J7, J18 CAN FD</text>
-<text x="1208" y="754" font-family="'Courier New', monospace" font-size="14" fill="#67e8f9" text-anchor="start" font-weight="normal" xml:space="preserve">daisy chain</text>
-<text x="1208" y="776" font-family="'Courier New', monospace" font-size="14" fill="#67e8f9" text-anchor="start" font-weight="normal" xml:space="preserve">JP1: 120 Ω termination</text>
+<text x="1208" y="754" font-family="'Courier New', monospace" font-size="14" fill="#67e8f9" text-anchor="start" font-weight="normal" xml:space="preserve">daisy chain, V+ and GND</text>
+<text x="1208" y="776" font-family="'Courier New', monospace" font-size="14" fill="#67e8f9" text-anchor="start" font-weight="normal" xml:space="preserve">R81: 120 Ω termination</text>
 <rect x="1000" y="270" width="150" height="60" rx="14" fill="#161b22" stroke="#64748b" stroke-width="2.5"/>
 <text x="1018" y="302" font-family="'Courier New', monospace" font-size="14" fill="#e2e8f0" text-anchor="start" font-weight="bold" xml:space="preserve">S1: 100 Ω</text>
 <text x="1018" y="322" font-family="'Courier New', monospace" font-size="12" fill="#94a3b8" text-anchor="start" font-weight="normal" xml:space="preserve">S2: 330 Ω</text>
@@ -141,7 +142,7 @@
 <circle cx="348" cy="1030" r="9" fill="#fbbf24" opacity="0.35"/>
 <circle cx="386" cy="1030" r="9" fill="#fbbf24" opacity="0.35"/>
 <circle cx="424" cy="1030" r="9" fill="#fbbf24" opacity="0.35"/>
-<text x="750" y="1085" font-family="'Courier New', monospace" font-size="15" fill="#94a3b8" text-anchor="middle" font-weight="normal" xml:space="preserve" font-style="italic">Schematic done, PCB layout still to do: details can change.</text>
+<text x="750" y="1085" font-family="'Courier New', monospace" font-size="15" fill="#94a3b8" text-anchor="middle" font-weight="normal" xml:space="preserve" font-style="italic">Schematic and PCB layout done, board not built yet: details can change.</text>
 <style>@media (prefers-reduced-motion: reduce) { .anim { display: none; } }</style>
 <g class="anim">
 <circle cx="120" cy="1030" r="9" fill="#3b82f6"><animate attributeName="opacity" values="1;0;1" dur="1s" begin="0.00s" repeatCount="indefinite"/></circle>

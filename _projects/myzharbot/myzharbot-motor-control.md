@@ -2,8 +2,8 @@
 title: "MyzharBot Motor and Sensor Control"
 last_modified_at: 2026-12-27 20:35:53 +01:00
 date: 2026-12-22 22:00:00 +01:00
-description: "One STM32G474 board for MyzharBot: it replaces the Kangaroo x2 on the Sabertooth 2x32 and the ultrasonic bumper board, so the robot stops by itself."
-excerpt: "One STM32G474 board drives the motors of MyzharBot through the Sabertooth 2x32 and reads its sonar and time-of-flight bumper: it replaces two boards."
+description: "My STM32G474 motor control board for MyzharBot, 60 x 60 mm: it replaces the Kangaroo x2 on the Sabertooth 2x32 and adds a sonar and ToF safety bumper."
+excerpt: "How I designed one 60 x 60 mm STM32G474 board to drive the motors of MyzharBot through the Sabertooth 2x32 and read its sonar and time-of-flight bumper."
 author: "Walter Lucetti"
 index: 510
 header:
@@ -30,23 +30,31 @@ tags:
 
 [MyzharBot v5](/projects/myzharbot/myzharbot-v5/) moves on two [Micromotors E192](https://www.micromotors.eu/motoriduttori/serie-e192/){:target="_blank"} gearmotors, driven by a [Sabertooth 2x32](https://www.dimensionengineering.com/products/sabertooth2x32){:target="_blank"} with a [Kangaroo x2](https://www.dimensionengineering.com/products/kangaroo){:target="_blank"} motion controller that closes the speed loop on two [AMT102-V](https://www.sameskydevices.com/product/motion-and-control/rotary-encoders/incremental/modular/amt102-v){:target="_blank"} encoders. The Jetson only sends speed commands, and for a long time this was enough to drive the robot around, at home and at [Maker Faire Rome](https://makerfairerome.eu/){:target="_blank"}.
 
-Now I want more from the base of the robot: precise wheel odometry for navigation, a proper [`ros2_control`](https://control.ros.org/){:target="_blank"} hardware interface, full knowledge of what the motors and the battery are doing, and a radio controller that can take over the robot at any moment. The Kangaroo x2 can't give me any of them, so I'm replacing it with my own board: the **MyzharBot Motor and Sensor Control**, built around an STM32G474 microcontroller. It reads the encoders, closes the speed loop, talks directly to the Sabertooth and, in the same firmware, watches the bumper sensors of the robot.
+Now I want more from the base of the robot: precise wheel odometry for navigation, a proper [`ros2_control`](https://control.ros.org/){:target="_blank"} hardware interface, full knowledge of what the motors and the battery are doing, and a radio controller that can take over the robot at any moment. The Kangaroo x2 can't give me any of them, so I'm replacing it with my own board: the **MyzharBot Motor and Sensor Control**, built around an STM32G474 microcontroller. It will read the encoders, close the speed loop, talk directly to the Sabertooth and, in the same firmware, watch the bumper sensors of the robot. Today it's a finished design: the board is not built yet, and the firmware is still to be written.
 
-The project started as something smaller, a motor-only board called Motor IO Carrier. This page explains why I want to leave the Kangaroo, why two boards became one, and how the new board is designed. This is where each part of the work stands:
-
-| | What it is | Status |
-| --- | --- | --- |
-| **[Version 2.0](#version-20-the-motor-and-sensor-control)** | The Motor and Sensor Control: one board for motors and bumper sensors | Schematic and PCB layout done, not built yet |
-| **[Version 1.2](#version-12-the-motor-io-carrier-never-built)** | The Motor IO Carrier: motors only, with a WeAct module plugged in | Designed, never built: replaced by v2.0 |
-| **[WeAct board](#the-weact-board-my-firmware-test-bench)** | An off-the-shelf STM32G473 module | The test bench for the firmware, before v2.0 is built |
+The project started as something smaller, and it changed twice before reaching its current form. This page tells [how the design evolved](#how-the-design-evolved), why I want to leave the Kangaroo, and how the new board works.
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/kangaroo-vs-motor-sensor-control.svg" alt="Animated comparison of the two architectures. Before: the Jetson sends serial commands to the Kangaroo x2, which drives the Sabertooth 2x32 on S1 and S2 and reads two AMT102-V encoders at 100 PPR, 400 counts per revolution; the Jetson reads back only position and speed, and the battery, current and temperature telemetry of the Sabertooth stops at the Kangaroo. After: the Motor and Sensor Control board with an STM32G474 replaces the Kangaroo, reads the encoders at 2048 PPR, 8192 counts per revolution, with index, sends Packet Serial commands on S1, receives the telemetry on S2 and forwards odometry and telemetry to the Jetson. The bumper sensors and the RC receiver also feed the new board, and the E-stop switch acts directly on the Sabertooth." caption="Before and after: the Kangaroo x2 sits between the Jetson and the Sabertooth and keeps the telemetry for itself; the new board replaces it, lets all the data through and reads the bumper sensors too." %}
+
+## How the design evolved
+
+| Step | When | Board | Outcome |
+| --- | --- | --- | --- |
+| **1. [Version 1.2](#version-12-the-motor-io-carrier-never-built)**, the Motor IO Carrier | December 2026 | 68 x 50 mm, 2 layers: motors only, with a WeAct module plugged in | Designed, never built |
+| **2. [Version 2.0, first layout](#the-first-layout-90-x-90-mm)**, the Motor and Sensor Control | End of December 2026 | 90 x 90 mm, 2 layers: motors and bumper sensors, with the microcontroller on the board | Designed, replaced by the smaller one |
+| **3. [Version 2.0, second layout](#the-second-layout-60-x-60-mm)** | 1 January 2027 | 60 x 60 mm, 4 layers: better connectors, two more RC channels, and the supply of the bus on the CAN connectors | **The current design**, not built yet |
+
+1. **The first idea was a simple carrier**, only to replace the Kangaroo: an off-the-shelf WeAct module, a tiny ready-made board with an STM32G4 on it, plugged into a board with the connectors for the motors.
+2. **Then the board became more ambitious.** I also had to redesign the bumper board of the robot, and I merged the two projects: [one board instead of two](#one-board-instead-of-two). Version 2.0 also added a hardware E-stop and a CAN bus, but its big connectors made it grow.
+3. **Finally, my friends made it better.** I discussed the 90 x 90 mm board with the [Pizza Robotics](https://pizzarobotics.org){:target="_blank"} group, and thanks to their advice I changed the connectors. The board is now much smaller, most of the cables have a latch, and [each type of cable has its own connector](#a-different-connector-for-every-type-of-cable).
+
+Before building it, I'll test the firmware on [a WeAct board](#the-weact-board-my-firmware-test-bench), the same module that version 1.2 was designed for.
 
 ## One board instead of two
 
 MyzharBot already has a second small board with an STM32 on it: the [Ultrasonic Bumper Board](/tutorials/electronics/ultrasonic-bumper-board/), which I designed in 2016 for MyzharBot v4 and which still works on v5. It reads four HC-SR04 sonars, the sensors that see what cameras and lidars miss, like glass doors and mirrors, and sends the distances to the Jetson over its own serial line.
 
-That board needs a new version: I want to add four time-of-flight sensors that look down in front of the tracks and detect holes and steps. So I had two boards on the desk at the same time, one for the motors and one for the bumper, each with its own STM32, its own firmware, its own UART to the Jetson and its own ROS 2 driver. Comparing the two designs, the question came by itself: why two?
+That board needs a new version: I want to add four time-of-flight sensors that look down in front of the tracks and detect holes and steps. So I had two designs on the desk at the same time, one for the motors and one for the bumper, and they had almost everything in common. When I compared them, the question came by itself: why two?
 
 {% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/two-boards-to-one.svg" alt="Animated comparison of the path of a bumper stop. Top, the first plan with two boards: the bumper sensors go to the bumper board, which sends the data to the Jetson on a first UART; the Jetson sends the stop to the Motor IO Carrier v1.2 on a second UART, and the carrier commands the Sabertooth: four steps, and no stop if the Jetson hangs. Bottom, version 2.0: the bumper sensors, the encoders and the RC receiver go to the Motor and Sensor Control, which stops the Sabertooth by itself in two steps, with a single UART to inform the Jetson. The hardware E-stop is a separate path that cuts the motors without any microcontroller." caption="The path of a bumper stop. With two boards it crosses the Jetson; with one board it never leaves the microcontroller that drives the motors." %}
 
@@ -54,14 +62,14 @@ The most important reason is **safety**. With two boards, an obstacle seen by th
 
 | | Two boards | One board |
 | --- | --- | --- |
-| Bumper stop | Through the Jetson | Decided on the board, also with the Jetson off |
+| Bumper stop | Through the Jetson | Decided on the board, even with the Jetson off |
 | Microcontrollers and firmware | 2 | 1 |
 | Serial ports used on the Jetson | 2 | 1 |
 | ROS 2 drivers | 2 | 1, with odometry, ranges and telemetry on the same clock |
 | Boards to build, power and mount | 2 | 1 |
 | Cost | Two PCBs and two assembly orders | One PCB and one assembly order |
 
-There is a price to pay. The board is bigger, the firmware does more things at once, and a single fault can take down both the motor control and the bumper. That's why some protections don't depend on the microcontroller at all: the [E-stop](#a-hardware-e-stop) cuts the motors in hardware, and the serial timeout of the Sabertooth stops them if the commands stop.
+There is a price to pay. The board is more crowded, the firmware does more things at once, and a single fault can take down both the motor control and the bumper. That's why some protections don't depend on the microcontroller at all: the [E-stop](#a-hardware-e-stop) cuts the motors in hardware, and the serial timeout of the Sabertooth, which I must enable in its settings, stops them if the commands stop.
 
 ## The limits of the Kangaroo x2
 
@@ -69,11 +77,11 @@ The Kangaroo x2 is a clever product: it adds closed-loop position and speed cont
 
 ### Only 100 PPR on the encoders
 
-On MyzharBot the Kangaroo forces my AMT102-V encoders down to **100 PPR** (pulses per revolution), while they can go up to 2048. The reason is its count rate: the Kangaroo processes **80,000 counts per second in total**, after x4 quadrature decoding ([product page](https://www.dimensionengineering.com/products/kangaroo){:target="_blank"}). Its [manual](https://www.dimensionengineering.com/datasheets/KangarooManual.pdf){:target="_blank"} only says that the Kangaroo limits the maximum count rate internally, and that very high resolution encoders may need to be set to a lower resolution. How much lower, it doesn't say: I learned the real numbers from [Dimension Engineering](https://www.dimensionengineering.com/){:target="_blank"} support, in the two encoder tickets described in the [past experience](#past-experience-with-the-kangaroo-x2) section below.
+On MyzharBot the Kangaroo forces my AMT102-V encoders down to **100 PPR** (pulses per revolution), while they can go up to 2048. The reason is its count rate: the Kangaroo processes **80,000 counts per second in total**, after x4 quadrature decoding ([product page](https://www.dimensionengineering.com/products/kangaroo){:target="_blank"}). Its [manual](https://www.dimensionengineering.com/datasheets/KangarooManual.pdf){:target="_blank"} only says that the Kangaroo limits the maximum count rate internally, and that very high-resolution encoders may need to be set to a lower resolution. How much lower, it doesn't say: I learned the real numbers from [Dimension Engineering](https://www.dimensionengineering.com/){:target="_blank"} support, in the two encoder tickets described in the [past experience](#past-experience-with-the-kangaroo-x2) section below.
 
-In **mixed mode**, the one for differential drive robots like MyzharBot, each channel gets **40,000 counts per second**. On MyzharBot the encoders are on the **motor shaft**, before the 18.33:1 gearbox, where the speed is highest. With no load the motors turn at about 218 rpm on the output, so about **4000 rpm**, 66 revolutions per second, at the encoder. Dividing 40,000 counts/s by 66 rev/s leaves 600 counts per revolution, so **150 PPR** is the limit, with no margin. That's why I run the encoders at 100 PPR, 400 counts per motor revolution.
+In **mixed mode**, the one for differential drive robots like MyzharBot, each channel gets **40,000 counts per second**. On MyzharBot the encoders are on the **motor shaft**, before the 18.33:1 gearbox, where the speed is highest. With no load the motors turn at about 218 rpm on the output, so about **4000 rpm**, about 66.6 revolutions per second, at the encoder. Dividing 40,000 counts/s by 66.6 rev/s leaves 600 counts per revolution, so **150 PPR** is the limit, with no margin. That's why I run the encoders at 100 PPR, 400 counts per motor revolution.
 
-{% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/quadrature-resolution.svg" alt="Animated diagram. Top: the A and B channels of a quadrature encoder scroll by, 90 degrees apart, and every rising and falling edge of either channel adds one count, so one encoder line gives four counts. Bottom: a growing bar chart of counts per motor revolution, 400 counts with the Kangaroo x2 at 100 PPR, 0.9 degrees per count, against 8192 counts with the new board at 2048 PPR, 0.044 degrees per count. Per wheel revolution with the 18.33:1 gearbox: 7332 against 150,159 counts, 20.5 times more. Kangaroo: 40,000 counts per second per channel in mixed mode, so at about 4000 rpm 150 PPR is the limit." caption="Quadrature x4 decoding: four counts per encoder line. The STM32 counts the 2048 PPR of the AMT102-V in hardware, twenty times the resolution the Kangaroo allows on MyzharBot." %}
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/quadrature-resolution.svg" alt="Animated diagram. Top: the A and B channels of a quadrature encoder scroll by, 90 degrees apart, and every rising and falling edge of either channel adds one count, so one encoder line gives four counts. Bottom: a growing bar chart of counts per motor revolution, 400 counts with the Kangaroo x2 at 100 PPR, 0.9 degrees per count, against 8192 counts with the new board at 2048 PPR, 0.044 degrees per count. Per wheel revolution with the 18.33:1 gearbox: 7332 against 150,159 counts, 20.5 times more. Kangaroo: 40,000 counts per second per channel in mixed mode, so at about 4000 rpm, 150 PPR is the limit." caption="Quadrature x4 decoding: four counts per encoder line. The STM32 counts the 2048 PPR of the AMT102-V in hardware, twenty times the resolution the Kangaroo allows on MyzharBot." %}
 
 | Motor shaft, about 4000 rpm | Kangaroo x2 | New board |
 | --- | --- | --- |
@@ -89,7 +97,7 @@ The resolution is not only about precise positions. A speed loop estimates the s
 
 ### No direct access to the Sabertooth telemetry
 
-The Sabertooth 2x32 knows a lot about its state: it measures the **battery voltage**, the **current of each motor** and its **temperature**, and it can send them back on request over its serial interface ([2x32 documentation](https://www.dimensionengineering.com/products/sabertooth2x32){:target="_blank"}).
+The Sabertooth 2x32 knows a lot about its state: it measures the **battery voltage**, the **current of each motor** and its **temperature**, and it can send them back on request over its serial interface ([2x32 manual](https://www.dimensionengineering.com/datasheets/Sabertooth2x32.pdf){:target="_blank"}).
 
 The Kangaroo takes this serial link for itself. It plugs into the 0V, 5V, S1 and S2 terminals of the Sabertooth and needs the driver in Packet Serial mode at address 128 ([manual](https://www.dimensionengineering.com/datasheets/KangarooManual.pdf){:target="_blank"}). The host talks only to the Kangaroo, and the Kangaroo reads back only position, speed, the motion limits and its own status: there is no path for the telemetry of the Sabertooth to reach the Jetson.
 
@@ -106,20 +114,20 @@ The Kangaroo is a closed box: its firmware is what it is.
 
 ### RC and serial commands can't work together
 
-MyzharBot is mostly autonomous, but I want a radio transmitter in my hand, ready to take the robot back when something dangerous happens. The Kangaroo can't give the radio a higher priority than the computer: it treats RC and serial as the same input mode and, according to Dimension Engineering support, responding to both at the same time is usually not very stable (see [past experience](#past-experience-with-the-kangaroo-x2)). On a robot that navigates by itself among people, a reliable manual takeover is not a luxury: the new board has a dedicated RC input, and the radio always wins.
+MyzharBot is mostly autonomous, but I want a radio transmitter in my hand, ready to take the robot back when something dangerous happens. The Kangaroo can't give the radio a higher priority than the computer, as [its support confirmed](#february-2020-rc-and-serial-at-the-same-time). On a robot that navigates by itself among people, a reliable manual takeover is not a luxury: the new board has a dedicated RC input, and in my firmware the radio will always win when its takeover switch is on.
 
 ### Other limits
 
 - **The serial link is slow and polled.** The default speed is 9600 baud (faster speeds must be set with DEScribe). To build the odometry, the host must ask for the position and the speed of each channel and wait for the answers, and the samples carry no timestamp. For `ros2_control`, which reads the state at a fixed rate, I want the board to push timestamped samples of both wheels at a few hundred hertz.
 - **Integers only.** The `units` command maps user units to encoder lines or millivolts, but every command uses whole numbers.
 - **Limited diagnostics.** When something goes wrong, the Kangaroo gives a short error code (E1 to E6). The reason behind it is up to me to guess.
-- **Fragile wiring.** The Kangaroo hangs on the screw terminals of the Sabertooth. My board sits on its own mounting holes, with locking [JST-XH](https://www.jst-mfg.com/product/index.php?series=277){:target="_blank"} connectors on its side of every cable.
+- **Fragile wiring.** The Kangaroo hangs on the screw terminals of the Sabertooth. My board sits on its own mounting holes, and its power, E-stop, sensor, CAN and Jetson cables have [connectors with a latch](#the-second-layout-60-x-60-mm).
 
 None of this makes the Kangaroo a bad product: it's designed for people who want closed-loop control without writing firmware. I want to write the firmware.
 
 ## Past experience with the Kangaroo x2
 
-The limits above are not theory: I hit them on the real robot, and three tickets with the Dimension Engineering help desk, between 2020 and 2024, tell the story. The support team always answered within a few hours, and their answers were clear and useful; the problem is that this information is not in the documentation.
+The limits above are not theory: I hit them on the real robot, and three tickets with the Dimension Engineering help desk, between 2020 and 2024, tell the story. The support team always answered within a few hours, and their answers were clear and useful; the problem is that most of this information is not in the documentation.
 
 The speeds in m/s below come from the wheel rpm, with an effective diameter of about 160 mm, the drive sprocket with the track around it. That's the value with the new tracks. The tickets date back to the old tracks, and I no longer have the original calculations, so these speeds are approximate: I'll redo them with the final design of the tracks.
 
@@ -137,7 +145,7 @@ Support explained the limit: 80,000 counts/s in total, 40,000 per channel in mix
 
 With the encoders at 250 lines (1000 counts per revolution), the tuned robot still reached only **130 rpm** on the wheels. Without the Kangaroo I measured 220 rpm. The documentation says that after a tune the speed is limited by default to 75% of the maximum, but that was not the cause: the Kangaroo was missing encoder counts. I checked the potentiometers and confirmed the speed with an external rpm meter. The numbers explain it again: 40,000 counts/s per channel with 1000 counts per revolution is 2400 rpm on the motor, about **131 rpm** on the wheel.
 
-For a no-load motor speed of about 4000 rpm, support suggested **150 PPR**. I went one step lower, to **100 PPR**, and the robot finally reached **about 1.8 m/s and 620°/s**, about 97% of its theoretical maximum of 1.83 m/s, 218 rpm on the wheels.
+For a no-load motor speed of about 4000 rpm, support suggested **150 PPR**. The AMT102-V has no 150 PPR setting, so I went lower, to **100 PPR**, and the robot finally reached **about 1.8 m/s and 620°/s**, about 98% of its theoretical maximum of 1.83 m/s, 218 rpm on the wheels.
 
 | Encoder setting | Counts per motor revolution | Max motor speed (mixed mode) | Max wheel speed | What I saw |
 | --- | --- | --- | --- | --- |
@@ -150,7 +158,7 @@ So the robot can use its full speed only with 100 to 150 lines on an encoder tha
 
 ## Requirements for the new controller
 
-Before choosing the microcontroller, I listed what the new board must do. The first list was only about the motors; the bumper sensors and the hardware E-stop came with version 2.0:
+Before choosing the microcontroller, I listed what the new board must do. The first list was only about the motors; the bumper sensors, the hardware E-stop and the CAN bus came with version 2.0:
 
 1. Read **two quadrature encoders at 2048 PPR**, with the index pulse, in hardware, at about 550,000 counts/s per channel.
 2. Accept the **5 V outputs of the AMT102-V** without level shifters.
@@ -170,77 +178,169 @@ The STM32G4 family is designed for motor control and digital power, and it cover
 | Requirement | STM32G474RET6 |
 | --- | --- |
 | Two encoders in hardware | The general-purpose timers decode quadrature encoders in hardware, with the index on the ETR input: TIM4 and TIM3 |
-| RC receiver pulses | TIM1 measures the four channels by input capture |
-| Sonars | TIM15 generates the trigger pulses, TIM8 measures the four echoes |
+| RC receiver pulses | TIM1 and TIM5 measure five channels by input capture, and an external interrupt handles the sixth |
+| Sonars | TIM15 generates the trigger pulses, and TIM8 measures the four echoes |
 | Time-of-flight sensors | 4 I2C ports: one for the front sensors, one for the rear ones |
 | 5 V signals | Enough 5 V tolerant (FT) pins for every 5 V input |
 | Sabertooth and Jetson links | 5 USART/UARTs and 1 LPUART |
-| Floating point PID at 1 kHz | Arm Cortex-M4 with FPU, up to 170 MHz (213 DMIPS), plus the CORDIC and FMAC math accelerators |
+| Floating-point PID at 1 kHz | Arm Cortex-M4 with FPU, up to 170 MHz (213 DMIPS), plus the CORDIC and FMAC math accelerators |
 | Memory | 512 KB of flash with ECC, 128 KB of SRAM |
 | CAN bus | 3 FDCAN controllers |
 
-The package is the real difference from the first design. The 48-pin version of the chip, the one on the WeAct module, doesn't have enough pins for motors and bumper together. The 64-pin LQFP64 package has 52 I/O pins, and version 2.0 uses all of them. A 256 KB version of the chip is cheaper, but I prefer to have plenty of flash and no bad surprises while I write the firmware.
+The package is the real difference from version 1.2. The 48-pin version of the chip, the one on the WeAct module, doesn't have enough pins for motors and bumper together. The 64-pin LQFP64 package has 52 I/O pins, and version 2.0 uses all of them. A 256 KB version of the chip is cheaper, but I prefer to have plenty of flash and no bad surprises while I write the firmware.
 
 Compared with the boards that many makers use, the STM32G4 was an easy choice. The STM32F103 of the [Blue Pill](https://stm32-base.org/boards/STM32F103C8T6-Blue-Pill.html){:target="_blank"} has no FPU and runs at 72 MHz. The STM32F411 of the [Black Pill](https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1){:target="_blank"} has an FPU, but no CAN bus. The [RP2040](https://www.raspberrypi.com/products/rp2040/){:target="_blank"} has no hardware quadrature decoder and no FPU: its PIO can count the encoders, but it's more work for the same result.
 
+## Version 1.2: the Motor IO Carrier (never built)
+
+This is where the project started, and **I will never build this board**. The Motor IO Carrier v1.2 is a complete design, ready to be ordered: a 2-layer PCB of 68 x 50 mm with sockets for a WeAct STM32G473 module, for the motors only. Then the idea of [a single board](#one-board-instead-of-two) arrived, before I placed the order, and building the carrier would have meant paying for a PCB, wiring it on the robot and replacing it soon after. So I went directly to version 2.0.
+
+I keep it on this page because it wasn't wasted work. The encoder inputs, the RC priority rules, the connection to the Sabertooth and the scripts that generate the board all come from here.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/carrier-top.jpg" alt="Top side of the green Motor IO Carrier PCB, 68 x 50 mm: the Sabertooth, Jetson and AUX connectors at the top, the two rows of sockets for the WeAct module in the center with the RC filter resistors and capacitors, the JP1 jumper on the left edge with its settings printed below it, the RC IN 3x4 servo header with four pull-down resistors and the 74LVC125A buffer on the right, the DEBUG header below it, the two encoder connectors, the E-stop connector and the LOG header at the bottom, and a small MyzharBot logo printed in white at the lower right, next to the DEBUG header." caption="The top side of the Motor IO Carrier v1.2: the RC IN header and its buffer are on the right." %}
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/carrier-bottom.jpg" alt="Bottom side of the Motor IO Carrier PCB, with the ground plane, the connector legends and a pin map table printed in white: every MCU pin with its function, for example PB6 ENC1 A TIM4 CH1 and PA2 SABER S1 U2 TX." caption="The bottom side, with the pin map printed in the silkscreen: no need to look for the documentation when I probe a signal." %}
+
+| | Version 1.2, Motor IO Carrier | Version 2.0, Motor and Sensor Control (current layout) |
+| --- | --- | --- |
+| Microcontroller | STM32G473CEU6 on a WeAct module, 48 pins | STM32G474RET6 on the board, 64 pins |
+| Bumper sensors | None, left to a separate board | 4 sonars and 4 time-of-flight sensors |
+| E-stop | Read by the firmware only | Hardware, on the Sabertooth enable inputs |
+| Index of encoder 2 | Interrupt, or hardware without SWO, selected by a jumper | Hardware, with SWO always available |
+| RC inputs | 4, through a 74LVC125A buffer | 6, directly on 5 V tolerant pins |
+| CAN bus | None | CAN FD, with selectable termination and the supply of the bus passed through |
+| Debug | SWD on the module, SWO on the carrier, separate LOG UART | One header with SWD, SWO and reset |
+| USB | USB-C of the module | None |
+| Board | 68 x 50 mm, 2 layers | 60 x 60 mm, 4 layers |
+| Status | Never built | Schematic and PCB layout done, not built yet |
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/carrier-block-diagram.svg" alt="Block diagram of the Motor IO Carrier v1.2: the encoders, the RC receiver and the E-stop enter the WeAct STM32G473CEU6 module through filters or a buffer, and three UARTs connect it to the Sabertooth, the Jetson and the LOG port. The 5V BEC of the Sabertooth powers everything through the diode D1." caption="The block diagram of the carrier: power flows from the Sabertooth through D1 to the +5V rail, the encoder signals go through the RC filters into the timers, and the three UARTs reach the Sabertooth, the Jetson and the LOG port." %}
+
+The KiCad project, the scripts and the manufacturing files of version 1.2 are still available in the [GitHub repository](https://github.com/Myzhar/myz-motor-controller/tree/main/hardware/carrier-v1.2){:target="_blank"}, if a small carrier for the WeAct module is what you need. Remember that nobody has ever built or tested it.
+
 ## Version 2.0: the Motor and Sensor Control
 
-The board has the STM32G474 soldered on it, with no module and no USB, locking [JST-XH](https://www.jst-mfg.com/product/index.php?series=277){:target="_blank"} connectors for the robot's cables, and the components that protect the inputs and the power. The schematic and the PCB layout are done and checked: **90 x 90 mm, 2 layers**, with all the components on one side. It's bigger than the 80 x 60 mm I had in mind, because the size is decided by the connectors: they need about 230 mm of board edge.
+The board has the STM32G474 soldered on it, with no module and no USB, latching JST connectors for most of the robot's cables, and the components that protect the inputs and the power. The schematic and the PCB layout are done and checked, but the board is not built yet: **60 x 60 mm, 4 layers**, with all the components on one side. It took two layouts to get there: this is the block diagram of the current one.
 
-{% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/motor-sensor-control-block-diagram.svg" alt="Animated block diagram of the Motor and Sensor Control v2.0. In the center, the STM32G474RET6 with its peripherals: TIM4 and TIM3 for the encoders, TIM1 for the RC receiver, TIM15 for the sonar triggers and TIM8 for the echoes, I2C1 and I2C3 for the front and rear time-of-flight sensors, USART1 for the Sabertooth, USART2 for the Jetson, FDCAN2 for the CAN bus, PC10 to monitor the E-stop. On the left, the encoders and the RC receiver through 330 ohm and 100 pF filters, the four HC-SR04 sonars with 5 V trigger buffers and 1 kilohm resistors on the echoes, and the four VL53L4CD sensors through 100 ohm resistors. On the right, the Sabertooth, the E-stop switch in the 5 V loop that enables the motors, the Jetson and the two CAN FD connectors with the TJA1051T/3 transceiver. At the top, the 5 V of the Sabertooth goes through the protections to the 3.3 V regulator and to the fused sensor feeds. At the bottom, the LEDs, the RESET and BOOT buttons and the debug header." caption="The block diagram of version 2.0: everything that moves or watches the robot meets in one microcontroller." %}
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/motor-sensor-control-block-diagram.svg" alt="Block diagram of the Motor and Sensor Control v2.0: the STM32G474RET6 in the center reads the encoders, the RC receiver, four HC-SR04 sonars and four VL53L4CD time-of-flight sensors on the left, and connects to the Sabertooth, the E-stop loop, the Jetson and two CAN FD connectors on the right. The 5 V of the Sabertooth feeds the 3.3 V regulator and the sensors." caption="The block diagram of version 2.0: everything that moves or watches the robot meets in one microcontroller." %}
 
-### The board, front and back
+### The first layout: 90 x 90 mm
 
-The tracks are routed and the board passes the design rule check of KiCad, but I haven't built it yet: before ordering it, I want to test the firmware on the WeAct module.
+The first layout had 2 layers and measured 90 x 90 mm. Its size was decided by the connectors: fifteen through-hole [JST XH](https://www.jst-mfg.com/product/index.php?series=277){:target="_blank"}, with a 2.5 mm pitch, which needed about 230 mm of board edge together with the pin headers.
 
-{% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/motor-sensor-control-pcb-front.png" alt="Front of the green 90 x 90 mm Motor and Sensor Control v2.0 PCB: encoder, E-stop and Sabertooth connectors on the left, front sonars and time-of-flight sensors at the top, rear ones at the bottom, CAN, RC, SWD and Jetson connectors on the right, the STM32G474 in the center, the heartbeat LED next to it, a status LED beside the name of each sonar and time-of-flight connector, a small MyzharBot logo at the upper right, and a millimeter ruler along the four edges." caption="The front of version 2.0: motor side on the left, bumper sensors at the top and at the bottom, CAN, radio, debug and Jetson on the right." %}
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/motor-sensor-control-pcb-front.png" alt="First layout, front of the green 90 x 90 mm Motor and Sensor Control v2.0 PCB: encoder, E-stop and Sabertooth connectors on the left, front sonars and time-of-flight sensors at the top, rear ones at the bottom, CAN, RC, SWD and Jetson connectors on the right, the STM32G474 in the center, the heartbeat LED next to it, a status LED beside the name of each sonar and time-of-flight connector, a small MyzharBot logo at the upper right, and a millimeter ruler along the four edges." caption="The front of the first layout, 90 x 90 mm, with the JST XH connectors on the four edges." %}
 
-{% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/motor-sensor-control-pcb-back.png" alt="Back of the Motor and Sensor Control v2.0 PCB: the MyzharBot logo next to the address https://myzhar.tech and the board name at the top, a pin map table with the function of all the 52 I/O pins of the microcontroller in the center, a list of the thirteen test points with their signals, the copyright, the CERN-OHL-P v2 license, the GitHub address and a note about DIP switch 6 of the Sabertooth below it, with a ruler in inches along the four edges." caption="The back, with the ruler in inches and, as on the carrier, the pin map in the silkscreen, plus the signal of each test point. No components are mounted on this side." %}
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/motor-sensor-control-pcb-back.png" alt="First layout, back of the 90 x 90 mm Motor and Sensor Control v2.0 PCB: the MyzharBot logo next to the address https://myzhar.tech and the board name at the top, a pin map table with the function of all 52 I/O pins of the microcontroller in the center, a list of the thirteen test points with their signals, the copyright, the CERN-OHL-P v2 license, the GitHub address and a note about DIP switch 6 of the Sabertooth below it, with a ruler in inches along the four edges." caption="The back of the first layout, with the ruler in inches, the pin map and the signal of each test point." %}
 
-JLCPCB makes at least five boards, and I need only one or two with the components on. So the spare ones get a second life: the four edges are **rulers**, in millimeters on the front and in inches on the back, and the address of this website is printed on both sides. If you meet me at an event, ask me for one.
+It was complete and it passed all the checks, but it was big, and the connectors had two more problems. XH plugs are held only by friction, on a robot with tracks that vibrates all the time. And some cables with different functions had the **same plug**: the Sabertooth and the time-of-flight sensors both used 6 pins, and the Jetson and the CAN bus both used 3.
+
+### The second layout: 60 x 60 mm
+
+Before ordering anything, I showed the board to my friends from the [Pizza Robotics](https://pizzarobotics.org){:target="_blank"} group. The discussions with them and their advice are behind this second layout, and the biggest change is the connectors:
+
+| Cables | First layout, 90 x 90 mm | Second layout, 60 x 60 mm |
+| --- | --- | --- |
+| Sonars, time-of-flight sensors, CAN, Jetson | JST XH, 2.5 mm pitch, through-hole | [JST GH](https://github.com/Myzhar/myz-motor-controller/blob/main/docs/datasheets/JST-GH-connector-eGH.pdf){:target="_blank"}, **1.25 mm** pitch, surface-mount |
+| Sabertooth, E-stop | JST XH, 2.5 mm pitch, through-hole | [JST PA](https://github.com/Myzhar/myz-motor-controller/blob/main/docs/datasheets/JST-PA-connector-ePA.pdf){:target="_blank"}, **2.0 mm** pitch, through-hole |
+| Encoders | JST XH, 2.5 mm pitch, through-hole | 2.54 mm pin headers, for the cables I already have |
+
+The smaller connectors freed a lot of space, and with 4 layers, one of them a whole ground plane, the board went **from 90 x 90 mm to 60 x 60 mm**: less than half the area.
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/motor-sensor-control-pcb-60mm-front.png" alt="Front of the green 60 x 60 mm Motor and Sensor Control v2.0 PCB: the two encoder pin headers at the upper left and upper right, the E-stop, Sabertooth and UART connectors on the left, the surface-mount connectors of the front time-of-flight sensors and sonars at the top and of the rear ones at the bottom, two 4-pin CAN connectors marked V+, H, L and G and the six-row RC header on the right, the STM32G474 in the center with the SWD header on its left, the BOOT and RESET buttons above it, and a small MyzharBot logo at its lower right." caption="The front of version 2.0, 60 x 60 mm: Sabertooth, E-stop and Jetson on the left, bumper sensors at the top and at the bottom, CAN and radio on the right, one encoder on each side." %}
+
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/motor-sensor-control-pcb-60mm-back.png" alt="Back of the 60 x 60 mm PCB: a ruler in inches along the top edge and one in millimeters along the bottom edge, the MyzharBot logo next to the address https://myzhar.tech, the board name, the copyright and the CERN-OHL-P v2 license, a table with the six DIP switches of the Sabertooth, the limits of the power input and of the CAN V+ pin, seventeen test points with their names, and the pin map with the function of all 52 I/O pins of the microcontroller." caption="The back: pin map, test points, the DIP switch settings of the Sabertooth and the electrical limits. No components are mounted on this side." %}
+
+The size is not the only advantage:
+
+- **The cables stay in place**: GH and PA connectors have a latch.
+- **Less work by hand**: the assembly service solders the GH connectors with the other surface-mount parts.
+- **More current where it's needed**: the PA contacts carry up to 3 A, with a thick enough wire (22 AWG), instead of the 1 A of the GH ones, so they take the power from the Sabertooth.
+- **Fewer wrong connections**: [each type of cable has its own connector](#a-different-connector-for-every-type-of-cable).
+
+The encoder headers are the compromise: they have no latch, and the plug also goes in reversed. I'll fix those cables to the frame. If a plug comes loose anyway, the firmware must notice that the motor is driven but its encoder doesn't count, and stop it.
+
+Thank you to the Pizza Robotics friends: it's a much better board than the one I would have ordered alone.
+
+One last detail is on the back of the board. JLCPCB, the manufacturer I plan to use, makes at least five boards, and I need only one or two with the components on. The spare ones will become **rulers**: inches on the top edge, millimeters on the bottom one, and the address of this website. If you meet me at an event, ask me for one.
+
+### A different connector for every type of cable
+
+A plug in the wrong place can burn a sensor, the board or the Jetson. So I made a rule: connectors that go to **different sensors or boards are always different** in type or in number of pins.
+
+| Goes to | Connector | Pins |
+| --- | --- | --- |
+| Jetson | JST GH | 3 |
+| CAN bus | JST GH | 4 |
+| Sonars | JST GH | 5, one not connected |
+| Time-of-flight sensors | JST GH | 6 |
+| E-stop | JST PA | 2 |
+| Sabertooth | JST PA | 6 |
+| Encoders | 2.54 mm pin header | 5 |
+| ST-LINK/V2 | 2.54 mm pin header | 6 |
+| RC receiver | 2.54 mm pin header | 3x6 |
+
+The sonars are the best example. An HC-SR04 needs only 4 wires, the same number as the CAN bus, and the CAN connector is the **dangerous one**: its supply pin can carry up to 24 V, and if that voltage reached the 5 V pin of a sonar, it would also reach everything else on the same 5 V line. So I added a fifth pin to the sonar connectors, marked **NC** (not connected), only to make them different. It also limits the damage: if somebody forces a CAN plug into a sonar connector, the supply of the bus lands on the empty pin or on the ground, not on the 5 V. It can still cause a short circuit, and the time-of-flight connectors don't have this second protection, so a plug must never be forced.
+
+Some limits remain. Cables of the same type can still be swapped, for example encoder 1 with encoder 2, and the pin headers have no shape that stops a wrong or reversed plug: for those, the names of the connector and its pins are printed on the board. The right connector also doesn't help if the cable is wired in the wrong order, so I'll check every cable with a multimeter before I use it. And I still have to try with real plugs that a 4-pin GH doesn't enter a 5 or 6-pin connector.
+
+### The CAN bus: ready for a future motor driver
+
+**Nothing uses the CAN bus today.** The Sabertooth talks over a serial line, and so does the Jetson. I added the bus for the future: if one day I change the motor driver, for example to move to brushless motors with an [ODrive](https://odriverobotics.com/){:target="_blank"} board, the data connection is already there and I shouldn't need a new PCB. It won't be plug and play: today the Sabertooth also gives the 5 V to my board and receives the E-stop, so both will need a new solution, and so will the firmware.
+
+The second layout improves it too. The connectors had three pins, CANH, CANL and GND; now they have four, with the **supply of the bus (V+)** on pin 1, in the same order used by ODrive and Pixhawk. The same order doesn't mean the same voltage: on an [ODrive S1](https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html){:target="_blank"}, for example, pin 1 is an input for 10 to 14 V only, and the ground pin is not connected inside, so it needs a separate ground connection. The two connectors are in parallel, so the supply and the ground continue to the next node together with the data.
+
+The board only passes V+ from one connector to the other: it doesn't use it and doesn't feed it, so the bus can run at 5, 12 or 24 V, as long as every device on it accepts that voltage. The limits are 30 V and 1 A, with a fuse where the supply starts. The CAN port is not isolated: a device with its own power supply may need an external isolator.
 
 ### What's on the board
 
-- **Motor side**: two encoders with hardware index, the Sabertooth with commands and telemetry, the RC receiver.
+From here on, I describe only the current board, the 60 x 60 mm one. This is what it has:
+
+- **Motor side**: two encoders with hardware index, the Sabertooth with commands and telemetry, the RC receiver with six channels.
 - **Bumper side**: four HC-SR04 sonars and four [VL53L4CD](https://www.st.com/en/imaging-and-photonics-solutions/vl53l4cd.html){:target="_blank"} time-of-flight sensors.
-- **Hardware E-stop**, independent from the firmware.
-- **CAN FD** with a [TJA1051T/3](https://www.nxp.com/products/TJA1051){:target="_blank"} transceiver, two connectors to continue the bus to the next node, and a 120 Ω termination that a jumper turns on or off.
-- **Full debug** on a single header for the ST-LINK/V2: SWD, SWO and reset. SWO is always available, with no jumper to move.
+- **Hardware E-stop**, independent of the firmware.
+- **CAN FD**, [not used yet](#the-can-bus-ready-for-a-future-motor-driver), with a [TJA1051T/3](https://www.nxp.com/products/TJA1051){:target="_blank"} transceiver and a 120 Ω termination. To turn it on I solder a 0 Ω resistor: a jumper could fall off with the vibrations.
+- **Full debug** on a single header for the ST-LINK/V2: SWD, SWO and reset.
 - **RESET and BOOT buttons**: hold BOOT, press RESET, and the microcontroller starts its ROM bootloader. The Jetson should then be able to update the firmware over the same UART used for the commands; this is one of the first things to test.
 - **LEDs to understand the state at a glance**: one blue heartbeat, one red LED for each sonar, one yellow LED for each time-of-flight sensor, and a green one for the power.
 
 ### The bumper: sonars and time-of-flight sensors
 
-The sonars keep the scheme of the [original board](/tutorials/electronics/ultrasonic-bumper-board/#sensor-layout-and-triggering): they fire in two diagonal pairs, so that a sensor doesn't hear the burst of its neighbor. What changes is how the echoes are measured. The old board used four timers, one for each sonar; here a single timer, TIM8, measures all four, because each of its channels captures its own echo, even when two of them overlap. Its counter runs at exactly 1 µs per tick.
+The sonars keep the idea of the [original board](/tutorials/electronics/ultrasonic-bumper-board/#sensor-layout-and-triggering): they fire in two pairs, so that a sensor doesn't hear the burst of its neighbor. Each pair has one front and one rear sensor, 1 with 3 and 2 with 4, which point in opposite directions. What changes is how the echoes are measured. The old board used four timers, one for each sonar; here a single timer, TIM8, measures all four, because each of its channels captures its own echo, even when two of them overlap. Its counter runs at exactly 1 µs per tick.
 
-The four time-of-flight sensors are for what a sonar can't see: **the floor that is missing**. Mounted ahead of the tracks and pointed down, they measure up to 1.2 m, up to 100 times per second. A distance longer than expected, or no answer at all, means a step or a hole. They all start with the same I2C address, so each one has its own enable line: the firmware wakes them up one at a time and gives each a different address. Front and rear sensors sit on two separate I2C buses, so a problem on one bus doesn't blind both ends of the robot.
+The four time-of-flight sensors are for what a sonar can't see: **the floor that is missing**. Mounted ahead of the tracks and pointed down, they measure up to 1.2 m, up to 100 times per second. A distance longer than expected, or no answer at all, means a step or a hole. They all start with the same I2C address, so each one has its own enable line: the firmware wakes them up one at a time and gives each a different address. Front and rear sensors sit on two separate I2C buses, so a problem on one bus doesn't blind both ends of the robot. The two front sensors share one interrupt line, and so do the two rear ones: in the second layout this freed the pins for two more RC channels, six instead of four.
 
 I expect some false alarms, for example on very dark floors, which reflect little infrared light: the thresholds will be tuned on the real robot.
 
 ### A hardware E-stop
 
-In the previous design the E-stop was only an input read by the firmware: with the firmware frozen, the button did nothing. Now the switch acts on the driver. The Sabertooth has two inputs, A1 and A2, that can work as motor enables: with DIP switch 6 OFF, each motor runs only while its input is held at 5 V ([Sabertooth 2x32 manual](https://www.dimensionengineering.com/datasheets/Sabertooth2x32.pdf){:target="_blank"}). The board sends 5 V to both through a normally closed switch. Press it, cut the wire or unplug the connector, and the 5 V disappears and the motors stop, whatever the microcontroller is doing. The firmware only watches the line, to know that the robot has been stopped and to tell the Jetson.
+In version 1.2 the E-stop was only an input read by the firmware: with the firmware frozen, the button did nothing. Now the switch acts on the driver. The Sabertooth has two inputs, A1 and A2, that can work as motor enables: with DIP switch 6 OFF, each motor runs only while its input is held at 5 V ([Sabertooth 2x32 manual](https://www.dimensionengineering.com/datasheets/Sabertooth2x32.pdf){:target="_blank"}). The board sends 5 V to both through a normally closed switch, a mushroom button that stays pressed until I release it. Press it, cut the wire or unplug the connector, and the 5 V disappears and the motors stop, whatever the microcontroller is doing. The firmware only watches the line, to know that the robot has been stopped and to tell the Jetson.
 
-The bumper stop is different: it goes through the firmware, so it's a help for the robot and not a replacement for the red button.
+Three things to remember, and to test on the bench before I trust it:
+
+- if DIP switch 6 is ON, the button does nothing, and the board can't detect it;
+- the button disables the motors, but it doesn't disconnect the battery;
+- when I release the button, the Sabertooth is enabled again at once, so the firmware must keep the motors stopped until it gets an explicit enable.
+
+The bumper stop is different: it goes through the firmware, so it's a help for the robot and not a replacement for the red button. It also needs space to brake: at full speed the robot may see a step too late, so the speed near obstacles is something to tune on the real robot.
 
 ### The RC input: the radio always wins
 
-My radio is an **Eachine TX6**, a 2.4 GHz pistol transmitter with 6 channels, made for RC cars, boats and tanks, with a PWM receiver that accepts 4 to 14 V. The board powers the receiver from its 5 V sensor supply and reads four channels on a 3x4 servo header, so the receiver plugs in with standard female-female servo leads:
+My radio is an **Eachine TX6**, a 2.4 GHz pistol transmitter with 6 channels, made for RC cars, boats and tanks, with a PWM receiver that accepts 4 to 14 V. The board powers the receiver from its 5 V sensor supply and reads all six channels on a 3x6 servo header, so the receiver plugs in with standard female-female servo leads:
 
 | J9 row | TX6 channel | Use |
 | --- | --- | --- |
 | 1 | CH1, steering wheel | Turning: mixed with the throttle for the two tracks |
 | 2 | CH2, throttle trigger | Forward and backward |
 | 3 | CH3, switch | Takeover: RC on or off |
-| 4 | CH4 | Spare, for example an RC kill switch |
+| 4 to 6 | CH4 to CH6 | Spare, for example an RC kill switch |
 
 The priority rules will live in the firmware:
 
-- the timer measures every pulse; a channel is valid with pulses between 800 and 2200 µs, refreshed in the last 100 ms;
+- the board measures every pulse; a channel is valid with pulses between 800 and 2200 µs, refreshed in the last 100 ms;
 - with the receiver valid and the takeover switch on, the radio drives the motors and the Jetson setpoints are ignored, while the Jetson keeps receiving the odometry and a flag that says who is in control;
 - if the radio link is lost while it's in control, the robot stops: control never jumps back to the Jetson by itself; it comes back only with the switch off and an explicit enable from the Jetson.
 
-This works only if the receiver stops its pulses, or sends a known failsafe value, when the link is lost: some 2.4 GHz receivers keep sending the last pulses instead. Checking what the TX6 receiver does, and setting its failsafe if needed, is one of the first tests on the list. If I switch to another radio one day, the first channel can also receive a serial iBUS or SBUS signal, because its pin is also the input of the LPUART1.
+This works only if the receiver stops its pulses, or sends a known failsafe value, when the link is lost: some 2.4 GHz receivers keep sending the last pulses instead. Checking what the TX6 receiver does, and setting its failsafe if needed, is one of the first tests on the list. Like the bumper stop, the radio goes through the firmware, so it doesn't replace the red button either. If I switch to another radio one day, the first channel can also receive a serial iBUS or SBUS signal, because its pin is also the input of the LPUART1.
 
 ### No level shifters
 
@@ -259,28 +359,28 @@ A robot is a hostile place for electronics: motors, vibrations, cables that get 
 | A sensor cable is shorted | Resettable fuses on the 5 V and 3.3 V lines that leave the board. A hard short on the 5 V could still reset the board, but it also removes the 5 V from the E-stop loop, so the motors stop |
 | The 5 V supply is reversed or fails | An input fuse, a surge suppressor and an electronic fuse (TPS26600), which blocks a reversed supply and disconnects the board when the voltage goes above about 6 V |
 | The Jetson is on and the board is off | A buffer with power-off protection on the UART input |
-| A sensor, the receiver or the Jetson cable is unplugged | Pull resistors give every input a defined level |
+| A sonar, a time-of-flight sensor, the receiver or the Jetson cable is unplugged | Pull resistors give their inputs a defined level. The encoder inputs have none: there the firmware must notice that the encoder doesn't count |
 
-The hardware part is in the schematic; the watchdog and the timeouts belong to the firmware, still to be written. All of it must be proven on the bench before I trust it on the robot.
+The hardware part is in the schematic; the watchdog belongs to the firmware, still to be written, and the serial timeout is a setting of the Sabertooth. All of it must be proven on the bench before I trust it on the robot.
 
 ### Connectors and pin map
 
-| Connector | Pins (pin 1 first) | MCU | Notes |
-| --- | --- | --- | --- |
-| J2 ENC1 | B, 5V, A, X, G | TIM4: PB6 (A), PA12 (B), PA8 ETR (X) | Same order as the AMT102-V |
-| J3 ENC2 | B, 5V, A, X, G | TIM3: PB4 (A), PB5 (B), PD2 ETR (X) | Same order as the AMT102-V |
-| J4 SABERTOOTH | 5V, 0V, S1, S2, A1, A2 | USART1: PC4 TX to S1, PA10 RX from S2 | Powers the board; A1 and A2 come from the E-stop loop |
-| J5 JETSON | GND, TX, RX | USART2: PA2 TX, PA3 RX | 3.3 V only |
-| J6 E-STOP | 5V, LOOP | PC10, monitor only | NC switch between the two pins |
-| J7, J18 CAN | CANH, CANL, GND | FDCAN2: PB12 RX, PB13 TX | JP1 enables the 120 Ω termination |
-| J8 SWD | 3V3, SWCLK, GND, SWDIO, NRST, SWO | PA14, PA13, PB3 | For the ST-LINK/V2 |
-| J9 RC IN | 4 rows of S, +, - | TIM1: PC0, PA9, PC2, PA11 | CH1 to CH4 |
-| J10 to J13 SONAR | 5V, TRIG, ECHO, GND | TIM15: PB14, PB15 (triggers); TIM8: PC6, PC7, PB9, PC9 (echoes) | Triggers shared in pairs, 1/3 and 2/4 |
-| J14 to J17 ToF | 3V3, GND, SDA, SCL, XSHUT, INT | I2C1: PB7, PA15 (front); I2C3: PC11, PC8 (rear) | One enable and one interrupt line each |
+| Connector | Type | Pins (pin 1 first) | MCU | Notes |
+| --- | --- | --- | --- | --- |
+| J2 ENC1 | 2.54 mm header | B, 5V, A, X, G | TIM4: PB6 (A), PA12 (B), PA8 ETR (X) | Same order as the AMT102-V |
+| J3 ENC2 | 2.54 mm header | B, 5V, A, X, G | TIM3: PB4 (A), PB5 (B), PD2 ETR (X) | Same order as the AMT102-V |
+| J4 SABERTOOTH | JST PA, 6 pins | 5V, 0V, S1, S2, A1, A2 | USART1: PC4 TX to S1, PA10 RX from S2 | Powers the board; A1 and A2 come from the E-stop loop |
+| J5 UART | JST GH, 3 pins | GND, TX, RX | USART2: PA2 TX, PA3 RX | To the Jetson, 3.3 V only |
+| J6 E-STOP | JST PA, 2 pins | 5V, LOOP | PC10, monitor only | Normally closed switch between the two pins |
+| J7, J18 CAN | JST GH, 4 pins | V+, CANH, CANL, GND | FDCAN2: PB12 RX, PB13 TX | Not used yet; V+ only passes through, 30 V and 1 A at most; R81 enables the 120 Ω termination |
+| J8 SWD | 2.54 mm header | 3V3, SWCLK, GND, SWDIO, NRST, SWO | PA14, PA13, PB3 | For the ST-LINK/V2 |
+| J9 RC | 2.54 mm header, 3x6 | 6 rows of S, +, - | TIM1: PC0, PA9, PC2, PA11; TIM5: PC12; EXTI: PC14 | CH1 to CH6 |
+| J10 to J13 SONAR | JST GH, 5 pins | NC, GND, ECHO, TRIG, 5V | TIM15: PB14, PB15 (triggers); TIM8: PC6, PC7, PB9, PC9 (echoes) | NC is not connected; triggers shared in pairs, 1/3 and 2/4 |
+| J14 to J17 ToF | JST GH, 6 pins | 3V3, GND, SCL, SDA, INT, XSHUT | I2C1: PA15, PB7 (front); I2C3: PC8, PC11 (rear) | One enable line each; one interrupt line for each pair, PB11 (front) and PA0 (rear) |
 
 ### Designed with scripts
 
-The design is generated by Python scripts: one file holds the pin map and another one the parts and the nets, and a third script writes the [KiCad](https://www.kicad.org/){:target="_blank"} 7 schematic. Two more scripts check the result: one compares every pin with the data published by ST and with the datasheet, the other compares the netlist of the schematic with the design. Changing a pin means changing one line and running the scripts again. The PCB follows the same path, with [Freerouting](https://freerouting.org/){:target="_blank"} for the tracks and a STEP model for [Onshape](https://www.onshape.com/en/){:target="_blank"}; I plan to have the boards made and assembled by [JLCPCB](https://jlcpcb.com/pcb-assembly){:target="_blank"}.
+The design is generated by Python scripts: one file holds the pin map and another one the parts and the nets, and a third script writes the [KiCad](https://www.kicad.org/){:target="_blank"} 7 schematic. Two more scripts check the result: one compares every pin with the data published by ST and with the datasheet, and the other compares the netlist of the schematic with the design. Changing a pin means changing one line and running the scripts again. The PCB follows the same path: [Freerouting](https://freerouting.org/){:target="_blank"} for the tracks of the first layout, a small router written for this project for the current one, and a STEP model for [Onshape](https://www.onshape.com/en/){:target="_blank"}; I plan to have the boards made and assembled by [JLCPCB](https://jlcpcb.com/pcb-assembly){:target="_blank"}.
 
 The schematic and the design notes are in the [GitHub repository](https://github.com/Myzhar/myz-motor-controller/tree/main/hardware/motor-sensor-control){:target="_blank"}, and the hardware is open source, under the [CERN-OHL-P v2](https://ohwr.org/cern_ohl_p_v2.txt){:target="_blank"} license.
 
@@ -297,9 +397,9 @@ Six wires go from J4 to the signal terminals of the Sabertooth:
 - **S2**: the replies of the Sabertooth, with the telemetry, to USART1 RX (PA10) through 330 Ω + 100 pF.
 - **A1 and A2**: the motor enable inputs, held at 5 V through the [E-stop switch](#a-hardware-e-stop).
 
-The Sabertooth works in Packet Serial mode: DIP switches 1 and 2 OFF and 4 ON ([USB Sabertooth library documentation](https://www.dimensionengineering.com/software/USBSabertoothArduinoLibrary/html/){:target="_blank"}), switch 5 ON for address 128, and switch 6 OFF to turn A1 and A2 into emergency stop inputs.
+The Sabertooth works in Packet Serial mode: DIP switches 1 and 2 OFF and 4 ON ([USB Sabertooth library documentation](https://www.dimensionengineering.com/software/USBSabertoothArduinoLibrary/html/){:target="_blank"}), switch 5 ON for address 128, and switch 6 OFF for the [E-stop](#a-hardware-e-stop).
 
-The baud rate of the Sabertooth is raised to 115200 with DEScribe. In DEScribe I will also enable the serial timeout of the Sabertooth: if the board stops sending commands, the motors stop by themselves, another safety net besides the watchdogs in the firmware.
+I will raise the baud rate of the Sabertooth to 115200 with DEScribe. There I will also enable its serial timeout, which stops the motors if the board stops sending commands.
 
 ### To the Jetson
 
@@ -307,38 +407,11 @@ The [NVIDIA® Jetson AGX Orin](https://www.nvidia.com/en-us/autonomous-machines/
 
 On the Jetson side, a `ros2_control` hardware interface will export the position and speed of the two wheels and accept the speed commands, so the standard [`diff_drive_controller`](https://control.ros.org/rolling/doc/ros2_controllers/diff_drive_controller/doc/userdoc.html){:target="_blank"} will compute the odometry and the TF of the robot. It's the same path I'm following in the [ROS 2 tutorials](/tutorials/ros2/), where `ros2_control` comes before Nav2.
 
-## Version 1.2: the Motor IO Carrier (never built)
-
-**I will never build this board.** The Motor IO Carrier v1.2 is a complete design, ready to be ordered: a 2-layer PCB of 68 x 50 mm with sockets for a WeAct STM32G473 module, for the motors only. Then the idea of [a single board](#one-board-instead-of-two) arrived, before I placed the order, and building the carrier would have meant paying for a PCB, wiring it on the robot and replacing it soon after. So I'm going directly to version 2.0.
-
-I keep it on this page because it wasn't wasted work. The encoder inputs, the RC priority rules, the connection to the Sabertooth and the scripts that generate the board all come from here.
-
-{% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/carrier-top.jpg" alt="Top side of the green Motor IO Carrier PCB, 68 x 50 mm: the Sabertooth, Jetson and AUX connectors at the top, the two rows of sockets for the WeAct module in the center with the RC filter resistors and capacitors, the JP1 jumper on the left edge with its settings printed below it, the RC IN 3x4 servo header with four pull-down resistors and the 74LVC125A buffer on the right, the DEBUG header below it, the two encoder connectors, the E-stop connector and the LOG header at the bottom, and a small MyzharBot logo printed in white at the lower right, next to the DEBUG header." caption="The top side of the Motor IO Carrier v1.2: the RC IN header and its buffer are on the right." %}
-
-{% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/carrier-bottom.jpg" alt="Bottom side of the Motor IO Carrier PCB, with the ground plane, the connector legends and a pin map table printed in white: every MCU pin with its function, for example PB6 ENC1 A TIM4 CH1 and PA2 SABER S1 U2 TX." caption="The bottom side, with the pin map printed in the silkscreen: no need to look for the documentation when I probe a signal." %}
-
-| | Version 1.2, Motor IO Carrier | Version 2.0, Motor and Sensor Control |
-| --- | --- | --- |
-| Microcontroller | STM32G473CEU6 on a WeAct module, 48 pins | STM32G474RET6 on the board, 64 pins |
-| Bumper sensors | None, left to a separate board | 4 sonars and 4 time-of-flight sensors |
-| E-stop | Read by the firmware only | Hardware, on the Sabertooth enable inputs |
-| Index of encoder 2 | Interrupt, or hardware without SWO, selected by a jumper | Hardware, with SWO always available |
-| RC inputs | Through a 74LVC125A buffer | Directly on 5 V tolerant pins |
-| CAN bus | None | CAN FD, with selectable termination |
-| Debug | SWD on the module, SWO on the carrier, separate LOG UART | One header with SWD, SWO and reset |
-| USB | USB-C of the module | None |
-| Board | 68 x 50 mm, 2 layers | 90 x 90 mm, 2 layers |
-| Status | Never built | Schematic and PCB layout done, not built yet |
-
-{% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/carrier-block-diagram.svg" alt="Animated block diagram of the Motor IO Carrier v1.2. Bottom right, the J10 RC IN connector goes through the U2 74LVC125A buffer to the TIM2 and TIM5 capture pins PA3, PA1, PA0 and PB2. The WeAct STM32G473CEU6 module in the center lists its peripherals: TIM4 for encoder 1 on PB6, PB7 and the index on PA8; TIM3 for encoder 2 on PB4, PB5; the index of encoder 2 on PC11 with EXTI or on PB3 with the TIM3 ETR; GPIO PC10 for the E-stop; USART2 for the Sabertooth on PA2, PA15; USART1 for the Jetson on PA9, PA10; USART3 for the LOG port on PB10, PB11; SWD on the module header; SWO on PB3; USB-C spare for DFU and CDC. On the left, the ENC1 and ENC2 connectors go through 330 ohm plus 100 pF filters, and the E-stop through a 10 kilohm pull-up and the same filter. On the right, the Sabertooth connector through 100 ohm on S1 and 330 ohm plus 100 pF on S2, the Jetson and LOG connectors through 100 ohm resistors. At the top, the 5V BEC of the Sabertooth goes through the B5819W diode D1 to the +5V rail that powers the module, the encoders, the RC receiver and the power LED. At the bottom, the AUX header, the DEBUG header and jumper JP1." caption="The block diagram of the carrier: power flows from the Sabertooth through D1 to the +5V rail, the encoder signals go through the RC filters into the timers, and the three UARTs reach the Sabertooth, the Jetson and the LOG port." %}
-
-The KiCad project, the scripts and the manufacturing files of version 1.2 are still available in the [GitHub repository](https://github.com/Myzhar/myz-motor-controller/tree/ca990669e9c9f1a6078aa7f2a9779624a29dafbb/hardware/carrier){:target="_blank"}, if a small carrier for the WeAct module is what you need. Remember that nobody has ever built or tested it.
-
 ## The WeAct board: my firmware test bench
 
-The module that had to live on the carrier has a new job. The [WeAct Studio STM32G473CEU6 Mini Core Board](https://github.com/WeActStudio/WeActStudio.STM32G474CoreBoard){:target="_blank"} is a small board with an STM32G4, two rows of pins, a USB-C connector and an SWD header. I will use it on the bench, with the real sensors, the Sabertooth and the Jetson wired to it, to **test the features of the firmware before I build version 2.0** with the final setup.
+The module that was supposed to live on the [version 1.2 carrier](#version-12-the-motor-io-carrier-never-built) has a new job. The [WeAct Studio STM32G473CEU6 Mini Core Board](https://github.com/WeActStudio/WeActStudio.STM32G474CoreBoard){:target="_blank"} is a small board with an STM32G4, two rows of pins, a USB-C connector and an SWD header. I will use it on the bench, with the real sensors, the Sabertooth and the Jetson wired to it, to **test the features of the firmware before I build version 2.0** with the final setup.
 
-It works because the two chips are almost the same: same core, same 170 MHz, same 512 KB of flash, same peripherals. The main thing the STM32G474 adds is a high resolution timer (HRTIM), which this project doesn't need because the Sabertooth generates the PWM for the motors.
+It works because the two chips are almost the same: same core, same 170 MHz, same 512 KB of flash, same peripherals. The main thing the STM32G474 adds is a high-resolution timer (HRTIM), which this project doesn't need because the Sabertooth generates the PWM for the motors.
 
 | Feature | On the WeAct board | Only on version 2.0 |
 | --- | --- | --- |
@@ -361,16 +434,16 @@ The test bench has its limits. The 48-pin chip doesn't have ten of the pins used
 
 ## The firmware (coming soon)
 
-The firmware is the next big step. I will write it and test it, one feature at a time, on the [WeAct board](#the-weact-board-my-firmware-test-bench), and I will describe it here as it grows. These are the main choices I've already made:
+The firmware is the next big step. I will write it one feature at a time on the [WeAct board](#the-weact-board-my-firmware-test-bench), and describe it here as it grows. These are the main choices I've already made:
 
 - **[FreeRTOS](https://www.freertos.org/){:target="_blank"}**, generated with [STM32CubeMX](https://www.st.com/en/development-tools/stm32cubemx.html){:target="_blank"} ([CMSIS-RTOS2](https://arm-software.github.io/CMSIS_6/latest/RTOS2/index.html){:target="_blank"}, HAL and LL drivers): full access to the timers for the index and the input capture, and a small, predictable footprint.
 - **Velocity PID on the microcontroller**, at a fixed rate between 200 Hz and 1 kHz, next to the encoders: the Jetson only sends setpoints and gains.
 - **Both gearboxes supported**: the gear ratio of the E192.12.18 and E192.12.25 motors is a parameter, stored in flash and settable from the Jetson.
 - **RC override**, with the [priority rules](#the-rc-input-the-radio-always-wins) described above.
 - **Bumper stop on the board**: an obstacle or a hole in the direction of travel stops or slows the robot without the Jetson. The thresholds are parameters.
-- **Safety first**: a watchdog on the host messages (no setpoint in 100 ms means zero speed), the independent watchdog of the microcontroller, the E-stop monitor that forces a FAULT state, and, outside the firmware, the hardware E-stop and the serial timeout of the Sabertooth.
+- **Safety first**: a watchdog on the host messages (no setpoint in 100 ms means zero speed), the independent watchdog of the microcontroller, and the E-stop monitor that forces a FAULT state.
 
-{% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/firmware-control-loop.svg" alt="Animated diagram of the planned firmware. An RC receiver, the Eachine TX6, measured by TIM1 with its CH3 takeover switch, feeds the setpoint arbiter, where the radio wins over the Jetson. The Jetson with ros2_control and the diff_drive_controller sends setpoints to the Jetson link task, USART2 with DMA and COBS plus CRC16 frames, then to the setpoint stage with ramps and limits, then to the velocity PID for both wheels at a fixed rate between 200 Hz and 1 kHz. The PID sends commands to the Sabertooth task, USART1 with DMA and Packet Serial, which drives the Sabertooth 2x32 and the E192 motors. The AMT102-V encoders at 2048 PPR with index are counted by TIM4 and TIM3, extended from 16 to 64 bits, and a velocity estimator closes the feedback loop to the PID and sends the odometry to the Jetson link task, while the Sabertooth telemetry, voltage, current and temperature, goes back to the Jetson link task. A safety supervisor with the host watchdog at 100 ms, the IWDG, the bumper sensors and the E-stop monitor can force a zero command. The diagram is labelled planned, work in progress." caption="The planned control loop: the PID runs on the microcontroller, the Jetson sends setpoints and receives odometry and telemetry. The animation is slowed down." %}
+{% include figure popup=true image_path="/assets/images/projects/myzharbot/motor-control/firmware-control-loop.svg" alt="Diagram of the planned firmware: setpoints from the RC receiver or from the Jetson, where the radio wins, go through ramps and limits to the velocity PID of both wheels, which commands the Sabertooth 2x32. The encoders close the loop, odometry and telemetry go back to the Jetson, and a safety supervisor with watchdogs, bumper sensors and E-stop monitor can force a zero command." caption="The planned control loop: the PID runs on the microcontroller, the Jetson sends setpoints and receives odometry and telemetry. The animation is slowed down." %}
 
 Topics for this section, when the code is ready:
 
@@ -387,11 +460,12 @@ Topics for this section, when the code is ready:
 | Step | Status |
 | --- | --- |
 | Motor IO Carrier v1.2 | Designed, will not be built |
-| WeAct STM32G473CEU6 board | Ordered |
+| WeAct STM32G473CEU6 board | Received on 31 December 2026 |
 | Version 2.0 pin map and schematic | Done, checked against the ST pin data |
-| Firmware features tested on the WeAct board | Next |
 | Version 2.0 part selection | Done |
-| Version 2.0 PCB layout | Done |
+| Version 2.0 first PCB layout, 90 x 90 mm | Done, replaced by the second one |
+| Version 2.0 second PCB layout, 60 x 60 mm | Done |
+| Firmware features tested on the WeAct board | Next, in the coming weeks |
 | Version 2.0 manufacturing and assembly | To do, after the tests on the WeAct board |
 | Firmware on version 2.0 with the final pin map | To do |
 | Tests on the robot | To do |
