@@ -258,4 +258,4 @@ In this video, one of the first integration tests on MyzharBot v4: two sensors m
 
 Ten years later the Ultrasonic Bumper Board is still on duty. On [MyzharBot v5](/projects/myzharbot/myzharbot-v5/) the ultrasonic sensors sit below the power control panel and are always on. The robot now relies on stereo cameras and lidars, but the transparent obstacles described in [Why ultrasonic sensors](#why-ultrasonic-sensors) are still invisible to them. The ultrasonic sensors are the last safety net before the robot hits something the other sensors missed.
 
-The ROS driver described above is for ROS 1. MyzharBot v5 runs ROS 2, and a ROS 2 driver for the board is in progress.
+The ROS driver described above is for ROS 1. MyzharBot v5 runs ROS 2, and a ROS 2 driver for the board is in progress. It will also be a test for the next step: my new [Motor and Sensor Control](/projects/myzharbot/myzharbot-motor-control/) board, still to be built, will replace this one and read the sonars together with the motors.
