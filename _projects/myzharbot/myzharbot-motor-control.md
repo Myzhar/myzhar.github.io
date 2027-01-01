@@ -1,6 +1,6 @@
 ---
 title: "MyzharBot Motor and Sensor Control"
-last_modified_at: 2026-12-27 20:35:53 +01:00
+last_modified_at: 2027-01-02 00:02:04 +01:00
 date: 2026-12-22 22:00:00 +01:00
 description: "My STM32G474 motor control board for MyzharBot, 60 x 60 mm: it replaces the Kangaroo x2 on the Sabertooth 2x32 and adds a sonar and ToF safety bumper."
 excerpt: "How I designed one 60 x 60 mm STM32G474 board to drive the motors of MyzharBot through the Sabertooth 2x32 and read its sonar and time-of-flight bumper."
