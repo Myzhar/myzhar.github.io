@@ -371,7 +371,7 @@ The hardware part is in the schematic; the watchdog belongs to the firmware, sti
 | J3 ENC2 | 2.54 mm header | B, 5V, A, X, G | TIM3: PB4 (A), PB5 (B), PD2 ETR (X) | Same order as the AMT102-V |
 | J4 SABERTOOTH | JST PA, 6 pins | 5V, 0V, S1, S2, A1, A2 | USART1: PC4 TX to S1, PA10 RX from S2 | Powers the board; A1 and A2 come from the E-stop loop |
 | J5 UART | JST GH, 3 pins | GND, TX, RX | USART2: PA2 TX, PA3 RX | To the Jetson, 3.3 V only |
-| J6 E-STOP | JST PA, 2 pins | 5V, LOOP | PC10, monitor only | Normally closed switch between the two pins; LOOP is printed RTN on the board |
+| J6 E-STOP | JST PA, 2 pins | 5V, LOOP | PC10, monitor only | Normally closed switch between the two pins |
 | J7, J18 CAN | JST GH, 4 pins | V+, CANH, CANL, GND | FDCAN2: PB12 RX, PB13 TX | Not used yet; V+ only passes through, 30 V and 1 A at most; R81 enables the 120 Ω termination |
 | J8 SWD | 2.54 mm header | 3V3, SWCLK, GND, SWDIO, NRST, SWO | PA14, PA13, PB3 | For the ST-LINK/V2 |
 | J9 RC | 2.54 mm header, 3x6 | 6 rows of S, +, - | TIM1: PC0, PA9, PC2, PA11; TIM5: PC12; EXTI: PC14 | CH1 to CH6 |
