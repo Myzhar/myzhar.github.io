@@ -1084,13 +1084,15 @@ figure img[loading="lazy"] {
   @media (min-width: 72em) { -webkit-line-clamp: 2; }
 }
 
-// In the corner, as small as possible: teasers often have a title drawn at the top
+// In the top middle, as small as possible: teasers often have a title drawn at the top
 .home-hero__posts-label {
   position: absolute;
   top: 0;
-  left: 0;
-  padding: 0.3em 0.8em 0.3em 1em;
-  border-bottom-right-radius: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.3em 1em;
+  border-radius: 0 0 8px 8px;
+  white-space: nowrap;
   background-color: rgba(15, 16, 18, 0.8);
   font-family: $header-font-family;
   font-weight: 500;
@@ -1098,6 +1100,50 @@ figure img[loading="lazy"] {
   line-height: 1.4;
   color: $mz-yellow;
   pointer-events: none;  // clicks go to the post
+}
+
+// Yellow triangles on the sides, on the same dark background as the label: visible on any teaser
+.home-hero__posts-arrow {
+  position: absolute;
+  top: 35%;  // halfway between the label and the text
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background-color: rgba(15, 16, 18, 0.8);
+  color: $mz-yellow;
+  cursor: pointer;
+  transform: translateY(-50%);
+
+  &[hidden] { display: none; }
+
+  &::before {
+    content: "";
+    box-sizing: border-box;
+    border: solid transparent;
+  }
+
+  &:hover { background-color: $mz-black; color: $mz-yellow-light; }
+
+  // Keyboard only, as for the buttons below
+  &:focus { outline: none; }
+  &:focus-visible { outline: 2px solid $mz-yellow; outline-offset: -2px; }
+}
+
+.home-hero__posts-arrow--prev {
+  left: 0;
+  border-radius: 0 8px 8px 0;
+
+  &::before { border-width: 9px 13px 9px 0; border-right-color: currentColor; }
+}
+
+.home-hero__posts-arrow--next {
+  right: 0;
+  border-radius: 8px 0 0 8px;
+
+  &::before { border-width: 9px 0 9px 13px; border-left-color: currentColor; }
 }
 
 .home-hero__posts-nav {
