@@ -166,8 +166,8 @@ def executor_threads():
             (8, 9, "heartbeat", "green")],
            [(1, 5, "image callback (slow)", "violet")],
            [(1.5, 3, "odometry", "orange"), (3.2, 4.7, "response", "cyan")]],
-          "Callbacks of different groups run in parallel: the heartbeat is "
-          "always on time.", "green")
+          "Callbacks of different groups run in parallel: the slow callback "
+          "no longer delays the heartbeat.", "green")
     s.h = 650
     s.text(x0, 634, "time →", 18, "#94a3b8")
     s.save("executor-threads.svg")
@@ -244,13 +244,13 @@ def interaction(fixed):
 
     steps_bad = [
         (0.3, 2.0, "1. Thread 1 runs the check timer: the default group is now busy"),
-        (2.0, 4.2, "2. The callback sends the request, then waits inside the callback"),
+        (2.0, 4.2, "2. The callback sends the request, then waits for the response"),
         (4.2, 6.4, "3. The response arrives, and must run in the default group"),
-        (6.4, 9.2, "4. The group is busy: no thread can take the response, or the heartbeat"),
+        (6.4, 9.2, "4. The group is busy: no thread can run the response or the heartbeat"),
         (9.2, 11.8, "5. Timeout: thread 1 was waiting for something that only it was blocking")]
     steps_ok = [
         (0.3, 2.0, "1. Thread 1 runs the check timer: only check_group_ is busy"),
-        (2.0, 4.2, "2. The callback sends the request, then waits inside the callback"),
+        (2.0, 4.2, "2. The callback sends the request, then waits for the response"),
         (4.2, 6.4, "3. The response arrives, and the default group is free"),
         (6.4, 9.2, "4. Thread 2 takes the response and completes the future"),
         (9.2, 11.8, "5. Thread 1 wakes up with the response: no deadlock")]

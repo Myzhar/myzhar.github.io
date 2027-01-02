@@ -44,7 +44,7 @@
 <text x="518.0" y="514" font-family="'Courier New', monospace" font-size="16" fill="#fdba74" text-anchor="middle" font-weight="bold">odometry</text>
 <rect x="634.0" y="484" width="176.0" height="48" rx="8" fill="#0b2530" stroke="#22d3ee" stroke-width="2.5" opacity="1.0"/>
 <text x="722.0" y="514" font-family="'Courier New', monospace" font-size="16" fill="#67e8f9" text-anchor="middle" font-weight="bold">response</text>
-<text x="55" y="586" font-family="'Courier New', monospace" font-size="18" fill="#e2e8f0" text-anchor="start">Callbacks of different groups run in parallel: the heartbeat is always on time.</text>
+<text x="55" y="586" font-family="'Courier New', monospace" font-size="18" fill="#e2e8f0" text-anchor="start">Callbacks of different groups run in parallel: the slow callback no longer delays the heartbeat.</text>
 <text x="250" y="634" font-family="'Courier New', monospace" font-size="18" fill="#94a3b8" text-anchor="start">time →</text>
 <g class="anim">
 <rect x="250" y="144" width="116" height="48" rx="8" fill="#22c55e" fill-opacity="0.28" stroke="#86efac" stroke-width="4" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.0220;0.0301;0.1250;0.1330;1.0000"/></rect>

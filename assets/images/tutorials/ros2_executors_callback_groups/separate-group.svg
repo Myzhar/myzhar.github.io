@@ -39,7 +39,7 @@
 <text x="1200" y="583" font-family="'Courier New', monospace" font-size="16" fill="#d8b4fe" text-anchor="middle">response</text>
 <rect x="30" y="620" width="1440" height="220" rx="12" fill="#161b22" stroke="#64748b" stroke-width="1.5" opacity="1.0"/>
 <text x="65" y="655" font-family="'Courier New', monospace" font-size="20" fill="#e2e8f0" text-anchor="start">1. Thread 1 runs the check timer: only check_group_ is busy</text>
-<text x="65" y="695" font-family="'Courier New', monospace" font-size="20" fill="#e2e8f0" text-anchor="start">2. The callback sends the request, then waits inside the callback</text>
+<text x="65" y="695" font-family="'Courier New', monospace" font-size="20" fill="#e2e8f0" text-anchor="start">2. The callback sends the request, then waits for the response</text>
 <text x="65" y="735" font-family="'Courier New', monospace" font-size="20" fill="#e2e8f0" text-anchor="start">3. The response arrives, and the default group is free</text>
 <text x="65" y="775" font-family="'Courier New', monospace" font-size="20" fill="#e2e8f0" text-anchor="start">4. Thread 2 takes the response and completes the future</text>
 <text x="65" y="815" font-family="'Courier New', monospace" font-size="20" fill="#e2e8f0" text-anchor="start">5. Thread 1 wakes up with the response: no deadlock</text>

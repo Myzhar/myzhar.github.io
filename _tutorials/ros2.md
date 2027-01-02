@@ -2,7 +2,7 @@
 title: "ROS 2 Tutorials for Robotics Developers"
 menu_title: "ROS 2"
 last_modified_at: 2026-12-19 00:38:59 +01:00
-description: "ROS 2 tutorials from installation to multi-machine setups: nodes, topics, services, actions, parameters, launch files, QoS and lifecycle nodes."
+description: "ROS 2 tutorials from installation to multi-machine setups: nodes, topics, services, actions, parameters, launch files, executors, QoS and lifecycle nodes."
 excerpt: "Structured ROS 2 tutorials for all levels: nodes, colcon workspaces, topics, services, actions, parameters, launch files, QoS and multi-machine setups."
 author: "Walter Lucetti"
 redirect_from:

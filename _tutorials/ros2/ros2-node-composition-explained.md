@@ -251,7 +251,7 @@ These names are valid on every distribution, but the recommended way to start th
 | One thread per component | `component_container_isolated` | `component_container_isolated`   | `component_container --isolated`                      |
 | Events                   | Not available                  | `component_container_events_cbg` | `component_container --executor-type events-cbg`      |
 
-On **Lyrical**, `component_container_mt` and `component_container_isolated` still work, but they print a deprecation warning and will be removed in the next distribution. On **Jazzy**, the `--executor-type` option doesn't exist, and `component_container` ignores it without any error. The events executor reacts only to the entities that are ready, and uses less CPU than the other two: [ROS 2 Executors and Callback Groups](/tutorials/ros2/ros2-executors-callback-groups/) compares them all.
+On **Lyrical**, `component_container_mt` and `component_container_isolated` still work, but they print a deprecation warning and will be removed in the next distribution. On **Jazzy**, the `--executor-type` option doesn't exist, and `component_container` ignores it without any error. The events executor reacts only to the entities that are ready and, according to the Lyrical release notes, uses 10% to 15% less CPU: [ROS 2 Executors and Callback Groups](/tutorials/ros2/ros2-executors-callback-groups/) compares them all.
 
 ### `component_container`, single-threaded executor
 
@@ -275,7 +275,7 @@ Use this container when:
 - Some nodes perform blocking calls (network I/O, sensor reads) that would stall a single-threaded container.
 - You want to exploit multi-core hardware without splitting nodes into separate processes.
 
-> :bulb: **Tip**: use `rclcpp::CallbackGroup` with `MutuallyExclusive` or `Reentrant` policies to control which callbacks are allowed to run concurrently within a node. A node that waits for a service response inside a callback needs them too: this container alone doesn't prevent the deadlock, as I explain in [ROS 2 Executors and Callback Groups](/tutorials/ros2/ros2-executors-callback-groups/). Learn more also in the [ROS 2 guide to callback groups](https://docs.ros.org/en/jazzy/How-To-Guides/Using-callback-groups.html){:target="_blank"}.
+> :warning: **Warning**: if a node waits for a service response inside a callback, this container alone is not enough: without a separate callback group, the node blocks itself. I explain why in [ROS 2 Executors and Callback Groups](/tutorials/ros2/ros2-executors-callback-groups/). See also the [ROS 2 guide to callback groups](https://docs.ros.org/en/jazzy/How-To-Guides/Using-callback-groups.html){:target="_blank"}.
 
 ### `component_container_isolated`, per-component thread
 
@@ -699,11 +699,11 @@ int main(int argc, char * argv[])
 }
 ```
 
-For a multi-threaded executor swap `SingleThreadedExecutor` for `MultiThreadedExecutor`. To reduce the overhead of the executor, the choice depends on your distribution:
+For a multi-threaded executor, swap `SingleThreadedExecutor` for `MultiThreadedExecutor`. If you want to reduce the overhead of the executor, the right choice depends on your distribution:
 
-- **Humble**: `StaticSingleThreadedExecutor`, which scans the nodes for their callbacks only when something changes.
-- **Jazzy**: `EventsCBGExecutor`, included in the updated packages. `StaticSingleThreadedExecutor` is still available, but your code won't compile on Lyrical.
-- **Lyrical**: `EventsCBGExecutor`. `StaticSingleThreadedExecutor` was **removed**.
+- **Humble**: `StaticSingleThreadedExecutor`, which scans the nodes for their callbacks only when something changes. Lyrical removed it, so use it only if your code will stay on Humble.
+- **Jazzy**: `EventsCBGExecutor`, included in the updated packages.
+- **Lyrical**: `EventsCBGExecutor`.
 
 `EventsCBGExecutor` is multi-threaded by default, and needs the header `rclcpp/executors/events_cbg_executor/events_cbg_executor.hpp`. [ROS 2 Executors and Callback Groups](/tutorials/ros2/ros2-executors-callback-groups/) explains how to choose.
 

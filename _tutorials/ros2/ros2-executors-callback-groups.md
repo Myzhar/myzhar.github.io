@@ -3,8 +3,8 @@ title: "ROS 2 Executors and Callback Groups: Avoid Deadlocks"
 last_modified_at: 2027-01-02 12:00:00 +01:00
 date: 2027-01-02 12:00:00 +01:00
 short_title: "ROS 2 Executors and Callback Groups"
-description: "Call a ROS 2 service from a callback without deadlocks: executors, callback groups and AsyncNode in C++ and Python, on Humble, Jazzy and Lyrical."
-excerpt: "Why a service call inside a callback freezes your node, and how executors, callback groups and AsyncNode fix it, on Humble, Jazzy and Lyrical."
+description: "Call a ROS 2 service from a callback without deadlocks: executors and callback groups in C++ and Python, from Humble to Lyrical, and Lyrical's AsyncNode."
+excerpt: "Your node freezes when a callback calls a service, even with a MultiThreadedExecutor? See why, and how callback groups fix it on Humble, Jazzy and Lyrical."
 author: "Walter Lucetti"
 index: 1095
 header:
@@ -59,27 +59,18 @@ By the end of this tutorial you will be able to:
 
 ## Humble, Jazzy and Lyrical: what changes
 
-The concepts, and the behavior of every example, are the same on the three distributions. The tools around them are not, and many answers that you find online are valid only for one of them. Keep this table at hand:
+The concepts are the same on the three distributions, and so is the behavior of the examples, except for the events executor and `AsyncNode`, which Humble doesn't have. The tools around them change more, and many answers that you find online are valid only for one distribution. Here is the summary. Don't worry if some names are new: the next sections explain them, and you can come back to this table when you need it.
 
 | | Humble | Jazzy | Lyrical |
 | :--- | :--- | :--- | :--- |
 | `SingleThreadedExecutor`, `MultiThreadedExecutor` (C++ and Python) | Yes | Yes | Yes |
 | `StaticSingleThreadedExecutor` (C++) | Yes | Yes | **Removed** |
 | `EventsCBGExecutor` (C++) | No | Yes, in updated installations | Yes |
-| `EventsExecutor` in `rclpy.experimental` (Python) | No | Yes | Yes |
+| `EventsExecutor` in `rclpy.experimental` (Python) | No | Yes, in updated installations | Yes |
 | `AsyncNode` in `rclpy.experimental` (Python) | No | No | **Yes, new** |
-| Blocking Python `client.call()` with no response | Waits forever: there is no timeout argument | `timeout_sec`: returns `None` | `timeout_sec`: raises `TimeoutError` |
+| Blocking Python `client.call()` with no response | Waits forever: there is no timeout argument | Waits forever by default; with `timeout_sec`, returns `None` | Waits forever by default; with `timeout_sec`, raises `TimeoutError` |
 | QoS argument of the C++ `create_client()` | `rmw_qos_profile_t` | `rclcpp::QoS`, or the old `rmw_qos_profile_t` | `rclcpp::QoS` only |
 | Choosing the executor of a component container | One executable per executor | One executable per executor | `component_container --executor-type` |
-
-The QoS row matters when you put a client in a callback group in C++, because the group is the argument after the QoS:
-
-```cpp
-// Humble
-client_ = create_client<Trigger>("check_sensor", rmw_qos_profile_services_default, group_);
-// Jazzy and Lyrical
-client_ = create_client<Trigger>("check_sensor", rclcpp::ServicesQoS(), group_);
-```
 
 I checked the table on `rclcpp` 16.0.23 (Humble), 28.1.22 (Jazzy) and 32.0.2 (Lyrical). The official Lyrical documentation presents `EventsCBGExecutor` as available from Lyrical onward, but the current Jazzy packages include it too. If the compiler doesn't find its header on Jazzy, update your installation.
 
@@ -99,31 +90,39 @@ executor.add_node(node);
 executor.spin();
 ```
 
-One thread means one callback at a time. While a callback runs, every other callback of the node waits, even a 10 Hz timer that should never be late. Click on the diagram below to expand it:
+One thread means one callback at a time. While a callback runs, every other callback of the node waits, even a 10 Hz timer that should never be late. Messages wait too, and if too many arrive in the meantime, the oldest ones are lost, according to the [QoS history depth](/tutorials/ros2/understanding-ros2-qos/). Click on the diagram below to expand it:
 
 {% include figure popup=true image_path="/assets/images/tutorials/ros2_executors_callback_groups/executor-threads.svg" alt="Animated timeline of the callbacks of a node. With a SingleThreadedExecutor, one thread runs the heartbeat, a slow image callback, the heartbeat again, the odometry and a response, one after the other, and the second heartbeat waits for the slow image callback. With a MultiThreadedExecutor and callbacks in different groups, one thread runs the heartbeat at regular intervals, a second thread runs the slow image callback, and a third thread runs the odometry and the response." caption="With one thread, a slow callback delays all the others. With more threads, callbacks of different groups run in parallel." %}
 
 ### The executors you can choose
 
-- **`SingleThreadedExecutor`**: the default one. Callbacks never overlap, so you don't need any mutex between them. If all your callbacks are short, it's all you need.
-- **`MultiThreadedExecutor`**: a pool of threads, by default one per CPU core. It *can* run callbacks in parallel, but only if their callback groups allow it, as we see in the next section.
-- **`EventsCBGExecutor`** (C++, Jazzy and Lyrical): the other two executors check all the entities of the node every time they wake up, while this one receives an event only from those that are ready. According to the [Lyrical release notes](https://docs.ros.org/en/lyrical/Releases/Release-Lyrical-Luth.html){:target="_blank"}, it uses 10% to 15% less CPU. By default it's multi-threaded, and follows the same rules for the callback groups. Pass `1` as the number of threads for a single-threaded one: `rclcpp::executors::EventsCBGExecutor executor(rclcpp::ExecutorOptions(), 1);` One caveat from the [official documentation](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/About-Executors/About-Executors.html){:target="_blank"}: its queue has no size limit, so it can keep growing if the node is overloaded.
-- **`StaticSingleThreadedExecutor`** (C++, Humble and Jazzy): a single-threaded executor that reduces the cost of scanning the node. Lyrical removed it, so don't use it in new code.
+- **`SingleThreadedExecutor`**: the default one. Callbacks run one at a time. If all your callbacks are short, it's all you need.
+- **`MultiThreadedExecutor`**: a pool of threads, by default one per CPU core. On a computer, or in a container, limited to one core, that can mean a single thread: if your node needs two, ask for them in the constructor. It *can* run callbacks in parallel, but only if their callback groups allow it, as we see in the next section.
+- **`EventsCBGExecutor`** (C++, Jazzy and Lyrical): the other executors check all the entities of the node every time they wake up, while this one receives an event only from those that are ready. According to the [Lyrical release notes](https://docs.ros.org/en/lyrical/Releases/Release-Lyrical-Luth.html){:target="_blank"}, it uses 10% to 15% less CPU. By default it's multi-threaded, and it follows the same rules for the callback groups.
+- **`StaticSingleThreadedExecutor`** (C++, Humble and Jazzy): a single-threaded executor that reduces the cost of scanning the node. Lyrical removed it, so use it only in code that will stay on Humble.
 
-In Python, `rclpy` has the first two, and, on Jazzy and Lyrical, an experimental single-threaded `EventsExecutor`.
+To use `EventsCBGExecutor` with a single thread, pass `1` as the number of threads:
+
+```cpp
+rclcpp::executors::EventsCBGExecutor executor(rclcpp::ExecutorOptions(), 1);
+```
+
+Be careful if your node is often overloaded: the queue of this executor has no size limit, so it can keep growing, as the [official documentation](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/About-Executors/About-Executors.html#the-callback-group-events-executor){:target="_blank"} warns.
+
+In Python, `rclpy` has the first two, and, on Jazzy and Lyrical, an experimental single-threaded `EventsExecutor`. Unlike all the others, it **ignores the callback groups**, so the rules of the next sections don't apply to it: a node that works there can freeze with another executor.
 
 > :warning: **Python threads are not parallel computing**: the GIL (Global Interpreter Lock) lets only one thread at a time run Python code. A Python `MultiThreadedExecutor` helps when callbacks **wait** (for a response, a file, the network), not when they compute. For heavy work, use C++ or a separate process.
 
-## Callback groups
+## Callback groups: Mutually Exclusive and Reentrant
 
 Every timer, subscription, service and client belongs to a **callback group**. There are two types:
 
 - **Mutually Exclusive**: only one callback of the group runs at a time. The others wait, even if the executor has free threads.
-- **Reentrant**: no limits. The callbacks of the group can run in parallel, and even the same callback can overlap with itself.
+- **Reentrant**: no limits. The callbacks of the group can run in parallel, and even the same callback can overlap with itself. I tried a 100 ms timer whose callback takes 350 ms: four copies were running together, while in a Mutually Exclusive group there was always one.
 
 Callbacks of **different** groups can always run in parallel, if the executor has enough threads.
 
-If you don't choose a group, the callback goes in the **default callback group** of the node, which is **Mutually Exclusive**. This is the detail that catches everybody: with a `MultiThreadedExecutor` and no explicit groups, all the callbacks of a node are in the same Mutually Exclusive group, so they still run one at a time. You have twelve threads, and eleven do nothing.
+If you don't choose a group, the callback goes into the **default callback group** of the node, which is **Mutually Exclusive**. This is the detail that catches everybody: with a `MultiThreadedExecutor` and no explicit groups, all the callbacks of a node are in the same Mutually Exclusive group, so they still run one at a time. You have twelve threads, and eleven do nothing. The one exception that we have met in this series is the `execute_callback()` of a Python action server, which `rclpy` runs outside any group.
 
 Creating a group takes one line, and the group is then an argument of the function that creates the entity:
 
@@ -137,6 +136,15 @@ timer_ = create_wall_timer(5s, callback, group_);
 # Python
 self._group = MutuallyExclusiveCallbackGroup()
 self._timer = self.create_timer(5.0, callback, callback_group=self._group)
+```
+
+For a C++ client, the group comes after the QoS argument, whose type depends on the distribution:
+
+```cpp
+// Humble
+client_ = create_client<Trigger>("check_sensor", rmw_qos_profile_services_default, group_);
+// Jazzy and Lyrical
+client_ = create_client<Trigger>("check_sensor", rclcpp::ServicesQoS(), group_);
 ```
 
 > :pushpin: **Note**: store the group in a member of the class. The executor doesn't keep it alive: in C++, if the group is destroyed, its callbacks are never called, and you get no error.
@@ -243,7 +251,7 @@ public:
     last_beat_ = std::chrono::steady_clock::now();
     heartbeat_timer_ = create_wall_timer(100ms, [this]() {heartbeat();});
 
-    // Only the timer that calls the service goes in the chosen group
+    // Only the timer that calls the service goes into the chosen group
     if (mode == "callback") {
       check_timer_ = create_wall_timer(5s, [this]() {check_with_callback();}, check_group_);
     } else {
@@ -320,7 +328,7 @@ int main(int argc, char * argv[])
 Three things to notice:
 
 - **Only the check timer changes group.** The client and the heartbeat always stay in the default group.
-- **`check_and_wait()`** blocks its thread with `future.wait_for(3s)`. Always use a timeout: with `future.get()` alone, a deadlock lasts forever. After a timeout, `remove_pending_request()` forgets the request, otherwise the client would keep it in memory.
+- **`check_and_wait()`** blocks its thread with `future.wait_for(3s)`. Always use a timeout: with `future.get()` alone, a deadlock lasts forever. After a timeout, `remove_pending_request()` forgets the request; otherwise, the client would keep it in memory.
 - **`__has_include`** compiles the events executor only where it exists, so the same file builds on Humble too. There, `executor:=events` falls back to the single-threaded executor.
 
 ### The supervisor in Python
@@ -359,7 +367,7 @@ class SensorSupervisor(Node):
         self._last_beat = time.monotonic()
         self._heartbeat_timer = self.create_timer(0.1, self.heartbeat)
 
-        # Only the timer that calls the service goes in the chosen group
+        # Only the timer that calls the service goes into the chosen group
         check = {
             'wait': self.check_and_wait,
             'callback': self.check_with_callback,
@@ -423,11 +431,11 @@ if __name__ == '__main__':
     main()
 ```
 
-`check_and_wait()` uses `call_async()` and a `threading.Event` instead of the blocking `call()`, because on Humble `call()` has no timeout. On Jazzy and Lyrical, `self._client.call(Trigger.Request(), timeout_sec=3.0)` does the same job.
+`check_and_wait()` uses `call_async()` and a `threading.Event` instead of the blocking `call()`, because on Humble `call()` has no timeout. On Jazzy and Lyrical you can also use `self._client.call(Trigger.Request(), timeout_sec=3.0)`, but handle the timeout: Jazzy returns `None`, Lyrical raises `TimeoutError`.
 
 ### Building
 
-Add `<depend>std_srvs</depend>` to the `package.xml` of both packages, if it's not there yet. Then add these lines to `~/ros2_ws/src/my_cpp_pkg/CMakeLists.txt`, before the `if(BUILD_TESTING)` block. They include `robot_ready`, which we write later in this tutorial:
+Add `<depend>std_srvs</depend>` to the `package.xml` of both packages, if it's not there yet. Then add these lines to `~/ros2_ws/src/my_cpp_pkg/CMakeLists.txt`, before the `if(BUILD_TESTING)` block:
 
 ```cmake
 find_package(std_srvs REQUIRED)
@@ -435,25 +443,19 @@ find_package(std_srvs REQUIRED)
 add_executable(sensor_supervisor src/sensor_supervisor.cpp)
 target_link_libraries(sensor_supervisor ${rclcpp_TARGETS} ${std_srvs_TARGETS})
 
-add_executable(robot_ready src/robot_ready.cpp)
-target_link_libraries(robot_ready ${rclcpp_TARGETS} ${std_srvs_TARGETS})
-
 install(TARGETS
   sensor_supervisor
-  robot_ready
   DESTINATION lib/${PROJECT_NAME})
 ```
 
-And these entry points to `~/ros2_ws/src/my_py_pkg/setup.py`:
+And add these entry points to `~/ros2_ws/src/my_py_pkg/setup.py`:
 
 ```python
             'slow_sensor = my_py_pkg.slow_sensor:main',
             'sensor_supervisor = my_py_pkg.sensor_supervisor:main',
-            'robot_ready = my_py_pkg.robot_ready:main',
-            'sensor_supervisor_async = my_py_pkg.sensor_supervisor_async:main',  # Lyrical only
 ```
 
-Create the two `robot_ready` files from the [section below](#answering-a-service-later), then build:
+Now build the two packages:
 
 ```bash
 cd ~/ros2_ws
@@ -469,9 +471,9 @@ source ~/ros2_ws/install/setup.bash
 ros2 run my_py_pkg slow_sensor
 ```
 
-### The deadlock
+### Why the service call deadlocks
 
-In a second terminal, start the supervisor with its default parameters: single-threaded executor, default group, and a callback that waits.
+In a second terminal, start the supervisor with its default parameters: single-threaded executor, default group, and a callback that waits. The first check starts after 5 seconds.
 
 ```bash
 source ~/ros2_ws/install/setup.bash
@@ -484,9 +486,11 @@ ros2 run my_cpp_pkg sensor_supervisor
 [WARN] [1798895098.634264290] [sensor_supervisor]: Heartbeat was blocked for 3.1 s
 ```
 
-The service answers in 1 second, but the supervisor never gets the response. The response is a callback too: somebody must take it from the middleware and complete the future. That's the job of the executor, and its only thread is inside `check_and_wait()`, waiting for that same future. Meanwhile, the heartbeat is dead for 3 seconds. On a real robot, those could be 3 seconds without motor commands.
+The service answers in 1 second, but the supervisor never gets the response. The response is a callback too: somebody must take it from the middleware and complete the future. That's the job of the executor, and its only thread is inside `check_and_wait()`, waiting for that same future. This is a **deadlock**: the callback waits for the response, and the response waits for the callback to end. Meanwhile, the heartbeat is dead for 3 seconds. On a real robot, those could be 3 seconds without motor commands.
 
-### More threads are not enough
+> :bulb: **Tip**: in the next experiments, leave `slow_sensor` running, and stop the supervisor with `Ctrl+C` before starting it again. I use the C++ node, but the Python one accepts the same parameters: just replace `my_cpp_pkg` with `my_py_pkg`.
+
+### Why a MultiThreadedExecutor is not enough
 
 The intuitive fix is to add threads:
 
@@ -519,9 +523,9 @@ ros2 run my_cpp_pkg sensor_supervisor --ros-args -p mode:=callback
 
 The response arrives after 1 second, and there is no warning: the heartbeat never stopped. This works with **any executor and any group**, even with a single thread, because no callback ever blocks. In C++ the code is in `check_with_callback()`, which passes a lambda to `async_send_request()`; in Python, `add_done_callback()` does the same. **Make this your default choice.**
 
-The price is that the logic is split in two functions. And since nobody waits, nobody notices if the response never comes: if the server can die, add a timer that checks for late responses.
+The price is that the logic is split into two functions. And since nobody waits, nobody notices if the response never comes: if the server can die, add a timer that checks for late responses and forgets them with `remove_pending_request()`, otherwise the client keeps every unanswered request in memory.
 
-### Solution 2: wait in a separate group
+### Solution 2: wait in a separate callback group
 
 Sometimes you need to wait, for example in a sequence of calls where each one depends on the previous one. Then you need **both** ingredients:
 
@@ -570,15 +574,31 @@ ros2 run my_py_pkg sensor_supervisor --ros-args -p mode:=await -p group:=separat
 [INFO] [1798895113.843340403] [sensor_supervisor]: Response: sensor OK
 ```
 
+One problem remains: this `await` has **no timeout**. If the server dies, the callback stays suspended forever, its group stays busy, and the check never runs again, with nothing in the log. In a real node, add a timer that ends the wait. It must be in a group that is not busy, like the default one here:
+
+```python
+    async def check_with_await(self):
+        future = self._client.call_async(Trigger.Request())
+        timeout = self.create_timer(
+            3.0, lambda: future.done() or future.set_exception(TimeoutError()))
+        try:
+            response = await future
+            self.get_logger().info(f'Response: {response.message}')
+        except TimeoutError:
+            self.get_logger().error('No response after 3 s')
+        finally:
+            self.destroy_timer(timeout)
+```
+
 ### All the combinations
 
-I ran every combination on Humble, Jazzy and Lyrical, and the results are the same on the three distributions:
+I ran these combinations on Humble, Jazzy and Lyrical, and the results are the same on the three distributions:
 
 | In the timer callback | Group of the timer | Single-threaded | Multi-threaded |
 | :--- | :--- | :--- | :--- |
 | Wait for the response | Default | :x: Timeout | :x: Timeout |
 | Wait for the response | Separate | :x: Timeout | :white_check_mark: Works |
-| Wait for the response (C++) | Reentrant | :x: Timeout | :white_check_mark: Works |
+| Wait for the response | Reentrant | :x: Timeout | :white_check_mark: Works |
 | `await` (Python) | Default | :x: Blocked forever | :x: Blocked forever |
 | `await` (Python) | Separate | :white_check_mark: Works | :white_check_mark: Works |
 | Response in a callback | Any | :white_check_mark: Works | :white_check_mark: Works |
@@ -587,9 +607,9 @@ In C++, `EventsCBGExecutor` with its default threads gives the results of the mu
 
 {% include figure popup=true image_path="/assets/images/tutorials/ros2_executors_callback_groups/call-from-callback-timeline.svg" alt="Animated timelines of four configurations, with the 10 Hz heartbeat and a service call whose response arrives after 1 second. Waiting in the default group: the heartbeat stops for 3 seconds, until the timeout, and the response can't run. Python await in the default group: the callback never completes and the heartbeat never comes back. Response in a callback: the heartbeat never stops, and the response is processed after 1 second. Waiting in a separate group with a MultiThreadedExecutor: the heartbeat never stops, and the response is processed after 1 second." caption="The same service call in four configurations: in the first two, the response arrives, but no thread is allowed to process it." %}
 
-> :warning: **Warning**: don't call `spin_until_future_complete()` inside a callback to solve the problem. In C++ it throws `Node '/my_node' has already been added to an executor`, because the node is already spinning.
+> :warning: **Warning**: don't call `spin_until_future_complete()` inside a callback to solve the problem. In C++ it throws `Node '/my_node' has already been added to an executor`, because the node is already spinning. In Python it can be worse: if you created the executor yourself, as in this tutorial, the call removes the node from it, and all its callbacks stop **with no error**.
 
-## Answering a service later
+## Calling a service from a service callback
 
 The same problem exists on the server side. Imagine a service `robot_ready`, whose answer depends on `check_sensor`: its callback must call another service before it can respond.
 
@@ -649,7 +669,7 @@ int main(int argc, char * argv[])
 }
 ```
 
-Nothing waits here, so `rclcpp::spin()` and the default group are enough. If you take this road, be sure that every path of the code sends a response, as the `service_is_ready()` check does when there is no sensor service. A forgotten `send_response()` is a client that waits forever.
+Nothing waits here, so `rclcpp::spin()` and the default group are enough. Make sure that every path in the code sends a response: a forgotten `send_response()` is a client that waits forever. The `service_is_ready()` check covers a missing sensor service, but not one that dies after the request. In a real node, add a timer that sends a failure response and calls `remove_pending_request()`.
 
 In Python, make the service callback `async` and `await` the other service. Create `~/ros2_ws/src/my_py_pkg/my_py_pkg/robot_ready.py`:
 
@@ -697,11 +717,32 @@ if __name__ == '__main__':
     main()
 ```
 
-Here it's the client that goes in its own group, but the rule is the same: the callback that awaits and its client don't share a Mutually Exclusive group. Try it while `slow_sensor` is running:
+Here it's the client that goes into its own group, but the rule is the same: the callback that awaits and its client don't share a Mutually Exclusive group. This `await` has no timeout either, so protect it with a timer, as we did above, before you use it on a robot. The service callback is in the default group, so the timer needs another one, such as `self._client_group`.
+
+Add the new executable to the `CMakeLists.txt` of `my_cpp_pkg`, after the previous lines:
+
+```cmake
+add_executable(robot_ready src/robot_ready.cpp)
+target_link_libraries(robot_ready ${rclcpp_TARGETS} ${std_srvs_TARGETS})
+
+install(TARGETS
+  robot_ready
+  DESTINATION lib/${PROJECT_NAME})
+```
+
+And the entry point to the `setup.py` of `my_py_pkg`:
+
+```python
+            'robot_ready = my_py_pkg.robot_ready:main',
+```
+
+Build the two packages again with the same `colcon` command. Then, with `slow_sensor` still running, start the node:
 
 ```bash
 ros2 run my_cpp_pkg robot_ready   # or: ros2 run my_py_pkg robot_ready
 ```
+
+And call the service from another terminal:
 
 ```bash
 ros2 service call /robot_ready std_srvs/srv/Trigger
@@ -770,6 +811,12 @@ if __name__ == '__main__':
     main()
 ```
 
+Add the entry point to `setup.py`, build again, and start the node while `slow_sensor` is running:
+
+```python
+            'sensor_supervisor_async = my_py_pkg.sensor_supervisor_async:main',
+```
+
 ```bash
 ros2 run my_py_pkg sensor_supervisor_async
 ```
@@ -781,10 +828,10 @@ ros2 run my_py_pkg sensor_supervisor_async
 
 Why is it useful?
 
-- **The deadlock of this tutorial disappears.** You write `response = await client.call(request)` in any callback, and it works. There is no group to remember, and the heartbeat continues during the wait.
-- **Timeouts are easy.** An `await` in a normal node has no timeout: if the server dies, the callback waits forever. Here `asyncio.timeout(3.0)` is enough. I stopped `slow_sensor`, and the node logged `No response after 3 s`, then tried again at the next check.
-- **It works with the `asyncio` libraries.** Web servers, HTTP and MQTT clients, and database drivers can run in the same event loop as your node, without threads and locks. Think of a node that connects a robot to a web dashboard.
-- **It uses less CPU.** I measured a node with a 200 Hz timer that does nothing, on my laptop with Lyrical:
+- **The deadlock of this tutorial disappears.** You write `response = await client.call(request)` in any `async def` callback, and it works. There is no group to remember, and the heartbeat continues during the wait.
+- **Timeouts are easy.** `asyncio.timeout(3.0)` is enough, instead of the extra timer of a normal node. I stopped `slow_sensor`, and the node logged `No response after 3 s`, then tried again at the next check.
+- **It works with the `asyncio` libraries.** Web servers, HTTP and MQTT clients, and database drivers can run in the same event loop as your node, without extra threads. Think of a node that connects a robot to a web dashboard.
+- **It uses less CPU than the two standard executors**, and about as much as `EventsExecutor`. I measured a node with only an empty 200 Hz timer, on my laptop (AMD Ryzen 5 5600H) with Lyrical. The numbers show the cost of the executor alone: in a real node, your callbacks and messages add to it.
 
   | Python executor | CPU of one core |
   | :--- | :--- |
@@ -793,19 +840,21 @@ Why is it useful?
   | `EventsExecutor` (experimental) | 2.8% |
   | `AsyncNode` (experimental) | 2.9% |
 
-The event loop has one thread, so the old rule is still valid: a callback that **blocks**, with `time.sleep()` or a long computation, stops the whole node. Use `await self.get_clock().sleep()` to wait, which also follows the simulation time, and `await asyncio.to_thread(function)` for a blocking function. The [official AsyncNode tutorial](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Writing-An-Async-Node-With-Asyncio-Python.html){:target="_blank"} shows more examples.
+One limit remains. The event loop has a single thread, so a callback that **blocks**, with `time.sleep()` or a long computation, still stops the whole node. To wait, use `await self.get_clock().sleep()`, which also follows the simulation time; for a blocking function, use `await asyncio.to_thread(function)`. The [official AsyncNode tutorial](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Writing-An-Async-Node-With-Asyncio-Python.html){:target="_blank"} shows more examples.
 
 Should you use it? For a new Python node on Lyrical that calls services or talks to the network, it's worth trying. If your node must also run on Jazzy or Humble, or uses actions, stay with `Node` and the groups.
 
 ## Shared data: when you need a mutex
 
-With a single-threaded executor, two callbacks never run together, and your member variables are safe. As soon as callbacks can run in parallel, they are not:
+With a single-threaded executor, two callbacks never run together, and your member variables are safe. As soon as callbacks can run in parallel, those variables are no longer safe by default:
 
-- **Callbacks in the same Mutually Exclusive group**: safe with any executor. The group works like a mutex, and the executor manages it for you.
+- **Callbacks in the same Mutually Exclusive group**: safe. The group works like a mutex, and the executor manages it for you.
 - **Callbacks in different groups, or in a Reentrant group**: protect the data they share with a `std::mutex` in C++ or a `threading.Lock` in Python.
+- **Python response callbacks**: a function passed to `add_done_callback()` runs **outside every group**. With a `MultiThreadedExecutor` it can overlap with any other callback, so protect the data it shares with a lock. In C++, instead, the lambda passed to `async_send_request()` runs in the group of the client.
+- **Python `await`, even with one thread**: while the callback is suspended, other callbacks run and can change your variables. After each `await`, read them again. The same is true for `AsyncNode`.
 - **Never hold the mutex while you wait** for a response. If another callback needs the same mutex to continue, you have built a new deadlock, and no executor can help you.
 
-So put in the same group the callbacks that share data, and in separate groups those that wait. A Reentrant group really overlaps: with a 100 ms timer whose callback takes 350 ms, I counted four copies of the same callback running together, in both C++ and Python. With a Mutually Exclusive group, always one.
+So put in the same group the callbacks that share data, and in separate groups those that wait.
 
 ## Which configuration should you use?
 
@@ -814,24 +863,26 @@ So put in the same group the callbacks that share data, and in separate groups t
 | All the callbacks are short | Single-threaded | Default |
 | Calls a service, and can handle the response in a callback | Single-threaded | Default |
 | Calls services in sequence, in C++ | Multi-threaded | One Mutually Exclusive group for the callback that waits |
-| Calls services in sequence, in Python | Single-threaded, with `await` | One Mutually Exclusive group for the callback that awaits |
-| The same, on Lyrical only | `AsyncNode` | None |
+| Calls services in sequence, in Python | Single-threaded, with `await` and a timeout | One Mutually Exclusive group for the callback that awaits |
+| Calls services in sequence, in Python, on Lyrical only | `AsyncNode` | None |
 | A slow callback must not delay a fast one, in C++ | Multi-threaded | One group each |
 | The same callback must handle many requests in parallel | Multi-threaded | Reentrant, with mutexes |
-| Heavy C++ node with many callbacks, on Jazzy or Lyrical | Try `EventsCBGExecutor` | As above |
+| Heavy C++ node with many callbacks, on Jazzy or Lyrical | Try `EventsCBGExecutor` | The same groups as with the multi-threaded executor |
+
+No executor of this table gives priority to a callback: if all the threads are busy, the heartbeat waits too. For a control loop that must not be late, put its group in a second executor with its own thread, using `add_callback_group()`. And on a real robot, let the motor driver stop by itself when the commands stop.
 
 ### Component containers
 
-If your node is a component, you don't write `main()`, and the container chooses the executor. This is one of the biggest differences between the distributions:
+ROS 2 can also load many nodes in one process. Such a node is called a **component**, and the process that hosts it is a **component container**. It's the topic of the next tutorial, so skip this section if you don't use them yet.
 
-| Executor | Humble and Jazzy | Lyrical |
-| :--- | :--- | :--- |
-| Single-threaded | `component_container` | `component_container` |
-| Multi-threaded | `component_container_mt` | `component_container --executor-type multi-threaded` |
-| One executor per component | `component_container_isolated` | `component_container --isolated` |
-| Events | Jazzy only: `component_container_events_cbg` | `component_container --executor-type events-cbg` |
+With a component you don't write `main()`: the container chooses the executor, and the way to start it changes with the distribution. On Humble and Jazzy, each executor has its own executable, such as `component_container_mt` for the multi-threaded one. On Lyrical, the executor is an option: `component_container --executor-type multi-threaded`. The full table for the three distributions is in [ROS 2 Composable Nodes and Component Containers](/tutorials/ros2/ros2-node-composition-explained/#component-containers).
 
-On Lyrical, the old executables still work, but print a deprecation warning: they will be removed in the next distribution. Be careful with the opposite case: on Jazzy, `component_container` **silently ignores** `--executor-type`, so you get a single-threaded executor and no error. The groups, instead, are in the code of your component: loading a node that waits in a multi-threaded container doesn't fix its deadlock. More in [ROS 2 Composable Nodes and Component Containers](/tutorials/ros2/ros2-node-composition-explained/).
+The groups, on the other hand, are in the code of the component, so the deadlock has two sides:
+
+- A component that waits in the default group is blocked even in a multi-threaded container.
+- A component with the right groups is still blocked in the default `component_container`, which has only one thread.
+
+You don't know which container your users will choose, so in a component prefer [solution 1](#solution-1-dont-wait), which works in all of them.
 
 ## Troubleshooting
 
@@ -839,13 +890,13 @@ On Lyrical, the old executables still work, but print a deprecation warning: the
 
 2. **I use a `MultiThreadedExecutor`, but the callbacks still run one at a time.** They are all in the default group. Create a group for the callbacks that must run in parallel.
 
-3. **`Node '/my_node' has already been added to an executor`.** Your code calls `spin_until_future_complete()` or `spin_some()` on a node that is already spinning, usually from a callback. Use one of the two solutions above.
+3. **`Node '/my_node' has already been added to an executor`.** Your code calls `spin_until_future_complete()` or `spin_some()` on a node that is already spinning, usually from a callback. Handle the response in a callback ([solution 1](#solution-1-dont-wait)), or wait in a separate group ([solution 2](#solution-2-wait-in-a-separate-callback-group)).
 
 4. **A callback is never called, in C++, after I put it in a group.** The group was a local variable of the constructor, and it was destroyed. Store it in a class member.
 
-5. **The groups are right, but the node still freezes under load.** All the threads of the executor are occupied by callbacks that wait. Increase the number of threads, the second argument of the C++ constructor and the first of the Python one, or wait less.
+5. **The groups are right, but the node still freezes under load.** All the threads of the executor are occupied by callbacks that wait. Increase the number of threads (the second argument of the C++ constructor, the first of the Python one), or wait less.
 
-6. **The Python node hangs on Humble, but not on Jazzy.** `client.call()` has no timeout on Humble. Use `call_async()` with a `threading.Event`, as in `check_and_wait()`.
+6. **`Client.call() got an unexpected keyword argument 'timeout_sec'`, on Humble.** The timeout of `call()` exists only from Jazzy onward. Without it, `call()` can wait forever on every distribution. Use `call_async()` with a `threading.Event`, as in `check_and_wait()`.
 
 7. **`StaticSingleThreadedExecutor` doesn't compile on Lyrical.** It was removed. Use `SingleThreadedExecutor`, or `EventsCBGExecutor` with one thread.
 
@@ -853,7 +904,7 @@ On Lyrical, the old executables still work, but print a deprecation warning: the
 
 The executor provides the threads, and the callback groups decide who can use them at the same time. A service call that waits inside a callback needs both a free thread and a free group to receive its response, and by default it has neither. That's why changing only the executor doesn't help, and why Python's `await`, which frees the thread but not the group, can freeze a node forever.
 
-In practice: handle the response in a callback whenever you can. When you must wait, give the callback that waits its own Mutually Exclusive group, a second thread in C++, and a timeout. And if your robot already runs Lyrical, `AsyncNode` makes most of these rules unnecessary in Python.
+In practice: handle the response in a callback whenever you can. When you must wait, give the callback that waits its own Mutually Exclusive group, a timeout and, unless you use `await`, a second thread. And if your robot already runs Lyrical, `AsyncNode` makes most of these rules unnecessary in Python.
 
 ## Test your knowledge
 
@@ -932,7 +983,7 @@ No callback blocks, so the executor is always free to receive the response. A ti
 <summary>Show correct answer</summary>
 <br>
 <strong>a) The two callbacks in the same Mutually Exclusive group</strong><br>
-The executor never runs two callbacks of that group at the same time. In the other two cases they can overlap.
+The executor never runs two callbacks of that group at the same time, as long as they are not Python response callbacks, which run outside every group. In the other two cases they can overlap.
 </details>
 
 ---
