@@ -576,6 +576,27 @@ def art_diagnostics(a):
         a.text(1230, ty, msg, 26, a.c["light"], "end")
 
 
+
+def art_executors(a):
+    # the same callbacks on one thread and on three threads
+    def lane(y, label, bars):
+        a.text(70, y + 38, label, 26, a.c["light"])
+        a.line(250, y + 29, 1530, y + 29, arrow=False, sw=2, op=0.4)
+        for x, w, t, op in bars:
+            a.box(x, y, w, 58, t, 24, rx=10, fill_op=op, label_fill=a.c["white"])
+    a.text(70, 510, "SingleThreadedExecutor", 26, a.c["white"], font=TITLE_FONT,
+           weight="bold")
+    lane(528, "thread 1", [(250, 140, "timer", 0.35),
+                           (400, 720, "waiting for the response ...", 0.10),
+                           (1130, 140, "timer", 0.35),
+                           (1280, 220, "response", 0.35)])
+    a.text(70, 650, "MultiThreadedExecutor + callback groups", 26, a.c["white"],
+           font=TITLE_FONT, weight="bold")
+    lane(668, "thread 1", [(250 + i * 220, 140, "timer", 0.35) for i in range(6)])
+    lane(738, "thread 2", [(400, 500, "waiting ...", 0.10)])
+    lane(808, "thread 3", [(680, 220, "response", 0.35)])
+
+
 # --------------------------------------------------------------------------
 # tutorial list: (output file, hue, title lines, drawing)
 # --------------------------------------------------------------------------
@@ -614,6 +635,8 @@ TUTORIALS = [
     ("ros2-diagnostics", 40,
      ["ROS 2 Diagnostics:", "Monitor the Health of Your Robot"],
      art_diagnostics),
+    ("ros2-executors-callback-groups", 352,
+     ["ROS 2 Executors and Callback", "Groups: Avoid Deadlocks"], art_executors),
 ]
 
 

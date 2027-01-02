@@ -805,6 +805,6 @@ The ROS 2 launch system looks for a function named <code>generate_launch_descrip
 
 ## What's next
 
-The next tutorial of this series explains how to leverage **ROS 2 Composition** to improve the communication performance: [ROS 2 Composable Nodes and Component Containers](/tutorials/ros2/ros2-node-composition-explained/).
+The next tutorial of this series goes inside the node, to see which thread runs each callback, and why a service call can freeze everything: [ROS 2 Executors and Callback Groups: Avoid Deadlocks](/tutorials/ros2/ros2-executors-callback-groups/).
 
 **Happy robotics programming!** :robot:

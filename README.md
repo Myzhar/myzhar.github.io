@@ -124,6 +124,7 @@ All the scripts that generate or check the site content are in `_scripts/` (Jeky
 | `scheduled_pages_due.py` | Finds scheduled posts that are due and need a Pages build | "Publish scheduled pages" workflow |
 | `make_home_circuit.py` | Draws the home banner circuit (dark and light SVG) | by hand |
 | `ros2-teasers/make_teasers.py` | Makes the teaser images of the ROS 2 tutorials | by hand |
+| `ros2-executors/make_diagrams.py` | Draws the animated diagrams of the ROS 2 executors tutorial | by hand |
 | `sync_makerworld_profiles.rb` | Synchronizes the MakerWorld print profiles | by hand |
 
 ## Other

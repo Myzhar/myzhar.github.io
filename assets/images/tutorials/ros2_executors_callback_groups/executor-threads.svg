@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 650" width="1500" height="650" role="img">
+<title>One slow callback, one thread or three</title><desc>Timeline of the callbacks of a node. With a SingleThreadedExecutor one thread runs them one after the other, and the heartbeat waits for the slow image callback. With a MultiThreadedExecutor and callbacks in different groups, three threads run them in parallel and the heartbeat is on time.</desc>
+<defs><marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#3b82f6"/></marker><marker id="a-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#fb923c"/></marker><marker id="a-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#c084fc"/></marker><marker id="a-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#22d3ee"/></marker><marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#22c55e"/></marker><marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#ef4444"/></marker><marker id="a-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b"/></marker></defs>
+<style>@media (prefers-reduced-motion: reduce) { .anim { display: none; } }</style>
+<rect width="1500" height="650" fill="#0d1117"/>
+<text x="750" y="48" text-anchor="middle" font-family="'Courier New', monospace" font-size="28" font-weight="bold" fill="#e2e8f0">One slow callback, one thread or three</text>
+<rect x="30" y="80" width="1440" height="186" rx="12" fill="#161b22" stroke="#64748b" stroke-width="1.5" opacity="1.0"/>
+<text x="55" y="118" font-family="'Courier New', monospace" font-size="22" fill="#93c5fd" text-anchor="start" font-weight="bold">SingleThreadedExecutor</text>
+<text x="55" y="174" font-family="'Courier New', monospace" font-size="18" fill="#cbd5e1" text-anchor="start">thread 1</text>
+<line x1="250" y1="168" x2="1440" y2="168" stroke="#334155" stroke-width="2"/>
+<rect x="250" y="144" width="116" height="48" rx="8" fill="#0f2a1c" stroke="#22c55e" stroke-width="2.5" opacity="1.0"/>
+<text x="308.0" y="174" font-family="'Courier New', monospace" font-size="16" fill="#86efac" text-anchor="middle" font-weight="bold">heartbeat</text>
+<rect x="370" y="144" width="476" height="48" rx="8" fill="#1f1030" stroke="#c084fc" stroke-width="2.5" opacity="1.0"/>
+<text x="608.0" y="174" font-family="'Courier New', monospace" font-size="16" fill="#d8b4fe" text-anchor="middle" font-weight="bold">image callback (slow)</text>
+<rect x="850" y="144" width="116" height="48" rx="8" fill="#0f2a1c" stroke="#22c55e" stroke-width="2.5" opacity="1.0"/>
+<text x="908.0" y="174" font-family="'Courier New', monospace" font-size="16" fill="#86efac" text-anchor="middle" font-weight="bold">heartbeat</text>
+<rect x="970" y="144" width="176.0" height="48" rx="8" fill="#2a1606" stroke="#fb923c" stroke-width="2.5" opacity="1.0"/>
+<text x="1058.0" y="174" font-family="'Courier New', monospace" font-size="16" fill="#fdba74" text-anchor="middle" font-weight="bold">odometry</text>
+<rect x="1150.0" y="144" width="176.0" height="48" rx="8" fill="#0b2530" stroke="#22d3ee" stroke-width="2.5" opacity="1.0"/>
+<text x="1238.0" y="174" font-family="'Courier New', monospace" font-size="16" fill="#67e8f9" text-anchor="middle" font-weight="bold">response</text>
+<text x="55" y="246" font-family="'Courier New', monospace" font-size="18" fill="#e2e8f0" text-anchor="start">One callback at a time: the second heartbeat waits for the slow image callback.</text>
+<rect x="30" y="296" width="1440" height="310" rx="12" fill="#161b22" stroke="#64748b" stroke-width="1.5" opacity="1.0"/>
+<text x="55" y="334" font-family="'Courier New', monospace" font-size="22" fill="#86efac" text-anchor="start" font-weight="bold">MultiThreadedExecutor, callbacks in different groups</text>
+<text x="55" y="390" font-family="'Courier New', monospace" font-size="18" fill="#cbd5e1" text-anchor="start">thread 1</text>
+<line x1="250" y1="384" x2="1440" y2="384" stroke="#334155" stroke-width="2"/>
+<rect x="250" y="360" width="116" height="48" rx="8" fill="#0f2a1c" stroke="#22c55e" stroke-width="2.5" opacity="1.0"/>
+<text x="308.0" y="390" font-family="'Courier New', monospace" font-size="16" fill="#86efac" text-anchor="middle" font-weight="bold">heartbeat</text>
+<rect x="490" y="360" width="116" height="48" rx="8" fill="#0f2a1c" stroke="#22c55e" stroke-width="2.5" opacity="1.0"/>
+<text x="548.0" y="390" font-family="'Courier New', monospace" font-size="16" fill="#86efac" text-anchor="middle" font-weight="bold">heartbeat</text>
+<rect x="730" y="360" width="116" height="48" rx="8" fill="#0f2a1c" stroke="#22c55e" stroke-width="2.5" opacity="1.0"/>
+<text x="788.0" y="390" font-family="'Courier New', monospace" font-size="16" fill="#86efac" text-anchor="middle" font-weight="bold">heartbeat</text>
+<rect x="970" y="360" width="116" height="48" rx="8" fill="#0f2a1c" stroke="#22c55e" stroke-width="2.5" opacity="1.0"/>
+<text x="1028.0" y="390" font-family="'Courier New', monospace" font-size="16" fill="#86efac" text-anchor="middle" font-weight="bold">heartbeat</text>
+<rect x="1210" y="360" width="116" height="48" rx="8" fill="#0f2a1c" stroke="#22c55e" stroke-width="2.5" opacity="1.0"/>
+<text x="1268.0" y="390" font-family="'Courier New', monospace" font-size="16" fill="#86efac" text-anchor="middle" font-weight="bold">heartbeat</text>
+<text x="55" y="452" font-family="'Courier New', monospace" font-size="18" fill="#cbd5e1" text-anchor="start">thread 2</text>
+<line x1="250" y1="446" x2="1440" y2="446" stroke="#334155" stroke-width="2"/>
+<rect x="370" y="422" width="476" height="48" rx="8" fill="#1f1030" stroke="#c084fc" stroke-width="2.5" opacity="1.0"/>
+<text x="608.0" y="452" font-family="'Courier New', monospace" font-size="16" fill="#d8b4fe" text-anchor="middle" font-weight="bold">image callback (slow)</text>
+<text x="55" y="514" font-family="'Courier New', monospace" font-size="18" fill="#cbd5e1" text-anchor="start">thread 3</text>
+<line x1="250" y1="508" x2="1440" y2="508" stroke="#334155" stroke-width="2"/>
+<rect x="430.0" y="484" width="176.0" height="48" rx="8" fill="#2a1606" stroke="#fb923c" stroke-width="2.5" opacity="1.0"/>
+<text x="518.0" y="514" font-family="'Courier New', monospace" font-size="16" fill="#fdba74" text-anchor="middle" font-weight="bold">odometry</text>
+<rect x="634.0" y="484" width="176.0" height="48" rx="8" fill="#0b2530" stroke="#22d3ee" stroke-width="2.5" opacity="1.0"/>
+<text x="722.0" y="514" font-family="'Courier New', monospace" font-size="16" fill="#67e8f9" text-anchor="middle" font-weight="bold">response</text>
+<text x="55" y="586" font-family="'Courier New', monospace" font-size="18" fill="#e2e8f0" text-anchor="start">Callbacks of different groups run in parallel: the heartbeat is always on time.</text>
+<text x="250" y="634" font-family="'Courier New', monospace" font-size="18" fill="#94a3b8" text-anchor="start">time →</text>
+<g class="anim">
+<rect x="250" y="144" width="116" height="48" rx="8" fill="#22c55e" fill-opacity="0.28" stroke="#86efac" stroke-width="4" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.0220;0.0301;0.1250;0.1330;1.0000"/></rect>
+<rect x="370" y="144" width="476" height="48" rx="8" fill="#c084fc" fill-opacity="0.28" stroke="#d8b4fe" stroke-width="4" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.1170;0.1251;0.5050;0.5130;1.0000"/></rect>
+<rect x="850" y="144" width="116" height="48" rx="8" fill="#22c55e" fill-opacity="0.28" stroke="#86efac" stroke-width="4" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.4970;0.5051;0.6000;0.6080;1.0000"/></rect>
+<rect x="970" y="144" width="176.0" height="48" rx="8" fill="#fb923c" fill-opacity="0.28" stroke="#fdba74" stroke-width="4" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.5920;0.6001;0.7425;0.7505;1.0000"/></rect>
+<rect x="1150.0" y="144" width="176.0" height="48" rx="8" fill="#22d3ee" fill-opacity="0.28" stroke="#67e8f9" stroke-width="4" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.7345;0.7426;0.8850;0.8930;1.0000"/></rect>
+<line x1="0" y1="136" x2="0" y2="206" stroke="#f8fafc" stroke-width="3" opacity="0.85"><animateTransform attributeName="transform" type="translate" dur="10s" repeatCount="indefinite" values="250 0;250 0;1426.0 0;1426.0 0" keyTimes="0;0.0300;0.9610;1"/></line>
+<rect x="250" y="360" width="116" height="48" rx="8" fill="#22c55e" fill-opacity="0.28" stroke="#86efac" stroke-width="4" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.0220;0.0301;0.1250;0.1330;1.0000"/></rect>
+<rect x="490" y="360" width="116" height="48" rx="8" fill="#22c55e" fill-opacity="0.28" stroke="#86efac" stroke-width="4" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.2120;0.2201;0.3150;0.3230;1.0000"/></rect>
+<rect x="730" y="360" width="116" height="48" rx="8" fill="#22c55e" fill-opacity="0.28" stroke="#86efac" stroke-width="4" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.4020;0.4101;0.5050;0.5130;1.0000"/></rect>
+<rect x="970" y="360" width="116" height="48" rx="8" fill="#22c55e" fill-opacity="0.28" stroke="#86efac" stroke-width="4" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.5920;0.6001;0.6950;0.7030;1.0000"/></rect>
+<rect x="1210" y="360" width="116" height="48" rx="8" fill="#22c55e" fill-opacity="0.28" stroke="#86efac" stroke-width="4" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.7820;0.7901;0.8850;0.8930;1.0000"/></rect>
+<rect x="370" y="422" width="476" height="48" rx="8" fill="#c084fc" fill-opacity="0.28" stroke="#d8b4fe" stroke-width="4" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.1170;0.1251;0.5050;0.5130;1.0000"/></rect>
+<rect x="430.0" y="484" width="176.0" height="48" rx="8" fill="#fb923c" fill-opacity="0.28" stroke="#fdba74" stroke-width="4" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.1645;0.1726;0.3150;0.3230;1.0000"/></rect>
+<rect x="634.0" y="484" width="176.0" height="48" rx="8" fill="#22d3ee" fill-opacity="0.28" stroke="#67e8f9" stroke-width="4" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.3260;0.3341;0.4765;0.4845;1.0000"/></rect>
+<line x1="0" y1="352" x2="0" y2="546" stroke="#f8fafc" stroke-width="3" opacity="0.85"><animateTransform attributeName="transform" type="translate" dur="10s" repeatCount="indefinite" values="250 0;250 0;1426.0 0;1426.0 0" keyTimes="0;0.0300;0.9610;1"/></line>
+</g>
+</svg>

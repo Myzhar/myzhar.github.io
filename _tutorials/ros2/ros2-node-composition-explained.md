@@ -234,13 +234,24 @@ source install/setup.bash
 
 ## Component Containers
 
-A **component container** is a process whose sole purpose is to host composable nodes. It owns an executor and exposes a service interface that the component manager uses to load and unload plugins at runtime. ROS 2 ships with three built-in containers, each differing in how callbacks from the loaded nodes are scheduled:
+A **component container** is a process whose sole purpose is to host composable nodes. It owns an executor and exposes a service interface that the component manager uses to load and unload plugins at runtime. ROS 2 has three main types of container, each differing in how callbacks from the loaded nodes are scheduled:
 
 | Container executable           | Executor                 | Best for                                       |
 | ------------------------------ | ------------------------ | ---------------------------------------------- |
 | `component_container`          | Single-threaded          | Sequential pipelines, simplest to reason about |
 | `component_container_mt`       | Multi-threaded           | Concurrent callbacks, I/O-bound nodes          |
 | `component_container_isolated` | One thread per component | Mixed real-time / non-real-time nodes          |
+
+These names are valid on every distribution, but the recommended way to start the containers is not the same on Humble, Jazzy and Lyrical:
+
+| Executor                 | Humble                         | Jazzy                            | Lyrical                                               |
+| ------------------------ | ------------------------------ | -------------------------------- | ----------------------------------------------------- |
+| Single-threaded          | `component_container`          | `component_container`            | `component_container`                                 |
+| Multi-threaded           | `component_container_mt`       | `component_container_mt`         | `component_container --executor-type multi-threaded`  |
+| One thread per component | `component_container_isolated` | `component_container_isolated`   | `component_container --isolated`                      |
+| Events                   | Not available                  | `component_container_events_cbg` | `component_container --executor-type events-cbg`      |
+
+On **Lyrical**, `component_container_mt` and `component_container_isolated` still work, but they print a deprecation warning and will be removed in the next distribution. On **Jazzy**, the `--executor-type` option doesn't exist, and `component_container` ignores it without any error. The events executor reacts only to the entities that are ready, and uses less CPU than the other two: [ROS 2 Executors and Callback Groups](/tutorials/ros2/ros2-executors-callback-groups/) compares them all.
 
 ### `component_container`, single-threaded executor
 
@@ -252,11 +263,11 @@ Use this container when:
 - Your nodes are CPU-bound and do not block (blocking one callback delays all others).
 - You want the simplest mental model and the easiest debugging experience.
 
-> :pushpin: **Note**: with a single-threaded executor, a slow or blocking callback in one node will stall every other node loaded in the same container. If any node performs I/O, sleeps, or calls a blocking service, prefer `component_container_mt` or `component_container_isolated` instead.
+> :pushpin: **Note**: with a single-threaded executor, a slow or blocking callback in one node will stall every other node loaded in the same container. If any node performs I/O or sleeps, prefer `component_container_mt` or `component_container_isolated` instead.
 
 ### `component_container_mt`, multi-threaded executor
 
-The multi-threaded executor maintains a thread pool and dispatches callbacks from all loaded nodes concurrently. This gives higher throughput when nodes are independent and I/O-bound, but it means **callbacks from different nodes, or even the same node, can run simultaneously**. Any shared state must be protected with mutexes or accessed only from a single callback group.
+The multi-threaded executor maintains a thread pool and dispatches callbacks from all loaded nodes concurrently. This gives higher throughput when nodes are independent and I/O-bound, but it means **callbacks from different nodes can run simultaneously**. Callbacks of the same node run in parallel only if you put them in different callback groups, or in a Reentrant one: by default, they are all in one Mutually Exclusive group, and run one at a time. Any state shared between callbacks that can run in parallel must be protected with mutexes.
 
 Use this container when:
 
@@ -264,7 +275,7 @@ Use this container when:
 - Some nodes perform blocking calls (network I/O, sensor reads) that would stall a single-threaded container.
 - You want to exploit multi-core hardware without splitting nodes into separate processes.
 
-> :bulb: **Tip**: use `rclcpp::CallbackGroup` with `MutuallyExclusive` or `Reentrant` policies to control which callbacks are allowed to run concurrently within a node. Learn more in the [ROS 2 guide to callback groups](https://docs.ros.org/en/jazzy/How-To-Guides/Using-callback-groups.html){:target="_blank"}.
+> :bulb: **Tip**: use `rclcpp::CallbackGroup` with `MutuallyExclusive` or `Reentrant` policies to control which callbacks are allowed to run concurrently within a node. A node that waits for a service response inside a callback needs them too: this container alone doesn't prevent the deadlock, as I explain in [ROS 2 Executors and Callback Groups](/tutorials/ros2/ros2-executors-callback-groups/). Learn more also in the [ROS 2 guide to callback groups](https://docs.ros.org/en/jazzy/How-To-Guides/Using-callback-groups.html){:target="_blank"}.
 
 ### `component_container_isolated`, per-component thread
 
@@ -688,7 +699,13 @@ int main(int argc, char * argv[])
 }
 ```
 
-For a multi-threaded executor swap `SingleThreadedExecutor` for `MultiThreadedExecutor`. The `rclcpp::executors` namespace also provides `StaticSingleThreadedExecutor`, which pre-builds the callback graph at startup for even lower per-spin overhead.
+For a multi-threaded executor swap `SingleThreadedExecutor` for `MultiThreadedExecutor`. To reduce the overhead of the executor, the choice depends on your distribution:
+
+- **Humble**: `StaticSingleThreadedExecutor`, which scans the nodes for their callbacks only when something changes.
+- **Jazzy**: `EventsCBGExecutor`, included in the updated packages. `StaticSingleThreadedExecutor` is still available, but your code won't compile on Lyrical.
+- **Lyrical**: `EventsCBGExecutor`. `StaticSingleThreadedExecutor` was **removed**.
+
+`EventsCBGExecutor` is multi-threaded by default, and needs the header `rclcpp/executors/events_cbg_executor/events_cbg_executor.hpp`. [ROS 2 Executors and Callback Groups](/tutorials/ros2/ros2-executors-callback-groups/) explains how to choose.
 
 ### CMakeLists.txt additions
 
@@ -830,7 +847,7 @@ iox-roudi
 Node composition is a powerful ROS 2 feature that lets you reduce system overhead by co-locating nodes in a single process while keeping their code fully decoupled:
 
 - **Composable nodes** are shared library plugins built with `rclcpp_components`. They expose a standard constructor `(const rclcpp::NodeOptions &)` and are registered with `RCLCPP_COMPONENTS_REGISTER_NODE`.
-- **Component containers** host one or more composable nodes. ROS 2 provides `component_container` (single-threaded), `component_container_mt` (multi-threaded), and `component_container_isolated` (per-node thread).
+- **Component containers** host one or more composable nodes. ROS 2 provides `component_container` (single-threaded), `component_container_mt` (multi-threaded), and `component_container_isolated` (per-node thread). On Lyrical, the last two become options of `component_container`.
 - **CLI management**: `ros2 component load / unload / list` lets you dynamically add or remove nodes at runtime.
 - **Launch file integration**: `ComposableNodeContainer` and `LoadComposableNodes` are the standard launch actions for defining and populating containers declaratively.
 - **Static composition**: instantiate components directly in a `main()` function and spin them on a single executor; no container service, no launch file, ideal for embedded or fixed production deployments.
