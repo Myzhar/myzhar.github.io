@@ -64,6 +64,8 @@
           </ul>
         </div>
         <span class="home-hero__posts-label" aria-hidden="true">{{ hh.latest_posts.title | default: "Latest posts" | escape }}</span>
+        <button type="button" class="home-hero__posts-arrow home-hero__posts-arrow--prev" aria-label="Previous post" title="Previous post" hidden></button>
+        <button type="button" class="home-hero__posts-arrow home-hero__posts-arrow--next" aria-label="Next post" title="Next post" hidden></button>
         <div class="home-hero__posts-nav" hidden>
           {% for post in site.posts limit: posts_count %}<button type="button" class="home-hero__posts-dot" aria-label="Show post {{ forloop.index }}: {{ post.title | markdownify | strip_html | strip | escape_once }}"></button>{% endfor %}
           <button type="button" class="home-hero__posts-toggle" aria-label="Pause" title="Pause"></button>
