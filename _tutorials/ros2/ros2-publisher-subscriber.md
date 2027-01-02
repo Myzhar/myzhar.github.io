@@ -719,7 +719,7 @@ Remember the three conditions of the diagram? Most silent subscribers break one 
 
    The code compiles and runs without errors, but `create_subscription()` returns a shared pointer, and when the last copy of it goes out of scope, the subscription is destroyed. The callback is never called, and `ros2 topic info` does not count the subscriber. The same happens to a publisher or a timer stored in a local variable. Always store them as members of the class. In Python this mistake does no harm, because the node keeps a reference to everything it creates, but storing them as attributes is still good practice.
 
-5. **The node is not spinning.** Callbacks run only while an executor spins the node, for example inside `spin()`. If `main()` never reaches it, for example because the constructor of the node waits in a loop for something to happen, timers and subscriptions are created but never serviced.
+5. **The node is not spinning.** Callbacks run only while an [executor](/tutorials/ros2/ros2-executors-callback-groups/) spins the node, for example inside `spin()`. If `main()` never reaches it, for example because the constructor of the node waits in a loop for something to happen, timers and subscriptions are created but never serviced.
 
 6. **The subscriber started late.** As we saw, with the default QoS settings a subscriber receives only the messages published after it was discovered by the publisher. A message published once, at startup, is lost for every subscriber that starts later. If late subscribers must receive the last message, the publisher and the subscriber need `TRANSIENT_LOCAL` durability, explained in the QoS tutorial.
 
